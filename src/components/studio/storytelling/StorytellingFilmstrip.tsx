@@ -19,6 +19,8 @@ import { useTranslation } from 'react-i18next';
 import { Play, Maximize2 } from 'lucide-react';
 import { StoryboardLightbox } from '../../start/StoryboardLightbox';
 import { useAppStore } from '../../../stores/appStore';
+import { subscribeFrame } from '../../../services/frameLoop';
+import { playbackClock } from '../../../services/playbackClock';
 import { useAudioStore } from '../../../stores/audioStore';
 import { useTimelineStore } from '../../../stores/timelineStore';
 import { getActiveImageIndex } from '../../../utils/storytelling';
@@ -39,7 +41,6 @@ export function StorytellingFilmstrip({ className = '', syncScrollFrom }: Storyt
   const isPlaying = useAudioStore((s) => s.isPlaying);
 
   const outerRef = useRef<HTMLDivElement>(null);
-  const rafRef = useRef<number | null>(null);
 
   // Vergroot bekijken (testronde 7): de thumbnails blijven vullend (cover),
   // het vergrootglas opent de bestaande lightbox op de gekozen scène.
@@ -54,7 +55,7 @@ export function StorytellingFilmstrip({ className = '', syncScrollFrom }: Storyt
   const computeIndex = useCallback(() => {
     const sb = useAppStore.getState().activeStoryboard;
     if (!sb) return 0;
-    const { currentBeat } = useAudioStore.getState();
+    const currentBeat = playbackClock.getBeat();
     const { totalBeats: tb, sections: secs } = useTimelineStore.getState();
     return getActiveImageIndex(currentBeat, tb, sb.images.length, secs);
   }, []);
@@ -69,32 +70,12 @@ export function StorytellingFilmstrip({ className = '', syncScrollFrom }: Storyt
     });
   }, []);
 
-  // rAF-loop tijdens afspelen (lokale functie i.p.v. self-referencing useCallback)
+  // V2 Fase 1: tijdens afspelen via de gedeelde frame-lus + afspeelklok
   useEffect(() => {
     if (imageCount <= 1) return;
-    const loop = () => {
-      if (!useAudioStore.getState().isPlaying) {
-        rafRef.current = null;
-        return;
-      }
-      applyIndex(computeIndex());
-      rafRef.current = requestAnimationFrame(loop);
-    };
-    const unsub = useAudioStore.subscribe((state) => {
-      if (state.isPlaying && !rafRef.current) {
-        rafRef.current = requestAnimationFrame(loop);
-      }
+    return subscribeFrame(() => {
+      if (playbackClock.isPlaying()) applyIndex(computeIndex());
     });
-    if (useAudioStore.getState().isPlaying && !rafRef.current) {
-      rafRef.current = requestAnimationFrame(loop);
-    }
-    return () => {
-      unsub();
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-    };
   }, [imageCount, applyIndex, computeIndex]);
 
   // Scrubben (niet afspelen): index volgt de playhead
@@ -180,7 +161,7 @@ export function StorytellingFilmstrip({ className = '', syncScrollFrom }: Storyt
                   <img src={img.url} alt={t(img.label)} className="w-full h-full object-cover" />
 
                   {/* Scène-nummer linksboven */}
-                  <span className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-black/55 text-white text-xs font-bold flex items-center justify-center">
+                  <span className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-black/55 text-white text-xs font-extrabold flex items-center justify-center">
                     {i + 1}
                   </span>
 
@@ -214,7 +195,7 @@ export function StorytellingFilmstrip({ className = '', syncScrollFrom }: Storyt
                   </span>
 
                   {/* Scène-label onderaan */}
-                  <span className="absolute inset-x-0 bottom-0 px-2 py-1 pr-10 text-[11px] font-medium text-white bg-gradient-to-t from-black/60 to-transparent truncate">
+                  <span className="absolute inset-x-0 bottom-0 px-2 py-1 pr-10 text-xs font-semibold text-white bg-gradient-to-t from-black/60 to-transparent truncate">
                     {t(img.label)}
                   </span>
                 </div>

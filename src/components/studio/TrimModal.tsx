@@ -6,6 +6,11 @@
  * - Drag handles to adjust trim start/end
  * - Preview playback of trimmed region
  * - Apply/Cancel/Reset actions
+ *
+ * V2 Fase 4: trimwaarden blijven in BRON-seconden staan (de golfvorm-as),
+ * maar de getoonde tijden zijn zoals je ze HOORT (na snelheid en, bij loops,
+ * tempo). Staat "achterstevoren" aan, dan zie (en knip) je het omgekeerde
+ * geluid — de motor rekent trimStart vanaf het begin van het omgekeerde geluid.
  */
 
 import { memo, useState, useEffect, useCallback, useRef } from 'react';
@@ -14,14 +19,20 @@ import { X, Play, Square, RotateCcw } from 'lucide-react';
 import { Waveform } from './Waveform';
 import { audioService } from '../../services/AudioService';
 import type { Clip, Sample } from '../../types';
+import { getClipLengthFactor } from '../../utils/audio';
+import { resolveSampleKind } from '../../utils/sampleKinds';
+import { toVervormenValues } from '../../utils/clipEffectsUi';
 import type { WaveformData } from '../../utils/waveform';
 import { MIN_TRIM_DURATION_SECONDS } from '../../constants/config';
 import { SampleIcon } from '../../utils/iconMap';
 import { useModalBehavior } from '../../hooks/useModalBehavior';
+import { usePreviewPlayhead } from '../../hooks/usePreviewPlayhead';
 
 interface TrimModalProps {
   clip: Clip;
   sample: Sample;
+  /** Tempo van de compositie (lengte zoals gehoord, voorbeeld als de export) */
+  bpm: number;
   isOpen: boolean;
   onClose: () => void;
   onApply: (trimStart: number, trimEnd: number) => void;
@@ -30,6 +41,7 @@ interface TrimModalProps {
 export const TrimModal = memo(function TrimModal({
   clip,
   sample,
+  bpm,
   isOpen,
   onClose,
   onApply,
@@ -46,11 +58,13 @@ export const TrimModal = memo(function TrimModal({
 
   // Playback state
   const [isPlaying, setIsPlaying] = useState(false);
-  const [playheadPos, setPlayheadPos] = useState<number | undefined>(undefined);
-  const playbackRef = useRef<{ animationId: number | null; startTime: number }>({
-    animationId: null,
-    startTime: 0,
-  });
+  // V2 Fase 1: de afspeellijn loopt via de gedeelde frame-lus, direct in de DOM.
+  const handlePreviewFinished = useCallback(() => setIsPlaying(false), []);
+  const {
+    lineRef: playheadLineRef,
+    start: startPlayhead,
+    stop: stopPlayhead,
+  } = usePreviewPlayhead(handlePreviewFinished);
 
   // Drag state
   const [dragging, setDragging] = useState<'start' | 'end' | null>(null);
@@ -66,17 +80,15 @@ export const TrimModal = memo(function TrimModal({
       setTrimStart(clip.trimStart ?? 0);
       setTrimEnd(clip.trimEnd ?? sample.duration);
       setIsPlaying(false);
-      setPlayheadPos(undefined);
+      stopPlayhead();
     }
 
     return () => {
       // Cleanup on close
-      if (playbackRef.current.animationId) {
-        cancelAnimationFrame(playbackRef.current.animationId);
-      }
-      audioService.stopSample(sample.id);
+      stopPlayhead();
+      audioService.stopPreviewWithEffects();
     };
-  }, [isOpen, sample.id, clip.trimStart, clip.trimEnd, sample.duration]);
+  }, [isOpen, sample.id, clip.trimStart, clip.trimEnd, sample.duration, stopPlayhead]);
 
   // Update container width on resize
   useEffect(() => {
@@ -109,46 +121,33 @@ export const TrimModal = memo(function TrimModal({
     [sample.duration],
   );
 
-  // Preview playback
+  // Hoe veel langer/korter de clip klinkt dan de bron (snelheid + tempo)
+  const lengthFactor = getClipLengthFactor(clip, sample, bpm);
+  const reversed = clip.effects?.reverse === true;
+
+  // Preview playback — met de effecten van de clip, dus zoals de export
   const handlePreview = useCallback(() => {
     if (isPlaying) {
       // Stop playback
-      audioService.stopSample(sample.id);
+      audioService.stopPreviewWithEffects();
       setIsPlaying(false);
-      setPlayheadPos(undefined);
-      if (playbackRef.current.animationId) {
-        cancelAnimationFrame(playbackRef.current.animationId);
-        playbackRef.current.animationId = null;
-      }
+      stopPlayhead();
       return;
     }
 
     // Start playback
     setIsPlaying(true);
-    setPlayheadPos(trimStart);
 
     const duration = trimEnd - trimStart;
-    audioService.playSampleRegion(sample.id, trimStart, duration);
-
-    // Animate playhead
-    playbackRef.current.startTime = performance.now();
-
-    const animate = () => {
-      const elapsed = (performance.now() - playbackRef.current.startTime) / 1000;
-
-      if (elapsed >= duration) {
-        setIsPlaying(false);
-        setPlayheadPos(undefined);
-        playbackRef.current.animationId = null;
-        return;
-      }
-
-      setPlayheadPos(trimStart + elapsed);
-      playbackRef.current.animationId = requestAnimationFrame(animate);
-    };
-
-    playbackRef.current.animationId = requestAnimationFrame(animate);
-  }, [isPlaying, sample.id, trimStart, trimEnd]);
+    const fx = toVervormenValues(clip.effects);
+    void audioService.playSampleWithEffects(sample.id, trimStart, duration, fx, {
+      bpm,
+      kind: resolveSampleKind(sample),
+    });
+    // Lijn in gehoorde seconden; ×lengtefactor houdt de verhouding op de as gelijk
+    const total = (waveform?.duration ?? sample.duration) * lengthFactor;
+    startPlayhead(trimStart * lengthFactor, duration * lengthFactor, total);
+  }, [isPlaying, sample, clip.effects, bpm, trimStart, trimEnd, waveform, lengthFactor, startPlayhead, stopPlayhead]);
 
   // Reset to original
   const handleReset = useCallback(() => {
@@ -159,14 +158,12 @@ export const TrimModal = memo(function TrimModal({
   // Apply and close
   const handleApply = useCallback(() => {
     // Stop any playback
-    audioService.stopSample(sample.id);
-    if (playbackRef.current.animationId) {
-      cancelAnimationFrame(playbackRef.current.animationId);
-    }
+    audioService.stopPreviewWithEffects();
+    stopPlayhead();
 
     onApply(trimStart, trimEnd);
     onClose();
-  }, [trimStart, trimEnd, onApply, onClose, sample.id]);
+  }, [trimStart, trimEnd, onApply, onClose, stopPlayhead]);
 
   // Handle pointer events for drag handles
   const handlePointerDown = useCallback(
@@ -202,12 +199,10 @@ export const TrimModal = memo(function TrimModal({
 
   // Handle close with cleanup
   const handleClose = useCallback(() => {
-    audioService.stopSample(sample.id);
-    if (playbackRef.current.animationId) {
-      cancelAnimationFrame(playbackRef.current.animationId);
-    }
+    audioService.stopPreviewWithEffects();
+    stopPlayhead();
     onClose();
-  }, [onClose, sample.id]);
+  }, [onClose, stopPlayhead]);
 
   // Gedeeld dialog-gedrag: Escape sluit (annuleert), focus trap, scroll-lock
   const modalRef = useModalBehavior(handleClose, { isOpen });
@@ -234,7 +229,7 @@ export const TrimModal = memo(function TrimModal({
               style={{ backgroundColor: sample.color }}
             />
             <SampleIcon name={sample.icon} size={18} className="text-neutral-600" />
-            <h2 className="text-base font-bold text-neutral-900">
+            <h2 className="text-base font-extrabold text-neutral-900">
               {t('studio.trimModal.title')}
             </h2>
           </div>
@@ -259,14 +254,22 @@ export const TrimModal = memo(function TrimModal({
               <>
                 {/* Waveform visualization */}
                 <div className="p-2">
-                  <Waveform
-                    data={waveform}
-                    color={sample.color}
-                    width={containerWidth - 16}
-                    height={100}
-                    trimRegion={[trimStart, trimEnd]}
-                    playheadPosition={playheadPos}
-                  />
+                  <div className="relative">
+                    <Waveform
+                      data={waveform}
+                      color={sample.color}
+                      width={containerWidth - 16}
+                      height={100}
+                      trimRegion={[trimStart, trimEnd]}
+                      reversed={reversed}
+                    />
+                    {/* Afspeellijn van het voorbeeld: per frame verplaatst (usePreviewPlayhead) */}
+                    <div
+                      ref={playheadLineRef}
+                      className="hidden absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-error-500 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                  </div>
                 </div>
 
                 {/* Left trim handle */}
@@ -297,13 +300,13 @@ export const TrimModal = memo(function TrimModal({
           {/* Time display */}
           <div className="flex justify-between mt-3 text-xs">
             <span className="text-neutral-500 font-mono">
-              {trimStart.toFixed(2)}s
+              {(trimStart * lengthFactor).toFixed(2)}s
             </span>
-            <span className="font-medium text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded">
-              {trimDuration.toFixed(2)}s
+            <span className="font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded" data-testid="trim-duration">
+              {(trimDuration * lengthFactor).toFixed(2)}s
             </span>
             <span className="text-neutral-500 font-mono">
-              {trimEnd.toFixed(2)}s
+              {(trimEnd * lengthFactor).toFixed(2)}s
             </span>
           </div>
         </div>
@@ -321,7 +324,7 @@ export const TrimModal = memo(function TrimModal({
               }`}
             >
               {isPlaying ? <Square size={16} /> : <Play size={16} />}
-              <span className="text-sm font-medium">
+              <span className="text-sm font-semibold">
                 {t('studio.trimModal.preview')}
               </span>
             </button>
@@ -348,7 +351,7 @@ export const TrimModal = memo(function TrimModal({
             {/* Apply button */}
             <button
               onClick={handleApply}
-              className="px-4 py-1.5 text-sm font-medium text-white bg-accent-500 hover:bg-accent-600 rounded-lg transition-colors"
+              className="px-4 py-1.5 text-sm font-semibold text-white bg-accent-500 hover:bg-accent-600 rounded-lg transition-colors"
             >
               {t('studio.trimModal.apply')}
             </button>

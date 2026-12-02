@@ -11,7 +11,7 @@
  * stappen onder elkaar.
  */
 
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Pencil, GraduationCap, Monitor, Flag, Check, Lock } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
@@ -25,6 +25,7 @@ import { useVideoExport } from '../../hooks/useVideoExport';
 import { useStageSave } from '../../hooks/useStageSave';
 import { useStageModals } from '../../hooks/useStageModals';
 import { useLiveAssignment } from '../../hooks/useLiveAssignment';
+import { useLuisterspiegelEnabled } from '../../hooks/useLuisterspiegelEnabled';
 import { Button, Modal } from '../ui';
 import { ShareLinkModal } from '../share';
 import { storageService } from '../../services/StorageService';
@@ -34,6 +35,8 @@ import { compositionFingerprint } from '../../utils/handInVersions';
 import { deriveStageSteps } from '../../utils/stageSteps';
 import { getPeerDone, setPeerDone } from '../../utils/peerProgress';
 import { randomTitle } from '../../utils/randomTitles';
+import { withSequenceSamples } from '../../utils/sequencer';
+import type { MirrorResult } from './LuisterspiegelStep';
 import { SaveAsTemplateModal } from './SaveAsTemplateModal';
 import { PresentationSurface } from '../presentation/PresentationSurface';
 import { PeerReviewModal } from './PeerReviewModal';
@@ -45,6 +48,8 @@ import { ClassSessionBadge } from '../ui/ClassSessionBadge';
 import { NewWorkChoiceModal } from '../common/NewWorkChoiceModal';
 import { logger } from '../../utils/logger';
 import type { ActiveAssignment } from '../../lib/assignments';
+import { HandInCelebration } from './HandInCelebration';
+import { DiscardWorkModal } from '../common/DiscardWorkModal';
 
 export function StageView() {
   const { t, i18n } = useTranslation();
@@ -60,6 +65,24 @@ export function StageView() {
   const receivedFeedback = useAppStore((s) => s.receivedFeedback);
   const librarySamples = useLibraryStore((s) => s.librarySamples);
   const tracks = useTimelineStore((s) => s.tracks);
+  // Viering bij inleveren (mockup A4): alleen op het moment dat een inzending
+  // in dít podiumbezoek "ingeleverd" wordt, niet bij binnenkomen met oud werk.
+  const [celebrate, setCelebrate] = useState(false);
+  const wasSynced = useRef(submissionSynced);
+  useEffect(() => {
+    const before = wasSynced.current;
+    wasSynced.current = submissionSynced;
+    if (before || !submissionSynced) return;
+    setCelebrate(true);
+    const timer = window.setTimeout(() => setCelebrate(false), 3200);
+    return () => window.clearTimeout(timer);
+  }, [submissionSynced]);
+  const celebrationColors = useMemo(() => {
+    const byId = new Map(librarySamples.map((smp) => [smp.id, smp.color]));
+    const seen = new Set<string>();
+    for (const tr of tracks) for (const c of tr.clips) { const col = byId.get(c.sampleId); if (col) seen.add(col); }
+    return [...seen];
+  }, [tracks, librarySamples]);
   const totalBeats = useTimelineStore((s) => s.totalBeats);
   const sections = useTimelineStore((s) => s.sections);
   const sequences = useTimelineStore((s) => s.sequences);
@@ -99,6 +122,10 @@ export function StageView() {
   const [listened, setListened] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const [exported, setExported] = useState(false);
+  // Luisterspiegel: bekeken of overgeslagen (alleen deze podiumsessie)
+  const luisterspiegelEnabled = useLuisterspiegelEnabled();
+  const [mirrorResult, setMirrorResult] = useState<MirrorResult | null>(null);
+  const mirrorSamples = useMemo(() => withSequenceSamples(librarySamples, sequences), [librarySamples, sequences]);
   const [showPresentation, setShowPresentation] = useState(false);
   const [showPeerReview, setShowPeerReview] = useState(false);
   const [showCard, setShowCard] = useState(false);
@@ -177,6 +204,8 @@ export function StageView() {
     isPraatplaat,
     listened,
     hasTitle: compositionName.trim().length > 0,
+    mirrorEnabled: luisterspiegelEnabled,
+    mirrorDone: mirrorResult !== null,
     handedIn: submissionSynced,
     changedSinceHandIn: !!classSession && changed,
     saved: !!onlineSaveCode,
@@ -364,6 +393,10 @@ export function StageView() {
             title={compositionName}
             onTitleChange={setCompositionName}
             titleLocked={titleLocked}
+            mirrorTracks={tracks}
+            mirrorSamples={mirrorSamples}
+            mirrorResult={mirrorResult}
+            onMirrorDone={setMirrorResult}
             zoomed={zoomed}
             onToggleZoom={() => setZoomed((v) => !v)}
             onMoveSpot={handleMoveSpot}
@@ -439,13 +472,11 @@ export function StageView() {
       </Modal>
 
       {/* Zonder klas: bevestiging opnieuw beginnen */}
-      <Modal isOpen={showNewModal && !classSession} onClose={() => setShowNewModal(false)} title={t('stage.newComposition')} size="sm">
-        <p className="text-text-muted text-sm mb-6 leading-relaxed text-center">{t('stage.newCompositionConfirm')}</p>
-        <div className="flex gap-3">
-          <Button variant="secondary" onClick={() => setShowNewModal(false)} className="flex-1">{t('stage.cancel')}</Button>
-          <Button variant="primary" onClick={handleNewComposition} className="flex-1">{t('stage.newComposition')}</Button>
-        </div>
-      </Modal>
+      <DiscardWorkModal
+        isOpen={showNewModal && !classSession}
+        onKeep={() => setShowNewModal(false)}
+        onDiscard={handleNewComposition}
+      />
 
       {/* Luister: schermvullende presentatie van de live soundscape (2.4) */}
       {showPresentation && (
@@ -464,6 +495,8 @@ export function StageView() {
       )}
 
       {/* Feedback klasgenoten (2.6) */}
+      {celebrate && <HandInCelebration colors={celebrationColors} />}
+
       {classSession?.peerReview && submissionId && submissionSynced && (
         <PeerReviewModal
           isOpen={showPeerReview}
@@ -471,6 +504,7 @@ export function StageView() {
           classCode={classSession.classCode}
           ownSubmissionId={submissionId}
           chips={classSession.peerReview.chips}
+          hideSpots={classSession.showSpots === false}
           onReviewed={() => setPeerDoneState(setPeerDone(submissionId, getPeerDone(submissionId) + 1))}
           onCapReached={() => setPeerDoneState(setPeerDone(submissionId, 3))}
         />

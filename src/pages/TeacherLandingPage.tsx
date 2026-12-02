@@ -16,10 +16,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  FileDown, Film, Music, MapPin, FileText, Play, Loader2, ArrowRight, ArrowLeft,
-  Lock, GraduationCap, BadgeCheck, MonitorPlay, MessagesSquare, ClipboardList,
-  Send, Star, RefreshCw, ShieldCheck, ChevronDown, Sparkles, Rocket, Grid3x3, LogIn,
-  type LucideIcon,
+  FileDown, Film, Music, MapPin, FileText, Play, Loader2, ArrowRight, ArrowLeft, Lock, GraduationCap, BadgeCheck, MonitorPlay, MessagesSquare, ShieldCheck, ChevronDown, Sparkles, Rocket, Grid3x3, LogIn, type LucideIcon,
 } from 'lucide-react';
 import { Button, Card, LanguageSwitcher } from '../components/ui';
 import { SegmentedTabs } from '../components/teacher/common/SegmentedTabs';
@@ -156,7 +153,7 @@ export default function TeacherLandingPage() {
   }, [pendingDemoScroll, landingTab]);
 
   return (
-    <div className="min-h-screen bg-bg-app text-text-main">
+    <div className="min-h-dvh bg-bg-app text-text-main">
       {/* Terug naar de SoundScout-app (losse route → volledige navigatie) + taalwissel */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 flex items-center justify-between">
         <button
@@ -340,7 +337,7 @@ function HeroSection({ onShowDemo, isLoggedIn }: { onShowDemo: () => void; isLog
           de vorm-specifieke preview leeft nu bij "Drie manieren" (G5) */}
       <div className="order-1 md:order-2 flex flex-col gap-3">
         <div className="rounded-2xl overflow-hidden border border-border-subtle bg-bg-surface shadow-lg">
-          <OnboardingAnimation />
+          <OnboardingAnimation variant="steps" />
         </div>
         <p className="text-sm sm:text-base text-text-muted text-center leading-relaxed px-2">
           {t('teacherLanding.hero.animationCaption')}
@@ -419,7 +416,7 @@ function SequencerSection() {
 
       <Card padding="lg" className="overflow-hidden">
         <SoundScoutAnimation
-          name="sequencer-uitleg"
+          name="sequencer-ritme-melodie"
           title={t('teacherLanding.sequencer.animationTitle')}
           initialHeight={420}
         />
@@ -447,14 +444,6 @@ function SequencerSection() {
 }
 
 // --- Sectie: De feedback-cirkel (slanke band — docent- + peer-feedback) ---
-const CYCLE_STEPS = [
-  { key: 'assign', Icon: ClipboardList },
-  { key: 'create', Icon: Music },
-  { key: 'submit', Icon: Send },
-  { key: 'feedback', Icon: Star },
-  { key: 'improve', Icon: RefreshCw },
-] as const;
-
 function FeedbackCycleSection() {
   const { t } = useTranslation();
   return (
@@ -467,21 +456,14 @@ function FeedbackCycleSection() {
           {t('teacherLanding.feedbackCycle.subtitle')}
         </p>
       </div>
-      <div className="flex flex-wrap sm:flex-nowrap items-stretch justify-center gap-2">
-        {CYCLE_STEPS.map(({ key, Icon }, i) => (
-          <div key={key} className="flex items-center gap-2 flex-1 min-w-[100px]">
-            <div className="flex-1 bg-accent-50 border border-accent-200 rounded-2xl px-3 py-4 text-center">
-              <Icon className="w-5 h-5 text-accent-700 mx-auto mb-1.5" />
-              <p className="text-xs sm:text-sm font-bold text-accent-800">
-                {t(`teacherLanding.feedbackCycle.steps.${key}`)}
-              </p>
-            </div>
-            {i < CYCLE_STEPS.length - 1 && (
-              <ArrowRight className="w-4 h-4 text-text-muted shrink-0 hidden sm:block" />
-            )}
-          </div>
-        ))}
-      </div>
+      {/* Eén soundscape reist de cirkel rond (designronde nov 2026) */}
+      <Card padding="lg" className="overflow-hidden max-w-3xl mx-auto w-full">
+        <SoundScoutAnimation
+          name="feedback-cirkel"
+          title={t('teacherLanding.feedbackCycle.animationTitle')}
+          initialHeight={360}
+        />
+      </Card>
       <p className="text-center text-sm sm:text-base text-text-muted max-w-3xl mx-auto leading-relaxed">
         {t('teacherLanding.feedbackCycle.description')}
       </p>
@@ -532,8 +514,8 @@ function ThemesSection() {
                 <p className="text-sm text-text-muted leading-relaxed mb-2">{t(theme.description)}</p>
                 <p className="text-xs text-text-muted">
                   {t('teacherLanding.themes.stats', {
-                    locations: theme.locations.length,
-                    sounds: theme.samples.length,
+                    locations: theme.locationCount,
+                    sounds: theme.sampleCount,
                   })}
                   <span className="text-accent-700 font-semibold ml-2 inline-flex items-center gap-0.5">
                     {t('teacherLanding.themes.try')}
@@ -760,6 +742,14 @@ function StepsSection({ isLoggedIn }: { isLoggedIn: boolean }) {
       <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-center">
         {t('teacherLanding.steps.title')}
       </h2>
+      {/* Het moment zelf: de code op het bord, de klas komt binnen (designronde nov 2026) */}
+      <div className="max-w-3xl mx-auto w-full">
+        <SoundScoutAnimation
+          name="klascode-op-het-bord"
+          title={t('teacherLanding.steps.animationTitle')}
+          initialHeight={360}
+        />
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
         {steps.map((step, i) => (
           <Card key={step} padding="lg" className="flex flex-col gap-3">
@@ -816,7 +806,7 @@ const LESSON_TYPE_TAG: Record<AssignmentType, { labelKey: string; classes: strin
  * hier hoeven te staan. Het dashboard toont altijd alles. Volgorde hier =
  * volgorde op de pagina.
  */
-const LANDING_LESSON_KEYS = ['robotfabriek', 'verspringen', 'vrij-basis', 'drumbeat'];
+const LANDING_LESSON_KEYS = ['sinterklaas', 'robotfabriek', 'verspringen', 'vrij-basis', 'drumbeat'];
 
 function LessonsSection() {
   const { t } = useTranslation();

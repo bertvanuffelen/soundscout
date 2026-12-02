@@ -19,6 +19,7 @@ import { useLibraryStore } from '../stores/libraryStore';
 import { useThemeStore } from '../stores/themeStore';
 import { TimelineStateSchema, SampleSchema } from '../utils/schemas';
 import { logger } from '../utils/logger';
+import { markOwnSitting } from './sitting';
 import type { AppStore } from '../stores/appStore';
 
 const KEY = 'soundscout:wip';
@@ -135,7 +136,7 @@ export function restoreWorkInProgress(): boolean {
   // Een expliciete ?theme= in de link wint van het bewaarde thema
   const urlTheme = new URLSearchParams(window.location.search).get('theme');
   if (!urlTheme && wip.themeId !== useThemeStore.getState().activeThemeId) {
-    useThemeStore.getState().setTheme(wip.themeId);
+    void useThemeStore.getState().setTheme(wip.themeId);
   }
 
   useTimelineStore.getState().loadTimeline(wip.timeline);
@@ -163,6 +164,9 @@ export function startWorkInProgressPersistence(): () => void {
 
   let timer: ReturnType<typeof setTimeout> | null = null;
   const schedule = () => {
+    // Er verandert iets in deze tab: dit kind is aan het werk (sitting.ts).
+    // Het terugzetten hierboven gebeurde vóór deze abonnementen en telt niet.
+    markOwnSitting();
     if (timer) clearTimeout(timer);
     timer = setTimeout(() => {
       timer = null;
@@ -178,7 +182,8 @@ export function startWorkInProgressPersistence(): () => void {
 
   const unsubTimeline = useTimelineStore.subscribe((s, prev) => {
     if (s.tracks !== prev.tracks || s.sections !== prev.sections
-      || s.sequences !== prev.sequences || s.totalBeats !== prev.totalBeats) {
+      || s.sequences !== prev.sequences || s.effectSounds !== prev.effectSounds
+      || s.totalBeats !== prev.totalBeats) {
       schedule();
     }
   });

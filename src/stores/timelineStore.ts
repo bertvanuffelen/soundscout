@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { Clip, Track, Section, Sample, TimelineState } from '../types';
+import type { Clip, ClipEffects, EffectSound, Track, Section, Sample, TimelineState } from '../types';
 import { SECTION_COLORS } from '../types';
 import {
   DEFAULT_BPM,
@@ -21,7 +21,14 @@ import {
   createSampleMap,
   type SmartSnapResult,
 } from '../utils/clipCollision';
-import { getEffectiveClipEndBeat } from '../utils/audio';
+import {
+  getClipLengthFactor,
+  getClipPlaybackDuration,
+  getEffectiveClipEndBeat,
+  isAllowedBpm,
+  normalizeBpm,
+} from '../utils/audio';
+import { clampFades } from '../utils/clipEffectsUi';
 import { generateClipId } from '../utils/uuid';
 
 function createEmptyTracks(): Track[] {
@@ -44,6 +51,22 @@ interface TimelineStore {
   setSequences: (
     sequences: import('../types/sequencer').SequencerSequence[]
   ) => void;
+
+  /** Geluidseffecten (designronde nov 2026) — chips in de bibliotheek, mee-opgeslagen */
+  effectSounds: EffectSound[];
+  addEffectSound: (effectSound: EffectSound) => void;
+  /**
+   * Werk een geluidseffect bij. Bij nieuwe effecten krijgen ook alle clips die
+   * eruit geplaatst zijn (effectSoundId) die effecten — volume en mute van de
+   * clip zelf blijven staan.
+   */
+  updateEffectSound: (id: string, patch: { name?: string; effects?: Partial<ClipEffects> }) => void;
+  /**
+   * Verwijder een geluidseffect uit de bibliotheek. Clips die er al uit
+   * geplaatst zijn blijven staan (met hun effecten), maar zijn niet meer
+   * gekoppeld.
+   */
+  removeEffectSound: (id: string) => void;
 
   /** Horizontale zoom van de timeline (widthMultiplier). Gedeeld met de studio-filmstrip (Feature F). */
   zoomLevel: number;
@@ -109,7 +132,16 @@ interface TimelineStore {
   // Clip effects (#33) — pitch + reverb + fade (#79)
   updateClipPitch: (trackIndex: number, clipId: string, pitch: number) => void;
   updateClipReverb: (trackIndex: number, clipId: string, reverb: number) => void;
-  updateClipEffects: (trackIndex: number, clipId: string, effects: Partial<import('../types').ClipEffects>) => void;
+  /**
+   * Zet clip-effecten (alleen de meegegeven velden). Met `sample` erbij
+   * worden fades geklemd op de lengte zoals gehoord (na snelheid/tempo).
+   */
+  updateClipEffects: (
+    trackIndex: number,
+    clipId: string,
+    effects: Partial<import('../types').ClipEffects>,
+    sample?: Sample,
+  ) => void;
 
   // Track actions
   clearTrack: (trackIndex: number) => void;
@@ -124,6 +156,15 @@ interface TimelineStore {
 
   // Settings
   setLooping: (looping: boolean) => void;
+
+  /**
+   * Tempo van de compositie (V2 Fase 4): alleen ALLOWED_BPMS (90/105/120/135);
+   * een andere waarde wordt genegeerd. Bumpt audioVersion — tijdens afspelen
+   * plant useRescheduleOnChange opnieuw in en speelt de afspeellijn verder op
+   * dezelfde TEL. Clipposities (in tellen) blijven staan; loops houden hun
+   * lengte in tellen, losse geluiden niet (die kunnen daardoor gaan overlappen).
+   */
+  setBpm: (bpm: number) => void;
 
   /**
    * Verleng (positief) of verkort (negatief) de tijdlijn met N beats
@@ -168,6 +209,14 @@ interface TimelineStore {
   selectHasNoClips: () => boolean;
 }
 
+/** Neutrale verplichte clip-effecten (basis voor een geluidseffect op een clip) */
+export const NEUTRAL_CLIP_EFFECTS: ClipEffects = { volume: 0, pitch: 0, reverb: 0, fadeIn: 0, fadeOut: 0 };
+
+/** Alleen volume en/of mute gewijzigd (clipbalk) — dan blijft een clip aan zijn geluidseffect gekoppeld */
+function isOnlyVolumeOrMute(effects: Partial<ClipEffects>): boolean {
+  return Object.keys(effects).every((k) => k === 'volume' || k === 'mute');
+}
+
 export const useTimelineStore = create<TimelineStore>()((set, get) => ({
   tracks: createEmptyTracks(),
   bpm: DEFAULT_BPM,
@@ -175,6 +224,7 @@ export const useTimelineStore = create<TimelineStore>()((set, get) => ({
   isLooping: false,
   sections: [],
   sequences: [],
+  effectSounds: [],
   // Init net als de oude lokale Timeline-state: mobiel ingezoomd, desktop fit-all.
   zoomLevel: (typeof window !== 'undefined' && window.innerWidth < 640)
     ? ZOOM_DEFAULT_MOBILE
@@ -386,19 +436,18 @@ export const useTimelineStore = create<TimelineStore>()((set, get) => ({
 
                 const updated = { ...clip, trimStart, trimEnd };
 
-                // Clamp fade durations to fit new clip duration (#79)
+                // Clamp fade durations to fit new clip duration (#79).
+                // Fades zijn seconden zoals GEHOORD (na snelheid en, voor
+                // loops, tempo-uitrekking); trim staat in bron-seconden.
                 const fadeIn = clip.effects?.fadeIn ?? 0;
                 const fadeOut = clip.effects?.fadeOut ?? 0;
                 if (fadeIn > 0 || fadeOut > 0) {
-                  const newDuration = trimEnd - trimStart;
-                  const totalFade = fadeIn + fadeOut;
-                  if (totalFade > newDuration) {
-                    // Proportionally scale both fades to fit
-                    const scale = newDuration / totalFade;
+                  const newDuration =
+                    (trimEnd - trimStart) * getClipLengthFactor(clip, { id: clip.sampleId }, prev.bpm);
+                  if (fadeIn + fadeOut > newDuration) {
                     updated.effects = {
                       ...(clip.effects ?? { volume: 0, pitch: 0, reverb: 0, fadeIn: 0, fadeOut: 0 }),
-                      fadeIn: Math.round(fadeIn * scale * 10) / 10,
-                      fadeOut: Math.round(fadeOut * scale * 10) / 10,
+                      ...clampFades(fadeIn, fadeOut, newDuration),
                     };
                   }
                 }
@@ -675,23 +724,36 @@ export const useTimelineStore = create<TimelineStore>()((set, get) => ({
     }));
   },
 
-  updateClipEffects: (trackIndex, clipId, effects) => {
+  updateClipEffects: (trackIndex, clipId, effects, sample) => {
     set((prev) => ({
       tracks: prev.tracks.map((track, i) =>
         i === trackIndex
           ? {
               ...track,
-              clips: track.clips.map((clip) =>
-                clip.id === clipId
-                  ? {
-                      ...clip,
-                      effects: {
-                        ...(clip.effects ?? { volume: 0, pitch: 0, reverb: 0, fadeIn: 0, fadeOut: 0 }),
-                        ...effects,
-                      },
-                    }
-                  : clip,
-              ),
+              clips: track.clips.map((clip) => {
+                if (clip.id !== clipId) return clip;
+                const merged: Clip = {
+                  ...clip,
+                  // Vervormen op de clip zelf → los van het geluidseffect
+                  // (volume/mute via de clipbalk laten de koppeling staan)
+                  effectSoundId: isOnlyVolumeOrMute(effects) ? clip.effectSoundId : undefined,
+                  effects: {
+                    ...(clip.effects ?? { volume: 0, pitch: 0, reverb: 0, fadeIn: 0, fadeOut: 0 }),
+                    ...effects,
+                  },
+                };
+                // Vangnet (V2 Fase 4): een snelheidswissel maakt de clip
+                // korter; fades (seconden zoals gehoord) mogen er niet
+                // overheen. Kan alleen met de sample (bronduur) erbij.
+                if (sample && merged.effects) {
+                  const heard = getClipPlaybackDuration(merged, sample, prev.bpm);
+                  const { fadeIn, fadeOut } = merged.effects;
+                  if (fadeIn + fadeOut > heard) {
+                    merged.effects = { ...merged.effects, ...clampFades(fadeIn, fadeOut, heard) };
+                  }
+                }
+                return merged;
+              }),
             }
           : track,
       ),
@@ -726,6 +788,7 @@ export const useTimelineStore = create<TimelineStore>()((set, get) => ({
       isLooping: false,
       sections: [],
       sequences: [],
+      effectSounds: [],
       soloTrackIndex: null,
       loopRegion: null,
       savedLoopRegion: null,
@@ -735,6 +798,11 @@ export const useTimelineStore = create<TimelineStore>()((set, get) => ({
 
   setLooping: (looping) => {
     set((prev) => ({ isLooping: looping, audioVersion: prev.audioVersion + 1 }));
+  },
+
+  setBpm: (bpm) => {
+    if (!isAllowedBpm(bpm)) return;
+    set((prev) => (prev.bpm === bpm ? prev : { bpm, audioVersion: prev.audioVersion + 1 }));
   },
 
   extendTimeline: (byBeats, contentEndBeat = 0) => {
@@ -803,11 +871,13 @@ export const useTimelineStore = create<TimelineStore>()((set, get) => ({
   loadTimeline: (timeline) => {
     set((prev) => ({
       tracks: timeline.tracks,
-      bpm: timeline.bpm,
+      // Alleen de vier tempi; ongeldig/afwezig → 120 met waarschuwing
+      bpm: normalizeBpm(timeline.bpm),
       totalBeats: timeline.totalBeats,
       isLooping: timeline.isLooping,
       sections: timeline.sections ?? [],
       sequences: timeline.sequences ?? [],
+      effectSounds: timeline.effectSounds ?? [],
       soloTrackIndex: null,
       loopRegion: null,
       savedLoopRegion: null,
@@ -824,7 +894,47 @@ export const useTimelineStore = create<TimelineStore>()((set, get) => ({
       isLooping: state.isLooping,
       sections: state.sections.length > 0 ? state.sections : undefined,
       sequences: state.sequences.length > 0 ? state.sequences : undefined,
+      effectSounds: state.effectSounds.length > 0 ? state.effectSounds : undefined,
     };
+  },
+
+  removeEffectSound: (id) => {
+    set((prev) => ({
+      effectSounds: prev.effectSounds.filter((e) => e.id !== id),
+      tracks: prev.tracks.map((track) => (track.clips.some((c) => c.effectSoundId === id)
+        ? { ...track, clips: track.clips.map((c) => (c.effectSoundId === id ? { ...c, effectSoundId: undefined } : c)) }
+        : track)),
+    }));
+  },
+
+  addEffectSound: (effectSound) => {
+    set((prev) => ({ effectSounds: [...prev.effectSounds, effectSound] }));
+  },
+
+  updateEffectSound: (id, patch) => {
+    set((prev) => {
+      const current = prev.effectSounds.find((e) => e.id === id);
+      if (!current) return prev;
+      const next: EffectSound = {
+        ...current,
+        ...(patch.name !== undefined ? { name: patch.name } : {}),
+        ...(patch.effects ? { effects: { ...current.effects, ...patch.effects } } : {}),
+      };
+      const effectSounds = prev.effectSounds.map((e) => (e.id === id ? next : e));
+      if (!patch.effects) return { effectSounds };
+      const tracks = prev.tracks.map((track) => ({
+        ...track,
+        clips: track.clips.map((clip) => {
+          if (clip.effectSoundId !== id) return clip;
+          const base = clip.effects ?? NEUTRAL_CLIP_EFFECTS;
+          return {
+            ...clip,
+            effects: { ...base, ...next.effects, volume: base.volume, mute: base.mute },
+          };
+        }),
+      }));
+      return { effectSounds, tracks, audioVersion: prev.audioVersion + 1 };
+    });
   },
 
   setSequences: (sequences) => {

@@ -82,6 +82,9 @@ export interface ClassSession {
   durationLabel?: string | null;
   /** Mag de leerling zelf een titel typen? (migratie 037; ontbreekt = ja) */
   studentsTypeTitle?: boolean;
+  /** Praatplaat: staan de plekken op de plaat? (migratie 047; ontbreekt = ja).
+   *  Nee = bij "Luister naar klasgenoten" geen plek op de plaat. */
+  showSpots?: boolean;
   /** Ingelogd met een leerlingcode (migratie 038): vaste schuilnaam */
   member?: ClassMemberIdentity;
 }
@@ -157,8 +160,12 @@ export interface Hotspot {
   id: string;
   x: number; // percentage (0-100)
   y: number; // percentage (0-100)
-  /** @deprecated Now uses universal DEFAULT_HOTSPOT_RADIUS from config.ts */
-  radius?: number; // percentage of container width (optional, ignored)
+  /**
+   * Straal in procent van de scènebreedte. Alleen een waarde KLEINER dan
+   * DEFAULT_HOTSPOT_RADIUS (config.ts) telt; grotere waarden worden genegeerd
+   * (oudere manifesten). Minimaal 44 px blijft altijd gelden.
+   */
+  radius?: number;
   sampleId: string;
   visualHint: VisualHint;
 }
@@ -180,7 +187,15 @@ export interface Sample {
   icon: string;
   /** Hex color code for timeline visualization (e.g. "#FF5733") */
   color: string;
+  /**
+   * Soort geluid (V2 Fase 4, uit het thema-manifest): 'loop' = muziekloop van
+   * 8,0 s @ 120 BPM die met het compositietempo meerekt; 'sfx' of afwezig =
+   * los geluid dat niet wordt uitgerekt. Zie utils/sampleKinds.ts.
+   */
+  kind?: SampleKind;
 }
+
+export type SampleKind = 'sfx' | 'loop';
 
 // --- Audio Loading State ---
 
@@ -218,7 +233,26 @@ export interface ClipEffects {
   fadeIn: number;
   /** Fade out duration in seconds (0 = off, default 0) */
   fadeOut: number;
+
+  // --- Vervormen (V2 Fase 4) — alle optioneel, afwezig = neutraal ---
+
+  /**
+   * Bandsnelheid (tape-stijl): toonhoogte én lengte veranderen samen.
+   * Alleen CLIP_SPEEDS (0.5 · 0.75 · 1 · 1.5 · 2), default 1. Stapelt met
+   * `pitch` (semitonen tellen op: totaal = pitch + 12·log2(speed)).
+   */
+  speed?: ClipSpeed;
+  /** Achterstevoren afspelen (default false). Trim geldt op het omgekeerde geluid. */
+  reverse?: boolean;
+  /** Echo 0–100 (0 = uit). Vaste vertraging van een halve tel, met staart. */
+  echo?: number;
+  /** Klankfilter −100 (dof, low-pass) … 0 (uit) … +100 (helder, high-pass) */
+  filter?: number;
 }
+
+/** Toegestane bandsnelheden voor ClipEffects.speed */
+export const CLIP_SPEEDS = [0.5, 0.75, 1, 1.5, 2] as const;
+export type ClipSpeed = (typeof CLIP_SPEEDS)[number];
 
 /**
  * Default clip effects (neutral/off)
@@ -278,6 +312,8 @@ export interface TimelineState {
   sections?: Section[];
   /** Sequencer-patronen (fase 2) — levend bewerkbaar, geëmbed in de compositie */
   sequences?: import('./sequencer').SequencerSequence[];
+  /** Geluidseffecten (designronde nov 2026) — chips in de bibliotheek */
+  effectSounds?: EffectSound[];
 }
 
 export interface Track {
@@ -330,6 +366,26 @@ export interface Clip {
   loop?: boolean;
   /** Total clip width in beats when looping. Only meaningful when loop=true. */
   loopDurationBeats?: number;
+
+  /**
+   * Geplaatst vanuit dit geluidseffect (designronde nov 2026). Past de
+   * leerling het geluidseffect later aan, dan krijgen alle clips met deze
+   * id de nieuwe effecten. Vervormen op de clip zelf maakt de koppeling los.
+   */
+  effectSoundId?: string;
+}
+
+/**
+ * Geluidseffect (designronde nov 2026): een bewaard recept "dit geluid uit de
+ * bibliotheek + deze Vervormen-instellingen", als eigen chip in de
+ * bibliotheek. Plaatsen maakt een gewone clip van het brongeluid met deze
+ * effecten (audio, export en opslag van clips blijven ongewijzigd).
+ */
+export interface EffectSound {
+  id: string;
+  name: string;
+  sourceSampleId: string;
+  effects: Partial<ClipEffects>;
 }
 
 // --- Game State ---
@@ -406,6 +462,12 @@ export interface SavedComposition {
  * Bevat alle informatie die nodig is om een compositie af te spelen.
  */
 export interface CompositionData {
+  /**
+   * Formaat van de data: 2 = geschreven door V2 (zie buildCompositionData.ts).
+   * Ontbreekt bij werk uit V1. De database weigert een update die een hoger
+   * formaat door een lager vervangt (migratie 046).
+   */
+  formatVersion?: number;
   /** All tracks with their clips */
   tracks: Track[];
   /** BPM (beats per minute) */
@@ -429,6 +491,8 @@ export interface CompositionData {
   praatplaatPosition?: PraatplaatPosition;
   /** Sequencer-patronen (fase 2) — levend bewerkbaar, geëmbed */
   sequences?: import('./sequencer').SequencerSequence[];
+  /** Geluidseffecten (designronde nov 2026) — chips in de bibliotheek */
+  effectSounds?: EffectSound[];
 }
 
 // --- Template (Fase 5 - Docent-aangemaakt sjabloon) ---

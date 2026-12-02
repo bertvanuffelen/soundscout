@@ -10,13 +10,16 @@ import { VolumePopover } from './VolumePopover';
 import { EffectsModal } from './EffectsModal';
 import TipModal from '../ui/TipModal';
 import { SampleIcon } from '../../utils/iconMap';
-import { getClipDuration, getEffectiveClipDurationBeats } from '../../utils/audio';
+import { getClipPlaybackDuration, getEffectiveClipDurationBeats } from '../../utils/audio';
+import { hasClipEffects } from '../../utils/clipEffectsUi';
 import { MAX_SECTIONS, ZOOM_MIN, ZOOM_MAX, ZOOM_STEP, MAX_TOTAL_BEATS, MIN_TOTAL_BEATS, EXTEND_BEATS_STEP, MAX_TRACK_COUNT } from '../../constants/config';
 import { hasSeenFirstRun, markFirstRunSeen } from '../../utils/firstRun';
 import { useSelectionStore } from '../../stores/selectionStore';
 import { useTimelineStore } from '../../stores/timelineStore';
-import { useAudioStore } from '../../stores/audioStore';
+import { playbackClock } from '../../services/playbackClock';
+import { useBeatFrame, useDerivedBeat, type BeatGetter } from '../../hooks/useBeatFrame';
 import { useAppStore } from '../../stores/appStore';
+import { useScrub } from '../../hooks/useScrub';
 
 // --- Clip edit props (inline in header bar) ---
 interface ClipEditProps {
@@ -40,6 +43,9 @@ interface TimelineProps {
   bpm: number;
   totalBeats: number;
   currentBeat?: number;  // Optional: uses store subscription if not provided
+  /** Eigen positiebron (weergaves met een eigen afspeelmotor). Wordt per frame
+   *  gelezen; gaat vóór `currentBeat` en vóór de afspeelklok. */
+  getBeat?: BeatGetter;
   isPlaying: boolean;
   onSeek?: (beat: number) => void;
   snapPreview: { trackId: string; beat: number; durationBeats: number; color: string } | null;
@@ -60,11 +66,14 @@ interface TimelineProps {
   externalScrollRef?: RefObject<HTMLDivElement | null>;
 }
 
+const NOOP_SEEK = () => {};
+
 export const Timeline = memo(function Timeline({
   tracks,
   bpm,
   totalBeats,
   currentBeat: propCurrentBeat,
+  getBeat: propGetBeat,
   isPlaying,
   onSeek,
   snapPreview,
@@ -84,6 +93,8 @@ export const Timeline = memo(function Timeline({
   const internalScrollRef = useRef<HTMLDivElement>(null);
   // Deel de scroll-container met de studio-filmstrip als een externe ref is meegegeven.
   const scrollContainerRef = externalScrollRef ?? internalScrollRef;
+  // Sleepvlak over de sporen (alleen-lezen): zie de scrub-laag onderaan
+  const trackScrub = useScrub(onSeek ?? NOOP_SEEK, totalBeats);
   const clearSelection = useSelectionStore((s) => s.clearSelection);
   const hasNoClips = useTimelineStore((s) => s.selectHasNoClips());
   const clearAllTracks = useTimelineStore((s) => s.clearAllTracks);
@@ -143,10 +154,22 @@ export const Timeline = memo(function Timeline({
   // Exception: when template locks sections, no resize allowed
   const sectionsResizable = isMultiImageStoryboard && !(activeTemplate !== null && templateLockOptions.sectionsLocked);
 
-  // Subscribe to currentBeat from store (for StudioView)
-  // or use prop (for SubmissionPlayer with local state)
-  const storeCurrentBeat = useAudioStore((s) => s.currentBeat);
-  const currentBeat = propCurrentBeat ?? storeCurrentBeat;
+  // V2 Fase 1: de tijdlijn abonneert zich NIET meer op de afspeelpositie.
+  // De positie komt per frame uit de afspeelklok (studio) of uit de prop
+  // (weergaves met een eigen afspeelmotor) en wordt direct in de DOM gezet.
+  const propBeatRef = useRef(propCurrentBeat);
+  const propGetBeatRef = useRef(propGetBeat);
+  useEffect(() => {
+    propBeatRef.current = propCurrentBeat;
+    propGetBeatRef.current = propGetBeat;
+  }, [propCurrentBeat, propGetBeat]);
+  const getBeat = useCallback(
+    () => (propGetBeatRef.current ? propGetBeatRef.current() : propBeatRef.current ?? playbackClock.getBeat()),
+    [],
+  );
+  const playheadLineRef = useRef<HTMLDivElement>(null);
+  // "Markeer deel" kan niet op tel 0: rendert alleen opnieuw als dát omslaat.
+  const playheadAtStart = useDerivedBeat((beat) => Math.round(beat) < 1, getBeat);
 
   // --- Clip edit: volume popover state ---
   const [showClipVolumePopover, setShowClipVolumePopover] = useState(false);
@@ -225,12 +248,11 @@ export const Timeline = memo(function Timeline({
 
   // Mark section at current playhead position
   const handleMarkSection = useCallback(() => {
-    // Read currentBeat imperatively to avoid dependency on fast-updating value
-    const beat = Math.round(useAudioStore.getState().currentBeat);
+    const beat = Math.round(getBeat());
     if (beat > 0 && beat <= totalBeats) {
       addSection(beat);
     }
-  }, [totalBeats, addSection]);
+  }, [totalBeats, addSection, getBeat]);
 
   // Resize a section's endBeat (drag handle in SectionBar)
   const handleResizeSection = useCallback((sectionId: string, newEndBeat: number) => {
@@ -244,7 +266,6 @@ export const Timeline = memo(function Timeline({
 
   // widthMultiplier: 1.0 = fit all beats in viewport, 2.0 = half visible, etc.
   const widthMultiplier = zoomLevel;
-  const playheadPercent = (currentBeat / totalBeats) * 100;
 
   // Zoom handlers — center on playhead position
   const applyZoom = useCallback((newZoom: number) => {
@@ -252,7 +273,7 @@ export const Timeline = memo(function Timeline({
     const container = scrollContainerRef.current;
     if (container) {
       // Use playhead position as zoom anchor so it stays in view
-      const beat = useAudioStore.getState().currentBeat;
+      const beat = getBeat();
       const playheadFraction = beat / totalBeats;
       setZoomLevel(clamped);
       // After React re-renders with new width, scroll to keep playhead in view
@@ -306,33 +327,43 @@ export const Timeline = memo(function Timeline({
     [totalBeats],
   );
 
-  // Auto-scroll to follow playhead during playback
-  useEffect(() => {
-    if (isPlaying && scrollContainerRef.current) {
-      const container = scrollContainerRef.current;
-      const containerWidth = container.clientWidth;
-      const scrollWidth = container.scrollWidth;
-      const playheadPosition = (currentBeat / totalBeats) * scrollWidth;
-
-      // Keep playhead in the middle third of the visible area
-      const visibleStart = container.scrollLeft;
-      const visibleEnd = visibleStart + containerWidth;
-      const margin = containerWidth * 0.3;
-
-      if (playheadPosition < visibleStart + margin) {
-        container.scrollLeft = Math.max(0, playheadPosition - margin);
-      } else if (playheadPosition > visibleEnd - margin) {
-        container.scrollLeft = Math.min(scrollWidth - containerWidth, playheadPosition - containerWidth + margin);
-      }
+  // Per frame: afspeellijn verplaatsen + meescrollen tijdens afspelen.
+  // Direct naar de DOM — geen React-render (V2 Fase 1).
+  const lastLine = useRef<{ el: HTMLElement | null; left: string }>({ el: null, left: '' });
+  useBeatFrame((beat) => {
+    const left = `${(beat / totalBeats) * 100}%`;
+    const line = playheadLineRef.current;
+    if (line && (lastLine.current.el !== line || lastLine.current.left !== left)) {
+      line.style.left = left;
+      lastLine.current = { el: line, left };
     }
-  }, [currentBeat, totalBeats, isPlaying]);
+
+    const container = scrollContainerRef.current;
+    if (!isPlaying || !container) return;
+    const containerWidth = container.clientWidth;
+    const scrollWidth = container.scrollWidth;
+    if (scrollWidth <= containerWidth) return;
+    const playheadPosition = (beat / totalBeats) * scrollWidth;
+
+    // Keep playhead in the middle third of the visible area
+    const visibleStart = container.scrollLeft;
+    const visibleEnd = visibleStart + containerWidth;
+    const margin = containerWidth * 0.3;
+
+    if (playheadPosition < visibleStart + margin) {
+      const target = Math.max(0, playheadPosition - margin);
+      if (target !== visibleStart) container.scrollLeft = target;
+    } else if (playheadPosition > visibleEnd - margin) {
+      container.scrollLeft = Math.min(scrollWidth - containerWidth, playheadPosition - containerWidth + margin);
+    }
+  }, getBeat);
 
   return (
     <div className={`flex flex-col shrink-0 ${composeMode === 'free' ? 'max-h-[50dvh]' : 'max-h-[40dvh]'}`} role="region" aria-label={t('studio.timeline')}>
       {/* --- Header bar: label | clip edit (center) | tools (right) --- */}
       <div className="flex items-center px-2 sm:px-4 py-1 sm:py-1.5 bg-white/60 md:bg-bg-surface border-b border-border-subtle border-t">
         {/* Left: timeline label */}
-        <h2 className="text-[10px] sm:text-xs font-bold text-text-muted uppercase tracking-wide shrink-0">
+        <h2 className="type-label text-text-muted shrink-0">
           {t('studio.timeline')}
         </h2>
 
@@ -350,11 +381,11 @@ export const Timeline = memo(function Timeline({
                   style={{ backgroundColor: clipEdit.sample.color }}
                 />
                 <SampleIcon name={clipEdit.sample.icon} size={12} className="text-neutral-600 shrink-0" />
-                <span className="text-xs font-medium text-neutral-700 max-w-28 truncate">
+                <span className="text-xs font-semibold text-neutral-700 max-w-28 truncate">
                   {t(clipEdit.sample.name)}
                 </span>
-                <span className="text-[10px] text-neutral-400 inline-flex items-center gap-0.5">
-                  {getClipDuration(clipEdit.clip, clipEdit.sample).toFixed(1)}s
+                <span className="text-xs text-neutral-400 inline-flex items-center gap-0.5">
+                  {getClipPlaybackDuration(clipEdit.clip, clipEdit.sample, bpm).toFixed(1)}s
                   {(clipEdit.clip.trimStart !== undefined || clipEdit.clip.trimEnd !== undefined) && <Scissors size={10} aria-hidden="true" />}
                 </span>
               </div>
@@ -370,7 +401,7 @@ export const Timeline = memo(function Timeline({
                     onBlur={handleLabelSubmit}
                     onKeyDown={handleLabelKeyDown}
                     placeholder={t('studio.clipLabelPlaceholder')}
-                    className="w-20 sm:w-24 text-[10px] sm:text-xs px-1.5 py-0.5 rounded border border-neutral-300 focus:border-accent-400 focus:outline-none bg-white text-neutral-700"
+                    className="w-20 sm:w-24 text-xs px-1.5 py-0.5 rounded border border-neutral-300 focus:border-accent-400 focus:outline-none bg-white text-neutral-700"
                   />
                 ) : (
                   <button
@@ -378,7 +409,7 @@ export const Timeline = memo(function Timeline({
                     aria-label={t('studio.clipLabel')}
                     title={clipEdit.clip.label ? `${t('studio.clipLabel')}: ${clipEdit.clip.label}` : t('studio.clipLabel')}
                     className={`
-                      p-1 sm:p-1.5 min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center rounded-lg transition-colors
+                      p-1 sm:p-1.5 icon-btn rounded-lg transition-colors
                       ${clipEdit.clip.label
                         ? 'bg-accent-50 text-accent-600 hover:bg-accent-100'
                         : 'hover:bg-neutral-100 active:bg-neutral-200 text-neutral-600'
@@ -396,7 +427,7 @@ export const Timeline = memo(function Timeline({
                   onClick={clipEdit.onTrim}
                   aria-label={t('studio.trim')}
                   title={t('studio.trim')}
-                  className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center hover:bg-neutral-100 active:bg-neutral-200 rounded-lg transition-colors"
+                  className="p-1 sm:p-1.5 icon-btn hover:bg-neutral-100 active:bg-neutral-200 rounded-lg transition-colors"
                 >
                   <Scissors size={14} className="text-neutral-600" />
                 </button>
@@ -408,7 +439,7 @@ export const Timeline = memo(function Timeline({
                   onClick={clipEdit.onDuplicate}
                   aria-label={t('studio.duplicate')}
                   title={t('studio.duplicate')}
-                  className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center hover:bg-neutral-100 active:bg-neutral-200 rounded-lg transition-colors"
+                  className="p-1 sm:p-1.5 icon-btn hover:bg-neutral-100 active:bg-neutral-200 rounded-lg transition-colors"
                 >
                   <Copy size={14} className="text-neutral-600" />
                 </button>
@@ -422,7 +453,7 @@ export const Timeline = memo(function Timeline({
                   aria-label={t('studio.clipVolume')}
                   title={(clipEdit.clip.effects?.mute ?? false) ? t('studio.muted') : t('studio.clipVolume')}
                   className={`
-                    p-1 sm:p-1.5 min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center rounded-lg transition-colors
+                    p-1 sm:p-1.5 icon-btn rounded-lg transition-colors
                     ${(clipEdit.clip.effects?.mute ?? false)
                       ? 'bg-error-50 hover:bg-error-100'
                       : 'hover:bg-neutral-100 active:bg-neutral-200'
@@ -442,21 +473,21 @@ export const Timeline = memo(function Timeline({
                   onClick={clipEdit.onEditPattern}
                   aria-label={t('sequencer.studio.editPattern')}
                   title={t('sequencer.studio.editPattern')}
-                  className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center rounded-lg transition-colors bg-accent-50 text-accent-600 hover:bg-accent-100"
+                  className="p-1 sm:p-1.5 icon-btn rounded-lg transition-colors bg-accent-50 text-accent-600 hover:bg-accent-100"
                 >
                   <Grid3x3 size={14} />
                 </button>
               )}
 
-              {/* Effects (#33, #79) — pitch, reverb, fade — niet voor sequence-clips */}
+              {/* Vervormen (#33, #79, V2 Fase 4) — klank + vervormen — niet voor sequence-clips */}
               {clipEdit.onClipEffectsApply && !clipEdit.onEditPattern && (
                 <button
                   onClick={handleEffectsClick}
-                  aria-label={t('studio.effects')}
-                  title={t('studio.effects')}
+                  aria-label={t('vervormen.button')}
+                  title={t('vervormen.button')}
                   className={`
-                    p-1 sm:p-1.5 min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center rounded-lg transition-colors
-                    ${((clipEdit.clip.effects?.pitch ?? 0) !== 0 || (clipEdit.clip.effects?.reverb ?? 0) > 0 || (clipEdit.clip.effects?.fadeIn ?? 0) > 0 || (clipEdit.clip.effects?.fadeOut ?? 0) > 0)
+                    p-1 sm:p-1.5 icon-btn rounded-lg transition-colors
+                    ${hasClipEffects(clipEdit.clip.effects)
                       ? 'bg-accent-50 text-accent-600 hover:bg-accent-100'
                       : 'hover:bg-neutral-100 active:bg-neutral-200 text-neutral-600'
                     }
@@ -472,7 +503,7 @@ export const Timeline = memo(function Timeline({
                   onClick={clipEdit.onDelete}
                   aria-label={t('studio.delete')}
                   title={t('studio.delete')}
-                  className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center hover:bg-error-50 active:bg-error-100 rounded-lg transition-colors"
+                  className="p-1 sm:p-1.5 icon-btn hover:bg-error-50 active:bg-error-100 rounded-lg transition-colors"
                 >
                   <Trash2 size={14} className="text-error-500" />
                 </button>
@@ -488,7 +519,7 @@ export const Timeline = memo(function Timeline({
             <button
               onClick={onAddToTrack}
               aria-label={t('studio.addToTrack', { name: selectedLibrarySampleName })}
-              className="p-1 rounded text-accent-600 hover:text-accent-700 hover:bg-accent-100/60 transition-colors min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center"
+              className="p-1 rounded text-accent-600 hover:text-accent-700 hover:bg-accent-100/60 transition-colors icon-btn"
             >
               <Plus size={16} />
             </button>
@@ -497,15 +528,15 @@ export const Timeline = memo(function Timeline({
           {!readOnly && !sectionsLocked && (
             <button
               onClick={handleMarkSection}
-              disabled={sections.length >= MAX_SECTIONS || Math.round(storeCurrentBeat) < 1}
+              disabled={sections.length >= MAX_SECTIONS || playheadAtStart}
               aria-label={t('studio.sections.markSection')}
               title={sections.length >= MAX_SECTIONS
                 ? t('studio.sections.maxReached')
-                : Math.round(storeCurrentBeat) < 1
+                : playheadAtStart
                   ? t('studio.sections.needsPlayhead')
                   : t('studio.sections.markSection')
               }
-              className="p-1 rounded text-neutral-400 hover:text-accent-600 hover:bg-accent-100/60 disabled:opacity-25 disabled:pointer-events-none transition-colors min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center"
+              className="p-1 rounded text-neutral-400 hover:text-accent-600 hover:bg-accent-100/60 disabled:opacity-25 disabled:pointer-events-none transition-colors icon-btn"
             >
               <Flag size={14} />
             </button>
@@ -514,20 +545,20 @@ export const Timeline = memo(function Timeline({
           {!readOnly && (
             showClearConfirm ? (
               <div className="flex items-center gap-1 px-1">
-                <span className="text-[10px] text-error-500 font-medium whitespace-nowrap">
+                <span className="text-xs text-error-500 font-semibold whitespace-nowrap">
                   {t('studio.clearConfirm')}
                 </span>
                 <button
                   onClick={handleClearConfirm}
                   aria-label={t('common.delete')}
-                  className="px-1.5 py-0.5 text-[10px] font-bold text-white bg-error-500 hover:bg-error-600 rounded transition-colors"
+                  className="px-1.5 py-0.5 text-xs font-extrabold text-white bg-error-500 hover:bg-error-600 rounded transition-colors"
                 >
                   {t('common.delete')}
                 </button>
                 <button
                   onClick={handleClearCancel}
                   aria-label={t('common.cancel')}
-                  className="px-1.5 py-0.5 text-[10px] font-medium text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100 rounded transition-colors"
+                  className="px-1.5 py-0.5 text-xs font-semibold text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100 rounded transition-colors"
                 >
                   {t('common.cancel')}
                 </button>
@@ -538,7 +569,7 @@ export const Timeline = memo(function Timeline({
                 disabled={hasNoClips}
                 aria-label={t('studio.clearTimeline')}
                 title={t('studio.clearTimeline')}
-                className="p-1 rounded text-neutral-400 hover:text-error-500 hover:bg-error-50 disabled:opacity-25 disabled:pointer-events-none transition-colors min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center"
+                className="p-1 rounded text-neutral-400 hover:text-error-500 hover:bg-error-50 disabled:opacity-25 disabled:pointer-events-none transition-colors icon-btn"
               >
                 <Eraser size={14} />
               </button>
@@ -553,7 +584,7 @@ export const Timeline = memo(function Timeline({
                 disabled={!canShrink}
                 aria-label={t('studio.shrinkTimelineTitle', { maten: totalBeats / 4 })}
                 title={t('studio.shrinkTimelineTitle', { maten: totalBeats / 4 })}
-                className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center text-[10px] sm:text-xs font-bold tabular-nums"
+                className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors icon-btn text-xs font-extrabold tabular-nums"
               >
                 −8
               </button>
@@ -562,7 +593,7 @@ export const Timeline = memo(function Timeline({
                 disabled={!canExtend}
                 aria-label={t('studio.extendTimelineTitle', { maten: totalBeats / 4 })}
                 title={t('studio.extendTimelineTitle', { maten: totalBeats / 4 })}
-                className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center text-[10px] sm:text-xs font-bold tabular-nums"
+                className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors icon-btn text-xs font-extrabold tabular-nums"
               >
                 +8
               </button>
@@ -576,7 +607,7 @@ export const Timeline = memo(function Timeline({
               disabled={zoomLevel <= ZOOM_MIN}
               aria-label={t('studio.zoomOut')}
               title={t('studio.zoomOut')}
-              className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center"
+              className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors icon-btn"
             >
               <ZoomOut size={14} />
             </button>
@@ -597,7 +628,7 @@ export const Timeline = memo(function Timeline({
               disabled={zoomLevel >= ZOOM_MAX}
               aria-label={t('studio.zoomIn')}
               title={t('studio.zoomIn')}
-              className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center"
+              className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors icon-btn"
             >
               <ZoomIn size={14} />
             </button>
@@ -608,7 +639,7 @@ export const Timeline = memo(function Timeline({
                 onClick={onUndo}
                 disabled={!canUndo}
                 aria-label={t('studio.undo')}
-                className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center"
+                className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors icon-btn"
               >
                 <Undo2 size={14} />
               </button>
@@ -616,7 +647,7 @@ export const Timeline = memo(function Timeline({
                 onClick={onRedo}
                 disabled={!canRedo}
                 aria-label={t('studio.redo')}
-                className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] relative after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5 flex items-center justify-center"
+                className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 disabled:opacity-25 disabled:pointer-events-none transition-colors icon-btn"
               >
                 <Redo2 size={14} />
               </button>
@@ -656,11 +687,12 @@ export const Timeline = memo(function Timeline({
         document.body,
       )}
 
-      {/* Effects modal (#33, #79) — pitch, reverb, fade */}
-      {clipEdit?.onClipEffectsApply && (
+      {/* Vervormen-modal (#33, #79, V2 Fase 4) */}
+      {clipEdit?.onClipEffectsApply && !clipEdit.onEditPattern && (
         <EffectsModal
           clip={clipEdit.clip}
           sample={clipEdit.sample}
+          bpm={bpm}
           isOpen={showEffectsModal}
           onClose={handleCloseEffectsModal}
           onApply={(effects) => {
@@ -726,7 +758,7 @@ export const Timeline = memo(function Timeline({
                     >
                       {/* Measure number label */}
                       <span
-                        className="absolute left-0.5 top-0 text-[8px] sm:text-[9px] leading-4 text-neutral-400 select-none pointer-events-none"
+                        className="absolute left-0.5 top-0 text-xs leading-4 text-neutral-400 select-none pointer-events-none"
                       >
                         {measureNumber}
                       </span>
@@ -737,7 +769,7 @@ export const Timeline = memo(function Timeline({
               {/* Playhead (handle in ruler + line through tracks) */}
               {onSeek && (
                 <Playhead
-                  currentBeat={currentBeat}
+                  getBeat={getBeat}
                   totalBeats={totalBeats}
                   isPlaying={isPlaying}
                   onSeek={onSeek}
@@ -786,7 +818,7 @@ export const Timeline = memo(function Timeline({
           {!readOnly && tracks.length < MAX_TRACK_COUNT && (
             <button
               onClick={(e) => { e.stopPropagation(); addTrack(); }}
-              className="relative z-10 shrink-0 w-full h-6 flex items-center justify-center gap-1 text-[10px] sm:text-xs font-semibold text-text-muted/70 hover:text-text-main hover:bg-neutral-100/60 border-b border-dashed border-neutral-200 transition-colors"
+              className="relative z-10 shrink-0 w-full h-6 flex items-center justify-center gap-1 text-xs font-semibold text-text-muted/70 hover:text-text-main hover:bg-neutral-100/60 border-b border-dashed border-neutral-200 transition-colors"
               title={t('studio.addTrackTitle', { count: tracks.length })}
             >
               <Plus size={12} aria-hidden="true" />
@@ -794,13 +826,27 @@ export const Timeline = memo(function Timeline({
             </button>
           )}
 
+          {/* Alleen-lezen (presentatie / beluisteren): het hele sporenvlak is
+              een sleepvlak om te zoeken — ook met een vinger. pan-y houdt
+              verticaal scrollen door de sporen mogelijk; zoeken start pas bij
+              een horizontale beweging of een tik (useScrub 'deferred'). De
+              smalle liniaal alleen was op touch nauwelijks te raken. */}
+          {readOnly && onSeek && (
+            <div
+              className="absolute top-4 inset-x-0 bottom-0 left-4 sm:left-6 z-[15] cursor-pointer"
+              style={{ touchAction: 'pan-y' }}
+              data-testid="timeline-scrub-surface"
+              {...trackScrub.handlers('self', 'deferred')}
+            />
+          )}
+
           {/* Playhead-lijn door de sporen — op wrapper-niveau zodat hij met
               bottom-0 exact tot de laatste rij loopt (het handvat zit in de
               liniaal, zie Playhead.tsx) */}
           <div className="absolute top-4 inset-x-0 bottom-0 left-4 sm:left-6 pointer-events-none z-20">
             <div
+              ref={playheadLineRef}
               className="absolute top-0 bottom-0 w-0.5 bg-error-500 -translate-x-1/2"
-              style={{ left: `${playheadPercent}%` }}
             />
           </div>
 

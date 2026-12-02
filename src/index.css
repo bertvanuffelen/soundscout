@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Kort liggend scherm (telefoon dwars, ≤ 540px hoog): het startscherm
+   schakelt naar twee kolommen zodat de hoofdknop boven de vouw blijft. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 540px));
+
 /* ============================================================
    SOUNDSCOUT DESIGN SYSTEM
    ============================================================
@@ -167,6 +171,65 @@
   --transition-fast: 150ms;
   --transition-normal: 200ms;
   --transition-slow: 300ms;
+
+  /* ============================================================
+     LAGEN (V2 Fase 1) — één z-index-schaal voor de hele app.
+     Gebruik de utilities z-sticky / z-overlay / z-popover / z-drag /
+     z-modal / z-lightbox / z-toast in plaats van losse getallen.
+     Volgorde = wat boven wat hoort te liggen.
+     ============================================================ */
+
+  --z-base: 0;
+  --z-sticky: 10;     /* linialen, spoor-labels, vaste koppen binnen een vlak */
+  --z-overlay: 20;    /* knoppen en labels bovenop een beeld (Scene) */
+  --z-popover: 30;    /* popovers, uitklapmenu's */
+  --z-drag: 40;       /* het element dat je sleept */
+  --z-modal: 50;      /* modals en hun achtergrond */
+  --z-lightbox: 60;   /* schermvullend beeld bovenop een modal */
+  --z-toast: 100;     /* meldingen en hints die altijd zichtbaar moeten zijn */
+
+  /* ============================================================
+     MATEN (V2 Fase 1)
+     ============================================================ */
+
+  --size-touch: 2.75rem;   /* 44px: minimale raak-grootte */
+  --size-icon-btn: 2rem;   /* 32px: zichtbare maat van een compacte icoonknop */
+}
+
+/* --- Lagen als utilities --- */
+@utility z-sticky { z-index: var(--z-sticky); }
+@utility z-overlay { z-index: var(--z-overlay); }
+@utility z-popover { z-index: var(--z-popover); }
+@utility z-drag { z-index: var(--z-drag); }
+@utility z-modal { z-index: var(--z-modal); }
+@utility z-lightbox { z-index: var(--z-lightbox); }
+@utility z-toast { z-index: var(--z-toast); }
+
+/* --- Compacte icoonknop: zichtbaar 28–32px, raakvlak 44px via ::after ---
+   Eén definitie voor alle werkbalkknoppen (stond 17× uitgeschreven in de
+   tijdlijn). Zie ook components/ui/IconButton.tsx. */
+/* --- Letterschaal studio (designronde nov 2026) ---------------------------
+   Vier stijlen, twee diktes (600/800), niets kleiner dan 12 px. Gebruik deze
+   in de studio en de sequencer in plaats van losse text-[Npx]-maten
+   (bewaakt door src/components/studio/__tests__/typeScale.test.ts). */
+@utility type-label { font-size: 0.75rem; line-height: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.025em; }
+@utility type-body { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+@utility type-head { font-size: 1rem; line-height: 1.5rem; font-weight: 800; }
+@utility type-title { font-size: 1.25rem; line-height: 1.75rem; font-weight: 800; letter-spacing: -0.01em; }
+
+@utility icon-btn {
+  @apply relative flex items-center justify-center min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] after:absolute after:content-[''] after:-inset-2 sm:after:-inset-1.5;
+}
+
+/* --- Veilige zones (notch, home-balk) ---
+   Zonder `viewport-fit=cover` zijn de env()-waarden 0 en verandert er niets.
+   Zodra de app als geïnstalleerde app schermvullend draait (Fase 2), houden
+   randbalken hiermee vanzelf afstand van de notch en de home-balk. */
+@utility pt-safe { padding-top: max(var(--safe-min, 0px), env(safe-area-inset-top)); }
+@utility pb-safe { padding-bottom: max(var(--safe-min, 0px), env(safe-area-inset-bottom)); }
+@utility px-safe {
+  padding-left: max(var(--safe-min, 0px), env(safe-area-inset-left));
+  padding-right: max(var(--safe-min, 0px), env(safe-area-inset-right));
 }
 
 /* ============================================================
@@ -176,7 +239,13 @@
 body {
   margin: 0;
   min-width: 320px;
+  /* 100dvh, niet alleen 100vh: op iPad Safari is 100vh de hoogte mét
+     verborgen adresbalk. Met zichtbare balk werd de pagina daardoor hoger dan
+     het scherm en kon je schermen van precies schermhoogte (locatie, kaart,
+     studio) een stukje verschuiven (stagingtest 16-11). 100vh blijft als
+     terugval voor browsers zonder dvh. */
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: 'Nunito', system-ui, -apple-system, sans-serif;
 }
 
@@ -231,6 +300,62 @@ input:focus:not(:focus-visible),
 
 .animate-cta-pulse {
   animation: cta-pulse 2.2s ease-in-out infinite;
+}
+
+/* --- Tastbare momenten (designronde nov 2026, mockup A4) --- */
+/* Een gevuld vak in de tas "klikt" erin */
+@keyframes slot-pop {
+  0% { transform: scale(0.86); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.animate-slot-pop { animation: slot-pop 0.32s ease-out; }
+/* Een blok landt op de tijdlijn: één kleine veer, geen stuiteren */
+@keyframes clip-settle {
+  0% { transform: translateY(-10px) scale(1.04); }
+  62% { transform: translateY(2px) scale(0.99); }
+  100% { transform: translateY(0) scale(1); }
+}
+.animate-clip-settle { animation: clip-settle 0.34s ease-out; }
+/* Inleveren: podiumlicht, de eigen blokken komen omhoog, één woord */
+@keyframes handin-beam {
+  0% { opacity: 0; transform: translateX(-50%) rotate(-28deg); }
+  30% { opacity: 0.5; }
+  100% { opacity: 0.28; transform: translateX(-50%) rotate(28deg); }
+}
+@keyframes handin-bar {
+  0% { transform: scaleY(0.12); }
+  70% { transform: scaleY(1.08); }
+  100% { transform: scaleY(1); }
+}
+@keyframes handin-pill {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes handin-fade {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.handin-overlay { animation: handin-fade 3.2s ease-in forwards; }
+.handin-beam { animation: handin-beam 2.6s ease-in-out both; }
+.handin-bar { transform-origin: 50% 100%; animation: handin-bar 0.6s cubic-bezier(.2,.9,.3,1.2) both; }
+.handin-pill { animation: handin-pill 0.5s cubic-bezier(.2,.9,.3,1.3) both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-slot-pop, .animate-clip-settle, .handin-beam, .handin-bar, .handin-pill { animation: none; }
+  .handin-beam { opacity: 0; }
+}
+
+/* --- Startscherm: zachte puls rond de decoratieve hotspot-stippen --- */
+@keyframes start-hero-pulse {
+  0%, 100% { transform: scale(1); opacity: 0; }
+  50% { transform: scale(1.35); opacity: 0.7; }
+}
+.start-hero-pulse {
+  animation: start-hero-pulse 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-hero-pulse { animation: none; opacity: 0; }
 }
 
 /* Respect prefers-reduced-motion */
@@ -315,4 +440,22 @@ input:focus:not(:focus-visible),
 .animate-audience-bounce > span {
   display: inline-block;
   animation: audience-bounce 0.6s ease-in-out infinite;
+}
+
+/* --- Schermovergang (V2 Fase 2, router: defaultViewTransition) ---
+   Korte overvloeier tussen schermen. Browsers zonder View Transitions wisselen
+   direct; bij "minder beweging" start de router de overgang niet eens, en dit
+   blok is het vangnet voor browsers die de typed variant niet kennen. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

@@ -11,7 +11,8 @@ import { useTranslation } from 'react-i18next';
 import { Scissors, Trash2, Copy, Volume2, VolumeX } from 'lucide-react';
 import type { Clip, Sample } from '../../types';
 import { SampleIcon } from '../../utils/iconMap';
-import { getClipDuration } from '../../utils/audio';
+import { getClipPlaybackDuration } from '../../utils/audio';
+import { useTimelineStore } from '../../stores/timelineStore';
 import { VolumePopover } from './VolumePopover';
 
 interface EditToolbarProps {
@@ -42,8 +43,9 @@ export const EditToolbar = memo(function EditToolbar({
   const [popoverPos, setPopoverPos] = useState<{ left: number; top: number } | null>(null);
   const volumeBtnRef = useRef<HTMLButtonElement>(null);
 
-  // Calculate current clip duration (respects trim)
-  const duration = getClipDuration(clip, sample);
+  // Lengte zoals gehoord: trim, snelheid en (loops) tempo (V2 Fase 4)
+  const bpm = useTimelineStore((s) => s.bpm);
+  const duration = getClipPlaybackDuration(clip, sample, bpm);
   const isTrimmed = clip.trimStart !== undefined || clip.trimEnd !== undefined;
 
   const clipVolume = clip.effects?.volume ?? 0;
@@ -73,10 +75,10 @@ export const EditToolbar = memo(function EditToolbar({
           style={{ backgroundColor: sample.color }}
         />
         <SampleIcon name={sample.icon} size={14} className="text-neutral-600 shrink-0" />
-        <span className="text-xs font-medium text-neutral-700 max-w-24 truncate">
+        <span className="text-xs font-semibold text-neutral-700 max-w-24 truncate">
           {t(sample.name)}
         </span>
-        <span className="text-[10px] text-neutral-400 inline-flex items-center gap-0.5">
+        <span className="text-xs text-neutral-400 inline-flex items-center gap-0.5">
           {duration.toFixed(1)}s
           {isTrimmed && <Scissors size={10} aria-hidden="true" />}
         </span>

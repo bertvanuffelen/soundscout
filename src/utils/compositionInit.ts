@@ -13,7 +13,7 @@ import { useTimelineStore } from '../stores/timelineStore';
 import { useLibraryStore } from '../stores/libraryStore';
 import { useAppStore, type PendingAssignment } from '../stores/appStore';
 import { audioService } from '../services/AudioService';
-import { getThemeStoryboards, findStoryboardById, getTheme, DEFAULT_THEME_ID } from '../data/themes';
+import { getThemeStoryboards, findStoryboardById, getThemeSummary, DEFAULT_THEME_ID } from '../data/themes';
 import { getActiveAssignment, AssignmentLookupError, type ActiveAssignment } from '../lib/assignments';
 import { MAX_SECTIONS } from '../constants/config';
 import { logger } from './logger';
@@ -22,6 +22,7 @@ import type { Template, CompositionData, ActivePraatplaat, PraatplaatPosition, S
 import type { SavedOnlineComposition } from '../lib/submissions';
 import { storageService } from '../services/StorageService';
 import i18n from '../i18n';
+import { logUsageEvent, logCompositionStarted } from './usageStats';
 
 /**
  * Payload voor `hydrateCompositionContext`: alle velden van een compositie die
@@ -125,9 +126,10 @@ export async function initializeNewComposition(
   options: InitCompositionOptions
 ): Promise<boolean> {
   const { themeId, onAudioInitFailed } = options;
+  logCompositionStarted();
 
-  // Stap 1: Stel thema in
-  useThemeStore.getState().setTheme(themeId);
+  // Stap 1: Stel thema in (wacht op het manifest als het thema nog niet geladen is)
+  await useThemeStore.getState().setTheme(themeId);
 
   // Stap 2: Reset state (sync, kan niet falen). Volledige reset (B24): ook
   // secties/sequences/lengte, anders erft een vrije compositie bv. de
@@ -190,9 +192,10 @@ export async function initializeCompositionFromStoryboard(
   options: { onAudioInitFailed?: (error: unknown) => void } = {},
 ): Promise<boolean> {
   const mode: ComposeMode = storyboard.images.length === 1 ? 'image' : 'storyboard';
+  logCompositionStarted();
 
   // 1. Thema impliciet uit storyboard
-  useThemeStore.getState().setTheme(storyboard.themeId);
+  await useThemeStore.getState().setTheme(storyboard.themeId);
 
   // 2. Reset state (volledig, B24): na de reset is totalBeats de standaard
   useTimelineStore.getState().resetTimeline();
@@ -248,6 +251,7 @@ export async function initializeCompositionFromStoryboard(
  */
 export async function initializeFromTemplate(template: Template): Promise<void> {
   const { compositionData } = template;
+  logCompositionStarted();
 
   // Bewaarcode-context hoort bij de VORIGE compositie — anders overschrijft
   // de auto-sync die online compositie met dit nieuwe werk (AUD-09).
@@ -267,6 +271,7 @@ export async function initializeFromTemplate(template: Template): Promise<void> 
     isLooping: compositionData.isLooping,
     sections: compositionData.sections,
     sequences: compositionData.sequences,
+    effectSounds: compositionData.effectSounds,
   });
 
   // Stap 2: Laad samples in library
@@ -337,6 +342,7 @@ export async function lookupAndRouteAssignment(
       if (klass === null) return 'notFound';
     }
     useAppStore.getState().goToAssignmentLanding({ classCode, assignment, member });
+    logUsageEvent('class_code_entered');
     return 'ok';
   } catch (err) {
     logger.error('lookupAndRouteAssignment failed:', err);
@@ -361,6 +367,7 @@ export function classSessionFromAssignment(
     card: assignment.card,
     durationLabel: assignment.durationLabel,
     studentsTypeTitle: assignment.studentsTypeTitle,
+    showSpots: assignment.showSpots,
   };
   if (assignment.type === 'template' && assignment.template) {
     return { ...base, assignmentType: 'template', assignmentId: assignment.template.id, assignmentName: assignment.template.name };
@@ -422,6 +429,7 @@ export async function activatePendingAssignment(): Promise<void> {
       card: assignment.card,
       durationLabel: assignment.durationLabel,
       studentsTypeTitle: assignment.studentsTypeTitle,
+    showSpots: assignment.showSpots,
       member: memberIdentity,
       assignmentType: 'template',
       assignmentId: assignment.template.id,
@@ -441,6 +449,7 @@ export async function activatePendingAssignment(): Promise<void> {
       card: assignment.card,
       durationLabel: assignment.durationLabel,
       studentsTypeTitle: assignment.studentsTypeTitle,
+    showSpots: assignment.showSpots,
       member: memberIdentity,
       assignmentType: 'praatplaat',
       assignmentId: assignment.praatplaat.id,
@@ -467,8 +476,8 @@ export async function activatePendingAssignment(): Promise<void> {
     // piraten-praatplaat — bevinding testronde 5 / D2). Onbekend of ontbrekend
     // thema valt terug op de standaard.
     const ppThemeId = assignment.praatplaat.themeId;
-    useThemeStore.getState().setTheme(
-      ppThemeId && getTheme(ppThemeId) ? ppThemeId : DEFAULT_THEME_ID,
+    await useThemeStore.getState().setTheme(
+      ppThemeId && getThemeSummary(ppThemeId) ? ppThemeId : DEFAULT_THEME_ID,
     );
 
     useAppStore.getState().goToPraatplaatSelect();
@@ -493,6 +502,7 @@ export async function activatePendingAssignment(): Promise<void> {
       card: assignment.card,
       durationLabel: assignment.durationLabel,
       studentsTypeTitle: assignment.studentsTypeTitle,
+    showSpots: assignment.showSpots,
       member: memberIdentity,
       assignmentType: 'storyboard',
       assignmentId: assignment.storyboard.ref,
@@ -514,6 +524,7 @@ export async function activatePendingAssignment(): Promise<void> {
       card: assignment.card,
       durationLabel: assignment.durationLabel,
       studentsTypeTitle: assignment.studentsTypeTitle,
+    showSpots: assignment.showSpots,
       member: memberIdentity,
       assignmentType: 'free',
       assignmentId: assignment.free.themeId,
@@ -599,6 +610,7 @@ export async function initializeFromSavedComposition(
     isLooping: compositionData.isLooping,
     sections: compositionData.sections,
     sequences: compositionData.sequences,
+    effectSounds: compositionData.effectSounds,
   });
 
   // Stap 2: Laad samples in library

@@ -1,4 +1,4 @@
-import { memo, useCallback, useState, useRef } from 'react';
+import { memo, useCallback, useMemo, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useDroppable } from '@dnd-kit/core';
@@ -12,6 +12,7 @@ import { useAppStore } from '../../stores/appStore';
 import { Clip } from './Clip';
 import { VolumePopover } from './VolumePopover';
 import { audioService } from '../../services/AudioService';
+import { findOverlappingClipIds } from '../../utils/clipEffectsUi';
 
 interface TrackProps {
   track: TrackType;
@@ -113,6 +114,14 @@ export const Track = memo(function Track({
     disabled: readOnly,
   });
 
+  // Overlap na een tempowissel (V2 Fase 4): losse geluiden houden hun lengte
+  // in seconden en kunnen over hun buurman vallen. We verschuiven niets maar
+  // laten het zien (alleen in de bewerkmodus).
+  const overlappingIds = useMemo(
+    () => (readOnly ? new Set<string>() : findOverlappingClipIds(track.clips, getSampleById, bpm)),
+    [readOnly, track.clips, getSampleById, bpm],
+  );
+
   const clipCount = track.clips.length;
   const trackLabel = `${t('common.tracks')} ${trackIndex + 1}, ${clipCount} ${t('common.clips').toLowerCase()}`;
 
@@ -135,7 +144,7 @@ export const Track = memo(function Track({
         className="absolute left-0 top-0 bottom-0 w-4 sm:w-6 flex flex-col items-center justify-center border-r border-neutral-200 z-10 gap-0.5"
         style={track.color ? { backgroundColor: `${track.color}25` } : { backgroundColor: 'var(--color-bg-surface)' }}
       >
-        <span className="text-[8px] sm:text-[10px] font-bold text-neutral-400" aria-hidden="true">
+        <span className="text-xs font-extrabold text-neutral-400" aria-hidden="true">
           {trackIndex + 1}
         </span>
         {/* Volume icon — only in edit mode */}
@@ -230,6 +239,7 @@ export const Track = memo(function Track({
               totalBeats={totalBeats}
               readOnly={readOnly}
               isMuted={isClipMuted}
+              overlapping={overlappingIds.has(clip.id)}
               locked={templateLockOptions.clipsLocked && (clip.fromTemplate === true)}
             />
           );

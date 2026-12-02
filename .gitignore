@@ -19,6 +19,7 @@ Thumbs.db
 .env.local
 .env.production
 .env.*.local
+.env.staging
 
 # Logs
 *.log
@@ -40,3 +41,9 @@ coverage/
 .thema-studio/*/stijlanker/
 .thema-studio/*/package/
 __pycache__/
+
+# Playwright (V2 Fase 0)
+e2e/.results/
+e2e/.results-sw/
+playwright-report/
+e2e/__screenshots__/

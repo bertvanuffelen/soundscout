@@ -4,9 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "prebuild": "node scripts/generate-les-pages.mjs",
+    "prebuild": "node scripts/generate-les-pages.mjs && node scripts/export-theme-manifests.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:staging": "npm run prebuild && tsc -b && vite build --mode staging",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest",
@@ -15,7 +16,14 @@
     "teksten:export": "node scripts/export-teksten.mjs",
     "teksten:import": "node scripts/import-teksten.mjs",
     "handboek": "node scripts/generate-handboek.mjs",
-    "test:db": "node supabase/tests/036/tests036.mjs"
+    "test:db": "node supabase/tests/036/tests036.mjs && node supabase/tests/043/tests043.mjs && node supabase/tests/045/tests045.mjs && node supabase/tests/046/tests046.mjs && node supabase/tests/047/tests047.mjs",
+    "e2e": "playwright test",
+    "e2e:baseline": "playwright test e2e/layout.spec.ts --update-snapshots",
+    "e2e:golden": "UPDATE_GOLDEN=1 playwright test e2e/audio-golden.spec.ts",
+    "e2e:sw": "playwright test -c playwright.sw.config.ts",
+    "pwa:icons": "node scripts/generate-pwa-icons.mjs",
+    "themes:index": "node scripts/export-theme-manifests.mjs",
+    "themes:convert": "node scripts/export-theme-manifests.mjs --from-ts"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
@@ -24,8 +32,11 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@emailjs/browser": "^4.4.1",
     "@supabase/supabase-js": "^2.93.3",
+    "@tanstack/react-query": "^5.107.1",
+    "@tanstack/react-router": "^1.170.46",
     "@types/qrcode": "^1.5.6",
     "clsx": "^2.1.1",
+    "dexie": "^4.4.7",
     "i18next": "^25.8.0",
     "lucide-react": "^0.563.0",
     "mediabunny": "^1.39.1",
@@ -42,6 +53,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.16",
     "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.1.18",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
@@ -53,12 +65,15 @@
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
+    "fake-indexeddb": "^6.2.8",
     "globals": "^16.5.0",
     "jsdom": "^27.4.0",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4",
-    "vitest": "^4.0.18"
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^4.0.18",
+    "workbox-window": "^7.4.1"
   }
 }

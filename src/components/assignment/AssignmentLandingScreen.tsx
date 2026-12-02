@@ -24,7 +24,7 @@ import { ArrowLeft, BookOpen, Image as ImageIcon, Clapperboard, Music, AlertCirc
 import { useAppStore } from '../../stores/appStore';
 import { activatePendingAssignment, openSavedComposition } from '../../utils/compositionInit';
 import { useUnsavedWorkGuard } from '../common/UnsavedWorkGuard';
-import { findStoryboardById, getTheme } from '../../data/themes';
+import { findStoryboardById, getThemeSummary } from '../../data/themes';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import { OnboardingAnimation } from '../common/OnboardingAnimation';
@@ -107,7 +107,7 @@ export default function AssignmentLandingScreen() {
   // Safety: als pending ontbreekt (bv. direct geopend), terug naar start
   if (!pending) {
     return (
-      <div className="min-h-screen bg-brand-900 md:bg-bg-app flex flex-col items-center justify-center p-6">
+      <div className="min-h-dvh bg-brand-900 md:bg-bg-app flex flex-col items-center justify-center p-6">
         <p className="text-white md:text-text-main mb-4">{t('assignmentLanding.missingContext')}</p>
         <Button variant="primary" onClick={goToStart}>
           {t('assignmentLanding.backToStart')}
@@ -122,7 +122,7 @@ export default function AssignmentLandingScreen() {
   const hasTeacherCard = !!(assignment?.card && (assignment.card.title || assignment.card.bullets.length > 0));
 
   return (
-    <div className="min-h-screen bg-brand-900 md:bg-bg-app flex flex-col items-center justify-center p-4 sm:p-6">
+    <div className="min-h-dvh bg-brand-900 md:bg-bg-app flex flex-col items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-2xl md:bg-bg-surface md:rounded-2xl md:shadow-xl md:p-8 lg:p-10 md:p-8">
         {/* Back */}
         <button
@@ -460,7 +460,7 @@ function StoryboardBody({ storyboard, showDescription }: { storyboard: Assignmen
 
 function FreeBody({ free, showDescription }: { free: { themeId: string; themeName: string }; showDescription: boolean }) {
   const { t, i18n } = useTranslation();
-  const theme = getTheme(free.themeId);
+  const theme = getThemeSummary(free.themeId);
   const preview = theme ? getMapBackgroundImage(theme.map, i18n.language) : null;
   return (
     <div>

@@ -7,7 +7,7 @@
     "gotIt": "Got it!"
   },
   "landscapeHint": {
-    "message": "Turn your tablet or phone sideways — landscape gives you a lot more room to work."
+    "message": "Turn your screen sideways."
   },
   "common": {
     "back": "Back",
@@ -31,7 +31,12 @@
     "zoom": "Zoom in",
     "saved": "Saved",
     "dateLocale": "en-GB",
-    "duration": "Duration {{duration}} s"
+    "duration": "Duration {{duration}} s",
+    "starLevels": {
+      "1": "getting there",
+      "2": "good",
+      "3": "great"
+    }
   },
   "language": {
     "nl": "Nederlands",
@@ -43,7 +48,7 @@
     "loadingTheme": "Loading theme...",
     "studioShort": "Studio",
     "cityMapAlt": "Theme map",
-    "firstVisitHint": "Click a location to collect sounds. Then turn them into a soundscape in the studio."
+    "firstVisitHint": "Tap a place and collect sounds."
   },
   "themeSelection": {
     "title": "Choose your world",
@@ -164,8 +169,6 @@
     "introTitle": "How SoundScout works",
     "introStart": "Get started",
     "newTheme": "New theme: {{name}}",
-    "newCompositionConfirm": "You already have a soundscape in progress. If you start a new one, you will lose your collected sounds and your current soundscape.",
-    "newCompositionStart": "Start over",
     "haveCode": "I have a code",
     "backToChoices": "Back",
     "howItWorks": "How does it work?",
@@ -192,7 +195,28 @@
     "teacherLink": "Are you a teacher?",
     "createdBy": "Created by Bert van Uffelen",
     "aboutButton": "About this app",
-    "continueToday": "today {{time}}"
+    "continueToday": "today {{time}}",
+    "headline": "Make your own soundscape",
+    "chooseWorld": "Explore worlds",
+    "forTeachers": "For teachers",
+    "heroAlt": "Drawing of a busy petting farm full of animals to listen to",
+    "aboutLink": "About SoundScout",
+    "languageLabel": "Language",
+    "continueLabel": "Carry on where you left off",
+    "discard": {
+      "title": "You will throw these away",
+      "keep": "Keep",
+      "confirm": "Throw away"
+    },
+    "ownerCheck": {
+      "title": "There is still a soundscape here",
+      "mine": "That one is mine",
+      "other": "I am someone else",
+      "asideName": "Earlier soundscape"
+    },
+    "heroStart": "Start composing",
+    "lessonEnded": "The lesson has ended.",
+    "footerLabel": "More about SoundScout"
   },
   "newWork": {
     "title": "Make another soundscape?",
@@ -279,7 +303,7 @@
     "soloOff": "Turn solo off",
     "extendTimelineTitle": "Make the timeline 8 bars longer (currently {{maten}} bars, max 64)",
     "shrinkTimelineTitle": "Make the timeline 8 bars shorter (currently {{maten}} bars, min 16)",
-    "clipToolsHint": "Tip: click a clip on the timeline to trim it, add effects or change the volume.",
+    "clipToolsHint": "Tap a block to edit it.",
     "addToTrack": "Add {{name}} to timeline",
     "dragToTimeline": "Drag to timeline",
     "trim": "Trim",
@@ -339,7 +363,23 @@
       "needsPlayhead": "Move the playhead to where the section should end first (press play or click the timeline).",
       "barLabel": "Sections"
     },
-    "startBeat": "Starts on beat {{beat}}"
+    "startBeat": "Starts on beat {{beat}}",
+    "collectMore": "Collect more sounds",
+    "collectMoreShort": "Collect",
+    "makeBar": "Create",
+    "addSequenceShort": "Sequence",
+    "addEffectSound": "Sound effect",
+    "addEffectSoundShort": "Effect",
+    "effectPickerTitle": "Which sound do you want to make an effect from?",
+    "effectPickerHint": "The original sound stays where it is. Your effect becomes a new sound.",
+    "editEffectSound": "Click to change, drag to place",
+    "effectSoundName": "{{name}} effect",
+    "effectSoundNameN": "{{name}} effect {{number}}",
+    "effectSoundUpdated": "{{name}} has been changed, also on the timeline.",
+    "deleteEffectSound": "Delete",
+    "deleteEffectSoundTitle": "Delete {{name}}?",
+    "deleteEffectSoundText": "The sound effect disappears from your library. Anything already on the timeline stays where it is.",
+    "effectSoundDeleted": "{{name}} has been deleted."
   },
   "transport": {
     "play": "Play",
@@ -357,6 +397,7 @@
     "confirmClear": "Are you sure?"
   },
   "stage": {
+    "handedInCelebration": "Handed in!",
     "title": "The Stage",
     "backToStudio": "Back to the studio",
     "playAgain": "Play again",
@@ -365,7 +406,6 @@
     "namePlaceholder": "My soundscape",
     "nameHint": "Tip: don't include your last name in the title.",
     "newComposition": "New soundscape",
-    "newCompositionConfirm": "Are you sure you want to start over? You will lose your collected sounds and your soundscape.",
     "nowPlaying": "Now playing...",
     "cancel": "Cancel",
     "save": "Save",
@@ -559,7 +599,7 @@
     "finish": {
       "button": "I'm done",
       "title": "Finished working?",
-      "text": "Your soundscape has been handed in. We'll remove your work from this computer, so the next student can't see it.",
+      "text": "Handed in. Your work now leaves this computer.",
       "code": "Want to continue later? Your code:"
     }
   },
@@ -743,7 +783,7 @@
   },
   "assignments": {
     "chooseTitle": "Activate assignment",
-    "chooseDescription": "Choose a template, sound map or story in pictures to activate for this class.",
+    "chooseDescription": "Choose a template, sound map or storyboard to activate for this class.",
     "cardLabel": "Assignment card (optional)",
     "cardDefault": "Default explanation",
     "cardNone": "No custom card — show default explanation",
@@ -786,7 +826,7 @@
         "pickTitle": "Choose a sound map"
       },
       "storyboard": {
-        "tag": "Story in scenes",
+        "tag": "Scene by scene",
         "title": "Storyboard",
         "description": "Three to four images form a story — a soundtrack per scene.",
         "pickTitle": "Choose a storyboard"
@@ -813,12 +853,16 @@
     "historyDeleteConfirm": "\"{{name}}\" disappears from Previous assignments.\n\nYour students' compositions are kept — you'll still find them with the submissions. Note: a shared album of this assignment will stop working.",
     "typeTitleLabel": "Students type their own title",
     "typeTitleOn": "On: students choose their title.",
-    "typeTitleOff": "Off: the app picks a title (no names in titles)."
+    "typeTitleOff": "Off: the app picks a title (no names in titles).",
+    "showSpotsLabel": "Show spots on the picture",
+    "showSpotsHint": "Off: the class guesses the spot.",
+    "showSpotsOn": "On: every spot is on the picture.",
+    "showSpotsOff": "Off: list beside the picture. You reveal the spot."
   },
   "assignmentCards": {
-    "sectionTitle": "My assignment cards",
+    "sectionTitle": "Instructions & assignment cards for students",
     "sectionDescription": "Short explanation cards (title + points) students see before they start. Make one and reuse it across assignments.",
-    "newButton": "New card",
+    "newButton": "New assignment card",
     "empty": "No assignment cards yet. Create one to help students get started.",
     "moreBullets": "+{{count}} more",
     "noBullets": "No points",
@@ -875,7 +919,7 @@
     }
   },
   "lessonCards": {
-    "tabTitle": "Lesson cards",
+    "tabTitle": "Lesson ideas",
     "builtin": {
       "robotfabriek": {
         "title": "Robot factory",
@@ -903,7 +947,7 @@
       "verspringen": {
         "title": "Long jump",
         "level": "Ages 8–12",
-        "goal": "Students create a soundtrack for each scene and experience how music supports a visual story.",
+        "goal": "Students create a soundtrack for each scene and experience how music strengthens the images of a storyboard.",
         "phases": [
           {
             "name": "Orient",
@@ -968,9 +1012,32 @@
             "text": "discuss how each variation changes the rhythm."
           }
         ]
+      },
+      "sinterklaas": {
+        "title": "Sinterklaas: what does present night sound like?",
+        "level": "Ages 8–10",
+        "goal": "Pupils make a soundscape of one spot from the Sinterklaas story and discover how order and layers build suspense.",
+        "phases": [
+          {
+            "name": "Orient",
+            "text": "Look at the picture together. What do you hear in each spot?"
+          },
+          {
+            "name": "Explore",
+            "text": "Choose one spot. Collect six sounds that you think fit it."
+          },
+          {
+            "name": "Perform",
+            "text": "Start quietly, build up in layers and hand in."
+          },
+          {
+            "name": "Evaluate",
+            "text": "The class guesses the spot. What gave it away?"
+          }
+        ]
       }
     },
-    "sectionSubtitle": "Ready-made packages: pick one and set it up for a class in a single click. Or create your own.",
+    "sectionSubtitle": "Ready-made lessons: pick one, choose a class and check what your students will see. Or create your own.",
     "newButton": "New lesson card",
     "builtinBadge": "Built-in",
     "goalLabel": "Goal.",
@@ -990,16 +1057,20 @@
       "error": "Could not activate the lesson card. Please try again.",
       "successTitle": "Lesson card activated!",
       "successBody": "\"{{title}}\" is ready for {{className}}. Students enter the class code.",
-      "codeLabel": "Class code"
+      "codeLabel": "Class code",
+      "chooseClassTitle": "For which class?",
+      "fast": "Put the code on the board",
+      "adjustFirst": "Adjust first",
+      "continue": "Continue"
     },
     "editor": {
       "newTitle": "New lesson card",
       "editTitle": "Edit lesson card",
-      "typeLabel": "Assignment type",
+      "typeLabel": "What will your students do?",
       "resourceLabel": "Source",
       "resourcePlaceholder": "Choose a source…",
       "resourceRequired": "Choose a source for this lesson card.",
-      "cardLabel": "Assignment card (optional)",
+      "cardLabel": "Instructions for students (optional)",
       "cardStudentHint": "This is what the student sees after the class code.",
       "cardMode": {
         "none": "Default text",
@@ -1029,7 +1100,17 @@
       "noPhases": "No phases added yet.",
       "phaseNamePlaceholder": "Name",
       "phaseTextPlaceholder": "Description",
-      "saveError": "Could not save the lesson card."
+      "saveError": "Could not save the lesson card.",
+      "chooseSource": "Choose a resource",
+      "backToForm": "Back to the lesson card",
+      "forYouTitle": "For you",
+      "preview": {
+        "card": "Lesson card",
+        "student": "Student",
+        "cardTitle": "How it appears in Lesson ideas",
+        "noTitle": "No title yet"
+      },
+      "chooseSourceHint": "You will see them all with a picture."
     },
     "filterAll": "All",
     "filterGeneral": "General",
@@ -1059,7 +1140,7 @@
     "storyboardFrames_one": "{{count}} image",
     "storyboardFrames_other": "{{count}} images",
     "templatesTitle": "My templates",
-    "templatesDescription": "A pre-built composition that students work with.",
+    "templatesDescription": "First make a starting point yourself; your students then build on it.",
     "templatesEmpty": "No templates yet. Create a composition in SoundScout and save it as an assignment from the stage.",
     "newTemplate": "New template",
     "newTemplateModalTitle": "Create a template",
@@ -1069,7 +1150,7 @@
     "newTemplateModalButton": "Go to SoundScout",
     "typeTemplate": "Template",
     "typePraatplaat": "Sound map",
-    "typeStoryboard": "Story in pictures",
+    "typeStoryboard": "Storyboard",
     "typeFree": "Free composition",
     "copyCode": "Copy code",
     "active": "Active",
@@ -1147,7 +1228,7 @@
     "anonymousHint": "You don't know who made this. Listen carefully and say what you think.",
     "starsLabel": "Give stars for each part:",
     "starsHint": "1 = good try · 2 = well done · 3 = really strong. Rate at least one part.",
-    "starTitle": "{{stars}} of 3 stars",
+    "starTitle": "{{stars}} of 3 stars: {{word}}",
     "capReached": "You have reached the maximum of 3 reviews.",
     "windowClosed": "Your teacher has closed the feedback round.",
     "chipsLabel": "Choose 1 to 3 compliments:",
@@ -1213,7 +1294,8 @@
       "card": "Could not update the assignment card",
       "praatplaatTheme": "Could not change the sound map's theme",
       "delete": "This assignment could not be removed from your overview.",
-      "titleSetting": "Could not save the title setting"
+      "titleSetting": "Could not save the title setting",
+      "showSpots": "Could not save \"Show spots\""
     },
     "classes": {
       "load": "Could not load your classes",
@@ -1223,7 +1305,8 @@
       "create": "Could not create the class",
       "delete": "Could not delete the class",
       "limitReached_one": "You have reached the maximum of {{count}} class. Delete a class to create a new one.",
-      "limitReached_other": "You have reached the maximum of {{count}} classes. Delete a class to create a new one."
+      "limitReached_other": "You have reached the maximum of {{count}} classes. Delete a class to create a new one.",
+      "maxReached": "You have reached the maximum of {{max}} classes. Delete an old class to create a new one."
     },
     "praatplaten": {
       "load": "Could not load sound maps",
@@ -1268,29 +1351,29 @@
               "type": "heading",
               "text": "Creating your first class"
             },
-            "After logging in, create your first class using the 'New class' button. Each class automatically gets a 4-digit class code. Share that code with your students — they enter it on the start screen to be linked to your class.",
+            "After logging in, create your first class with the 'Create your first class' button (later: 'New class'). Each class automatically gets a 4-digit class code. You then go straight on to setting up an assignment. Share the class code with your students — they enter it on the start screen to join your class.",
             "Tip: write the class code on the whiteboard or print it on a worksheet. Students can also enter via a link with the class code embedded (handy when using a Chromebook cart)."
           ]
         },
         "classes": {
           "title": "Managing classes",
           "content": [
-            "Your dashboard shows all classes you've created. You can have up to 8 classes simultaneously (free account). Each class has its own class code that doesn't change — students only need it once.",
-            "To delete a class, use the trash icon on the class card. Note: deleting a class also removes all related submissions, templates, and sound maps. This cannot be undone.",
-            "Click a class to open the detail view. There you see all student submissions, can activate assignments (template or sound map), and see compositions still 'In progress'."
+            "At the top of your dashboard is the class you are working with now (the one you opened last), with the buttons 'Open class', 'Present' and 'Code on the board'. Your other classes are listed below. You can have up to 8 classes at a time (free account). Each class has its own class code that never changes — students only need to get it once.",
+            "To delete a class, open it: tab '1 · Set up' → 'More options' → 'Delete class'. Note: deleting a class also removes all related submissions. This cannot be undone.",
+            "A class is organised the way a lesson runs, in three tabs: '1 · Set up' (choose and check the assignment), '2 · During the lesson' (who is done, who is still working) and '3 · Look back' (earlier assignments, sharing and what classmates thought). 'Present' and 'Give feedback' are always at the top."
           ]
         },
         "dashboard-tour": {
           "title": "Your dashboard at a glance",
           "content": [
-            "After logging in you land on your dashboard. At the top are three tabs that divide all of your teacher work.",
+            "After logging in you first land on the teacher page; 'Go to your dashboard' takes you to your dashboard. At the top are three tabs that divide all of your teacher work.",
             {
               "type": "heading",
               "text": "The three tabs"
             },
-            "My classes — all your classes with their class codes. Click a class to view submissions and activate an assignment.",
-            "My assignments — your reusable building blocks: assignment cards, sound maps, storyboards and templates. You use these across classes.",
-            "Lesson cards — ready-made lesson packages (built-in or your own) that you activate for a class in one click.",
+            "My classes — the current class with big buttons (Open class, Present, Code on the board) and your other classes below. This is also where you create a new class.",
+            "Own materials — your own building blocks: instructions & assignment cards for students, and templates. You use these across classes.",
+            "Lesson ideas — ready-made lessons (built-in or your own). Pick one, choose a class and check what your students will see.",
             {
               "type": "heading",
               "text": "Help and logout"
@@ -1300,13 +1383,13 @@
               "type": "heading",
               "text": "How to set up a class"
             },
-            "Below the tabs is a collapsible block 'How to set up a class' with the three basic steps: create a class → choose an assignment → students enter the code. For a new class this block opens automatically."
+            "If you have no classes yet, you see a welcome block with the three basic steps: create a class → choose an assignment → put the code on the board."
           ]
         },
         "assignments": {
           "title": "The four assignment types",
           "content": [
-            "You prepare one active assignment per class at a time. There are four types; students entering the class code are automatically routed to the right flow. You choose and activate the type in the class detail screen via the four type cards.",
+            "You prepare one active assignment per class at a time, in three steps: 1 Choose (build it yourself or a ready-made lesson), 2 Check & adjust (you see exactly what the student sees), 3 Code on the board. Start from the class with 'Choose an assignment' or 'Choose another assignment'. There are four types; students entering the class code are automatically routed to the right flow.",
             {
               "type": "heading",
               "text": "Free composition"
@@ -1332,7 +1415,7 @@
               "type": "heading",
               "text": "Titles and live changes"
             },
-            "On the active assignment you can turn off 'Students type their own title'. The app then picks a title itself, without an input field; handy to stop children putting their name in the title.",
+            "Under 'More options' on the assignment (and on the code screen after setting it) you can turn off 'Students type their own title'. The app then picks a title itself, without an input field; handy to stop children putting their name in the title.",
             "If you change the assignment card, the duration, peer feedback or the title setting during the lesson, students who are already working pick it up within about a minute. If you activate a different assignment, they see a message and can finish their soundscape or start a new one."
           ]
         },
@@ -1349,18 +1432,18 @@
               "type": "heading",
               "text": "Creating and managing"
             },
-            "Go to the 'My assignments' tab → 'Assignment cards' section. Click 'New assignment card', give it a title and add bullets (for example 'Use at least three different sounds'). You can edit and delete cards later.",
+            "Go to the 'Own materials' tab → 'Instructions & assignment cards for students'. Click 'New assignment card', give it a title and add bullets (for example 'Use at least three different sounds'). You can edit and delete cards later.",
             {
               "type": "heading",
               "text": "Linking to an assignment"
             },
-            "When activating an assignment you optionally choose an assignment card. If you pick none, the app shows a default explanation matching the assignment type."
+            "In step 2 of setting up (Check & adjust) you optionally choose an assignment card; on the right you immediately see how the student sees it. If you pick none, the app shows a default explanation matching the assignment type. You can change it later under 'More options' in the class."
           ]
         },
         "lesson-cards": {
           "title": "Using lesson cards",
           "content": [
-            "A lesson card is a ready-made lesson package: an assignment type + the chosen resource (for example a storyboard or sound map) + an assignment card + presentation info (title, level, learning goal, phases). In one click you activate this complete package for a class.",
+            "A lesson card is a ready-made lesson package: an assignment type + the chosen resource (for example a storyboard or sound map) + an assignment card + presentation info (title, level, learning goal, phases). You find them under the 'Lesson ideas' tab.",
             {
               "type": "heading",
               "text": "Built-in and your own lesson cards"
@@ -1370,7 +1453,7 @@
               "type": "heading",
               "text": "Activating"
             },
-            "Go to the 'Lesson cards' tab, pick a card from the list and view the details on the right (learning goal, phases, optionally a PDF). Click 'Activate in class' and choose an existing class or create one on the spot. You get the class code right away.",
+            "Go to the 'Lesson ideas' tab, pick a card from the list and view the details on the right (learning goal, phases, optionally a PDF). Click 'Set up for a class' and choose an existing class or create one on the spot. You then land in step 2: check what the student sees, adjust if needed and set the assignment up. The class code then appears large on screen.",
             {
               "type": "heading",
               "text": "Creating your own lesson card"
@@ -1422,7 +1505,7 @@
               "type": "heading",
               "text": "Activating a template"
             },
-            "After saving, the template appears in your dashboard. Activate it for a specific class via the class detail screen. Note: a template is linked to a theme — students automatically get the same theme you used.",
+            "After saving, the template appears under 'Own materials'. Set it up for a class via 'Choose an assignment' → 'Finish a beginning'. Note: a template is linked to a theme — students automatically get the same theme you used.",
             {
               "type": "heading",
               "text": "Lock options"
@@ -1443,7 +1526,7 @@
               "type": "heading",
               "text": "Creating a sound map"
             },
-            "Go to the class detail screen and click 'Activate an assignment'. Choose 'Sound map', enter a name (e.g. 'Sounds at the market — grade 5a') and choose a location image from the active theme. Each class can only have one active assignment at a time.",
+            "Open the class and choose 'Choose an assignment' (or 'Choose another assignment'). Pick 'Score one picture together' and then an image. In step 2 you choose the sound theme; it is already set to the theme that fits the image. Each class can only have one active assignment at a time.",
             {
               "type": "heading",
               "text": "What students see"
@@ -1453,12 +1536,12 @@
               "type": "heading",
               "text": "Presenting on the whiteboard"
             },
-            "Open the sound map via 'Open sound map' next to the active assignment. You see the image fullscreen with speaker icons at the spots where students placed compositions. Click an icon to play the composition. If multiple students are close together, spots are automatically clustered — you then pick from a list. Click the refresh icon in the top right to load newly added compositions.",
+            "Click 'Present' in the class. For a sound map you see the image with speaker icons at the spots where students placed compositions. Click an icon to play the composition. If multiple students are close together, spots are automatically clustered — you then pick from a list. Click the refresh icon in the top right to load newly added compositions.",
             {
               "type": "heading",
               "text": "Sharing a link with students"
             },
-            "Click 'Share link' next to the active sound map. You get a direct URL and a QR code. Students who open this link or scan the QR code go directly into the sound map flow without needing to enter the class code manually. Ideal for projecting on the whiteboard.",
+            "Open the '3 · Look back' tab in the class and choose the ⋯ menu next to the sound map → 'Share with parents (link)'. You get a direct URL and a QR code. Ideal for projecting on the whiteboard or sending home.",
             {
               "type": "heading",
               "text": "Public listening page"
@@ -1469,17 +1552,17 @@
         "submissions": {
           "title": "Reviewing submissions",
           "content": [
-            "The class detail screen shows all compositions students have shared with your class. Each submission shows the student's name, date, and a play button.",
+            "In the class, '2 · During the lesson' shows all compositions students have saved or handed in for your class, newest first. Each tile shows the student's name and how long ago the work came in.",
             {
               "type": "heading",
               "text": "Tabs"
             },
-            "'Submitted' shows formally submitted compositions. 'In progress' shows compositions students have saved locally but not yet submitted (marked with a badge and 'Last edited' timestamp).",
+            "'Handed in' shows compositions students have formally handed in. 'Still working' shows compositions they have saved but not handed in yet, with the time they last saved.",
             {
               "type": "heading",
               "text": "What can you do?"
             },
-            "Per submission you can listen, view details (timeline view), and export to MP3. This way you can review student work, provide feedback, or use compositions in a class presentation.",
+            "Click 'Give feedback' to listen to the submissions one by one. You see the visual (the image or the scenes) above the timeline, choose a sticker, stars and a short text, and click 'Save & next'. Use 'Present' to play submissions for the whole class.",
             {
               "type": "heading",
               "text": "Versions and handing in again"
@@ -1518,7 +1601,7 @@
               "type": "heading",
               "text": "Shared computers"
             },
-            "On a shared computer you may see the previous student's work. After handing in, the stage shows an 'I'm done' button: it removes the work, the code and the feedback from this device. The handed-in work stays safe with you. Unfinished work is forgotten by the app after 12 hours. Ask students in a computer room to always choose 'I'm done' when they leave."
+            "On a shared computer you may see the previous student's work. After handing in, the stage shows an 'I'm done' button: it removes the work, the code and the feedback from this device. The handed-in work stays safe with you. Unfinished work is forgotten by the app after 12 hours. Ask students in a computer room to always choose 'I'm done' when they leave. You can also clear up yourself: 'End the lesson' on the During the lesson tab clears the workspace on every device in the class. Work that was handed in or saved stays."
           ]
         },
         "classroom-tips": {
@@ -1553,7 +1636,7 @@
               "type": "heading",
               "text": "Set up before the lesson"
             },
-            "Activate the assignment in advance and write the class code large on the board (or show it via the whiteboard). Test one device beforehand: enter the code, sound on, headphones in. Want to share a duration? Fill it in on the active assignment — pupils see it on their start screen.",
+            "Set up the assignment in advance and put the class code on the board with 'Code on the board' (large, also fullscreen; you see students' names coming in). Test one device beforehand: enter the code, sound on, headphones in. Want to share a duration? Fill it in at step 2 or under 'More options' — pupils see it on their start screen.",
             {
               "type": "heading",
               "text": "Ways of working"
@@ -1563,7 +1646,7 @@
               "type": "heading",
               "text": "Wrapping up and presenting"
             },
-            "Reserve the last ten minutes for presenting: open the presentation screen from the classroom and play a few submissions together. Pupils who finish early can give Peer feedback or refine their composition with effects.",
+            "Reserve the last ten minutes for presenting: click 'Present' in the class and play a few submissions together. Pupils who finish early can listen to each other's work (if you turned on 'Let classmates listen') or refine their composition with effects.",
             "Sequencer: have students fill one track first and only then add a second. The difference between 'ring out' and 'cut off' makes a fine listening task: the same pattern sounds completely different."
           ]
         },
@@ -1585,7 +1668,7 @@
               "type": "heading",
               "text": "Use sticker, stars and text together"
             },
-            "The sticker and stars are quick encouragement (they save the moment you click); the text field is for one concrete observation or question. One good sentence is enough — pupils read it back on their own stage.",
+            "The sticker and stars are quick encouragement; the text box is the place for one concrete observation or question. One good sentence is enough — pick one of the tip sentences if you like. 'Save & next' takes you straight to the next student; students read your reaction on their own stage.",
             {
               "type": "heading",
               "text": "Example sentences"
@@ -1595,7 +1678,7 @@
               "type": "heading",
               "text": "Peer feedback as a warm-up"
             },
-            "Turn on Peer feedback so pupils review each other's work on the criteria of your feedback card first. It trains their listening vocabulary — and your feedback lands better once the class is in \"listening mode\"."
+            "Turn on 'Let classmates listen' so students first rate each other's work on the criteria of your feedback card. That trains their listening vocabulary — and your feedback lands better afterwards, because the class is already in \"listening mode\"."
           ]
         },
         "sequencer": {
@@ -1639,7 +1722,7 @@
       "passwordLettersDigits": "Use both letters and numbers in your password"
     },
     "login": {
-      "subtitle": "Teacher Login",
+      "subtitle": "Teacher login",
       "emailLabel": "Email address",
       "emailPlaceholder": "teacher@school.com",
       "passwordLabel": "Password",
@@ -1669,7 +1752,7 @@
     },
     "register": {
       "educatorDeclaration": "I am a teacher or education professional and use SoundScout for my teaching.",
-      "subtitle": "Create Teacher Account",
+      "subtitle": "Create a teacher account",
       "nameLabel": "Name",
       "namePlaceholder": "Ms Smith",
       "emailLabel": "Email address",
@@ -1710,8 +1793,8 @@
       "guide": "Guide",
       "myClasses": "My Classes",
       "tabClasses": "My classes",
-      "tabAssignments": "My materials",
-      "tabLessons": "Lesson cards",
+      "tabAssignments": "Own materials",
+      "tabLessons": "Lesson ideas",
       "newClass": "New Class",
       "loading": "Loading classes...",
       "emptyTitle": "No classes yet",
@@ -1753,24 +1836,25 @@
         },
         "step3": {
           "title": "Turn it into a lesson card",
-          "description": "Bundle your materials with a lesson goal and phases into a lesson card you can activate in one click."
+          "description": "Bundle your materials with a learning goal and phases into a lesson card; you'll find it under Lesson ideas."
         }
       },
       "setupLessons": {
-        "title": "How lesson cards work",
+        "title": "How to work with lesson ideas",
         "step1": {
-          "title": "Pick a lesson card",
+          "title": "Choose a lesson",
           "description": "Built-in or your own — filter by theme and age group to find the right lesson quickly."
         },
         "step2": {
-          "title": "Activate it for a class",
-          "description": "One click and the assignment is ready; you immediately get the class code for the board."
+          "title": "Set up for a class",
+          "description": "Choose a class, check what students will see and put the code on the board."
         },
         "step3": {
           "title": "Present and give feedback",
           "description": "Follow submissions in the classroom, present on the whiteboard and give feedback."
         }
-      }
+      },
+      "adminLink": "Admin"
     },
     "classCodeMeaning": "Students type this code to join.",
     "classDetail": {
@@ -1810,6 +1894,8 @@
       "autoAdvance": "Play through",
       "autoAdvanceHint": "Automatically play the next composition when one ends",
       "feedbackRow": "Give feedback",
+      "stickerSaved": "Saved for {{name}}",
+      "stickerRemoved": "Sticker removed for {{name}}",
       "togglePlaylist": "Show/hide playlist",
       "montageLine": "Show/hide timeline strip",
       "fullscreen": "Full screen",
@@ -1821,14 +1907,17 @@
       "starsHint": "{{count}} stars from classmates",
       "status": {
         "new": "New",
-        "seen": "Seen",
+        "seen": "Listened",
         "reviewed": "Reviewed"
       },
       "openMontage": "Open timeline",
-      "closeMontage": "Close timeline"
+      "closeMontage": "Close timeline",
+      "revealSpot": "Show spot",
+      "hideSpot": "Hide spot",
+      "revealAll": "All spots"
     },
     "peerOverview": {
-      "title": "Feedback overview",
+      "title": "What classmates thought",
       "openButton": "Feedback overview",
       "empty": "No peer reviews yet. Enable \"Peer feedback\" on the active assignment.",
       "loadError": "Could not load peer feedback. Check your connection and try again.",
@@ -1841,8 +1930,8 @@
       "unknownGiver": "Unknown"
     },
     "peerReview": {
-      "title": "Peer feedback",
-      "hint": "Students who submitted listen to 3 anonymous classmates' compositions and give compliments.",
+      "title": "Let classmates listen",
+      "hint": "Classmates give each other feedback. Students who handed in listen to 3 anonymous classmate compositions and give stars.",
       "cardLabel": "Feedback card",
       "ownCard": "own card",
       "newCard": "New card",
@@ -1860,12 +1949,14 @@
       "timerMinutes": "Close after {{minutes}} min",
       "closesIn": "closes in {{minutes}} min",
       "windowClosed": "Round closed.",
-      "reopen": "Reopen"
+      "reopen": "Reopen",
+      "deleteCardConfirmTitle": "Delete feedback card “{{title}}”?",
+      "deleteCardConfirmText": "For this assignment the app switches to the standard card. If another class uses this card, ‘Let classmates listen’ stops there until you choose another card."
     },
     "feedback": {
       "stickerLabel": "Choose a sticker",
       "levelLabel": "Level (1-3 stars)",
-      "levelTitle": "{{level}} of 3 stars",
+      "levelTitle": "{{level}} of 3 stars: {{word}}",
       "textPlaceholder": "Write a personal message (optional)...",
       "send": "Send feedback",
       "saved": "Sent",
@@ -1880,14 +1971,14 @@
       }
     },
     "createClassModal": {
-      "title": "Create New Class",
+      "title": "New class",
       "nameLabel": "Class name",
       "namePlaceholder": "e.g. Class 5B or Music 2025",
       "nameRequired": "Please enter a class name",
       "nameMinLength": "Class name must be at least 2 characters",
-      "codeInfo": "After creating, you'll get a unique 4-digit code that you can share with your students.",
+      "codeInfo": "You immediately get a 4-digit code. Then you choose an assignment step by step.",
       "cancel": "Cancel",
-      "submit": "Create",
+      "submit": "Create class and choose an assignment",
       "submitLoading": "Creating..."
     },
     "submissionPlayer": {
@@ -1904,7 +1995,9 @@
       "view": "View",
       "showOnScreen": "Show on screen",
       "compositionLabel_one": "composition",
-      "compositionLabel_other": "compositions"
+      "compositionLabel_other": "compositions",
+      "compositionCount_one": "{{count}} composition",
+      "compositionCount_other": "{{count}} compositions"
     },
     "classCodeOverlay": {
       "label": "Class Code",
@@ -1917,11 +2010,12 @@
       "withStoryboard": "Storyboard",
       "wip": "In progress",
       "lastEdited": "Last edited:",
-      "fromTemplate": "Assignment",
+      "fromTemplate": "Template",
       "fromPraatplaat": "Sound map",
       "new": "New",
       "seen": "Listened",
-      "reviewed": "Reviewed"
+      "reviewed": "Reviewed",
+      "withImage": "Image"
     },
     "praatplaat": {
       "sectionTitle": "Sound maps",
@@ -1984,7 +2078,8 @@
       "invalidCode": "Please enter a 4-digit code",
       "classNotFound": "Class not found. Check the code.",
       "checkingCode": "Checking code...",
-      "sendError": "Failed to send. Please try again."
+      "sendError": "Failed to send. Please try again.",
+      "nameHint": "First name only, or leave it empty for an alias."
     },
     "stats": {
       "title": "Statistics",
@@ -2009,7 +2104,11 @@
         "share_link_created": "Share links created",
         "mp3_export": "MP3 exports",
         "video_export": "Video exports",
-        "teacher_dashboard_opened": "Teacher dashboard opened"
+        "teacher_dashboard_opened": "Teacher dashboard opened",
+        "client_error": "Sessions with an error",
+        "first_sound_20s": "First sound within 20 seconds",
+        "first_sound_60s": "First sound within 1 minute",
+        "first_sound_slow": "First sound after more than 1 minute"
       }
     },
     "share": {
@@ -2020,13 +2119,273 @@
       "chooseBoardHint": "The image with clickable spots — listeners explore it themselves",
       "chooseAlbum": "The compositions",
       "chooseAlbumHint": "All submitted compositions as one playlist"
+    },
+    "wizard": {
+      "title": "Set up an assignment",
+      "steps": {
+        "choose": "Choose",
+        "check": "Check & adjust",
+        "board": "Code on the board"
+      },
+      "replaceWarning": "{{className}} is now working on {{name}}. Choosing something new replaces it. Submissions are kept.",
+      "replaceWarningShort": "This replaces {{name}}. Submissions are kept under Look back.",
+      "tabs": {
+        "own": "Build it yourself",
+        "ownSub": "choose a format and a source",
+        "lesson": "Ready-made lesson",
+        "lessonSub": "with learning goal and phases"
+      },
+      "whatDo": "What will your students do?",
+      "pick": {
+        "praatplaat": "Choose a picture",
+        "storyboard": "Choose a storyboard",
+        "template": "Choose a template",
+        "free": "Choose a theme"
+      },
+      "noTemplates": "You don't have any templates yet. Make a composition in the studio and save it as a template on the stage.",
+      "noLessons": "No ready-made lessons yet.",
+      "storyboardScenes_one": "{{count}} scene",
+      "storyboardScenes_other": "{{count}} scenes",
+      "types": {
+        "praatplaat": {
+          "plain": "Score one picture together",
+          "desc": "Everyone picks a spot on the same picture."
+        },
+        "storyboard": {
+          "plain": "Set a story to music",
+          "desc": "Several scenes; music for each scene."
+        },
+        "template": {
+          "plain": "Finish a beginning",
+          "desc": "You prepare the start, they finish it."
+        },
+        "free": {
+          "plain": "Free composing",
+          "desc": "Their own piece with sounds from one theme."
+        }
+      },
+      "previewTitle": "What the student sees",
+      "previewEmpty": "Choose an assignment to see what the student gets.",
+      "previewStart": "Start",
+      "mobilePreview": "Students see: {{name}} with {{count}} short steps.",
+      "next": "Next",
+      "back": "Back",
+      "activate": "Set it up",
+      "activating": "Setting up…",
+      "autoStarting": "Setting up the lesson…",
+      "chosenFor": "For {{className}}",
+      "change": "Change",
+      "settingsTitle": "Settings",
+      "settingsHint": "These are fine as they are. You can change them later, even during the lesson.",
+      "settings": {
+        "card": "Instructions for students",
+        "cardDefault": "Standard instructions",
+        "cardFromLesson": "Instructions from the lesson",
+        "theme": "Sounds from theme",
+        "duration": "Duration",
+        "durationHint": "students see this",
+        "durationPlaceholder": "e.g. 2 lessons",
+        "peer": "Let classmates listen",
+        "peerHint": "Classmates give each other feedback.",
+        "peerOn": "On · after handing in, each student listens to 3 classmates and gives stars",
+        "peerOff": "Off · you can switch it on later"
+      },
+      "seasonNotice": "This theme is out of season and hidden from the student pickers. You can still set it up.",
+      "activateError": "Could not set up the assignment. Please try again.",
+      "settingsPartial": "The assignment is ready, but not all settings were saved. Check them in the class under More options."
+    },
+    "codeBoard": {
+      "ready": "{{className}} · {{name}} is ready",
+      "goTo": "Go to",
+      "andType": "and type:",
+      "active_one": "{{count}} student is working or done",
+      "active_other": "{{count}} students are working or done",
+      "activeNone": "Names appear here as soon as students save their work for the first time.",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "settings": "Settings",
+      "toClass": "To the class",
+      "settingsLive": "Changes apply immediately, also for students who are already working.",
+      "done": "Done"
+    },
+    "liveSettings": {
+      "saved": "Saved",
+      "error": "Could not save the setting. Please try again."
+    },
+    "classPage": {
+      "tabs": {
+        "prepare": "1 · Set up",
+        "prepareSub": "choose an assignment",
+        "live": "2 · During the lesson",
+        "liveSub": "who is done?",
+        "review": "3 · Look back",
+        "reviewSub": "earlier work · share"
+      },
+      "activeSince": "Active · since {{date}}",
+      "noActiveTitle": "Nothing is set up for {{className}} yet",
+      "noActiveText": "Students who type code {{code}} can only compose freely right now. Choose an assignment and it will be ready for them.",
+      "chooseAssignment": "Choose an assignment",
+      "present": "Present",
+      "feedback": "Give feedback",
+      "newBadge": "{{count}} new",
+      "codeOnBoard": "On the board",
+      "backToOverview": "Overview",
+      "crumb": "My classes",
+      "prepare": {
+        "ready": "{{name}} is ready.",
+        "change": "Choose another assignment",
+        "studentView": "What students see",
+        "moreOptions": "More options",
+        "stopHint": "students can then only compose freely",
+        "classLabel": "Class",
+        "deleteClass": "Delete class…",
+        "deleteClassTitle": "Delete {{className}}?",
+        "deleteClassBody": "The class, its code and all submissions will be deleted. This cannot be undone.",
+        "stopAssignment": "Stop assignment…"
+      },
+      "live": {
+        "title": "Who is done?",
+        "autoRefresh": "refreshes automatically",
+        "endLesson": {
+          "button": "End the lesson",
+          "title": "End the lesson?",
+          "body": "{{done}} of {{total}} have handed in. Ending clears the workspace on every device in this class. Work that was handed in or saved stays.",
+          "bodyEmpty": "Ending clears the workspace on every device in this class. Work that was handed in or saved stays.",
+          "confirm": "End the lesson",
+          "done": "The lesson has ended. Devices clear up as soon as they are opened again.",
+          "error": "Ending the lesson did not work. Please try again."
+        },
+        "submitted": "handed in",
+        "wip": "still working",
+        "emptySubmitted": "Nothing handed in yet. Put the code on the board: students type {{code}}.",
+        "emptyWip": "Nobody is working yet.",
+        "sortNote": "Newest first, by the moment of handing in. Tap a name to listen and give feedback.",
+        "activeOnlyNote": "Only work for {{name}}. Older work is under Look back.",
+        "lastSaved": "last saved {{time}}"
+      },
+      "status": {
+        "new": "New",
+        "seen": "Listened",
+        "reviewed": "Feedback given",
+        "wip": "Working"
+      },
+      "review": {
+        "title": "(Earlier) assignments",
+        "activeBadge": "active",
+        "count_one": "{{count}} composition",
+        "count_other": "{{count}} compositions",
+        "view": "View",
+        "more": "More actions",
+        "share": "Share with parents (link)",
+        "reuse": "Use again",
+        "remove": "Remove from list",
+        "empty": "No assignments yet.",
+        "peerTitle": "What classmates thought",
+        "peerAll": "View all",
+        "peerEmpty": "No stars from classmates yet. Switch on 'Let classmates listen' under Set up → More options.",
+        "presentAll": "Present all compositions"
+      },
+      "time": {
+        "justNow": "just now",
+        "minutes": "{{count}} min",
+        "hours": "{{count}} h"
+      },
+      "stopTitle": "Stop this assignment?",
+      "stopConfirm": "Students who type code {{code}} can then only compose freely. Work that was already handed in is kept.",
+      "stopAction": "Stop"
+    },
+    "feedbackScreen": {
+      "title": "Give feedback",
+      "back": "Back to the class",
+      "filters": {
+        "todo": "To do",
+        "new": "New",
+        "all": "All"
+      },
+      "assignmentAll": "All assignments",
+      "assignmentLabel": "Assignment",
+      "by": "by {{name}}",
+      "submitted": "handed in · {{time}}",
+      "spot": "spot on the picture",
+      "scene": "Scene {{n}}",
+      "listenHint": "Tap play or drag across the timeline (works with your finger too).",
+      "play": "Play",
+      "pause": "Pause",
+      "loading": "Loading sounds…",
+      "step1": "1. Choose a compliment",
+      "step2": "2. How far along is it?",
+      "step3": "3. A tip",
+      "step3Hint": "(optional)",
+      "levelNone": "not chosen yet",
+      "tips": [
+        "Try a moment of silence.",
+        "Let the sound ring out longer.",
+        "Start quietly and build up.",
+        "Repeat your favourite part.",
+        "Does the sound fit your spot?"
+      ],
+      "saveNext": "Save & next",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "needSomething": "Choose at least a compliment or stars.",
+      "studentSees": "The student sees this with their save code on the Stage.",
+      "emptyTitle": "Everything has feedback",
+      "emptyHint": "New submissions appear here automatically.",
+      "pick": "Choose a submission on the left.",
+      "delete": "Delete submission",
+      "noSamples": "This composition has no sounds to play.",
+      "doneBack": "Done? Back to the class",
+      "peer": {
+        "title": "What classmates said",
+        "count_one": "{{count}} classmate",
+        "count_other": "{{count}} classmates",
+        "avg": "average {{avg}} out of 3 stars",
+        "chosen_one": "chosen {{count}}×",
+        "chosen_other": "chosen {{count}}×",
+        "from": "From: {{names}} (only you can see the names)",
+        "loadError": "Classmates' reactions could not be loaded."
+      }
+    },
+    "today": {
+      "greeting": {
+        "morning": "Good morning, {{name}}",
+        "afternoon": "Good afternoon, {{name}}",
+        "evening": "Good evening, {{name}}"
+      },
+      "now": "Now",
+      "otherClasses": "Other classes",
+      "running": "{{name}} is running",
+      "submitted_one": "{{count}} handed in",
+      "submitted_other": "{{count}} handed in",
+      "noAssignment": "no assignment yet",
+      "nothingReady": "No assignment set up yet",
+      "openClass": "Open class",
+      "present": "Present",
+      "codeOnBoard": "Code on the board",
+      "chooseAssignment": "Choose assignment",
+      "newClass": "New class",
+      "classesUsed": "{{used}} of {{max}} classes used",
+      "maxReachedText": "Delete an old class (in the class under More options) or email us for more room.",
+      "welcomeTitle": "Welcome to SoundScout!",
+      "welcomeText": "Create a class. You get a 4-digit code that your students type in. Then you choose an assignment step by step.",
+      "createFirst": "Create your first class",
+      "lessonsHint": "Rather look around first?",
+      "lessonsLink": "Browse the lesson ideas",
+      "howTitle": "How to set up a class",
+      "how1Title": "Create a class",
+      "how1Desc": "You immediately get a four-digit class code.",
+      "how2Title": "Choose an assignment",
+      "how2Desc": "Build it yourself or use a ready-made lesson; you see right away what the student sees.",
+      "how3Title": "Put the code on the board",
+      "how3Desc": "Students type the code and you see their compositions come in."
     }
   },
   "praatplaatImages": {
     "koningsdag": "King's Day",
     "robotfabriek": "Robot Factory",
     "sportveld": "Sports Field",
-    "piratenmarkt": "Pirate market"
+    "piratenmarkt": "Pirate market",
+    "sinterklaasPaleis": "St Nicholas' Palace"
   },
   "praatplaat": {
     "select": {
@@ -2073,8 +2432,8 @@
   },
   "saveOnline": {
     "title": "Save online",
-    "description": "Save your soundscape online and get a code. Use it to keep working on any device.",
-    "nameLabel": "Your name",
+    "description": "With a code you can carry on on any device.",
+    "nameLabel": "Your name (optional)",
     "namePlaceholder": "e.g. Lisa",
     "classCodeLabel": "Class code (optional)",
     "classCodePlaceholder": "4 digits",
@@ -2089,7 +2448,8 @@
     "updateError": "Update failed. Please try again.",
     "invalidSecret": "Invalid save code or you no longer have access.",
     "codeNotFound": "Save code not found or expired.",
-    "claimError": "Could not load the soundscape. Please try again."
+    "claimError": "Could not load the soundscape. Please try again.",
+    "nameHint": "First name only, or leave it empty for an alias."
   },
   "takeHome": {
     "copyLink": "Copy link",
@@ -2132,7 +2492,7 @@
     "dataTitle": "How SoundScout handles your data",
     "dataText": "You don't need an account. Your soundscape is stored on your own device (in the browser). If you save it online with a save code, it is stored on our server in the EU, with an automatic nickname. After 60 days without use it is deleted automatically. Anyone who has your save code or link can open and change your soundscape, so only share it at home.",
     "classCodeTitle": "Class code & teacher",
-    "classCodeText": "With a class code you hand in your soundscape to your teacher. You work anonymously: you get a random nickname, like 'Singing Seal'. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is. Do you have a student code from your teacher? Then you always have the same nickname and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes with nicknames. Submitted work is kept for at most one school year and then deleted automatically. The school is responsible for this data; SoundScout processes it on behalf of the school.",
+    "classCodeText": "With a class code you hand in your soundscape to your teacher. You get a random alias, like 'Singing Seal'. If you type a name yourself, use only your first name. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is. Do you have a student code from your teacher? Then you always have the same alias and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes with aliases. Submitted work is kept for at most one school year and then deleted automatically. The school is responsible for this data; SoundScout processes it on behalf of the school.",
     "cookiesTitle": "Cookies, tracking and other parties",
     "cookiesText": "SoundScout uses no cookies, no tracking and no ads. We only count anonymously how often the app is used (daily totals, without personal data); the 'Do Not Track' setting is respected. On your device we only store your soundscapes, your language choice, your save codes and the work you are doing now (at most 12 hours). On a shared computer, \"I'm done\" removes your work. Online storage runs on Supabase (servers in Ireland) and the website is hosted by Strato (Germany). If you open the explainer videos, they come from YouTube.",
     "fullLink": "Read the full privacy statement",
@@ -2162,7 +2522,7 @@
       "description": "Next, you'll pick a spot on this picture. Your soundscape goes there."
     },
     "storyboard": {
-      "kind": "Story in pictures",
+      "kind": "Storyboard",
       "description": "Make a soundscape that fits each scene of this story. First collect sounds on the map."
     },
     "free": {
@@ -2223,7 +2583,7 @@
           "description": "The whole class on one image. Each pair gives voice to a spot."
         },
         "storyboard": {
-          "tag": "Story in scenes",
+          "tag": "Scene by scene",
           "title": "Storyboard",
           "description": "Three to four images form a story — a soundtrack per scene."
         },
@@ -2241,6 +2601,7 @@
     },
     "steps": {
       "title": "How to set up a class",
+      "animationTitle": "Animation: the class code on the board",
       "step1": {
         "title": "Create a class",
         "description": "You get a four-digit class code straight away."
@@ -2291,7 +2652,7 @@
       },
       "noAccounts": {
         "title": "No student accounts",
-        "description": "One class code is enough. Students work anonymously with a random nickname; we only store their composition."
+        "description": "One class code is enough. Students get an alias automatically when they hand in; we only store their composition."
       },
       "praatplaat": {
         "title": "Sound map on the whiteboard",
@@ -2304,6 +2665,7 @@
     },
     "feedbackCycle": {
       "title": "The feedback loop",
+      "animationTitle": "Animation: the feedback cycle",
       "subtitle": "From assignment to improving — without student accounts.",
       "steps": {
         "assign": "Assignment",
@@ -2330,7 +2692,7 @@
         },
         "avg": {
           "q": "Is SoundScout GDPR-compliant?",
-          "a": "SoundScout is built to store as little as possible. Students work anonymously with a random nickname: no account, no email address, no password. No cookies, no tracking, no ads. Submitted work is deleted automatically after one school year. The school remains responsible for student data and SoundScout is the processor; a data processing agreement is available on request via hello@soundscout.nl. Everything is in the privacy statement at soundscout.nl/privacy."
+          "a": "SoundScout is built to store as little as possible. Children have no account, no e-mail address and no password. When they hand in work with a class code, they get an alias automatically. When saving or sharing, a child can type a name; this is optional. We recommend a first name or the alias. No cookies, no tracking, no ads. Submitted work is deleted automatically after one school year. The school remains responsible for student data and SoundScout is the processor; a data processing agreement is available on request via hello@soundscout.nl. Everything is in the privacy statement at soundscout.nl/privacy."
         },
         "devices": {
           "q": "Does SoundScout work on Chromebooks, iPads and the whiteboard?",
@@ -2374,7 +2736,7 @@
       "title": "Privacy by design",
       "point1": "No student accounts",
       "point2": "No tracking or ads",
-      "point3": "Students work anonymously",
+      "point3": "Automatic alias when handing in",
       "point4": "Data processing agreement on request",
       "link": "Read how we handle data"
     },
@@ -2437,6 +2799,60 @@
     "expiredDescription": "This album link has expired. The teacher can create a new one.",
     "gestureHint": "Click the button below to open the album and listen to the soundscapes."
   },
+  "melodie": {
+    "tabs": {
+      "label": "Sequence type",
+      "rhythm": "Rhythm",
+      "melody": "Melody"
+    },
+    "switch": {
+      "title": {
+        "rhythm": "Make a new rhythm?",
+        "melody": "Make a new melody?"
+      },
+      "body": {
+        "rhythm": "\"{{name}}\" already has a melody. It will be kept.\nDo you want to start a new sequence for a rhythm?",
+        "melody": "\"{{name}}\" already has a rhythm. It will be kept.\nDo you want to start a new sequence for a melody?"
+      },
+      "confirm": {
+        "rhythm": "New rhythm",
+        "melody": "New melody"
+      }
+    },
+    "voice": {
+      "title": "Choose a sound",
+      "button": "Sound: {{name}}",
+      "presets": {
+        "soft": "Warm",
+        "bright": "Bright",
+        "pluck": "Pluck"
+      },
+      "previewPreset": "Listen to {{name}}",
+      "fromLibrary": "Sound from your library",
+      "libraryEmpty": "Your library is still empty. Collect some sounds first.",
+      "missing": "Choose a sound"
+    },
+    "octaves": {
+      "label": "Octaves",
+      "count_one": "{{count}} octave",
+      "count_other": "{{count}} octaves",
+      "add": "Add an octave",
+      "remove": "Remove an octave"
+    },
+    "swing": {
+      "label": "Swing",
+      "straight": "Straight",
+      "amount": "{{percent}} per cent swing"
+    },
+    "velocity": {
+      "label": "Strength",
+      "loud": "Loud",
+      "medium": "Medium",
+      "soft": "Soft"
+    },
+    "cell": "{{note}}, beat {{step}}",
+    "cellActive": "{{note}}, beat {{step}}, {{level}}"
+  },
   "sequencer": {
     "title": "Sequencer Lab",
     "devBadge": "DEV",
@@ -2485,7 +2901,9 @@
       "deleteConfirm": "Are you sure you want to delete \"{{name}}\"?",
       "untitled": "Sequence {{number}}",
       "copySuffix": " (copy)",
-      "namePlaceholder": "Name of your sequence"
+      "namePlaceholder": "Name of your sequence",
+      "untitledRhythm": "Rhythm {{number}}",
+      "untitledMelody": "Melody {{number}}"
     },
     "studio": {
       "addSequence": "Add sequence",
@@ -2494,7 +2912,15 @@
       "libraryHeading": "Sequences",
       "deleteWithClips": "This sequence is still on the timeline. Deleting it also removes those blocks.",
       "playsSequence": "Plays this sequence (loops)",
-      "firstRunHint": "In the sequencer you build a rhythm that repeats itself. Each cell is one beat: click a cell and you hear the sound at that moment. Pick a sound from your library for every track. Done? Drag your sequence from the library onto the timeline."
+      "firstRunHint": "This is how you make a rhythm or a melody.",
+      "done": "Done",
+      "savedToast": "{{name}} is in your library.",
+      "emptyDiscarded": "It was still empty, so nothing was saved.",
+      "chooseTitle": "What do you want to make?",
+      "chooseRhythmText": "A beat with sounds from your library.",
+      "chooseMelodyText": "A melody with notes that always sound good.",
+      "chooseHint": "You choose once. Want the other one later? Make a new sequence.",
+      "emptyHint": "Click the boxes. An empty sequence is not saved."
     }
   },
   "about": {
@@ -2584,10 +3010,317 @@
       "printName": "Name:"
     }
   },
+  "luisterspiegel": {
+    "title": "Listening mirror",
+    "text": "This is what your soundscape looks like.",
+    "empty": "Your soundscape is still empty.",
+    "done": "Done",
+    "skipped": "Skipped",
+    "part": "Part {{n}}",
+    "busiest": "busiest",
+    "silent": "silent",
+    "mapLabel": "Form map: {{count}} sounds in 4 parts.",
+    "mapLabelBusiest": "Part {{part}} is the busiest.",
+    "mapLabelSilent": "Part {{part}} is silent.",
+    "aSound": "a sound",
+    "answerYes": "Yes, that's how I want it",
+    "answerChange": "I'll change it",
+    "otherQuestions": "Other questions",
+    "backToStudio": "Back to the studio",
+    "next": "Carry on",
+    "skip": "Skip",
+    "questions": {
+      "busyPeak1": "Part {{part}} is the busiest. Is it the most exciting moment too?",
+      "busyPeak2": "The most sounds play at once in part {{part}}. Can you still hear each one?",
+      "silence1": "Part {{part}} is silent. Is that what you wanted?",
+      "silence2": "Does the silence in part {{part}} fit your story?",
+      "repeat1": "You use {{sound}} more than once. Do you want this sound to come back?",
+      "repeat2": "{{sound}} comes back. Does that suit your soundscape?",
+      "noRepeat1": "No sound comes back. Does your soundscape sound like one whole piece?",
+      "fewSounds1": "You chose only a few sounds. Are these the right ones?",
+      "manySounds1": "You use lots of sounds. Can you hear the most important one clearly?",
+      "always1": "Listen to the beginning and the end. Do they sound the way you want?",
+      "always2": "Can a listener hear what your soundscape is about?"
+    }
+  },
+  "vervormen": {
+    "title": "Transform",
+    "button": "Transform",
+    "close": "Close",
+    "columnSound": "Sound",
+    "columnShape": "Transform",
+    "newBadge": "new",
+    "speed": "Speed",
+    "speedOption": "Speed {{label}}",
+    "speedHint": "Faster sounds higher and shorter.",
+    "reverse": "Backwards",
+    "echo": "Echo",
+    "echoMuch": "Lots",
+    "off": "Off",
+    "filter": "Filter",
+    "filterDull": "Dull",
+    "filterSharp": "Bright",
+    "filterOff": "Off",
+    "filterDullValue": "Dull {{value}}",
+    "filterSharpValue": "Bright {{value}}",
+    "fadeNone": "None",
+    "fadeLong": "Long",
+    "seconds": "{{value}} s",
+    "resetOne": "Reset",
+    "resetAll": "Reset everything",
+    "clipHasEffects": "transformed"
+  },
+  "tempo": {
+    "title": "Tempo",
+    "choose": "Choose the tempo",
+    "slow": "Slow",
+    "calm": "Calm",
+    "normal": "Normal",
+    "fast": "Fast",
+    "buttonLabel": "Tempo: {{word}} ({{bpm}})",
+    "locked": "Tempo {{bpm}}: set by the assignment",
+    "overlap": "overlaps another sound"
+  },
   "unsavedWork": {
     "title": "Your soundscape isn't saved yet",
     "text": "Save it in My soundscapes first, so you don't lose anything.",
     "saveFirst": "Save first",
     "discard": "Don't save"
+  },
+  "pwa": {
+    "updateAvailable": "A new version of SoundScout is ready.",
+    "updateNow": "Refresh",
+    "later": "Later"
+  },
+  "admin": {
+    "title": "Admin",
+    "brand": "SoundScout · Admin",
+    "loading": "Loading…",
+    "nav": {
+      "label": "Admin sections",
+      "themes": "Themes",
+      "editor": "Editor",
+      "import": "Import",
+      "stats": "Statistics"
+    },
+    "noAccess": {
+      "title": "No access",
+      "body": "This part of SoundScout is for administrators only. You are signed in as {{email}}.",
+      "back": "To the teacher dashboard"
+    },
+    "login": {
+      "title": "Sign in to admin",
+      "body": "Sign in with your teacher account. Only administrators can continue."
+    },
+    "backendMissing": "The admin database has not been set up yet (migration 043). You can view, edit and import themes, but only in this window; download your work as a theme pack.",
+    "fallbackNote": "Access through the e-mail list (VITE_ADMIN_EMAILS) because migration 043 has not been run yet.",
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "hidden": "Hidden",
+      "static": "Built in"
+    },
+    "themes": {
+      "title": "Themes",
+      "subtitle": "Order = order in the students' theme picker.",
+      "empty": "No themes yet.",
+      "summary": "{{season}} · {{locations}} places · {{sounds}} sounds",
+      "yearRound": "All year",
+      "season": "{{from}} – {{until}}",
+      "version": "v{{n}}",
+      "errors": "{{count}} errors",
+      "warnings": "{{count}} warnings",
+      "moveUp": "Move {{name}} up",
+      "moveDown": "Move {{name}} down",
+      "visible": "In the student pickers",
+      "visibleHelp": "Off = only through a link, assignment or save code.",
+      "hide": "Hide",
+      "unhide": "Show again",
+      "openEditor": "Open in editor",
+      "preview": "View as student",
+      "publish": "Publish",
+      "publishBlocked": "Fix {{count}} issues first",
+      "noDraft": "No new draft to publish",
+      "rollback": "Previous version",
+      "rollbackTo": "Back to v{{n}}",
+      "staticNote": "Built into the app (public/themes). Open it in the editor and save a draft to manage it here.",
+      "versions": "Versions",
+      "versionLive": "live",
+      "versionDraft": "draft",
+      "versionOld": "published earlier",
+      "seasonFrom": "Visible from (MM-DD)",
+      "seasonUntil": "until (MM-DD)",
+      "seasonSave": "Save season",
+      "seasonClear": "All year",
+      "seasonInvalid": "Enter both dates as MM-DD, or leave both empty.",
+      "checks": "Automatic checks",
+      "allGood": "All good",
+      "refresh": "Refresh",
+      "loadError": "Themes not loaded: {{message}}",
+      "import": "Import theme pack"
+    },
+    "confirm": {
+      "publishTitle": "Publish?",
+      "publishBody": "Version {{version}} of {{name}} goes live for all students. A published version never changes again; a correction becomes a new version.",
+      "publish": "Publish",
+      "rollbackTitle": "Go back to a previous version?",
+      "rollbackBody": "{{name}} goes back to version {{version}}. The newer version is kept.",
+      "rollback": "Roll back",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "rateLimit": "Please wait: too many publications in a short time.",
+      "forbidden": "Refused by the database: your account is not an administrator.",
+      "invalid": "The database refuses this version: {{message}}",
+      "generic": "Something went wrong: {{message}}"
+    },
+    "editor": {
+      "title": "Editor · {{name}}",
+      "chooseTheme": "First choose a theme under Themes, or import a theme pack.",
+      "draftNote": "Draft — changes go live only after publishing.",
+      "tabs": {
+        "label": "Editor sections",
+        "hotspots": "Hotspots & sounds",
+        "map": "Map",
+        "images": "Images",
+        "texts": "Texts"
+      },
+      "locations": "Locations",
+      "save": "Save draft",
+      "saving": "Saving…",
+      "saved": "Draft saved as v{{version}}",
+      "download": "Download as theme pack",
+      "downloading": "Building pack…",
+      "localOnly": "Not connected to the admin database: this draft exists only in this window. Download it as a theme pack to keep it.",
+      "unsaved": "Unsaved changes",
+      "publish": "Publish",
+      "publishNeedsSave": "Save the draft first",
+      "publishBlocked": "Fix {{count}} issues first",
+      "published": "Version {{version}} is published",
+      "preview": "View as student",
+      "previewNeedsSave": "Save the draft first: new files are still only on this computer.",
+      "safeZoneHint": "Drag a hotspot, or select it and use the arrow keys. Red = outside the safe zone (buttons sit there) or too close to another.",
+      "hotspotLabel": "Hotspot {{name}}, x {{x}} %, y {{y}} %",
+      "sounds": "Sounds at this place",
+      "addSound": "Add sound",
+      "listen": "Listen to {{name}}",
+      "removeHotspot": "Remove hotspot",
+      "removeSound": "Remove sound",
+      "addHotspot": "Extra hotspot for this sound",
+      "selectHint": "Select a hotspot to edit its sound.",
+      "kind": "Type",
+      "icon": "Icon",
+      "color": "Colour",
+      "position": "x {{x}} % · y {{y}} %",
+      "mapHint": "Drag a location to the right spot on the map.",
+      "markerLabel": "Location {{name}} on the map, x {{x}} %, y {{y}} %",
+      "issuesTitle": "Checks ({{errors}} errors, {{warnings}} warnings)",
+      "noIssues": "No errors or warnings.",
+      "credit": "Source and licence",
+      "creditRequired": "Required for new files before you can publish."
+    },
+    "soundForm": {
+      "title": "New sound",
+      "duration": "Measured length: {{seconds}} s",
+      "kind": "Type",
+      "kindSfx": "Sound effect (2–8 s)",
+      "kindLoop": "Music loop (exactly 8.0 s)",
+      "nameNl": "Name (NL)",
+      "nameEn": "Name (EN)",
+      "icon": "Icon (Lucide name, e.g. Bird)",
+      "color": "Colour",
+      "source": "Source (e.g. freesound, own recording, generated)",
+      "author": "Author",
+      "licence": "Licence (e.g. CC0, CC BY 4.0)",
+      "licenceUrl": "URL of source or licence",
+      "prompt": "Prompt or job id (if generated)",
+      "add": "Add",
+      "cancel": "Cancel",
+      "undecodable": "This file cannot be read as a sound.",
+      "tooLarge": "This file is larger than 5 MB.",
+      "notAudio": "Choose a sound file (mp3, m4a, ogg or wav)."
+    },
+    "images": {
+      "mapImage": "Map ({{lang}})",
+      "sizeOk": "Exactly 1920×1080",
+      "sizeBad": "{{width}}×{{height}} — must be 1920×1080",
+      "sizeUnknown": "Size not known yet",
+      "replace": "Replace image",
+      "newFile": "New file (not saved yet)",
+      "notImage": "Choose an image (jpg, png, webp or avif).",
+      "noReencode": "The dashboard reports the size; it never crops or compresses."
+    },
+    "texts": {
+      "intro": "Dutch is required; a missing translation falls back to Dutch.",
+      "field": "Text",
+      "missing": "missing",
+      "themeName": "Theme name",
+      "themeDescription": "Theme description",
+      "locationName": "{{name}} — name",
+      "locationDescription": "{{name}} — description",
+      "sampleName": "Sound {{id}}"
+    },
+    "import": {
+      "title": "Import theme pack",
+      "body": "A .sspack (zip) or a folder with manifest.json, the images and sounds, and credits.json. The dashboard re-runs every check itself; the pack's own report is only displayed.",
+      "chooseZip": "Choose a .sspack or .zip",
+      "chooseFolder": "Choose a folder",
+      "reading": "Checking pack…",
+      "reportTitle": "Check report",
+      "packReport": "Report from the pack (for information only)",
+      "createDraft": "Create draft",
+      "createDraftWithErrors": "Create a draft anyway (fix errors in the editor)",
+      "created": "Draft {{id}} created",
+      "summary": "{{files}} files · {{errors}} errors · {{warnings}} warnings",
+      "ok": "No errors",
+      "unreadable": "Not a valid pack: {{message}}",
+      "exists": "Theme {{id}} already exists; the pack becomes a new draft version."
+    },
+    "preview": {
+      "banner": "Preview of a draft — this tab only",
+      "stop": "Stop preview",
+      "back": "Back to admin"
+    },
+    "editorBanner": {
+      "text": "This editor has been replaced by the admin dashboard. This old tool keeps working for now.",
+      "link": "To /beheer"
+    },
+    "rules": {
+      "duplicate-id": "Duplicate id",
+      "hotspot-unknown-sample": "Hotspot without an existing sound",
+      "hotspot-location-mismatch": "Hotspot in a different place than its sound",
+      "map-unknown-location": "Map position for an unknown location",
+      "location-without-position": "Location is not on the map",
+      "missing-nl-text": "Dutch text missing",
+      "missing-translation": "Translation missing",
+      "hotspot-safe-zone": "Hotspot outside the safe zone",
+      "hotspot-spacing": "Hotspots too close together",
+      "marker-spacing": "Map markers too close together",
+      "sample-duration": "Wrong sound length",
+      "sample-without-hotspot": "Sound without a hotspot",
+      "sample-multiple-hotspots": "Sound with several hotspots",
+      "pack-no-manifest": "No manifest.json in the pack",
+      "pack-bad-json": "File is not valid JSON",
+      "pack-schema": "Manifest does not match the schema",
+      "pack-asset-base": "assetBase does not belong in a pack",
+      "pack-external-file": "File outside the pack (cannot be checked)",
+      "pack-missing-file": "File missing",
+      "pack-format": "Wrong file format",
+      "pack-extension": "Extension does not match the content",
+      "pack-unused-file": "Sound in the pack that is not used",
+      "file-too-large": "File larger than 5 MB",
+      "file-large": "Large file",
+      "image-size": "Image not exactly 1920×1080",
+      "image-size-unknown": "Image size cannot be measured",
+      "audio-undecodable": "Sound cannot be decoded",
+      "audio-duration-mismatch": "Declared length is wrong (measured length used)",
+      "credit-missing": "Source or licence missing",
+      "credit-licence": "Licence not allowed (NC/ND)",
+      "credit-attribution": "CC BY needs author and URL"
+    },
+    "severity": {
+      "error": "error",
+      "warning": "warning"
+    }
   }
 }

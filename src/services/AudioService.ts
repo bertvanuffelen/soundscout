@@ -9,59 +9,86 @@
  */
 
 import * as Tone from 'tone';
-import type { Clip, Sample, Track } from '../types';
+import type { ClipEffects, Sample, SampleKind, Track } from '../types';
 import type { SequencerSequence } from '../types/sequencer';
-import { beatsToSeconds, getClipTrimStart, getClipDuration, getEffectiveClipEndBeat } from '../utils/audio';
-import { createWaveformData, type WaveformData } from '../utils/waveform';
+import { beatsToSeconds, normalizeBpm, secondsToBeats } from '../utils/audio';
+import type { WaveformData } from '../utils/waveform';
 import {
   DEFAULT_BPM,
   PLAYHEAD_UPDATE_INTERVAL_MS,
-  AUDIO_LOAD_TIMEOUT_MS,
-  AUDIO_LOAD_MAX_RETRIES,
-  AUDIO_LOAD_CONCURRENCY,
-  AMBIENT_AUDIO_VOLUME_DB,
-  AMBIENT_AUDIO_FADE_SECONDS,
 } from '../constants/config';
 import { logger } from '../utils/logger';
 import { audioDiag } from '../utils/audioDiagnostics';
 import {
-  clipHasEffects,
   generateClipEvents,
+  toEffectsConfig,
   type ClipEvent,
   type ClipEffectsConfig,
 } from './audioEvents';
 import {
   buildClipChain,
+  createPlanPlayer,
   scheduleFadeCurves,
   scheduleFadeCurvesAtOffset,
 } from './audioGraph';
 import { pitchBufferService } from './PitchBufferService';
 import {
+  clipRecipe,
+  hasAsyncStage,
+  hasSyncStage,
+  NEUTRAL_RECIPE,
+  recipeKey,
+  recipeLengthFactor,
+  syncStageOf,
+  type BakeRecipe,
+} from './bakeRecipe';
+import { getSynthBuffer, isSynthSampleId } from './synthVoice';
+import { resolveSampleKind } from '../utils/sampleKinds';
+import { sanitizeLatency, secondsToAudibleBeat } from './audibleBeat';
+import { SampleStore, type LoadingProgressCallback, type SampleLoadResult } from './audio/SampleStore';
+import { AmbientPlayer } from './audio/AmbientPlayer';
+import {
+  decodedAudioBudget,
+  type AudioMemoryStats,
+  type PinSet,
+} from './audio/memoryBudget';
+import { addSampleIdPins, addSessionPins, addTimelinePins, createPinSet } from './audio/audioPins';
+import { buildCaptureWorkletCode } from './audio/captureWorklet';
+import {
   buildLimiterProcessorCode,
   applyLimiterToChannels,
 } from './masterLimiter';
+import { logFirstSound } from '../utils/usageStats';
 
 type BeatUpdateCallback = (beat: number) => void;
-type PlaybackEndCallback = () => void;
-type LoadingProgressCallback = (loaded: number, total: number) => void;
 
-export interface SampleLoadResult {
-  sampleId: string;
-  success: boolean;
-  error?: string;
+/** Alle sleutels waaronder de bakes van een event in de cache staan (pins) */
+function bakeKeysOf(sampleId: string, recipe: BakeRecipe | undefined): string[] {
+  if (!recipe) return [];
+  const keys = [recipeKey(sampleId, recipe)];
+  if (hasSyncStage(recipe) && hasAsyncStage(recipe)) {
+    keys.push(recipeKey(sampleId, syncStageOf(recipe)));
+  }
+  return keys;
 }
+type PlaybackEndCallback = () => void;
+export type { SampleLoadResult } from './audio/SampleStore';
 
 export class AudioService {
   private static instance: AudioService | null = null;
 
   // Audio buffers: raw ToneAudioBuffer storage — NO audio graph footprint.
   // Used by scheduleTimeline() to create on-demand players.
-  private buffers: Map<string, Tone.ToneAudioBuffer> = new Map();
+  private readonly sampleStore = new SampleStore();
+  private get buffers(): Map<string, Tone.ToneAudioBuffer> {
+    return this.sampleStore.buffers;
+  }
 
   // Preview players: minimal Tone.Player per sample for playSample()/playSampleRegion().
   // Connected to Destination but only active during preview — negligible overhead.
-  private players: Map<string, Tone.Player> = new Map();
-  private waveformCache: Map<string, WaveformData> = new Map();
+  private get players(): Map<string, Tone.Player> {
+    return this.sampleStore.players;
+  }
   private isInitialized = false;
   private playheadIntervalId: number | null = null;
   private beatUpdateCallbacks: Set<BeatUpdateCallback> = new Set();
@@ -72,19 +99,26 @@ export class AudioService {
   private autoStopBeat: number = 0;
 
   // Ambient audio
-  private ambientPlayer: Tone.Player | null = null;
-  private ambientVolume: Tone.Volume | null = null;
-  private isAmbientPlaying = false;
-  private ambientFadeTimeout: ReturnType<typeof setTimeout> | null = null;
+  private readonly ambient = new AmbientPlayer();
 
   // Timeline Part (for seek support)
   private timelinePart: Tone.Part | null = null;
 
   // Timeline data (for active clip detection during seek)
   private scheduledTracks: Track[] = [];
-  private scheduledSamples: Sample[] = [];
   /** Sequencer-patronen van de huidige schedule (fase 2) */
   private scheduledSequences: SequencerSequence[] = [];
+  /** De events van de huidige schedule — bron voor seek (V2 Fase 4) */
+  private scheduledEvents: ClipEvent[] = [];
+  /** Bake-sleutels van de huidige schedule (geheugenbudget-pins) */
+  private scheduledBakeKeys: string[] = [];
+
+  /**
+   * Tempo van de huidige schedule (V2 Fase 4). Elke tel↔seconde-omrekening
+   * van de motor (afspelen, seek, loop, auto-stop, afspeellijn) gebruikt
+   * dit — gezet door scheduleTimeline met het tempo van de compositie.
+   */
+  private bpm: number = DEFAULT_BPM;
 
   // Active on-demand sources: created by Part callback and startActiveClips().
   // Each entry is a player + its effect nodes, auto-disposed when done.
@@ -112,7 +146,8 @@ export class AudioService {
   private masterBus: Tone.Volume | null = null;
 
   private constructor() {
-    // Private constructor for singleton
+    // Het geheugenbudget vraagt "wat is in gebruik?" altijd hier op (V2 Fase 3)
+    decodedAudioBudget.setPinProvider(() => this.collectPins());
   }
 
   static getInstance(): AudioService {
@@ -179,146 +214,23 @@ export class AudioService {
   }
 
   // ==========================================================================
-  // SAMPLE LOADING
+  // SAMPLE LOADING (gedelegeerd aan SampleStore — V2 Fase 1)
   // ==========================================================================
 
-  async loadSample(sample: Sample): Promise<SampleLoadResult> {
-    if (this.buffers.has(sample.id)) {
-      return { sampleId: sample.id, success: true };
-    }
-
-    try {
-      // Load into a ToneAudioBuffer — no audio graph footprint.
-      // This is the primary storage used by scheduleTimeline().
-      const buffer = new Tone.ToneAudioBuffer();
-      await buffer.load(sample.audioUrl);
-      this.buffers.set(sample.id, buffer);
-
-      // Also create a preview Player for playSample()/playSampleRegion().
-      // This is the only permanent Player per sample (one per unique sample,
-      // typically 6 — negligible overhead vs 85+ per-clip Players before).
-      const player = new Tone.Player(buffer).toDestination();
-      this.players.set(sample.id, player);
-
-      return { sampleId: sample.id, success: true };
-    } catch (err) {
-      const errorMsg = err instanceof Error ? err.message : 'Unknown error';
-      logger.warn(`Failed to load sample "${sample.id}"`, {
-        url: sample.audioUrl,
-        error: errorMsg,
-      });
-      return { sampleId: sample.id, success: false, error: errorMsg };
-    }
+  loadSample(sample: Sample): Promise<SampleLoadResult> {
+    return this.sampleStore.loadSample(sample);
   }
 
-  /**
-   * Load multiple samples with parallel loading, retry, and timeout support.
-   *
-   * Features:
-   * - Parallel loading with controlled concurrency (max 3 at a time)
-   * - Automatic retry on failure (up to 2 retries with exponential backoff)
-   * - Timeout protection (15 seconds per sample)
-   * - AbortSignal support for cancellation (e.g., when navigating away)
-   */
-  async loadSamples(
+  loadSamples(
     samples: Sample[],
     onProgress?: LoadingProgressCallback,
     signal?: AbortSignal
   ): Promise<SampleLoadResult[]> {
-    const results: SampleLoadResult[] = [];
-    let loaded = 0;
-
-    // Process in batches for controlled concurrency
-    for (let i = 0; i < samples.length; i += AUDIO_LOAD_CONCURRENCY) {
-      // Check if aborted before processing next batch
-      if (signal?.aborted) {
-        logger.info('Sample loading aborted');
-        break;
-      }
-
-      const batch = samples.slice(i, i + AUDIO_LOAD_CONCURRENCY);
-
-      const batchResults = await Promise.allSettled(
-        batch.map((sample) => this.loadSampleWithRetry(sample, AUDIO_LOAD_MAX_RETRIES, signal))
-      );
-
-      batchResults.forEach((result, idx) => {
-        if (result.status === 'fulfilled') {
-          results.push(result.value);
-        } else {
-          results.push({
-            sampleId: batch[idx].id,
-            success: false,
-            error: result.reason?.message || 'Unknown error',
-          });
-        }
-      });
-
-      loaded += batch.length;
-      onProgress?.(loaded, samples.length);
-    }
-
-    return results;
-  }
-
-  /**
-   * Load a sample with automatic retry on failure.
-   */
-  private async loadSampleWithRetry(
-    sample: Sample,
-    maxRetries = AUDIO_LOAD_MAX_RETRIES,
-    signal?: AbortSignal
-  ): Promise<SampleLoadResult> {
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      // Check if aborted before each attempt
-      if (signal?.aborted) {
-        return { sampleId: sample.id, success: false, error: 'Aborted' };
-      }
-
-      const result = await this.loadSampleWithTimeout(sample);
-      if (result.success) return result;
-
-      if (attempt < maxRetries) {
-        // Exponential backoff: 1s, 2s
-        await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
-        logger.info(`Retrying sample "${sample.id}" (attempt ${attempt + 2}/${maxRetries + 1})`);
-      }
-    }
-
-    return {
-      sampleId: sample.id,
-      success: false,
-      error: `Failed after ${maxRetries + 1} attempts`,
-    };
-  }
-
-  /**
-   * Load a sample with timeout protection.
-   */
-  private async loadSampleWithTimeout(sample: Sample): Promise<SampleLoadResult> {
-    // Skip if already loaded
-    if (this.buffers.has(sample.id)) {
-      return { sampleId: sample.id, success: true };
-    }
-
-    const timeoutPromise = new Promise<SampleLoadResult>((_, reject) =>
-      setTimeout(() => reject(new Error('Timeout')), AUDIO_LOAD_TIMEOUT_MS)
-    );
-
-    try {
-      return await Promise.race([this.loadSample(sample), timeoutPromise]);
-    } catch (err) {
-      return {
-        sampleId: sample.id,
-        success: false,
-        error: err instanceof Error ? err.message : 'Unknown error',
-      };
-    }
+    return this.sampleStore.loadSamples(samples, onProgress, signal);
   }
 
   isSampleLoaded(sampleId: string): boolean {
-    const buffer = this.buffers.get(sampleId);
-    return buffer?.loaded ?? false;
+    return this.sampleStore.isSampleLoaded(sampleId);
   }
 
   // ==========================================================================
@@ -326,14 +238,28 @@ export class AudioService {
   // ==========================================================================
 
   playSample(sampleId: string): void {
+    logFirstSound();
     const player = this.players.get(sampleId);
     if (!player || !player.loaded) {
+      // Door het geheugenbudget opgeruimd? Dan transparant herladen en
+      // alsnog spelen — tenzij er intussen een andere preview is gestart.
+      if (this.sampleStore.canReload(sampleId)) {
+        const token = {};
+        this.previewToken = token;
+        this.previewSampleId = sampleId;
+        void this.sampleStore.reload(sampleId).then((ok) => {
+          if (ok && this.previewToken === token) this.playSample(sampleId);
+        });
+        return;
+      }
       logger.warn(`Sample "${sampleId}" not loaded, skipping`);
       return;
     }
     // Stop any currently playing preview before starting a new one
     this.stopAllSamples();
     this.stopPreviewWithEffects();
+    this.previewToken = {}; // deze preview is nu de actuele (race-guard)
+    this.markPreview(sampleId);
     logger.audio('play', { sampleId });
     player.start();
   }
@@ -374,6 +300,8 @@ export class AudioService {
     // Stop any currently playing preview before starting a new one
     this.stopAllSamples();
     this.stopPreviewWithEffects();
+    this.previewToken = {}; // deze preview is nu de actuele (race-guard)
+    this.markPreview(sampleId);
     logger.audio('playRegion', { sampleId, offset: offsetSeconds, duration: durationSeconds });
     player.start(Tone.now(), offsetSeconds, durationSeconds);
   }
@@ -382,16 +310,34 @@ export class AudioService {
   private previewChain: { player: Tone.Player; nodes: Tone.ToneAudioNode[] } | null = null;
   // Race-guard: alleen de laatst gestarte preview mag gaan spelen (na bake-await)
   private previewToken: object | null = null;
+  // Pinregel (e): wat er als laatste gepreviewd is (blijft staan tot de volgende)
+  private previewSampleId: string | null = null;
+  private previewBakeKeys: string[] = [];
+
+  private markPreview(sampleId: string, recipe?: BakeRecipe): void {
+    this.previewSampleId = sampleId;
+    this.previewBakeKeys = bakeKeysOf(sampleId, recipe);
+    this.sampleStore.touch(sampleId);
+  }
 
   /**
    * Play a sample region with effects applied (for EffectsModal preview).
-   * Creates a temporary isolated player with pitch, reverb, and fade.
+   * Creates a temporary isolated player through the SAME bake + chain path as
+   * the timeline and the export: pitch, speed, reverse, tempo-stretch (loops),
+   * filter, echo, reverb and fades.
+   *
+   * @param offsetSeconds   trim start in SOURCE seconds (as on the clip)
+   * @param durationSeconds trimmed length in SOURCE seconds
+   * @param options.bpm     composition tempo (default: tempo of the last schedule)
+   * @param options.kind    sample kind override (default: resolveSampleKind)
    */
   async playSampleWithEffects(
     sampleId: string,
     offsetSeconds: number,
     durationSeconds: number,
-    effects: { pitch: number; reverb: number; fadeIn: number; fadeOut: number },
+    effects: Pick<ClipEffects, 'pitch' | 'reverb' | 'fadeIn' | 'fadeOut'> &
+      Partial<Pick<ClipEffects, 'speed' | 'reverse' | 'echo' | 'filter'>>,
+    options: { bpm?: number; kind?: SampleKind } = {},
   ): Promise<void> {
     // Stop any currently playing preview before starting a new one
     this.stopAllSamples();
@@ -403,38 +349,51 @@ export class AudioService {
       return;
     }
 
-    // Pitch als gebakken buffer (Fase 3): de preview klinkt daarmee exact
-    // als de timeline én de export. Bake is snel (~50-100 ms) en gecachet.
+    const bpm = normalizeBpm(options.bpm ?? this.bpm);
+    const sampleRef = { id: sampleId, kind: options.kind ?? resolveSampleKind({ id: sampleId }) };
+    const recipe = clipRecipe({ effects: { volume: 0, ...effects } }, sampleRef, bpm);
+    const lengthFactor = recipeLengthFactor(recipe ?? NEUTRAL_RECIPE);
+
+    // Bake (pitch/stretch) vooraf: de preview klinkt daarmee exact als de
+    // timeline én de export. Bake is snel (~50-100 ms) en gecachet.
     const previewToken = {};
     this.previewToken = previewToken;
-    if (effects.pitch !== 0) {
+    this.markPreview(sampleId, recipe);
+    if (recipe && hasAsyncStage(recipe)) {
       const source = buffer.get() as AudioBuffer | undefined;
       if (source) {
-        await pitchBufferService.bake(sampleId, effects.pitch, source);
+        await pitchBufferService.bakeRecipe(sampleId, recipe, source);
       }
       // Klikte de gebruiker intussen een nieuwe preview aan? Dan afbreken.
       if (this.previewToken !== previewToken) return;
     }
-    const resolved = pitchBufferService.resolveForPlayback(sampleId, effects, buffer);
+    const outDuration = durationSeconds * lengthFactor;
+    const plan = pitchBufferService.resolvePlan(
+      sampleId,
+      recipe,
+      toEffectsConfig(effects, bpm),
+      buffer,
+      offsetSeconds * lengthFactor,
+      outDuration,
+    );
 
-    // Zelfde gedeelde keten als de timeline en de export (audioGraph):
-    // player → [pitchShift-fallback] → [reverb] → [fadeGain] → volume → destination
-    const chain = buildClipChain(0, resolved.effects);
-    const player = new Tone.Player(resolved.buffer);
+    // Zelfde gedeelde keten als de timeline en de export (audioGraph)
+    const chain = buildClipChain(0, plan.effects);
+    const player = createPlanPlayer(plan.buffer, plan.playbackRate);
     player.connect(chain.input);
     chain.output.connect(Tone.getDestination());
 
     // Schedule fade curves
     const now = Tone.now() + 0.05;
     if (chain.fadeGain) {
-      scheduleFadeCurves(chain.fadeGain, now, durationSeconds, effects.fadeIn, effects.fadeOut);
+      scheduleFadeCurves(chain.fadeGain, now, outDuration, effects.fadeIn, effects.fadeOut);
     }
 
     // Start playback
-    player.start(now, offsetSeconds, durationSeconds);
+    player.start(now, plan.offset, plan.duration);
 
     this.previewChain = { player, nodes: chain.nodes };
-    logger.audio('playWithEffects', { sampleId, effects });
+    logger.audio('playWithEffects', { sampleId, effects, bpm });
   }
 
   /**
@@ -452,62 +411,20 @@ export class AudioService {
   }
 
   // ==========================================================================
-  // WAVEFORM DATA
+  // WAVEFORM DATA (gedelegeerd aan SampleStore — V2 Fase 1)
   // ==========================================================================
 
-  /**
-   * Get waveform data for a sample (cached).
-   *
-   * Returns null if sample is not loaded or has no buffer.
-   */
   getWaveform(sampleId: string): WaveformData | null {
-    // Check cache first
-    if (this.waveformCache.has(sampleId)) {
-      return this.waveformCache.get(sampleId)!;
-    }
-
-    const buffer = this.buffers.get(sampleId);
-    if (!buffer || !buffer.loaded) {
-      return null;
-    }
-
-    if (buffer.length === 0) {
-      return null;
-    }
-
-    // Get the raw AudioBuffer from ToneAudioBuffer
-    const audioBuffer = buffer.get() as AudioBuffer | undefined;
-    if (!audioBuffer) {
-      return null;
-    }
-
-    // Generate waveform data
-    const waveformData = createWaveformData(audioBuffer);
-
-    // Cache it
-    this.waveformCache.set(sampleId, waveformData);
-
-    return waveformData;
+    return this.sampleStore.getWaveform(sampleId);
   }
 
-  /**
-   * Reeds geladen buffer voor hergebruik door de export (audit #15) —
-   * scheelt een dubbele download/decodeer-slag bij exporteren vanuit de app.
-   */
+  /** Reeds geladen buffer voor hergebruik door de export (audit #15). */
   getLoadedBuffer(sampleId: string): Tone.ToneAudioBuffer | undefined {
-    const buffer = this.buffers.get(sampleId);
-    return buffer && buffer.loaded ? buffer : undefined;
+    return this.sampleStore.getLoadedBuffer(sampleId);
   }
 
-  /**
-   * Clear waveform cache for a specific sample.
-   */
   clearWaveformCache(sampleId?: string): void {
-    if (sampleId) {
-      this.waveformCache.delete(sampleId);
-    } else {
-      this.waveformCache.clear();
-    }
+    this.sampleStore.clearWaveformCache(sampleId);
   }
 
   // ==========================================================================
@@ -579,7 +496,7 @@ export class AudioService {
    * één module werken wél onbeperkt.
    */
   private buildDspWorkletCode(): string {
-    return buildLimiterProcessorCode() + '\n' + this.buildCaptureWorkletCode();
+    return buildLimiterProcessorCode() + '\n' + buildCaptureWorkletCode();
   }
 
   /**
@@ -716,12 +633,13 @@ export class AudioService {
     volumeDb: number,
     trackIndex: number,
     effects?: ClipEffectsConfig,
+    playbackRate = 1,
   ): { player: Tone.Player; fadeGain: Tone.Gain | null; source: { player: Tone.Player; nodes: Tone.ToneAudioNode[] } } {
     const chain = buildClipChain(volumeDb, effects);
-    const { nodes, fadeGain } = chain;
+    const { nodes, fadeGain, tailSeconds } = chain;
 
     // Create player from shared buffer
-    const player = new Tone.Player(buffer);
+    const player = createPlanPlayer(buffer, playbackRate);
 
     // Chain: player → [effects] → volume → trackBus
     const destination = this.trackBuses[trackIndex] || Tone.getDestination();
@@ -732,13 +650,24 @@ export class AudioService {
     const source = { player, nodes };
     this.activeSources.add(source);
 
-    // Auto-dispose when player finishes (fire-and-forget pattern)
-    player.onstop = () => {
+    // Auto-dispose when player finishes (fire-and-forget pattern).
+    // Galm/echo (V2 Fase 4): de keten blijft tot de staart is uitgeklonken
+    // (zoals in de export) en wordt dán opgeruimd. Tot die tijd blijft de
+    // bron in activeSources, zodat pause/stop hem alsnog direct opruimt.
+    const disposeNodes = () => {
+      if (!this.activeSources.has(source)) return; // al opgeruimd (pause/stop)
       this.activeSources.delete(source);
-      try { player.dispose(); } catch { /* ignore */ }
       nodes.forEach((node) => {
         try { node.dispose(); } catch { /* ignore */ }
       });
+    };
+    player.onstop = () => {
+      try { player.dispose(); } catch { /* ignore */ }
+      if (tailSeconds > 0) {
+        setTimeout(disposeNodes, tailSeconds * 1000 + 100);
+      } else {
+        disposeNodes();
+      }
     };
 
     return { player, fadeGain, source };
@@ -761,19 +690,41 @@ export class AudioService {
     this.activeSources.clear();
   }
 
+  /**
+   * De bronbuffer voor een sample-id: een geladen sample, of een
+   * synth-noot (melodie-sequences, V2 Fase 4) die synchroon gerenderd wordt.
+   */
+  private getSourceBuffer(sampleId: string): Tone.ToneAudioBuffer | AudioBuffer | undefined {
+    if (isSynthSampleId(sampleId)) {
+      return getSynthBuffer(sampleId, Tone.getContext().sampleRate);
+    }
+    const buffer = this.buffers.get(sampleId);
+    return buffer?.loaded ? buffer : undefined;
+  }
+
+  /** Tempo van de huidige schedule (V2 Fase 4) */
+  getBpm(): number {
+    return this.bpm;
+  }
+
+  /**
+   * @param bpm tempo van de compositie (90/105/120/135; anders 120). Alle
+   *            tel↔seconde-omrekening van de motor volgt vanaf nu dit tempo.
+   */
   scheduleTimeline(
     tracks: Track[],
     samples: Sample[],
     sequences: SequencerSequence[] = [],
+    bpm: number = DEFAULT_BPM,
   ): void {
     const scheduleStartTime = performance.now();
     const transport = Tone.getTransport();
     transport.cancel(); // Clear previous schedule
-    transport.bpm.value = DEFAULT_BPM;
+    this.bpm = normalizeBpm(bpm);
+    transport.bpm.value = this.bpm;
 
     // Store timeline data for active clip detection during seek
     this.scheduledTracks = tracks;
-    this.scheduledSamples = samples;
     this.scheduledSequences = sequences;
 
     // Dispose previous Part (important for memory)
@@ -789,28 +740,28 @@ export class AudioService {
     // and sync mute/solo
     this.updateTrackBuses(tracks);
 
-    // Pitch-bakes klaarzetten (Fase 3, fire-and-forget): de Part-callback
-    // lost per event op, dus zodra een bake klaar is gebruiken volgende
-    // events hem vanzelf — geen reschedule nodig. Eerste afspeelbeurt kan
-    // nog op de PitchShift-fallback lopen; de export wacht wél op de bakes.
-    void pitchBufferService.ensureForTracks(tracks, (sampleId) => {
-      const buf = this.buffers.get(sampleId);
-      return buf?.loaded ? (buf.get() as AudioBuffer | undefined) : undefined;
-    });
-
     // Gedeelde event-generatie (Audio Engine v2): identiek aan wat de export
-    // gebruikt — loop-iteraties, per-iteratie-fades, mute, volumes.
+    // gebruikt — loop-iteraties, per-iteratie-fades, mute, volumes, recepten.
     const generated = generateClipEvents(tracks, samples, {
-      bpm: DEFAULT_BPM,
+      bpm: this.bpm,
       // Solo wordt live dynamisch via bus-gains geregeld (setSoloTrack),
       // dus hier NIET in de events bakken.
-      hasBuffer: (sampleId) => {
-        const buffer = this.buffers.get(sampleId);
-        return !!buffer && buffer.loaded;
-      },
+      hasBuffer: (sampleId) => isSynthSampleId(sampleId) || this.getSourceBuffer(sampleId) !== undefined,
       sequences,
     });
     const { events, totalClipCount, mutedClipCount } = generated;
+    this.scheduledEvents = events;
+    this.scheduledBakeKeys = events.flatMap((e) => bakeKeysOf(e.sampleId, e.recipe));
+
+    // Bakes klaarzetten (fire-and-forget): de Part-callback lost per event
+    // op, dus zodra een bake klaar is gebruiken volgende events hem vanzelf —
+    // geen reschedule nodig. Tot dan de terugval (PitchShift/tape-rate, zie
+    // PitchBufferService); de export wacht wél op de bakes.
+    void pitchBufferService.ensureForEvents(events, (sampleId) => {
+      const buf = this.getSourceBuffer(sampleId);
+      if (!buf) return undefined;
+      return buf instanceof Tone.ToneAudioBuffer ? (buf.get() as AudioBuffer | undefined) : buf;
+    });
 
     // Auto-stop-grens: hoorbaar einde incl. galmstaart (D12 — live laat de
     // reverb nu net als de export uitklinken)
@@ -823,19 +774,20 @@ export class AudioService {
       (time, event) => {
         if (event.isMuted) return;
 
-        // Get buffer for this sample
-        const buffer = this.buffers.get(event.sampleId);
+        // Get buffer for this sample (of synth-noot)
+        const buffer = this.getSourceBuffer(event.sampleId);
         if (!buffer) return;
 
-        // Pitch als gebakken buffer (Fase 3): is er een Signalsmith-bake in
-        // de cache, dan speelt die zonder PitchShift-node; anders fallback.
-        const resolved = pitchBufferService.resolveForPlayback(
-          event.sampleId, event.effects, buffer
+        // Gebakken buffer (pitch/speed/reverse/stretch) als die klaar is;
+        // anders de terugval — zie PitchBufferService.resolvePlan.
+        const plan = pitchBufferService.resolvePlan(
+          event.sampleId, event.recipe, event.effects, buffer,
+          event.trimStart, event.duration
         );
 
         // Create on-demand player with effects, routed to track bus
         const { player, fadeGain } = this.createOnDemandPlayer(
-          resolved.buffer, event.volumeDb, event.trackIndex, resolved.effects
+          plan.buffer, event.volumeDb, event.trackIndex, plan.effects, plan.playbackRate
         );
 
         // Schedule fade curves on the fadeGain node (#79) — gedeelde planner
@@ -844,7 +796,7 @@ export class AudioService {
         }
 
         try {
-          player.start(time, event.trimStart, event.duration);
+          player.start(time, plan.offset, plan.duration);
           audioDiag.partCallback({
             scheduledTime: time,
             audioContextCurrentTime: Tone.getContext().rawContext.currentTime,
@@ -885,165 +837,57 @@ export class AudioService {
   }
 
   /**
-   * Check if a clip is active (playing) at a specific beat position.
-   * A clip is active if: startBeat < beat < endBeat (loop-aware)
+   * Start all events that are already sounding at the given beat position
+   * (seek / resume mid-clip). V2 Fase 4: built from the SAME scheduled events
+   * as the Part (loops, sequence steps, recipes, effects), so seek can't
+   * diverge from playing from the start.
    *
-   * Uses strict < for startBeat to avoid double-starting clips:
-   * clips starting exactly at the seek position are handled by Tone.Part,
-   * not by startActiveClips(). Using <= would cause both to start the same
-   * player at the same time, triggering "Start time must be strictly greater
-   * than previous start time" errors.
-   */
-  private isClipActiveAtBeat(clip: Clip, sample: Sample, beat: number): boolean {
-    const clipEndBeat = getEffectiveClipEndBeat(clip, sample, DEFAULT_BPM);
-    return clip.startBeat < beat && beat < clipEndBeat;
-  }
-
-  /**
-   * Get all clips that are active at a specific beat position,
-   * with calculated playback parameters for immediate start.
-   *
-   * Returns clips with adjusted trimStart, duration, trackIndex, and effects
-   * config for on-demand player creation.
-   */
-  private getActiveClipsAtBeat(beat: number): Array<{
-    clip: Clip;
-    sample: Sample;
-    adjustedTrimStart: number;
-    remainingDuration: number;
-    volumeDb: number;
-    isMuted: boolean;
-    trackIndex: number;
-    effects?: { pitch: number; reverb: number; fadeIn: number; fadeOut: number };
-  }> {
-    const activeClips: Array<{
-      clip: Clip;
-      sample: Sample;
-      adjustedTrimStart: number;
-      remainingDuration: number;
-      volumeDb: number;
-      isMuted: boolean;
-      trackIndex: number;
-      effects?: { pitch: number; reverb: number; fadeIn: number; fadeOut: number };
-    }> = [];
-
-    const sampleMap = new Map(this.scheduledSamples.map((s) => [s.id, s]));
-
-    this.scheduledTracks.forEach((track, trackIndex) => {
-      const trackVolume = track.volume ?? 0;
-      const trackMuted = track.mute ?? false;
-
-      track.clips.forEach((clip) => {
-        const sample = sampleMap.get(clip.sampleId);
-        const buffer = this.buffers.get(clip.sampleId);
-
-        if (!sample || !buffer || !buffer.loaded) return;
-        if (!this.isClipActiveAtBeat(clip, sample, beat)) return;
-
-        const clipVolume = clip.effects?.volume ?? 0;
-        const clipMuted = clip.effects?.mute ?? false;
-
-        // Calculate how much time has elapsed since clip start
-        const elapsedBeats = beat - clip.startBeat;
-        const elapsedSeconds = beatsToSeconds(elapsedBeats, DEFAULT_BPM);
-
-        // Calculate original trim parameters
-        const originalTrimStart = getClipTrimStart(clip);
-        const singleDuration = getClipDuration(clip, sample);
-
-        // Calculate adjusted parameters for seek playback — loop-aware (#65)
-        let adjustedTrimStart: number;
-        let remainingDuration: number;
-
-        if (clip.loop && clip.loopDurationBeats) {
-          const posInLoop = elapsedSeconds % singleDuration;
-          adjustedTrimStart = originalTrimStart + posInLoop;
-          const remainingInIteration = singleDuration - posInLoop;
-          const totalRemaining = beatsToSeconds(clip.loopDurationBeats, DEFAULT_BPM) - elapsedSeconds;
-          remainingDuration = Math.min(remainingInIteration, totalRemaining);
-        } else {
-          adjustedTrimStart = originalTrimStart + elapsedSeconds;
-          remainingDuration = singleDuration - elapsedSeconds;
-        }
-
-        // Build effects config if clip has non-default effects
-        const effects = clipHasEffects(clip) ? {
-          pitch: clip.effects?.pitch ?? 0,
-          reverb: clip.effects?.reverb ?? 0,
-          fadeIn: clip.effects?.fadeIn ?? 0,
-          fadeOut: clip.effects?.fadeOut ?? 0,
-        } : undefined;
-
-        // Only add if there's still something to play (minimum 10ms)
-        if (remainingDuration > 0.01) {
-          activeClips.push({
-            clip,
-            sample,
-            adjustedTrimStart,
-            remainingDuration,
-            volumeDb: trackVolume + clipVolume,
-            isMuted: trackMuted || clipMuted,
-            trackIndex,
-            effects,
-          });
-        }
-      });
-    });
-
-    return activeClips;
-  }
-
-  /**
-   * Start all clips that are active at the given beat position.
-   * Creates on-demand players for each active clip, routed through track buses.
-   * Handles fade curve scheduling for seek into fade-in/fade-out zones.
+   * Uses strict < for the event start to avoid double-starting: an event
+   * starting exactly at the seek position is handled by Tone.Part.
    */
   private startActiveClips(seekBeat: number): void {
-    const activeClips = this.getActiveClipsAtBeat(seekBeat);
-    if (activeClips.length === 0) return;
-
+    const seekSeconds = beatsToSeconds(seekBeat, this.bpm);
     const startTime = Tone.now() + 0.05;
 
-    activeClips.forEach(({ adjustedTrimStart, remainingDuration, clip, sample, isMuted, volumeDb, trackIndex, effects }) => {
-      if (isMuted) return;
+    for (const event of this.scheduledEvents) {
+      if (event.isMuted) continue;
+      if (!(event.time < seekSeconds && seekSeconds < event.time + event.duration)) continue;
+      const elapsed = seekSeconds - event.time;
+      const remaining = event.duration - elapsed;
+      // Only if there's still something to play (minimum 10ms)
+      if (remaining <= 0.01) continue;
 
-      const buffer = this.buffers.get(clip.sampleId);
-      if (!buffer) return;
+      const buffer = this.getSourceBuffer(event.sampleId);
+      if (!buffer) continue;
 
-      // Pitch als gebakken buffer (Fase 3) — zelfde resolutie als de Part
-      const resolved = pitchBufferService.resolveForPlayback(
-        clip.sampleId, effects, buffer
+      // Zelfde resolutie als de Part (gebakken buffer of terugval)
+      const plan = pitchBufferService.resolvePlan(
+        event.sampleId, event.recipe, event.effects, buffer,
+        event.trimStart + elapsed, remaining
       );
 
-      // Create on-demand player routed to track bus
       const { player, fadeGain } = this.createOnDemandPlayer(
-        resolved.buffer, volumeDb, trackIndex, resolved.effects
+        plan.buffer, event.volumeDb, event.trackIndex, plan.effects, plan.playbackRate
       );
 
-      // Schedule fade curves for seek position (#79) — gedeelde planner
-      // UX-FADE-LOOP: fade per iteratie — effectiveElapsed binnen de huidige
-      // (loop-)iteratie bepaalt de tussenwaarde en het curve-restant.
-      if (fadeGain && effects) {
-        const elapsedBeats = seekBeat - clip.startBeat;
-        const elapsedSeconds = beatsToSeconds(elapsedBeats, DEFAULT_BPM);
-        const singleDuration = getClipDuration(clip, sample);
-        const effectiveElapsed = (clip.loop && clip.loopDurationBeats)
-          ? elapsedSeconds % singleDuration
-          : elapsedSeconds;
+      // Fades for the seek position (#79) — gedeelde planner. Elk event is
+      // één (loop-)iteratie, dus `elapsed` is de positie binnen die iteratie
+      // (UX-FADE-LOOP: fade per iteratie).
+      if (fadeGain) {
         scheduleFadeCurvesAtOffset(
-          fadeGain, startTime, effectiveElapsed, singleDuration,
-          effects.fadeIn, effects.fadeOut,
+          fadeGain, startTime, elapsed, event.duration,
+          event.fadeIn, event.fadeOut,
         );
       }
 
-      player.start(startTime, adjustedTrimStart, remainingDuration);
+      player.start(startTime, plan.offset, plan.duration);
       logger.audio('startActiveClip (on-demand)', {
-        sampleId: clip.sampleId,
+        sampleId: event.sampleId,
         seekBeat,
-        adjustedTrimStart,
-        remainingDuration,
+        offset: plan.offset,
+        remaining,
       });
-    });
+    }
   }
 
   /**
@@ -1058,7 +902,7 @@ export class AudioService {
    */
   play(fromBeat: number = 0): void {
     const transport = Tone.getTransport();
-    const offsetSeconds = beatsToSeconds(fromBeat, DEFAULT_BPM);
+    const offsetSeconds = beatsToSeconds(fromBeat, this.bpm);
 
     audioDiag.play(fromBeat, offsetSeconds, transport.state);
 
@@ -1102,6 +946,10 @@ export class AudioService {
       try { player.stop(); } catch { /* ignore */ }
     });
     this.stopPlayheadUpdates();
+    // Meld de rustpositie (V2 Fase 1: tijdens afspelen komen er geen
+    // positie-updates meer; bij pauze moet de store weten waar we staan).
+    const pausedBeat = this.getCurrentBeat();
+    this.beatUpdateCallbacks.forEach((cb) => cb(pausedBeat));
   }
 
   stop(): void {
@@ -1140,11 +988,11 @@ export class AudioService {
     const transport = Tone.getTransport();
     transport.loop = enabled;
     if (enabled && region) {
-      transport.loopStart = beatsToSeconds(region.startBeat, DEFAULT_BPM);
-      transport.loopEnd = beatsToSeconds(region.endBeat, DEFAULT_BPM);
+      transport.loopStart = beatsToSeconds(region.startBeat, this.bpm);
+      transport.loopEnd = beatsToSeconds(region.endBeat, this.bpm);
     } else if (enabled) {
       transport.loopStart = 0;
-      transport.loopEnd = beatsToSeconds(totalBeats, DEFAULT_BPM);
+      transport.loopEnd = beatsToSeconds(totalBeats, this.bpm);
     }
   }
 
@@ -1164,8 +1012,11 @@ export class AudioService {
     looping: boolean,
     totalBeats: number,
     sequences?: SequencerSequence[],
+    bpm: number = this.bpm,
   ): void {
     audioDiag.rescheduleTriggered(`live edit at beat ${this.getCurrentBeat().toFixed(2)}`);
+    // Positie in TELLEN, gemeten in het oude tempo: na een tempowissel speelt
+    // de afspeellijn verder op dezelfde tel (V2 Fase 4)
     const currentBeat = this.getCurrentBeat();
     const transport = Tone.getTransport();
 
@@ -1177,7 +1028,7 @@ export class AudioService {
     this.stopPlayheadUpdates();
 
     // 2. Full reschedule (disposes old Part + active sources, builds new Part)
-    this.scheduleTimeline(tracks, samples, sequences ?? this.scheduledSequences);
+    this.scheduleTimeline(tracks, samples, sequences ?? this.scheduledSequences, bpm);
     this.setLoop(looping, totalBeats, this.loopRegion);
 
     // 3. Resume playback from the same position
@@ -1188,56 +1039,6 @@ export class AudioService {
   // REALTIME-CAPTURE-VANGNET (Audio Engine v2, Fase 4)
   // ==========================================================================
 
-  private buildCaptureWorkletCode(): string {
-    // De worklet vangt ALLES vanaf zijn geboorte, frame-geïndexeerd; de
-    // main thread knipt het exacte venster uit. Zo maakt de latentie van
-    // het start-bericht (module-compile kan honderden ms duren) niet uit.
-    return `
-        class SoundScoutCapture extends AudioWorkletProcessor {
-          constructor() {
-            super();
-            this.capturing = true;
-            this.bufs = [];
-            this.count = 0;
-            this.port.onmessage = (e) => {
-              const d = e.data;
-              if (d.cmd === 'ping') { this.port.postMessage({ type: 'pong' }); }
-              if (d.cmd === 'flush') {
-                this.capturing = false;
-                this.flush();
-                this.port.postMessage({ type: 'end' });
-              }
-            };
-          }
-          flush() {
-            if (this.bufs.length) {
-              this.port.postMessage({ type: 'chunks', chunks: this.bufs });
-              this.bufs = [];
-              this.count = 0;
-            }
-          }
-          process(inputs) {
-            if (!this.capturing) return true;
-            const inp = inputs[0];
-            if (!inp || !inp[0]) {
-              // Inactieve input (bv. na de laatste clip) = stilte — óók
-              // vastleggen, anders mist het venster zijn stille staart.
-              const zeros = new Float32Array(128);
-              this.bufs.push({ f: currentFrame, L: zeros, R: zeros });
-            } else {
-              this.bufs.push({
-                f: currentFrame,
-                L: inp[0].slice(0),
-                R: (inp[1] || inp[0]).slice(0),
-              });
-            }
-            if (++this.count >= 64) this.flush();
-            return true;
-          }
-        }
-        registerProcessor('soundscout-capture', SoundScoutCapture);
-      `;
-  }
 
   /**
    * Vangnet-export: speel de compositie via de échte live motor af (onhoorbaar,
@@ -1251,6 +1052,7 @@ export class AudioService {
     durationSeconds: number,
     onProgress?: (fraction: number) => void,
     sequences: SequencerSequence[] = [],
+    bpm: number = DEFAULT_BPM,
   ): Promise<AudioBuffer> {
     await this.initialize();
     const ctx = Tone.getContext();
@@ -1289,7 +1091,7 @@ export class AudioService {
     try {
       // Schone transport-uitgangspositie vóór het plannen
       try { transport.cancel(); transport.stop(); transport.seconds = 0; } catch { /* ignore */ }
-      this.scheduleTimeline(tracks, samples, sequences);
+      this.scheduleTimeline(tracks, samples, sequences, bpm);
       this.setLoop(false, 0, null);
 
       // Handshake: pas als de worklet aantoonbaar draait het startmoment
@@ -1367,10 +1169,11 @@ export class AudioService {
 
     const transport = Tone.getTransport();
 
+    // V2 Fase 1: dit interval stuurt GEEN positie meer naar de UI. De
+    // afspeellijn leest de hoorbare positie zelf, per frame, via
+    // playbackClock/frameLoop. Het interval bewaakt alleen nog de auto-stop.
     this.playheadIntervalId = window.setInterval(() => {
-      const seconds = transport.seconds;
-      const currentBeat = (seconds / 60) * DEFAULT_BPM;
-      this.beatUpdateCallbacks.forEach((cb) => cb(currentBeat));
+      const currentBeat = secondsToBeats(transport.seconds, this.bpm);
 
       // Auto-stop: when not looping and playhead passed the audible end
       // (incl. galmstaart — D12: live laat de reverb net als de export uitklinken)
@@ -1389,7 +1192,10 @@ export class AudioService {
   }
 
   /**
-   * Subscribe to beat updates. Returns unsubscribe function.
+   * Subscribe to POSITION CHANGES: seek, pause en stop (losse gebeurtenissen).
+   * Sinds V2 Fase 1 komt hier tijdens afspelen niets meer binnen — de actuele
+   * positie lees je per frame via `playbackClock.getBeat()`.
+   * Returns unsubscribe function.
    */
   onBeatUpdate(callback: BeatUpdateCallback): () => void {
     this.beatUpdateCallbacks.add(callback);
@@ -1410,8 +1216,31 @@ export class AudioService {
   }
 
   getCurrentBeat(): number {
-    const seconds = Tone.getTransport().seconds;
-    return (seconds / 60) * DEFAULT_BPM;
+    return secondsToBeats(Tone.getTransport().seconds, this.bpm);
+  }
+
+  /**
+   * De positie die je nu HOORT, in tellen (V2 Fase 1).
+   *
+   * `transport.seconds` loopt vooruit: Tone rekent met `now() = currentTime +
+   * lookAhead` (0,1 s), zodat events op tijd ingepland kunnen worden. Daar
+   * komt de uitvoervertraging van het apparaat nog bij (bluetooth, HDMI naar
+   * een digibord). Voor beeld willen we de positie op het moment dat het
+   * geluid de luidspreker verlaat: de transportpositie op
+   * `currentTime − outputLatency`.
+   *
+   * Alleen voor weergave. Engine-logica (seek, auto-stop, reschedule) blijft
+   * `getCurrentBeat()` gebruiken.
+   */
+  getAudibleBeat(): number {
+    try {
+      const raw = Tone.getContext().rawContext as AudioContext;
+      const latency = sanitizeLatency(raw.outputLatency, raw.baseLatency);
+      const seconds = Tone.getTransport().getSecondsAtTime(Tone.immediate() - latency);
+      return secondsToAudibleBeat(seconds, this.bpm);
+    } catch {
+      return this.getCurrentBeat();
+    }
   }
 
   /**
@@ -1420,115 +1249,34 @@ export class AudioService {
    */
   seek(beat: number): void {
     const transport = Tone.getTransport();
-    const seconds = beatsToSeconds(beat, DEFAULT_BPM);
+    const seconds = beatsToSeconds(beat, this.bpm);
     transport.seconds = seconds;
     // Notify listeners of new position
     this.beatUpdateCallbacks.forEach((cb) => cb(beat));
   }
 
   // ==========================================================================
-  // AMBIENT AUDIO
+  // AMBIENT AUDIO (gedelegeerd aan AmbientPlayer — V2 Fase 1)
   // ==========================================================================
 
-  /**
-   * Load ambient audio for a location.
-   * Returns true if loaded successfully, false otherwise.
-   */
-  async loadAmbient(url: string): Promise<boolean> {
-    if (!url) return false;
-
-    // Stop and dispose previous ambient
-    this.stopAmbient(false);
-    this.ambientPlayer?.dispose();
-    this.ambientPlayer = null;
-
-    // Initialize volume node if needed
-    if (!this.ambientVolume) {
-      this.ambientVolume = new Tone.Volume(AMBIENT_AUDIO_VOLUME_DB).toDestination();
-    }
-
-    try {
-      this.ambientPlayer = new Tone.Player({
-        url,
-        loop: true,
-        fadeIn: 0.5,
-        fadeOut: 0.5,
-      }).connect(this.ambientVolume);
-
-      await Tone.loaded();
-      logger.info('Ambient audio loaded', { url });
-      return true;
-    } catch (err) {
-      logger.warn('Failed to load ambient audio', {
-        url,
-        error: err instanceof Error ? err.message : 'Unknown error',
-      });
-      return false;
-    }
+  loadAmbient(url: string): Promise<boolean> {
+    return this.ambient.loadAmbient(url);
   }
 
-  /**
-   * Start playing ambient audio (loops continuously).
-   */
   playAmbient(): void {
-    if (!this.ambientPlayer?.loaded || this.isAmbientPlaying) return;
-
-    // Reset volume to normal level
-    if (this.ambientVolume) {
-      this.ambientVolume.volume.value = AMBIENT_AUDIO_VOLUME_DB;
-    }
-
-    this.ambientPlayer.start();
-    this.isAmbientPlaying = true;
-    logger.audio('playAmbient', {});
+    this.ambient.playAmbient();
   }
 
-  /**
-   * Stop ambient audio with optional fade out.
-   */
   stopAmbient(fade = true): void {
-    // Always clear any pending fade timeout first
-    if (this.ambientFadeTimeout) {
-      clearTimeout(this.ambientFadeTimeout);
-      this.ambientFadeTimeout = null;
-    }
-
-    // Cancel any in-progress volume ramp to prevent it firing on a disposed node
-    if (this.ambientVolume) {
-      this.ambientVolume.volume.cancelScheduledValues(Tone.now());
-    }
-
-    if (!this.ambientPlayer || !this.isAmbientPlaying) return;
-
-    if (fade && this.ambientVolume) {
-      // Fade out then stop
-      this.ambientVolume.volume.rampTo(-60, AMBIENT_AUDIO_FADE_SECONDS);
-      this.ambientFadeTimeout = setTimeout(() => {
-        this.ambientPlayer?.stop();
-        this.isAmbientPlaying = false;
-        this.ambientFadeTimeout = null;
-      }, AMBIENT_AUDIO_FADE_SECONDS * 1000);
-    } else {
-      this.ambientPlayer.stop();
-      this.isAmbientPlaying = false;
-    }
+    this.ambient.stopAmbient(fade);
   }
 
-  /**
-   * Set ambient audio volume.
-   * @param db Volume in decibels (e.g., -15)
-   */
   setAmbientVolume(db: number): void {
-    if (this.ambientVolume) {
-      this.ambientVolume.volume.value = db;
-    }
+    this.ambient.setAmbientVolume(db);
   }
 
-  /**
-   * Check if ambient audio is currently playing.
-   */
   isAmbientAudioPlaying(): boolean {
-    return this.isAmbientPlaying;
+    return this.ambient.isAmbientAudioPlaying();
   }
 
   // ==========================================================================
@@ -1542,26 +1290,47 @@ export class AudioService {
    * @param activeSampleIds - IDs of samples that should be kept loaded
    */
   disposeUnusedPlayers(activeSampleIds: Set<string>): void {
-    let disposedCount = 0;
-    for (const [sampleId, buffer] of this.buffers) {
-      if (!activeSampleIds.has(sampleId)) {
-        buffer.dispose();
-        this.buffers.delete(sampleId);
-        // Also dispose the corresponding preview player
-        const player = this.players.get(sampleId);
-        if (player) {
-          player.dispose();
-          this.players.delete(sampleId);
-        }
-        this.waveformCache.delete(sampleId);
-        disposedCount++;
-      }
-    }
+    // Grove opruiming bij een themawissel. Het geheugenbudget (LRU) maakt dit
+    // grotendeels overbodig, maar dit blijft: het ruimt meteen en volledig
+    // op (incl. golfvormen) op een moment dat er gegarandeerd niets speelt.
+    const disposedCount = this.sampleStore.removeUnused(activeSampleIds);
     if (disposedCount > 0) {
       logger.info(`Disposed ${disposedCount} unused audio buffers`);
     }
     // Pitch-bakes van verdwenen samples ook opruimen (Fase 3)
     pitchBufferService.prune(activeSampleIds);
+  }
+
+  // ==========================================================================
+  // GEHEUGENBUDGET (V2 Fase 3 — docs/v2/AUDIO-MEMORY.md)
+  // ==========================================================================
+
+  /**
+   * DE bron van waarheid voor "in gebruik": het budget ruimt nooit iets op
+   * dat hier in zit. Zie audioPins.ts voor de regels (a)–(f).
+   */
+  collectPins(): PinSet {
+    const pins = createPinSet();
+    addSessionPins(pins); // (a) tijdlijn + sequences, (b) bibliotheek + recorder
+    addTimelinePins(pins, this.scheduledTracks, this.scheduledSequences); // (c), (d)
+    // Gebakken buffers van de huidige schedule (incl. uitgepakte sequence-
+    // stappen en tempo-stretch — V2 Fase 4)
+    this.scheduledBakeKeys.forEach((key) => pins.pitchKeys.add(key));
+    addSampleIdPins(pins, [this.previewSampleId]); // (e)
+    this.previewBakeKeys.forEach((key) => pins.pitchKeys.add(key));
+    addSampleIdPins(pins, this.sampleStore.getRecentRequestIds()); // (f)
+    return pins;
+  }
+
+  /** Gedecodeerd geheugen: totaal, per categorie, aantal, budget. */
+  getMemoryStats(): AudioMemoryStats {
+    return decodedAudioBudget.getStats();
+  }
+
+  /** Budget overschrijven in bytes (tests/afstemmen); `null` = automatisch. */
+  setMemoryBudget(bytes: number | null): void {
+    decodedAudioBudget.setBudgetBytes(bytes);
+    decodedAudioBudget.enforce();
   }
 
   dispose(): void {
@@ -1579,34 +1348,19 @@ export class AudioService {
 
     // Clear timeline data
     this.scheduledTracks = [];
-    this.scheduledSamples = [];
+    this.scheduledEvents = [];
+    this.scheduledBakeKeys = [];
 
     // Dispose track buses
     this.disposeTrackBuses();
 
-    // Dispose audio buffers
-    this.buffers.forEach((buffer) => {
-      buffer.dispose();
-    });
-    this.buffers.clear();
+    // Dispose audio buffers, preview players en golfvormen (+ budget afboeken)
+    this.sampleStore.clear();
+    this.previewSampleId = null;
+    this.previewBakeKeys = [];
 
-    // Dispose preview players
-    this.players.forEach((player) => {
-      player.dispose();
-    });
-    this.players.clear();
-    this.waveformCache.clear();
-
-    // Dispose ambient audio (clear fade timeout first)
-    if (this.ambientFadeTimeout) {
-      clearTimeout(this.ambientFadeTimeout);
-      this.ambientFadeTimeout = null;
-    }
-    this.stopAmbient(false);
-    this.ambientPlayer?.dispose();
-    this.ambientPlayer = null;
-    this.ambientVolume?.dispose();
-    this.ambientVolume = null;
+    // Dispose ambient audio
+    this.ambient.dispose();
 
     this.beatUpdateCallbacks.clear();
     this.playbackEndCallbacks.clear();
@@ -1627,3 +1381,16 @@ export class AudioService {
 
 // Export singleton instance
 export const audioService = AudioService.getInstance();
+
+// Dev-only: geheugen uitlezen/afstemmen vanuit de console of een e2e-test
+if (import.meta.env.DEV && typeof window !== 'undefined') {
+  const w = window as unknown as {
+    __soundscoutAudioStats?: () => AudioMemoryStats;
+    __soundscoutAudioBudget?: (mb: number | null) => AudioMemoryStats;
+  };
+  w.__soundscoutAudioStats = () => AudioService.getInstance().getMemoryStats();
+  w.__soundscoutAudioBudget = (mb) => {
+    AudioService.getInstance().setMemoryBudget(mb === null ? null : mb * 1024 * 1024);
+    return AudioService.getInstance().getMemoryStats();
+  };
+}

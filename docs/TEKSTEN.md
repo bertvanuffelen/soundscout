@@ -18,7 +18,7 @@
 - `\|` is een echte pipe in de tekst.
 - Een lege cel betekent: leeg laten in de app (zelden nodig).
 
-_Stand: 1916 teksten in 51 secties._
+_Stand: 2509 teksten in 57 secties._
 
 ## app
 
@@ -37,7 +37,7 @@ _Stand: 1916 teksten in 51 secties._
 
 | Sleutel | NL | EN |
 |---|---|---|
-| `landscapeHint.message` | Draai je tablet of telefoon een kwartslag — in liggende stand heb je veel meer werkruimte. | Turn your tablet or phone sideways — landscape gives you a lot more room to work. |
+| `landscapeHint.message` | Draai je scherm een kwartslag. | Turn your screen sideways. |
 
 ## common
 
@@ -65,6 +65,9 @@ _Stand: 1916 teksten in 51 secties._
 | `common.saved` | Opgeslagen | Saved |
 | `common.dateLocale` | nl-NL | en-GB |
 | `common.duration` | Duur {{duration}} s | Duration {{duration}} s |
+| `common.starLevels.1` | op weg | getting there |
+| `common.starLevels.2` | goed | good |
+| `common.starLevels.3` | top | great |
 
 ## language
 
@@ -82,7 +85,7 @@ _Stand: 1916 teksten in 51 secties._
 | `map.loadingTheme` | Thema laden... | Loading theme... |
 | `map.studioShort` | Studio | Studio |
 | `map.cityMapAlt` | Plattegrond van het thema | Theme map |
-| `map.firstVisitHint` | Klik op een locatie om geluiden te verzamelen. Daarna maak je er in de studio een soundscape van. | Click a location to collect sounds. Then turn them into a soundscape in the studio. |
+| `map.firstVisitHint` | Tik op een plek en verzamel geluiden. | Tap a place and collect sounds. |
 
 ## themeSelection
 
@@ -198,8 +201,6 @@ _Stand: 1916 teksten in 51 secties._
 | `start.introTitle` | Zo werkt SoundScout | How SoundScout works |
 | `start.introStart` | Aan de slag | Get started |
 | `start.newTheme` | Nieuw thema: {{name}} | New theme: {{name}} |
-| `start.newCompositionConfirm` | Je werkt al aan een soundscape. Als je een nieuwe begint, ben je je verzamelde geluiden en je huidige soundscape kwijt. | You already have a soundscape in progress. If you start a new one, you will lose your collected sounds and your current soundscape. |
-| `start.newCompositionStart` | Opnieuw beginnen | Start over |
 | `start.haveCode` | Ik heb een code | I have a code |
 | `start.backToChoices` | Terug | Back |
 | `start.howItWorks` | Hoe werkt het? | How does it work? |
@@ -225,6 +226,23 @@ _Stand: 1916 teksten in 51 secties._
 | `start.createdBy` | Gemaakt door Bert van Uffelen | Created by Bert van Uffelen |
 | `start.aboutButton` | Over deze app | About this app |
 | `start.continueToday` | vandaag {{time}} | today {{time}} |
+| `start.headline` | Maak je eigen soundscape | Make your own soundscape |
+| `start.chooseWorld` | Kies een wereld | Explore worlds |
+| `start.forTeachers` | Voor docenten | For teachers |
+| `start.heroAlt` | Tekening van een drukke kinderboerderij met dieren om naar te luisteren | Drawing of a busy petting farm full of animals to listen to |
+| `start.aboutLink` | Over SoundScout | About SoundScout |
+| `start.languageLabel` | Taal | Language |
+| `start.continueLabel` | Verder waar je was | Carry on where you left off |
+| `start.discard.title` | Deze gooi je weg | You will throw these away |
+| `start.discard.keep` | Bewaren | Keep |
+| `start.discard.confirm` | Weggooien | Throw away |
+| `start.ownerCheck.title` | Hier staat nog een soundscape | There is still a soundscape here |
+| `start.ownerCheck.mine` | Die is van mij | That one is mine |
+| `start.ownerCheck.other` | Ik ben iemand anders | I am someone else |
+| `start.ownerCheck.asideName` | Soundscape van eerder | Earlier soundscape |
+| `start.heroStart` | Begin met componeren | Start composing |
+| `start.lessonEnded` | De les is afgerond. | The lesson has ended. |
+| `start.footerLabel` | Meer over SoundScout | More about SoundScout |
 
 ## newWork
 
@@ -322,7 +340,7 @@ _Stand: 1916 teksten in 51 secties._
 | `studio.soloOff` | Solo uitzetten | Turn solo off |
 | `studio.extendTimelineTitle` | Tijdlijn 8 maten langer maken (nu {{maten}} maten, max 64) | Make the timeline 8 bars longer (currently {{maten}} bars, max 64) |
 | `studio.shrinkTimelineTitle` | Tijdlijn 8 maten korter maken (nu {{maten}} maten, min 16) | Make the timeline 8 bars shorter (currently {{maten}} bars, min 16) |
-| `studio.clipToolsHint` | Tip: klik op een blok in de tijdlijn om te knippen, effecten toe te voegen of het volume aan te passen. | Tip: click a clip on the timeline to trim it, add effects or change the volume. |
+| `studio.clipToolsHint` | Tik op een blok om het te bewerken. | Tap a block to edit it. |
 | `studio.addToTrack` | Voeg {{name}} toe aan tijdlijn | Add {{name}} to timeline |
 | `studio.dragToTimeline` | Sleep naar tijdlijn | Drag to timeline |
 | `studio.trim` | Inkorten | Trim |
@@ -377,6 +395,22 @@ _Stand: 1916 teksten in 51 secties._
 | `studio.sections.needsPlayhead` | Zet de afspeellijn eerst op de plek waar het deel moet eindigen (speel af of klik op de tijdlijn) | Move the playhead to where the section should end first (press play or click the timeline). |
 | `studio.sections.barLabel` | Secties | Sections |
 | `studio.startBeat` | Begint op tel {{beat}} | Starts on beat {{beat}} |
+| `studio.collectMore` | Verzamel meer geluiden | Collect more sounds |
+| `studio.collectMoreShort` | Verzamelen | Collect |
+| `studio.makeBar` | Maken | Create |
+| `studio.addSequenceShort` | Sequence | Sequence |
+| `studio.addEffectSound` | Geluidseffect | Sound effect |
+| `studio.addEffectSoundShort` | Effect | Effect |
+| `studio.effectPickerTitle` | Van welk geluid maak je een effect? | Which sound do you want to make an effect from? |
+| `studio.effectPickerHint` | Het oude geluid blijft gewoon staan. Je effect wordt een nieuw geluid. | The original sound stays where it is. Your effect becomes a new sound. |
+| `studio.editEffectSound` | Klik om aan te passen, sleep om te plaatsen | Click to change, drag to place |
+| `studio.effectSoundName` | {{name}} effect | {{name}} effect |
+| `studio.effectSoundNameN` | {{name}} effect {{number}} | {{name}} effect {{number}} |
+| `studio.effectSoundUpdated` | {{name}} is aangepast, ook op de tijdlijn. | {{name}} has been changed, also on the timeline. |
+| `studio.deleteEffectSound` | Verwijderen | Delete |
+| `studio.deleteEffectSoundTitle` | {{name}} verwijderen? | Delete {{name}}? |
+| `studio.deleteEffectSoundText` | Het geluidseffect verdwijnt uit je bibliotheek. Wat al op de tijdlijn staat, blijft staan. | The sound effect disappears from your library. Anything already on the timeline stays where it is. |
+| `studio.effectSoundDeleted` | {{name}} is verwijderd. | {{name}} has been deleted. |
 
 ## transport
 
@@ -400,6 +434,7 @@ _Stand: 1916 teksten in 51 secties._
 
 | Sleutel | NL | EN |
 |---|---|---|
+| `stage.handedInCelebration` | Ingeleverd! | Handed in! |
 | `stage.title` | Het Podium | The Stage |
 | `stage.backToStudio` | Terug naar Studio | Back to the studio |
 | `stage.playAgain` | Opnieuw afspelen | Play again |
@@ -408,7 +443,6 @@ _Stand: 1916 teksten in 51 secties._
 | `stage.namePlaceholder` | Mijn soundscape | My soundscape |
 | `stage.nameHint` | Tip: geen achternaam in je titel. | Tip: don't include your last name in the title. |
 | `stage.newComposition` | Nieuwe soundscape | New soundscape |
-| `stage.newCompositionConfirm` | Weet je zeker dat je opnieuw wilt beginnen? Je verzamelde geluiden en je soundscape ben je dan kwijt. | Are you sure you want to start over? You will lose your collected sounds and your soundscape. |
 | `stage.nowPlaying` | Nu speelt... | Now playing... |
 | `stage.cancel` | Annuleer | Cancel |
 | `stage.save` | Opslaan | Save |
@@ -574,7 +608,7 @@ _Stand: 1916 teksten in 51 secties._
 | `podium.assignmentChanged` | Je docent heeft de opdracht veranderd. Maak deze soundscape af, of kies "Nieuwe soundscape" voor de nieuwe opdracht. | Your teacher has changed the assignment. Finish this soundscape, or choose "New soundscape" for the new assignment. |
 | `podium.finish.button` | Klaar, ik stop | I'm done |
 | `podium.finish.title` | Klaar met werken? | Finished working? |
-| `podium.finish.text` | Je soundscape is ingeleverd. We halen je werk van deze computer, zodat de volgende leerling het niet ziet. | Your soundscape has been handed in. We'll remove your work from this computer, so the next student can't see it. |
+| `podium.finish.text` | Ingeleverd. Je werk gaat nu van deze computer af. | Handed in. Your work now leaves this computer. |
 | `podium.finish.code` | Later verder? Je code: | Want to continue later? Your code: |
 
 ## editor
@@ -751,7 +785,7 @@ _Stand: 1916 teksten in 51 secties._
 | Sleutel | NL | EN |
 |---|---|---|
 | `assignments.chooseTitle` | Opdracht activeren | Activate assignment |
-| `assignments.chooseDescription` | Kies een template, praatplaat of verhaal in beeld om te activeren voor deze klas. | Choose a template, sound map or story in pictures to activate for this class. |
+| `assignments.chooseDescription` | Kies een template, praatplaat of storyboard om te activeren voor deze klas. | Choose a template, sound map or storyboard to activate for this class. |
 | `assignments.cardLabel` | Opdrachtkaart (optioneel) | Assignment card (optional) |
 | `assignments.cardDefault` | Standaard uitleg | Default explanation |
 | `assignments.cardNone` | Geen eigen kaart — toon standaard uitleg | No custom card — show default explanation |
@@ -790,7 +824,7 @@ _Stand: 1916 teksten in 51 secties._
 | `assignments.types.praatplaat.title` | Praatplaat | Sound map |
 | `assignments.types.praatplaat.description` | De hele klas op één beeld. Elk tweetal verklankt een plek. | The whole class on one image. Each pair gives voice to a spot. |
 | `assignments.types.praatplaat.pickTitle` | Kies een praatplaat | Choose a sound map |
-| `assignments.types.storyboard.tag` | Verhaal in scènes | Story in scenes |
+| `assignments.types.storyboard.tag` | Scène voor scène | Scene by scene |
 | `assignments.types.storyboard.title` | Storyboard | Storyboard |
 | `assignments.types.storyboard.description` | Drie tot vier beelden vormen een verhaal — soundtrack per scène. | Three to four images form a story — a soundtrack per scene. |
 | `assignments.types.storyboard.pickTitle` | Kies een storyboard | Choose a storyboard |
@@ -812,14 +846,18 @@ _Stand: 1916 teksten in 51 secties._
 | `assignments.typeTitleLabel` | Leerlingen typen zelf een titel | Students type their own title |
 | `assignments.typeTitleOn` | Aan: leerlingen kiezen hun titel. | On: students choose their title. |
 | `assignments.typeTitleOff` | Uit: de app kiest een titel (geen namen in titels). | Off: the app picks a title (no names in titles). |
+| `assignments.showSpotsLabel` | Plekken tonen op de plaat | Show spots on the picture |
+| `assignments.showSpotsHint` | Uit: de klas raadt de plek. | Off: the class guesses the spot. |
+| `assignments.showSpotsOn` | Aan: elke plek staat op de plaat. | On: every spot is on the picture. |
+| `assignments.showSpotsOff` | Uit: lijst naast de plaat. Jij toont de plek. | Off: list beside the picture. You reveal the spot. |
 
 ## assignmentCards
 
 | Sleutel | NL | EN |
 |---|---|---|
-| `assignmentCards.sectionTitle` | Mijn opdrachtkaarten | My assignment cards |
+| `assignmentCards.sectionTitle` | Uitleg & opdrachtkaarten voor leerlingen | Instructions & assignment cards for students |
 | `assignmentCards.sectionDescription` | Korte uitlegkaarten (titel + punten) die leerlingen zien vóór ze beginnen. Maak er een en hergebruik hem bij elke opdracht. | Short explanation cards (title + points) students see before they start. Make one and reuse it across assignments. |
-| `assignmentCards.newButton` | Nieuwe kaart | New card |
+| `assignmentCards.newButton` | Nieuwe opdrachtkaart | New assignment card |
 | `assignmentCards.empty` | Nog geen opdrachtkaarten. Maak er een om leerlingen op weg te helpen. | No assignment cards yet. Create one to help students get started. |
 | `assignmentCards.moreBullets` | +{{count}} meer | +{{count}} more |
 | `assignmentCards.noBullets` | Geen punten | No points |
@@ -861,7 +899,7 @@ _Stand: 1916 teksten in 51 secties._
 
 | Sleutel | NL | EN |
 |---|---|---|
-| `lessonCards.tabTitle` | Leskaarten | Lesson cards |
+| `lessonCards.tabTitle` | Lesideeën | Lesson ideas |
 | `lessonCards.builtin.robotfabriek.title` | Robotfabriek | Robot factory |
 | `lessonCards.builtin.robotfabriek.level` | Groep 6–7 | Ages 9–11 |
 | `lessonCards.builtin.robotfabriek.goal` | Leerlingen verklanken samen een element uit één beeld en ervaren hoe herhaling, laagopbouw en vorm een sfeer maken. | Students give voice together to an element from a single image and experience how repetition, layering and form create an atmosphere. |
@@ -875,7 +913,7 @@ _Stand: 1916 teksten in 51 secties._
 | `lessonCards.builtin.robotfabriek.phases.3.text` | samen nabespreken. | reflect together. |
 | `lessonCards.builtin.verspringen.title` | Verspringen | Long jump |
 | `lessonCards.builtin.verspringen.level` | Groep 5–8 | Ages 8–12 |
-| `lessonCards.builtin.verspringen.goal` | Leerlingen maken een soundtrack per scène en ervaren hoe muziek een verhaal in beeld ondersteunt. | Students create a soundtrack for each scene and experience how music supports a visual story. |
+| `lessonCards.builtin.verspringen.goal` | Leerlingen maken een soundtrack per scène en ervaren hoe muziek de beelden van een storyboard versterkt. | Students create a soundtrack for each scene and experience how music strengthens the images of a storyboard. |
 | `lessonCards.builtin.verspringen.phases.0.name` | Oriënteren | Orient |
 | `lessonCards.builtin.verspringen.phases.0.text` | bekijk samen de scènes van het verhaal; welk geluid hoort bij welke sprong? | look at the story scenes together; which sound fits which jump? |
 | `lessonCards.builtin.verspringen.phases.1.name` | Onderzoeken | Explore |
@@ -906,13 +944,24 @@ _Stand: 1916 teksten in 51 secties._
 | `lessonCards.builtin.drumbeat.phases.2.text` | inleveren en de variaties klassikaal vergelijken. | submit and compare the variations in class. |
 | `lessonCards.builtin.drumbeat.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.drumbeat.phases.3.text` | bespreek hoe elke variatie het ritme verandert. | discuss how each variation changes the rhythm. |
-| `lessonCards.sectionSubtitle` | Kant-en-klare pakketten: kies er een en zet 'm in één klik klaar voor een klas. Maak ook je eigen leskaarten. | Ready-made packages: pick one and set it up for a class in a single click. Or create your own. |
+| `lessonCards.builtin.sinterklaas.title` | Sinterklaas: hoe klinkt pakjesavond? | Sinterklaas: what does present night sound like? |
+| `lessonCards.builtin.sinterklaas.level` | Groep 5–6 | Ages 8–10 |
+| `lessonCards.builtin.sinterklaas.goal` | Leerlingen maken een soundscape van één plek uit het Sinterklaasverhaal en ervaren hoe volgorde en lagen spanning opbouwen. | Pupils make a soundscape of one spot from the Sinterklaas story and discover how order and layers build suspense. |
+| `lessonCards.builtin.sinterklaas.phases.0.name` | Oriënteren | Orient |
+| `lessonCards.builtin.sinterklaas.phases.0.text` | Bekijk samen de plaat. Wat hoor je op elke plek? | Look at the picture together. What do you hear in each spot? |
+| `lessonCards.builtin.sinterklaas.phases.1.name` | Onderzoeken | Explore |
+| `lessonCards.builtin.sinterklaas.phases.1.text` | Kies één plek. Verzamel zes geluiden die jij erbij vindt passen. | Choose one spot. Collect six sounds that you think fit it. |
+| `lessonCards.builtin.sinterklaas.phases.2.name` | Uitvoeren | Perform |
+| `lessonCards.builtin.sinterklaas.phases.2.text` | Begin zacht, bouw op in lagen en lever in. | Start quietly, build up in layers and hand in. |
+| `lessonCards.builtin.sinterklaas.phases.3.name` | Evalueren | Evaluate |
+| `lessonCards.builtin.sinterklaas.phases.3.text` | De klas raadt de plek. Waar hoorde je dat aan? | The class guesses the spot. What gave it away? |
+| `lessonCards.sectionSubtitle` | Kant-en-klare lessen: kies er een, kies een klas en controleer wat je leerlingen zien. Maak ook je eigen leskaarten. | Ready-made lessons: pick one, choose a class and check what your students will see. Or create your own. |
 | `lessonCards.newButton` | Nieuwe leskaart | New lesson card |
 | `lessonCards.builtinBadge` | Ingebouwd | Built-in |
 | `lessonCards.goalLabel` | Lesdoel. | Goal. |
 | `lessonCards.phasesTitle` | Fasen | Phases |
 | `lessonCards.download` | Download pdf | Download pdf |
-| `lessonCards.activate` | Activeer in klas | Set up for a class |
+| `lessonCards.activate` | Zet klaar voor een klas | Set up for a class |
 | `lessonCards.empty` | Nog geen leskaarten. | No lesson cards yet. |
 | `lessonCards.deleteTitle` | Leskaart verwijderen | Delete lesson card |
 | `lessonCards.deleteConfirm` | Weet je zeker dat je deze leskaart wilt verwijderen?<br>Dit heeft geen invloed op al geactiveerde opdrachten. | Are you sure you want to delete this lesson card?<br>This does not affect assignments that are already active. |
@@ -926,13 +975,17 @@ _Stand: 1916 teksten in 51 secties._
 | `lessonCards.activateModal.successTitle` | Leskaart geactiveerd! | Lesson card activated! |
 | `lessonCards.activateModal.successBody` | "{{title}}" staat klaar voor {{className}}. Leerlingen typen de klascode in. | "{{title}}" is ready for {{className}}. Students enter the class code. |
 | `lessonCards.activateModal.codeLabel` | Klascode | Class code |
+| `lessonCards.activateModal.chooseClassTitle` | Voor welke klas? | For which class? |
+| `lessonCards.activateModal.fast` | Zet de code op het bord | Put the code on the board |
+| `lessonCards.activateModal.adjustFirst` | Eerst aanpassen | Adjust first |
+| `lessonCards.activateModal.continue` | Verder | Continue |
 | `lessonCards.editor.newTitle` | Nieuwe leskaart | New lesson card |
 | `lessonCards.editor.editTitle` | Leskaart bewerken | Edit lesson card |
-| `lessonCards.editor.typeLabel` | Type opdracht | Assignment type |
+| `lessonCards.editor.typeLabel` | Wat gaan je leerlingen doen? | What will your students do? |
 | `lessonCards.editor.resourceLabel` | Bron | Source |
 | `lessonCards.editor.resourcePlaceholder` | Kies een bron… | Choose a source… |
 | `lessonCards.editor.resourceRequired` | Kies een bron voor deze leskaart. | Choose a source for this lesson card. |
-| `lessonCards.editor.cardLabel` | Opdrachtkaart (optioneel) | Assignment card (optional) |
+| `lessonCards.editor.cardLabel` | Uitleg voor leerlingen (optioneel) | Instructions for students (optional) |
 | `lessonCards.editor.cardStudentHint` | Dit ziet de leerling na de klascode. | This is what the student sees after the class code. |
 | `lessonCards.editor.cardMode.none` | Standaardtekst | Default text |
 | `lessonCards.editor.cardMode.existing` | Kies bestaande | Pick existing |
@@ -961,6 +1014,14 @@ _Stand: 1916 teksten in 51 secties._
 | `lessonCards.editor.phaseNamePlaceholder` | Naam | Name |
 | `lessonCards.editor.phaseTextPlaceholder` | Omschrijving | Description |
 | `lessonCards.editor.saveError` | Kon de leskaart niet opslaan. | Could not save the lesson card. |
+| `lessonCards.editor.chooseSource` | Kies een bron | Choose a resource |
+| `lessonCards.editor.backToForm` | Terug naar de leskaart | Back to the lesson card |
+| `lessonCards.editor.forYouTitle` | Voor jezelf | For you |
+| `lessonCards.editor.preview.card` | Leskaart | Lesson card |
+| `lessonCards.editor.preview.student` | Leerling | Student |
+| `lessonCards.editor.preview.cardTitle` | Zo staat hij in Lesideeën | How it appears in Lesson ideas |
+| `lessonCards.editor.preview.noTitle` | Nog geen titel | No title yet |
+| `lessonCards.editor.chooseSourceHint` | Je ziet ze allemaal met afbeelding. | You will see them all with a picture. |
 | `lessonCards.filterAll` | Alle | All |
 | `lessonCards.filterGeneral` | Algemeen | General |
 | `lessonCards.filterEmpty` | Geen leskaarten binnen dit filter. | No lesson cards match this filter. |
@@ -990,7 +1051,7 @@ _Stand: 1916 teksten in 51 secties._
 | `templates.storyboardFrames_one` | {{count}} beeld | {{count}} image |
 | `templates.storyboardFrames_other` | {{count}} beelden | {{count}} images |
 | `templates.templatesTitle` | Mijn templates | My templates |
-| `templates.templatesDescription` | Een voorgebouwde compositie waar leerlingen mee aan de slag gaan. | A pre-built composition that students work with. |
+| `templates.templatesDescription` | Maak zelf eerst een basis; je leerlingen gaan daar vervolgens mee aan de slag. | First make a starting point yourself; your students then build on it. |
 | `templates.templatesEmpty` | Nog geen templates. Maak een compositie in SoundScout en sla deze op als opdracht via het podium. | No templates yet. Create a composition in SoundScout and save it as an assignment from the stage. |
 | `templates.newTemplate` | Nieuwe template | New template |
 | `templates.newTemplateModalTitle` | Template maken | Create a template |
@@ -1000,7 +1061,7 @@ _Stand: 1916 teksten in 51 secties._
 | `templates.newTemplateModalButton` | Ga naar SoundScout | Go to SoundScout |
 | `templates.typeTemplate` | Template | Template |
 | `templates.typePraatplaat` | Praatplaat | Sound map |
-| `templates.typeStoryboard` | Verhaal in beeld | Story in pictures |
+| `templates.typeStoryboard` | Storyboard | Storyboard |
 | `templates.typeFree` | Vrije compositie | Free composition |
 | `templates.copyCode` | Kopieer code | Copy code |
 | `templates.active` | Actief | Active |
@@ -1086,8 +1147,8 @@ _Stand: 1916 teksten in 51 secties._
 | `peerReview.anonymous` | Soundscape van een klasgenoot | A classmate’s soundscape |
 | `peerReview.anonymousHint` | Je weet niet van wie deze is — luister goed en kies wat jij ervan vindt. | You don't know who made this. Listen carefully and say what you think. |
 | `peerReview.starsLabel` | Geef sterren per onderdeel: | Give stars for each part: |
-| `peerReview.starsHint` | 1 = goed geprobeerd · 2 = goed gedaan · 3 = heel sterk. Beoordeel minstens één onderdeel. | 1 = good try · 2 = well done · 3 = really strong. Rate at least one part. |
-| `peerReview.starTitle` | {{stars}} van 3 sterren | {{stars}} of 3 stars |
+| `peerReview.starsHint` | 1 = op weg · 2 = goed · 3 = top. Beoordeel minstens één onderdeel. | 1 = good try · 2 = well done · 3 = really strong. Rate at least one part. |
+| `peerReview.starTitle` | {{stars}} van 3 sterren: {{word}} | {{stars}} of 3 stars: {{word}} |
 | `peerReview.capReached` | Je hebt het maximum van 3 beoordelingen bereikt. | You have reached the maximum of 3 reviews. |
 | `peerReview.windowClosed` | De feedbackronde is gesloten door je docent. | Your teacher has closed the feedback round. |
 | `peerReview.chipsLabel` | Kies 1 tot 3 complimenten: | Choose 1 to 3 compliments: |
@@ -1156,6 +1217,7 @@ _Stand: 1916 teksten in 51 secties._
 | `errors.assignments.praatplaatTheme` | Kon het thema van de praatplaat niet wijzigen | Could not change the sound map's theme |
 | `errors.assignments.delete` | Deze opdracht kon niet uit je overzicht worden gehaald. | This assignment could not be removed from your overview. |
 | `errors.assignments.titleSetting` | Kon de titelinstelling niet opslaan | Could not save the title setting |
+| `errors.assignments.showSpots` | Kon "Plekken tonen" niet opslaan | Could not save "Show spots" |
 | `errors.classes.load` | Kon klassen niet laden | Could not load your classes |
 | `errors.classes.code` | Kon klas-code niet genereren | Could not generate a class code |
 | `errors.classes.codeInvalid` | Ongeldige klas-code ontvangen van de server | Received an invalid class code from the server |
@@ -1164,6 +1226,7 @@ _Stand: 1916 teksten in 51 secties._
 | `errors.classes.delete` | Kon klas niet verwijderen | Could not delete the class |
 | `errors.classes.limitReached_one` | Je hebt het maximum van {{count}} klas bereikt. Verwijder een klas om een nieuwe te maken. | You have reached the maximum of {{count}} class. Delete a class to create a new one. |
 | `errors.classes.limitReached_other` | Je hebt het maximum van {{count}} klassen bereikt. Verwijder een klas om een nieuwe te maken. | You have reached the maximum of {{count}} classes. Delete a class to create a new one. |
+| `errors.classes.maxReached` | Je hebt het maximum van {{max}} klassen bereikt. Verwijder een oude klas om een nieuwe te maken. | You have reached the maximum of {{max}} classes. Delete an old class to create a new one. |
 | `errors.praatplaten.load` | Kon praatplaten niet laden | Could not load sound maps |
 | `errors.praatplaten.create` | Kon praatplaat niet aanmaken | Could not create the sound map |
 | `errors.praatplaten.activate` | Kon praatplaat niet activeren | Could not activate the sound map |
@@ -1194,27 +1257,27 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.guide.sections.getting-started.content.2` | Je hebt een docentenaccount nodig. Registreren gaat via de loginpagina — klik op 'Nog geen account?' en volg de stappen. Je ontvangt een bevestigingsmail; activeer je account via de link daarin. | You need a teacher account. Register via the login page — click 'No account yet?' and follow the steps. You'll receive a confirmation email; activate your account via the link. |
 | `teacher.guide.sections.getting-started.content.3.type` | heading | heading |
 | `teacher.guide.sections.getting-started.content.3.text` | Eerste klas aanmaken | Creating your first class |
-| `teacher.guide.sections.getting-started.content.4` | Na het inloggen maak je je eerste klas aan via de knop 'Nieuwe klas'. Elke klas krijgt automatisch een 4-cijferige klascode. Die klascode deel je met je leerlingen — zij vullen die in op het startscherm om gekoppeld te worden aan jouw klas. | After logging in, create your first class using the 'New class' button. Each class automatically gets a 4-digit class code. Share that code with your students — they enter it on the start screen to be linked to your class. |
+| `teacher.guide.sections.getting-started.content.4` | Na het inloggen maak je je eerste klas aan via de knop 'Maak je eerste klas' (later: 'Nieuwe klas'). Elke klas krijgt automatisch een 4-cijferige klascode. Daarna ga je meteen door naar het klaarzetten van een opdracht. De klascode deel je met je leerlingen — zij vullen die in op het startscherm om gekoppeld te worden aan jouw klas. | After logging in, create your first class with the 'Create your first class' button (later: 'New class'). Each class automatically gets a 4-digit class code. You then go straight on to setting up an assignment. Share the class code with your students — they enter it on the start screen to join your class. |
 | `teacher.guide.sections.getting-started.content.5` | Tip: schrijf de klascode op het digibord of print hem op een werkblad. Leerlingen kunnen ook via een link met ingebouwde klascode binnenkomen (handig als je met een Chromebook-trolley werkt). | Tip: write the class code on the whiteboard or print it on a worksheet. Students can also enter via a link with the class code embedded (handy when using a Chromebook cart). |
 | `teacher.guide.sections.classes.title` | Klassen beheren | Managing classes |
-| `teacher.guide.sections.classes.content.0` | Op je dashboard zie je alle klassen die je hebt aangemaakt. Je kunt maximaal 8 klassen tegelijk hebben (gratis account). Elke klas heeft een eigen klascode die niet verandert — leerlingen hoeven hem dus maar één keer te krijgen. | Your dashboard shows all classes you've created. You can have up to 8 classes simultaneously (free account). Each class has its own class code that doesn't change — students only need it once. |
-| `teacher.guide.sections.classes.content.1` | Een klas verwijderen doe je via het prullenbak-icoon op de klaskaart. Let op: als je een klas verwijdert, worden ook alle bijbehorende inzendingen, templates en praatplaten verwijderd. Deze actie kan niet ongedaan worden gemaakt. | To delete a class, use the trash icon on the class card. Note: deleting a class also removes all related submissions, templates, and sound maps. This cannot be undone. |
-| `teacher.guide.sections.classes.content.2` | Klik op een klas om de detailweergave te openen. Daar zie je alle inzendingen van leerlingen, kun je opdrachten activeren (template of praatplaat), en zie je compositions die nog 'In bewerking' zijn. | Click a class to open the detail view. There you see all student submissions, can activate assignments (template or sound map), and see compositions still 'In progress'. |
+| `teacher.guide.sections.classes.content.0` | Op je dashboard staat bovenaan de klas waar je nu mee bezig bent (de klas die je het laatst opende), met de knoppen 'Open klas', 'Presenteren' en 'Code op het bord'. Daaronder staan je andere klassen. Je kunt maximaal 8 klassen tegelijk hebben (gratis account). Elke klas heeft een eigen klascode die niet verandert — leerlingen hoeven hem dus maar één keer te krijgen. | At the top of your dashboard is the class you are working with now (the one you opened last), with the buttons 'Open class', 'Present' and 'Code on the board'. Your other classes are listed below. You can have up to 8 classes at a time (free account). Each class has its own class code that never changes — students only need to get it once. |
+| `teacher.guide.sections.classes.content.1` | Een klas verwijderen doe je in de klas zelf: tabblad '1 · Klaarzetten' → 'Meer opties' → 'Klas verwijderen'. Let op: als je een klas verwijdert, worden ook alle bijbehorende inzendingen verwijderd. Deze actie kan niet ongedaan worden gemaakt. | To delete a class, open it: tab '1 · Set up' → 'More options' → 'Delete class'. Note: deleting a class also removes all related submissions. This cannot be undone. |
+| `teacher.guide.sections.classes.content.2` | Een klas is ingedeeld zoals een les verloopt, in drie tabbladen: '1 · Klaarzetten' (de opdracht kiezen en controleren), '2 · Tijdens de les' (wie is klaar, wie is nog bezig) en '3 · Terugkijken' (eerdere opdrachten, delen en wat klasgenoten ervan vonden). Bovenaan staan altijd 'Presenteren' en 'Feedback geven'. | A class is organised the way a lesson runs, in three tabs: '1 · Set up' (choose and check the assignment), '2 · During the lesson' (who is done, who is still working) and '3 · Look back' (earlier assignments, sharing and what classmates thought). 'Present' and 'Give feedback' are always at the top. |
 | `teacher.guide.sections.dashboard-tour.title` | Je dashboard in één oogopslag | Your dashboard at a glance |
-| `teacher.guide.sections.dashboard-tour.content.0` | Na het inloggen kom je op je dashboard. Bovenaan staan drie tabbladen die je hele docent-werk verdelen. | After logging in you land on your dashboard. At the top are three tabs that divide all of your teacher work. |
+| `teacher.guide.sections.dashboard-tour.content.0` | Na het inloggen kom je eerst op de docentenpagina; via 'Ga naar je dashboard' kom je op je dashboard. Bovenaan staan drie tabbladen die je hele docent-werk verdelen. | After logging in you first land on the teacher page; 'Go to your dashboard' takes you to your dashboard. At the top are three tabs that divide all of your teacher work. |
 | `teacher.guide.sections.dashboard-tour.content.1.type` | heading | heading |
 | `teacher.guide.sections.dashboard-tour.content.1.text` | De drie tabbladen | The three tabs |
-| `teacher.guide.sections.dashboard-tour.content.2` | Mijn klassen — al je klassen met hun klascodes. Klik op een klas om inzendingen te bekijken en een opdracht te activeren. | My classes — all your classes with their class codes. Click a class to view submissions and activate an assignment. |
-| `teacher.guide.sections.dashboard-tour.content.3` | Mijn opdrachten — je herbruikbare bouwstenen: opdrachtkaarten, praatplaten, storyboards en templates. Deze gebruik je over klassen heen. | My assignments — your reusable building blocks: assignment cards, sound maps, storyboards and templates. You use these across classes. |
-| `teacher.guide.sections.dashboard-tour.content.4` | Leskaarten — kant-en-klare lespakketten (ingebouwd of zelfgemaakt) die je met één klik voor een klas activeert. | Lesson cards — ready-made lesson packages (built-in or your own) that you activate for a class in one click. |
+| `teacher.guide.sections.dashboard-tour.content.2` | Mijn klassen — de klas van nu met grote knoppen (Open klas, Presenteren, Code op het bord) en daaronder je andere klassen. Hier maak je ook een nieuwe klas. | My classes — the current class with big buttons (Open class, Present, Code on the board) and your other classes below. This is also where you create a new class. |
+| `teacher.guide.sections.dashboard-tour.content.3` | Eigen materiaal — je eigen bouwstenen: uitleg & opdrachtkaarten voor leerlingen en templates. Deze gebruik je over klassen heen. | Own materials — your own building blocks: instructions & assignment cards for students, and templates. You use these across classes. |
+| `teacher.guide.sections.dashboard-tour.content.4` | Lesideeën — kant-en-klare lessen (ingebouwd of zelfgemaakt). Kies er een, kies een klas en controleer wat je leerlingen gaan zien. | Lesson ideas — ready-made lessons (built-in or your own). Pick one, choose a class and check what your students will see. |
 | `teacher.guide.sections.dashboard-tour.content.5.type` | heading | heading |
 | `teacher.guide.sections.dashboard-tour.content.5.text` | Hulp en uitloggen | Help and logout |
 | `teacher.guide.sections.dashboard-tour.content.6` | Rechtsboven vind je de knoppen 'Handleiding' (dit scherm) en 'Uitloggen'. Verspreid over het dashboard zie je kleine ?-knopjes; die brengen je meteen naar het juiste hoofdstuk van deze handleiding. | Top right you'll find the 'Guide' (this screen) and 'Log out' buttons. Throughout the dashboard you'll see small ? buttons; they take you straight to the right chapter of this guide. |
 | `teacher.guide.sections.dashboard-tour.content.7.type` | heading | heading |
 | `teacher.guide.sections.dashboard-tour.content.7.text` | Zo zet je een klas op | How to set up a class |
-| `teacher.guide.sections.dashboard-tour.content.8` | Onder de tabbladen staat een inklapbaar blok 'Zo zet je een klas op' met de drie basisstappen: maak een klas → kies een opdracht → leerlingen voeren de code in. Bij een nieuwe klas staat dit blok automatisch open. | Below the tabs is a collapsible block 'How to set up a class' with the three basic steps: create a class → choose an assignment → students enter the code. For a new class this block opens automatically. |
+| `teacher.guide.sections.dashboard-tour.content.8` | Heb je nog geen klassen, dan zie je een welkomstblok met de drie basisstappen: maak een klas → kies een opdracht → zet de code op het bord. | If you have no classes yet, you see a welcome block with the three basic steps: create a class → choose an assignment → put the code on the board. |
 | `teacher.guide.sections.assignments.title` | De vier opdracht-types | The four assignment types |
-| `teacher.guide.sections.assignments.content.0` | Je zet per klas één opdracht tegelijk klaar. Er zijn vier types; leerlingen die de klascode invoeren, worden automatisch naar de juiste flow geleid. Je kiest en activeert het type in het klas-detailscherm via de vier type-kaarten. | You prepare one active assignment per class at a time. There are four types; students entering the class code are automatically routed to the right flow. You choose and activate the type in the class detail screen via the four type cards. |
+| `teacher.guide.sections.assignments.content.0` | Je zet per klas één opdracht tegelijk klaar. Dat gaat in drie stappen: 1 Kies (zelf samenstellen of een kant-en-klare les), 2 Controleer & pas aan (je ziet precies wat de leerling ziet), 3 Code op het bord. Je start dit vanuit de klas met 'Kies een opdracht' of 'Andere opdracht kiezen'. Er zijn vier types; leerlingen die de klascode invoeren, worden automatisch naar de juiste flow geleid. | You prepare one active assignment per class at a time, in three steps: 1 Choose (build it yourself or a ready-made lesson), 2 Check & adjust (you see exactly what the student sees), 3 Code on the board. Start from the class with 'Choose an assignment' or 'Choose another assignment'. There are four types; students entering the class code are automatically routed to the right flow. |
 | `teacher.guide.sections.assignments.content.1.type` | heading | heading |
 | `teacher.guide.sections.assignments.content.1.text` | Vrij componeren | Free composition |
 | `teacher.guide.sections.assignments.content.2` | De leerling componeert vrij binnen een thema dat jij kiest (bijvoorbeeld De Stad of Winterspelen). Geen afbeelding of verhaal — puur ontdekken en bouwen. Ideaal voor open, zelfstandige opdrachten. | The student composes freely within a theme you choose (for example The City or Winter Games). No image or story — just exploring and building. Ideal for open, independent assignments. |
@@ -1230,7 +1293,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.guide.sections.assignments.content.9` | Aan elke opdracht kun je een opdrachtkaart met instructies koppelen die de leerling vóór het starten ziet — zie 'Opdrachtkaarten maken'. | You can attach an assignment card with instructions to any assignment, which the student sees before starting — see 'Creating assignment cards'. |
 | `teacher.guide.sections.assignments.content.10.type` | heading | heading |
 | `teacher.guide.sections.assignments.content.10.text` | Titels en live wijzigingen | Titles and live changes |
-| `teacher.guide.sections.assignments.content.11` | Bij de actieve opdracht kun je 'Leerlingen typen zelf een titel' uitzetten. De app kiest dan zelf een titel, zonder invoerveld; handig om te voorkomen dat kinderen hun naam in de titel zetten. | On the active assignment you can turn off 'Students type their own title'. The app then picks a title itself, without an input field; handy to stop children putting their name in the title. |
+| `teacher.guide.sections.assignments.content.11` | Onder 'Meer opties' bij de opdracht (en op het codescherm na het klaarzetten) kun je 'Leerlingen typen zelf een titel' uitzetten. De app kiest dan zelf een titel, zonder invoerveld; handig om te voorkomen dat kinderen hun naam in de titel zetten. | Under 'More options' on the assignment (and on the code screen after setting it) you can turn off 'Students type their own title'. The app then picks a title itself, without an input field; handy to stop children putting their name in the title. |
 | `teacher.guide.sections.assignments.content.12` | Wijzig je tijdens de les de opdrachtkaart, de tijdsduur, de peer-feedback of de titelinstelling, dan nemen de leerlingen die al bezig zijn dat binnen ongeveer een minuut over. Activeer je een andere opdracht, dan zien ze een melding en kunnen ze hun soundscape afmaken of een nieuwe beginnen. | If you change the assignment card, the duration, peer feedback or the title setting during the lesson, students who are already working pick it up within about a minute. If you activate a different assignment, they see a message and can finish their soundscape or start a new one. |
 | `teacher.guide.sections.assignment-cards.title` | Opdrachtkaarten maken | Creating assignment cards |
 | `teacher.guide.sections.assignment-cards.content.0` | Een opdrachtkaart is een korte instructiekaart — een titel en maximaal tien bullets — die de leerling ziet ná het invoeren van de klascode en vóór het starten. Zo weet de leerling meteen wat de bedoeling is. | An assignment card is a short instruction card — a title and up to ten bullets — that the student sees after entering the class code and before starting. So the student knows right away what the task is. |
@@ -1239,18 +1302,18 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.guide.sections.assignment-cards.content.2` | Dezelfde opdrachtkaart werkt bij elk opdracht-type (vrij, praatplaat, storyboard of template) en je hergebruikt hem over klassen heen. De kaart hangt aan de opdracht, niet aan het type. | The same assignment card works with any assignment type (free, sound map, storyboard or template) and you reuse it across classes. The card is attached to the assignment, not the type. |
 | `teacher.guide.sections.assignment-cards.content.3.type` | heading | heading |
 | `teacher.guide.sections.assignment-cards.content.3.text` | Aanmaken en beheren | Creating and managing |
-| `teacher.guide.sections.assignment-cards.content.4` | Ga naar het tabblad 'Mijn opdrachten' → sectie 'Opdrachtkaarten'. Klik op 'Nieuwe opdrachtkaart', geef een titel en voeg bullets toe (bijvoorbeeld 'Gebruik minstens drie verschillende geluiden'). Kaarten kun je later bewerken en verwijderen. | Go to the 'My assignments' tab → 'Assignment cards' section. Click 'New assignment card', give it a title and add bullets (for example 'Use at least three different sounds'). You can edit and delete cards later. |
+| `teacher.guide.sections.assignment-cards.content.4` | Ga naar het tabblad 'Eigen materiaal' → 'Uitleg & opdrachtkaarten voor leerlingen'. Klik op 'Nieuwe opdrachtkaart', geef een titel en voeg bullets toe (bijvoorbeeld 'Gebruik minstens drie verschillende geluiden'). Kaarten kun je later bewerken en verwijderen. | Go to the 'Own materials' tab → 'Instructions & assignment cards for students'. Click 'New assignment card', give it a title and add bullets (for example 'Use at least three different sounds'). You can edit and delete cards later. |
 | `teacher.guide.sections.assignment-cards.content.5.type` | heading | heading |
 | `teacher.guide.sections.assignment-cards.content.5.text` | Koppelen aan een opdracht | Linking to an assignment |
-| `teacher.guide.sections.assignment-cards.content.6` | Bij het activeren van een opdracht kies je optioneel een opdrachtkaart. Kies je er geen, dan toont de app een standaard-uitleg die bij het opdracht-type past. | When activating an assignment you optionally choose an assignment card. If you pick none, the app shows a default explanation matching the assignment type. |
+| `teacher.guide.sections.assignment-cards.content.6` | In stap 2 van het klaarzetten (Controleer & pas aan) kies je optioneel een opdrachtkaart; rechts zie je meteen hoe de leerling hem ziet. Kies je er geen, dan toont de app een standaard-uitleg die bij het opdracht-type past. Later wijzigen kan via 'Meer opties' in de klas. | In step 2 of setting up (Check & adjust) you optionally choose an assignment card; on the right you immediately see how the student sees it. If you pick none, the app shows a default explanation matching the assignment type. You can change it later under 'More options' in the class. |
 | `teacher.guide.sections.lesson-cards.title` | Leskaarten gebruiken | Using lesson cards |
-| `teacher.guide.sections.lesson-cards.content.0` | Een leskaart is een kant-en-klaar lespakket: een opdracht-type + de gekozen bron (bijvoorbeeld een storyboard of praatplaat) + een opdrachtkaart + presentatie-info (titel, niveau, lesdoel, fasen). Met één klik activeer je zo'n compleet pakket voor een klas. | A lesson card is a ready-made lesson package: an assignment type + the chosen resource (for example a storyboard or sound map) + an assignment card + presentation info (title, level, learning goal, phases). In one click you activate this complete package for a class. |
+| `teacher.guide.sections.lesson-cards.content.0` | Een leskaart is een kant-en-klaar lespakket: een opdracht-type + de gekozen bron (bijvoorbeeld een storyboard of praatplaat) + een opdrachtkaart + presentatie-info (titel, niveau, lesdoel, fasen). Je vindt ze onder het tabblad 'Lesideeën'. | A lesson card is a ready-made lesson package: an assignment type + the chosen resource (for example a storyboard or sound map) + an assignment card + presentation info (title, level, learning goal, phases). You find them under the 'Lesson ideas' tab. |
 | `teacher.guide.sections.lesson-cards.content.1.type` | heading | heading |
 | `teacher.guide.sections.lesson-cards.content.1.text` | Ingebouwde en eigen leskaarten | Built-in and your own lesson cards |
 | `teacher.guide.sections.lesson-cards.content.2` | Er zijn ingebouwde leskaarten (bijvoorbeeld Robotfabriek, Verspringen, Vrij componeren en Drum beat) die voor elke docent klaarstaan. Daarnaast kun je zelf leskaarten samenstellen. | There are built-in lesson cards (for example Robot Factory, Long Jump, Free composition and Drum beat) ready for every teacher. You can also compose your own lesson cards. |
 | `teacher.guide.sections.lesson-cards.content.3.type` | heading | heading |
 | `teacher.guide.sections.lesson-cards.content.3.text` | Activeren | Activating |
-| `teacher.guide.sections.lesson-cards.content.4` | Ga naar het tabblad 'Leskaarten', kies een kaart in de lijst en bekijk rechts de details (lesdoel, fasen, eventueel een PDF). Klik op 'Activeer in klas' en kies een bestaande klas of maak er direct een aan. Je krijgt meteen de klascode. | Go to the 'Lesson cards' tab, pick a card from the list and view the details on the right (learning goal, phases, optionally a PDF). Click 'Activate in class' and choose an existing class or create one on the spot. You get the class code right away. |
+| `teacher.guide.sections.lesson-cards.content.4` | Ga naar het tabblad 'Lesideeën', kies een kaart in de lijst en bekijk rechts de details (lesdoel, fasen, eventueel een PDF). Klik op 'Zet klaar voor een klas' en kies een bestaande klas of maak er direct een aan. Je komt dan in stap 2: controleer wat de leerling ziet, pas eventueel iets aan en zet de opdracht klaar. Daarna verschijnt de klascode groot op het scherm. | Go to the 'Lesson ideas' tab, pick a card from the list and view the details on the right (learning goal, phases, optionally a PDF). Click 'Set up for a class' and choose an existing class or create one on the spot. You then land in step 2: check what the student sees, adjust if needed and set the assignment up. The class code then appears large on screen. |
 | `teacher.guide.sections.lesson-cards.content.5.type` | heading | heading |
 | `teacher.guide.sections.lesson-cards.content.5.text` | Zelf een leskaart maken | Creating your own lesson card |
 | `teacher.guide.sections.lesson-cards.content.6` | Klik op 'Nieuwe leskaart'. Kies het type, de bron uit de catalogus, optioneel een opdrachtkaart, en vul titel, niveau, lesdoel en fasen in. Een cover-afbeelding wordt automatisch afgeleid uit de gekozen bron. Je eigen leskaarten kun je bewerken en verwijderen; de ingebouwde niet. | Click 'New lesson card'. Choose the type, the resource from the catalogue, optionally an assignment card, and fill in title, level, learning goal and phases. A cover image is derived automatically from the chosen resource. You can edit and delete your own lesson cards; built-in ones you cannot. |
@@ -1278,7 +1341,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.guide.sections.templates.content.2` | Bouw een compositie op in de studio en ga naar het podium. Ben je ingelogd, dan zie je bovenaan een docentbalk met 'Opslaan als opdracht'. Je kunt een naam en beschrijving geven, en slotopties kiezen: wil je dat leerlingen de bestaande clips kunnen aanpassen? Mogen ze tracks toevoegen? Wordt de sample-bibliotheek vastgezet? | Build a composition in the studio and go to the stage. When you are logged in, you see a teacher bar at the top with 'Save as assignment'. You can give it a name and description, and choose lock options: can students modify existing clips? Can they add tracks? Is the sample library locked? |
 | `teacher.guide.sections.templates.content.3.type` | heading | heading |
 | `teacher.guide.sections.templates.content.3.text` | Template activeren | Activating a template |
-| `teacher.guide.sections.templates.content.4` | Na opslaan verschijnt de template in je dashboard. Activeer hem voor een specifieke klas via het klas-detailscherm. Let op: een template is gekoppeld aan een thema — leerlingen krijgen automatisch hetzelfde thema als jij gebruikt hebt. | After saving, the template appears in your dashboard. Activate it for a specific class via the class detail screen. Note: a template is linked to a theme — students automatically get the same theme you used. |
+| `teacher.guide.sections.templates.content.4` | Na opslaan verschijnt de template onder 'Eigen materiaal'. Zet hem klaar voor een klas via 'Kies een opdracht' → 'Een begin afmaken'. Let op: een template is gekoppeld aan een thema — leerlingen krijgen automatisch hetzelfde thema als jij gebruikt hebt. | After saving, the template appears under 'Own materials'. Set it up for a class via 'Choose an assignment' → 'Finish a beginning'. Note: a template is linked to a theme — students automatically get the same theme you used. |
 | `teacher.guide.sections.templates.content.5.type` | heading | heading |
 | `teacher.guide.sections.templates.content.5.text` | Slotopties | Lock options |
 | `teacher.guide.sections.templates.content.6` | Bij het opslaan bepaal je met vier slotopties hoeveel vrijheid de leerling krijgt: | When saving you decide with four lock options how much freedom the student gets: |
@@ -1291,27 +1354,27 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.guide.sections.praatplaat.content.0` | Een praatplaat is een gezamenlijke klankkaart: elke leerling maakt een kleine compositie en plaatst die op een positie op een afbeelding (bijvoorbeeld een bos, een stad, een markt). Als docent kun je de praatplaat daarna klassikaal presenteren — je klikt op een spot en hoort wat die leerling heeft gemaakt. | A sound map is a shared picture full of sounds: each student creates a small composition and places it on a position on an image (e.g. a forest, a city, a market). As teacher you can then present the sound map to the class — click a spot and hear what that student made. |
 | `teacher.guide.sections.praatplaat.content.1.type` | heading | heading |
 | `teacher.guide.sections.praatplaat.content.1.text` | Praatplaat aanmaken | Creating a sound map |
-| `teacher.guide.sections.praatplaat.content.2` | Ga naar het klasdetailscherm en klik op 'Activeer een opdracht'. Kies 'Praatplaat', geef een naam op (bijvoorbeeld 'Geluiden op de markt — groep 5a') en kies een locatie-afbeelding uit het actieve thema. Per klas kan er maar één opdracht tegelijk actief zijn. | Go to the class detail screen and click 'Activate an assignment'. Choose 'Sound map', enter a name (e.g. 'Sounds at the market — grade 5a') and choose a location image from the active theme. Each class can only have one active assignment at a time. |
+| `teacher.guide.sections.praatplaat.content.2` | Open de klas en kies 'Kies een opdracht' (of 'Andere opdracht kiezen'). Kies 'Samen één plaat verklanken' en daarna een plaat. In stap 2 kies je het geluidsthema; dat staat al ingesteld op het thema dat bij de plaat past. Per klas kan er maar één opdracht tegelijk actief zijn. | Open the class and choose 'Choose an assignment' (or 'Choose another assignment'). Pick 'Score one picture together' and then an image. In step 2 you choose the sound theme; it is already set to the theme that fits the image. Each class can only have one active assignment at a time. |
 | `teacher.guide.sections.praatplaat.content.3.type` | heading | heading |
 | `teacher.guide.sections.praatplaat.content.3.text` | Wat leerlingen zien | What students see |
 | `teacher.guide.sections.praatplaat.content.4` | Leerlingen voeren de 4-cijferige klascode in op het startscherm. Ze zien dan een voorvertoning van de praatplaat. Na klikken op 'Starten' kiezen ze een plek op de afbeelding waar ze hun compositie willen plaatsen. Daarna maken ze hun compositie zoals gewoonlijk in de studio. Wanneer ze opslaan, wordt de compositie automatisch aan de gekozen plek gekoppeld. Via de knop 'Kies een nieuwe plek' kunnen ze daarna nog een compositie toevoegen op een andere plek. | Students enter the 4-digit class code on the start screen. They then see a preview of the sound map. After clicking 'Start' they choose a spot on the image where they want to place their composition. Then they build their composition as usual in the studio. When they save, the composition is automatically linked to the chosen spot. Using the 'Choose a new spot' button they can then add another composition at a different location. |
 | `teacher.guide.sections.praatplaat.content.5.type` | heading | heading |
 | `teacher.guide.sections.praatplaat.content.5.text` | Presenteren op het digibord | Presenting on the whiteboard |
-| `teacher.guide.sections.praatplaat.content.6` | Open de praatplaat via 'Open praatplaat' bij de actieve opdracht. Je ziet de afbeelding fullscreen met luidspreker-iconen op de plekken waar leerlingen composities hebben geplaatst. Klik op een icoon om de compositie af te spelen. Als meerdere leerlingen dicht bij elkaar staan, worden de spots automatisch geclusterd — je kiest dan uit een lijst. Klik op het vernieuw-icoon rechtsboven om nieuwe composities op te halen. | Open the sound map via 'Open sound map' next to the active assignment. You see the image fullscreen with speaker icons at the spots where students placed compositions. Click an icon to play the composition. If multiple students are close together, spots are automatically clustered — you then pick from a list. Click the refresh icon in the top right to load newly added compositions. |
+| `teacher.guide.sections.praatplaat.content.6` | Klik in de klas op 'Presenteren'. Bij een praatplaat zie je de afbeelding met luidspreker-iconen op de plekken waar leerlingen composities hebben geplaatst. Klik op een icoon om de compositie af te spelen. Als meerdere leerlingen dicht bij elkaar staan, worden de spots automatisch geclusterd — je kiest dan uit een lijst. Klik op het vernieuw-icoon rechtsboven om nieuwe composities op te halen. | Click 'Present' in the class. For a sound map you see the image with speaker icons at the spots where students placed compositions. Click an icon to play the composition. If multiple students are close together, spots are automatically clustered — you then pick from a list. Click the refresh icon in the top right to load newly added compositions. |
 | `teacher.guide.sections.praatplaat.content.7.type` | heading | heading |
 | `teacher.guide.sections.praatplaat.content.7.text` | Link delen met leerlingen | Sharing a link with students |
-| `teacher.guide.sections.praatplaat.content.8` | Klik op 'Deel link' bij de actieve praatplaat. Je krijgt een directe URL en een QR-code. Leerlingen die deze link openen of de QR-code scannen, komen direct in de praatplaat-flow zonder dat ze de klascode handmatig hoeven in te voeren. Ideaal om op het digibord te projecteren. | Click 'Share link' next to the active sound map. You get a direct URL and a QR code. Students who open this link or scan the QR code go directly into the sound map flow without needing to enter the class code manually. Ideal for projecting on the whiteboard. |
+| `teacher.guide.sections.praatplaat.content.8` | Open in de klas het tabblad '3 · Terugkijken' en kies bij de praatplaat het ⋯-menu → 'Delen met ouders (link)'. Je krijgt een directe URL en een QR-code. Ideaal om op het digibord te projecteren of mee te sturen naar huis. | Open the '3 · Look back' tab in the class and choose the ⋯ menu next to the sound map → 'Share with parents (link)'. You get a direct URL and a QR code. Ideal for projecting on the whiteboard or sending home. |
 | `teacher.guide.sections.praatplaat.content.9.type` | heading | heading |
 | `teacher.guide.sections.praatplaat.content.9.text` | Publieke luisterpagina | Public listening page |
 | `teacher.guide.sections.praatplaat.content.10` | In het deelvenster vind je onderaan de optie 'Luisterpagina'. Klik op 'Maak luisterpagina aan' om een publieke link te genereren. Iedereen met deze link — ook ouders, collega's of gasten — kan de praatplaat bekijken en alle composities beluisteren, zonder login. De link is 30 dagen geldig en kan verlengd worden door opnieuw op de knop te klikken. Er is ook een QR-code beschikbaar om af te drukken of te delen. | At the bottom of the share dialog you'll find the 'Listening page' option. Click 'Create listening page' to generate a public link. Anyone with this link — including parents, colleagues or guests — can view the sound map and listen to all compositions, without logging in. The link is valid for 30 days and can be extended by clicking the button again. A QR code is also available for printing or sharing. |
 | `teacher.guide.sections.submissions.title` | Inzendingen bekijken | Reviewing submissions |
-| `teacher.guide.sections.submissions.content.0` | In het klas-detailscherm zie je alle composities die leerlingen hebben gedeeld met jouw klas. Elke inzending toont de naam van de leerling, de datum, en een afspeelknop. | The class detail screen shows all compositions students have shared with your class. Each submission shows the student's name, date, and a play button. |
+| `teacher.guide.sections.submissions.content.0` | In de klas zie je onder '2 · Tijdens de les' alle composities die leerlingen bij jouw klas hebben opgeslagen of ingeleverd, de nieuwste bovenaan. Elke tegel toont de naam van de leerling en hoe lang geleden het werk binnenkwam. | In the class, '2 · During the lesson' shows all compositions students have saved or handed in for your class, newest first. Each tile shows the student's name and how long ago the work came in. |
 | `teacher.guide.sections.submissions.content.1.type` | heading | heading |
 | `teacher.guide.sections.submissions.content.1.text` | Tabbladen | Tabs |
-| `teacher.guide.sections.submissions.content.2` | 'Ingeleverd' toont composities die leerlingen formeel hebben ingediend. 'In bewerking' toont composities die ze lokaal hebben opgeslagen maar nog niet hebben ingeleverd (herkenbaar aan een badge en 'Laatst bewerkt'-tijd). | 'Submitted' shows formally submitted compositions. 'In progress' shows compositions students have saved locally but not yet submitted (marked with a badge and 'Last edited' timestamp). |
+| `teacher.guide.sections.submissions.content.2` | 'Ingeleverd' toont composities die leerlingen formeel hebben ingeleverd. 'Nog bezig' toont composities die ze wel hebben opgeslagen maar nog niet hebben ingeleverd, met de tijd van de laatste keer opslaan. | 'Handed in' shows compositions students have formally handed in. 'Still working' shows compositions they have saved but not handed in yet, with the time they last saved. |
 | `teacher.guide.sections.submissions.content.3.type` | heading | heading |
 | `teacher.guide.sections.submissions.content.3.text` | Wat kun je doen? | What can you do? |
-| `teacher.guide.sections.submissions.content.4` | Per inzending kun je de compositie beluisteren, bekijken in detail (timeline-weergave), en desgewenst exporteren naar MP3. Zo kun je werk van leerlingen beoordelen, feedback geven, of composities gebruiken in een klassenpresentatie. | Per submission you can listen, view details (timeline view), and export to MP3. This way you can review student work, provide feedback, or use compositions in a class presentation. |
+| `teacher.guide.sections.submissions.content.4` | Klik op 'Feedback geven' om de inzendingen één voor één te beluisteren. Je ziet het beeld (de plaat of de scènes) boven de tijdlijn, kiest een sticker, sterren en een korte tekst en klikt op 'Opslaan & volgende'. Met 'Presenteren' speel je inzendingen klassikaal af. | Click 'Give feedback' to listen to the submissions one by one. You see the visual (the image or the scenes) above the timeline, choose a sticker, stars and a short text, and click 'Save & next'. Use 'Present' to play submissions for the whole class. |
 | `teacher.guide.sections.submissions.content.5.type` | heading | heading |
 | `teacher.guide.sections.submissions.content.5.text` | Versies en opnieuw inleveren | Versions and handing in again |
 | `teacher.guide.sections.submissions.content.6` | Een leerling kan na feedback verder werken en opnieuw inleveren ('Lever versie 2 in'). Je ziet altijd de nieuwste versie; de schuilnaam blijft hetzelfde. Een leerling kan ook 'Nog één voor deze opdracht' maken: dat wordt een aparte inzending. | After feedback a student can keep working and hand in again ('Hand in version 2'). You always see the latest version; the nickname stays the same. A student can also make 'Another one for this assignment': that becomes a separate submission. |
@@ -1334,7 +1397,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.guide.sections.save-codes.content.11` | Een leerlingcode is net zo persoonlijk als een wachtwoord: vraag leerlingen het kaartje goed te bewaren en niet te delen. Na te veel foute pogingen vanaf één netwerk wordt dat netwerk tijdelijk geblokkeerd; een hele school achter één netwerk kan gewoon inloggen. | A student code is as personal as a password: ask students to keep the card safe and not share it. After too many failed attempts from one network, that network is blocked for a while; a whole school behind one network can still log in. |
 | `teacher.guide.sections.save-codes.content.12.type` | heading | heading |
 | `teacher.guide.sections.save-codes.content.12.text` | Gedeelde computers | Shared computers |
-| `teacher.guide.sections.save-codes.content.13` | Op een gedeelde computer zie je soms het werk van de vorige leerling. Na het inleveren staat op het podium de knop 'Klaar, ik stop': die haalt het werk, de code en de feedback van dit apparaat. Het ingeleverde werk blijft veilig bij jou staan. Werk dat nog niet is afgerond, vergeet de app na 12 uur. Vraag leerlingen op een computerlokaal om altijd 'Klaar, ik stop' te kiezen als ze weggaan. | On a shared computer you may see the previous student's work. After handing in, the stage shows an 'I'm done' button: it removes the work, the code and the feedback from this device. The handed-in work stays safe with you. Unfinished work is forgotten by the app after 12 hours. Ask students in a computer room to always choose 'I'm done' when they leave. |
+| `teacher.guide.sections.save-codes.content.13` | Op een gedeelde computer zie je soms het werk van de vorige leerling. Na het inleveren staat op het podium de knop 'Klaar, ik stop': die haalt het werk, de code en de feedback van dit apparaat. Het ingeleverde werk blijft veilig bij jou staan. Werk dat nog niet is afgerond, vergeet de app na 12 uur. Vraag leerlingen op een computerlokaal om altijd 'Klaar, ik stop' te kiezen als ze weggaan. Zelf opruimen kan ook: 'Les afronden' op de tab Tijdens de les maakt het werkblad leeg op alle apparaten van de klas. Ingeleverd en bewaard werk blijft staan. | On a shared computer you may see the previous student's work. After handing in, the stage shows an 'I'm done' button: it removes the work, the code and the feedback from this device. The handed-in work stays safe with you. Unfinished work is forgotten by the app after 12 hours. Ask students in a computer room to always choose 'I'm done' when they leave. You can also clear up yourself: 'End the lesson' on the During the lesson tab clears the workspace on every device in the class. Work that was handed in or saved stays. |
 | `teacher.guide.sections.classroom-tips.title` | Tips voor de klas | Classroom tips |
 | `teacher.guide.sections.classroom-tips.content.0.type` | heading | heading |
 | `teacher.guide.sections.classroom-tips.content.0.text` | Koptelefoons | Headphones |
@@ -1353,13 +1416,13 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.guide.sections.classroom-tips.content.9` | Reken ongeveer 15-20 minuten voor de eerste kennismaking (verkennen, geluiden verzamelen), en 30-45 minuten voor het daadwerkelijk componeren. Een complete les met template of praatplaat past meestal in één blok van 45 minuten. | Plan about 15-20 minutes for first exploration (exploring, collecting sounds), and 30-45 minutes for actual composing. A complete lesson with template or sound map usually fits in a 45-minute block. |
 | `teacher.guide.sections.classroom-tips.content.10.type` | heading | heading |
 | `teacher.guide.sections.classroom-tips.content.10.text` | Klaarzetten vóór de les | Set up before the lesson |
-| `teacher.guide.sections.classroom-tips.content.11` | Activeer de opdracht alvast en schrijf de klascode groot op het bord (of laat hem via het digibord zien). Test één apparaat vooraf: code invoeren, geluid aan, koptelefoon erin. Wil je een tijdsduur meegeven? Vul die in bij de actieve opdracht — leerlingen zien hem op hun startscherm. | Activate the assignment in advance and write the class code large on the board (or show it via the whiteboard). Test one device beforehand: enter the code, sound on, headphones in. Want to share a duration? Fill it in on the active assignment — pupils see it on their start screen. |
+| `teacher.guide.sections.classroom-tips.content.11` | Zet de opdracht alvast klaar en zet de klascode op het bord met 'Code op het bord' (groot, ook schermvullend; je ziet de namen van leerlingen binnenkomen). Test één apparaat vooraf: code invoeren, geluid aan, koptelefoon erin. Wil je een tijdsduur meegeven? Vul die in bij stap 2 of onder 'Meer opties' — leerlingen zien hem op hun startscherm. | Set up the assignment in advance and put the class code on the board with 'Code on the board' (large, also fullscreen; you see students' names coming in). Test one device beforehand: enter the code, sound on, headphones in. Want to share a duration? Fill it in at step 2 or under 'More options' — pupils see it on their start screen. |
 | `teacher.guide.sections.classroom-tips.content.12.type` | heading | heading |
 | `teacher.guide.sections.classroom-tips.content.12.text` | Werkvormen | Ways of working |
 | `teacher.guide.sections.classroom-tips.content.13` | In tweetallen werkt SoundScout het prettigst: één bedient, één luistert mee en adviseert — halverwege wisselen. Klassikaal starten met de praatplaat op het digibord geeft focus: verken samen het beeld en verdeel de plekken voordat iedereen zelf begint. | SoundScout works best in pairs: one operates, one listens along and advises — swap halfway. Starting together with the sound map on the whiteboard creates focus: explore the image as a class and divide the spots before everyone starts. |
 | `teacher.guide.sections.classroom-tips.content.14.type` | heading | heading |
 | `teacher.guide.sections.classroom-tips.content.14.text` | Afronden en presenteren | Wrapping up and presenting |
-| `teacher.guide.sections.classroom-tips.content.15` | Reserveer de laatste tien minuten voor het presenteren: open het presentatiescherm vanuit het klaslokaal en speel een paar inzendingen klassikaal af. Leerlingen die klaar zijn kunnen ondertussen Peer feedback geven of hun compositie verfijnen met effecten. | Reserve the last ten minutes for presenting: open the presentation screen from the classroom and play a few submissions together. Pupils who finish early can give Peer feedback or refine their composition with effects. |
+| `teacher.guide.sections.classroom-tips.content.15` | Reserveer de laatste tien minuten voor het presenteren: klik in de klas op 'Presenteren' en speel een paar inzendingen klassikaal af. Leerlingen die klaar zijn kunnen ondertussen elkaars werk beluisteren (als je 'Klasgenoten laten luisteren' aanzette) of hun compositie verfijnen met effecten. | Reserve the last ten minutes for presenting: click 'Present' in the class and play a few submissions together. Pupils who finish early can listen to each other's work (if you turned on 'Let classmates listen') or refine their composition with effects. |
 | `teacher.guide.sections.classroom-tips.content.16` | Sequencer: laat leerlingen eerst één spoor vullen en pas daarna een tweede toevoegen. Het verschil tussen 'uitklinken' en 'afkappen' is een mooie luisteropdracht: hetzelfde patroon klinkt er heel anders door. | Sequencer: have students fill one track first and only then add a second. The difference between 'ring out' and 'cut off' makes a fine listening task: the same pattern sounds completely different. |
 | `teacher.guide.sections.feedback-tips.title` | Tips voor feedback geven | Tips for giving feedback |
 | `teacher.guide.sections.feedback-tips.content.0` | Feedback geven op muziek voelt voor veel docenten lastiger dan op een tekst of werkstuk — er is geen goed of fout. Deze aanpak maakt het concreet, ook zonder muzikale achtergrond. | Giving feedback on music feels harder than on a text or project for many teachers — there is no right or wrong. This approach makes it concrete, even without a musical background. |
@@ -1371,13 +1434,13 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.guide.sections.feedback-tips.content.4` | Vraag naar de bedoeling: "Waarom heb je hier dit geluid gekozen?" of benoem een keuze: "Je hebt de vogels zachter gezet dan de voetstappen — daardoor lijkt het alsof je door het park loopt." Zo wordt feedback een gesprek over compositiekeuzes in plaats van een cijfer. | Ask about intent: "Why did you pick this sound here?" or name a choice: "You made the birds quieter than the footsteps — it feels like walking through the park." Feedback becomes a conversation about composing choices instead of a grade. |
 | `teacher.guide.sections.feedback-tips.content.5.type` | heading | heading |
 | `teacher.guide.sections.feedback-tips.content.5.text` | Gebruik sticker, sterren en tekst samen | Use sticker, stars and text together |
-| `teacher.guide.sections.feedback-tips.content.6` | De sticker en sterren zijn snelle aanmoediging (ze slaan direct op zodra je klikt); het tekstvak is de plek voor één concrete observatie of vraag. Eén goede zin is genoeg — leerlingen lezen hem op hun eigen podium terug. | The sticker and stars are quick encouragement (they save the moment you click); the text field is for one concrete observation or question. One good sentence is enough — pupils read it back on their own stage. |
+| `teacher.guide.sections.feedback-tips.content.6` | De sticker en sterren zijn snelle aanmoediging; het tekstvak is de plek voor één concrete observatie of vraag. Eén goede zin is genoeg — kies desnoods een van de tipzinnen. Met 'Opslaan & volgende' ga je meteen door naar de volgende leerling; leerlingen lezen je reactie op hun eigen podium terug. | The sticker and stars are quick encouragement; the text box is the place for one concrete observation or question. One good sentence is enough — pick one of the tip sentences if you like. 'Save & next' takes you straight to the next student; students read your reaction on their own stage. |
 | `teacher.guide.sections.feedback-tips.content.7.type` | heading | heading |
 | `teacher.guide.sections.feedback-tips.content.7.text` | Voorbeeldzinnen | Example sentences |
 | `teacher.guide.sections.feedback-tips.content.8` | "Sterk begin — het eerste geluid zet meteen de sfeer." · "Ik hoor een duidelijke herhaling, dat maakt het echt muziek." · "Wat zou er gebeuren als je hier een stilte laat vallen?" · "Jouw einde is abrupt — expres, of wil je het laten uitdoven met een fade?" · "De twee lagen passen mooi bij elkaar; durf je er een derde bij te zoeken?" | "Strong opening — the first sound sets the mood right away." · "I hear a clear repetition, that makes it real music." · "What would happen if you left a silence here?" · "Your ending is abrupt — on purpose, or would a fade-out help?" · "The two layers fit nicely; would you dare to add a third?" |
 | `teacher.guide.sections.feedback-tips.content.9.type` | heading | heading |
 | `teacher.guide.sections.feedback-tips.content.9.text` | Peer feedback als opwarmer | Peer feedback as a warm-up |
-| `teacher.guide.sections.feedback-tips.content.10` | Zet Peer feedback aan zodat leerlingen elkaars werk eerst beoordelen op de criteria van jouw feedbackkaart. Dat traint hun luistertaal — en jouw feedback landt daarna beter, omdat de klas al in "luistermodus" staat. | Turn on Peer feedback so pupils review each other's work on the criteria of your feedback card first. It trains their listening vocabulary — and your feedback lands better once the class is in "listening mode". |
+| `teacher.guide.sections.feedback-tips.content.10` | Zet 'Klasgenoten laten luisteren' aan zodat leerlingen elkaars werk eerst beoordelen op de criteria van jouw feedbackkaart. Dat traint hun luistertaal — en jouw feedback landt daarna beter, omdat de klas al in "luistermodus" staat. | Turn on 'Let classmates listen' so students first rate each other's work on the criteria of your feedback card. That trains their listening vocabulary — and your feedback lands better afterwards, because the class is already in "listening mode". |
 | `teacher.guide.sections.sequencer.title` | De sequencer | The sequencer |
 | `teacher.guide.sections.sequencer.content.0` | De sequencer is een raster waarin een leerling een ritme bouwt dat zichzelf herhaalt. Het is geen aparte compositievorm, maar gereedschap bínnen de studio: je kunt hem gebruiken bij vrij componeren, bij een afbeelding, bij een storyboard en bij een praatplaat. | The sequencer is a grid in which a student builds a rhythm that repeats itself. It is not a separate way of composing but a tool inside the studio: it works with free composing, with an image, with a storyboard and with a sound map. |
 | `teacher.guide.sections.sequencer.content.1.type` | heading | heading |
@@ -1402,7 +1465,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.validation.passwordMismatch` | Wachtwoorden komen niet overeen | Passwords do not match |
 | `teacher.validation.genericError` | Er ging iets mis | Something went wrong |
 | `teacher.validation.passwordLettersDigits` | Gebruik letters én cijfers in je wachtwoord | Use both letters and numbers in your password |
-| `teacher.login.subtitle` | Docenten Login | Teacher Login |
+| `teacher.login.subtitle` | Inloggen voor docenten | Teacher login |
 | `teacher.login.emailLabel` | E-mailadres | Email address |
 | `teacher.login.emailPlaceholder` | docent@school.nl | teacher@school.com |
 | `teacher.login.passwordLabel` | Wachtwoord | Password |
@@ -1428,7 +1491,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.resetPassword.expiredMessage` | Deze reset-link is verlopen of al gebruikt. Vraag een nieuwe link aan om je wachtwoord te wijzigen. | This reset link has expired or was already used. Request a new link to change your password. |
 | `teacher.resetPassword.requestNew` | Nieuwe link aanvragen | Request new link |
 | `teacher.register.educatorDeclaration` | Ik ben docent of onderwijsprofessional en gebruik SoundScout voor mijn onderwijs. | I am a teacher or education professional and use SoundScout for my teaching. |
-| `teacher.register.subtitle` | Docent Account Aanmaken | Create Teacher Account |
+| `teacher.register.subtitle` | Maak een docentenaccount | Create a teacher account |
 | `teacher.register.nameLabel` | Naam | Name |
 | `teacher.register.namePlaceholder` | Juf Marieke | Ms Smith |
 | `teacher.register.emailLabel` | E-mailadres | Email address |
@@ -1465,8 +1528,8 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.dashboard.guide` | Handleiding | Guide |
 | `teacher.dashboard.myClasses` | Mijn Klassen | My Classes |
 | `teacher.dashboard.tabClasses` | Mijn klassen | My classes |
-| `teacher.dashboard.tabAssignments` | Mijn materiaal | My materials |
-| `teacher.dashboard.tabLessons` | Leskaarten | Lesson cards |
+| `teacher.dashboard.tabAssignments` | Eigen materiaal | Own materials |
+| `teacher.dashboard.tabLessons` | Lesideeën | Lesson ideas |
 | `teacher.dashboard.newClass` | Nieuwe Klas | New Class |
 | `teacher.dashboard.loading` | Klassen laden... | Loading classes... |
 | `teacher.dashboard.emptyTitle` | Nog geen klassen | No classes yet |
@@ -1494,14 +1557,15 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.dashboard.setupMaterials.step2.title` | Bouw een template | Build a template |
 | `teacher.dashboard.setupMaterials.step2.description` | Componeer zelf in de studio en kies op het podium "Opslaan als opdracht" — leerlingen bouwen erop voort. | Compose in the studio yourself and choose "Save as assignment" on the stage — pupils build on it. |
 | `teacher.dashboard.setupMaterials.step3.title` | Maak er een leskaart van | Turn it into a lesson card |
-| `teacher.dashboard.setupMaterials.step3.description` | Bundel je materiaal met een lesdoel en fases tot een leskaart die je in één klik activeert. | Bundle your materials with a lesson goal and phases into a lesson card you can activate in one click. |
-| `teacher.dashboard.setupLessons.title` | Zo werk je met leskaarten | How lesson cards work |
-| `teacher.dashboard.setupLessons.step1.title` | Kies een leskaart | Pick a lesson card |
+| `teacher.dashboard.setupMaterials.step3.description` | Bundel je materiaal met een lesdoel en fases tot een leskaart; je vindt hem terug bij Lesideeën. | Bundle your materials with a learning goal and phases into a lesson card; you'll find it under Lesson ideas. |
+| `teacher.dashboard.setupLessons.title` | Zo werk je met lesideeën | How to work with lesson ideas |
+| `teacher.dashboard.setupLessons.step1.title` | Kies een les | Choose a lesson |
 | `teacher.dashboard.setupLessons.step1.description` | Standaard of zelfgemaakt — filter op thema en groep om snel de juiste les te vinden. | Built-in or your own — filter by theme and age group to find the right lesson quickly. |
-| `teacher.dashboard.setupLessons.step2.title` | Activeer voor een klas | Activate it for a class |
-| `teacher.dashboard.setupLessons.step2.description` | Eén klik en de opdracht staat klaar; je ziet meteen de klascode voor op het bord. | One click and the assignment is ready; you immediately get the class code for the board. |
+| `teacher.dashboard.setupLessons.step2.title` | Zet klaar voor een klas | Set up for a class |
+| `teacher.dashboard.setupLessons.step2.description` | Kies een klas, controleer wat leerlingen zien en zet de code op het bord. | Choose a class, check what students will see and put the code on the board. |
 | `teacher.dashboard.setupLessons.step3.title` | Presenteer en geef feedback | Present and give feedback |
-| `teacher.dashboard.setupLessons.step3.description` | Volg de inzendingen in het klaslokaal, presenteer op het digibord en geef feedback. | Follow submissions in the classroom, present on the whiteboard and give feedback. |
+| `teacher.dashboard.setupLessons.step3.description` | Volg de inzendingen in de klas, presenteer op het digibord en geef feedback. | Follow submissions in the classroom, present on the whiteboard and give feedback. |
+| `teacher.dashboard.adminLink` | Beheer | Admin |
 | `teacher.classCodeMeaning` | Leerlingen typen deze code in om mee te doen. | Students type this code to join. |
 | `teacher.classDetail.back` | Terug naar overzicht | Back to overview |
 | `teacher.classDetail.dashboardCrumb` | Dashboard | Dashboard |
@@ -1537,6 +1601,8 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.presentation.autoAdvance` | Doorspelen | Play through |
 | `teacher.presentation.autoAdvanceHint` | Speel na afloop automatisch de volgende compositie | Automatically play the next composition when one ends |
 | `teacher.presentation.feedbackRow` | Feedback geven | Give feedback |
+| `teacher.presentation.stickerSaved` | Bewaard bij {{name}} | Saved for {{name}} |
+| `teacher.presentation.stickerRemoved` | Sticker weg bij {{name}} | Sticker removed for {{name}} |
 | `teacher.presentation.togglePlaylist` | Afspeellijst tonen/verbergen | Show/hide playlist |
 | `teacher.presentation.montageLine` | Montagelijn tonen/verbergen | Show/hide timeline strip |
 | `teacher.presentation.fullscreen` | Volledig scherm | Full screen |
@@ -1547,11 +1613,14 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.presentation.submissions` | Inzendingen ({{count}}) | Submissions ({{count}}) |
 | `teacher.presentation.starsHint` | {{count}} sterren van klasgenoten | {{count}} stars from classmates |
 | `teacher.presentation.status.new` | Nieuw | New |
-| `teacher.presentation.status.seen` | Gezien | Seen |
+| `teacher.presentation.status.seen` | Beluisterd | Listened |
 | `teacher.presentation.status.reviewed` | Beoordeeld | Reviewed |
 | `teacher.presentation.openMontage` | Open montage | Open timeline |
 | `teacher.presentation.closeMontage` | Sluit montage | Close timeline |
-| `teacher.peerOverview.title` | Feedback-overzicht | Feedback overview |
+| `teacher.presentation.revealSpot` | Toon plek | Show spot |
+| `teacher.presentation.hideSpot` | Verberg plek | Hide spot |
+| `teacher.presentation.revealAll` | Alle plekken | All spots |
+| `teacher.peerOverview.title` | Wat klasgenoten ervan vonden | What classmates thought |
 | `teacher.peerOverview.openButton` | Feedback-overzicht | Feedback overview |
 | `teacher.peerOverview.empty` | Nog geen beoordelingen van klasgenoten. Zet "Peer feedback" aan bij de actieve opdracht. | No peer reviews yet. Enable "Peer feedback" on the active assignment. |
 | `teacher.peerOverview.loadError` | Kon de peer-feedback niet laden. Controleer je verbinding en probeer het opnieuw. | Could not load peer feedback. Check your connection and try again. |
@@ -1562,8 +1631,8 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.peerOverview.tabGiven` | Gegeven | Given |
 | `teacher.peerOverview.gaveCount` | {{count}} gegeven | {{count}} given |
 | `teacher.peerOverview.unknownGiver` | Onbekend | Unknown |
-| `teacher.peerReview.title` | Peer feedback | Peer feedback |
-| `teacher.peerReview.hint` | Leerlingen die ingeleverd hebben, beluisteren 3 anonieme klasgenoot-composities en geven complimenten. | Students who submitted listen to 3 anonymous classmates' compositions and give compliments. |
+| `teacher.peerReview.title` | Klasgenoten laten luisteren | Let classmates listen |
+| `teacher.peerReview.hint` | Klasgenoten geven feedback aan elkaar. Wie heeft ingeleverd, luistert naar 3 anonieme composities van klasgenoten en geeft sterren. | Classmates give each other feedback. Students who handed in listen to 3 anonymous classmate compositions and give stars. |
 | `teacher.peerReview.cardLabel` | Feedbackkaart | Feedback card |
 | `teacher.peerReview.ownCard` | eigen kaart | own card |
 | `teacher.peerReview.newCard` | Nieuwe kaart | New card |
@@ -1582,9 +1651,11 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.peerReview.closesIn` | sluit over {{minutes}} min | closes in {{minutes}} min |
 | `teacher.peerReview.windowClosed` | Ronde gesloten. | Round closed. |
 | `teacher.peerReview.reopen` | Opnieuw openen | Reopen |
+| `teacher.peerReview.deleteCardConfirmTitle` | Feedbackkaart “{{title}}” verwijderen? | Delete feedback card “{{title}}”? |
+| `teacher.peerReview.deleteCardConfirmText` | Bij deze opdracht schakelt de app over op de standaardkaart. Gebruikt een andere klas deze kaart, dan stopt daar ‘Klasgenoten laten luisteren’ tot je een andere kaart kiest. | For this assignment the app switches to the standard card. If another class uses this card, ‘Let classmates listen’ stops there until you choose another card. |
 | `teacher.feedback.stickerLabel` | Kies een sticker | Choose a sticker |
 | `teacher.feedback.levelLabel` | Niveau (1-3 sterren) | Level (1-3 stars) |
-| `teacher.feedback.levelTitle` | {{level}} van 3 sterren | {{level}} of 3 stars |
+| `teacher.feedback.levelTitle` | {{level}} van 3 sterren: {{word}} | {{level}} of 3 stars: {{word}} |
 | `teacher.feedback.textPlaceholder` | Schrijf een persoonlijk berichtje (niet verplicht)... | Write a personal message (optional)... |
 | `teacher.feedback.send` | Feedback versturen | Send feedback |
 | `teacher.feedback.saved` | Verstuurd | Sent |
@@ -1595,14 +1666,14 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.feedback.stickers.teamwork` | Goed samengewerkt! | Great teamwork! |
 | `teacher.feedback.stickers.surprise` | Verrassend geluid! | Surprising sound! |
 | `teacher.feedback.stickers.target` | Past bij de opdracht! | Fits the assignment! |
-| `teacher.createClassModal.title` | Nieuwe Klas Aanmaken | Create New Class |
+| `teacher.createClassModal.title` | Nieuwe klas | New class |
 | `teacher.createClassModal.nameLabel` | Klasnaam | Class name |
 | `teacher.createClassModal.namePlaceholder` | Bijv. Groep 5B of Muziekles 2025 | e.g. Class 5B or Music 2025 |
 | `teacher.createClassModal.nameRequired` | Voer een klasnaam in | Please enter a class name |
 | `teacher.createClassModal.nameMinLength` | Klasnaam moet minimaal 2 tekens zijn | Class name must be at least 2 characters |
-| `teacher.createClassModal.codeInfo` | Na het aanmaken krijg je een unieke 4-cijferige code die je met je leerlingen kunt delen. | After creating, you'll get a unique 4-digit code that you can share with your students. |
+| `teacher.createClassModal.codeInfo` | Je krijgt meteen een code van 4 cijfers. Daarna kies je stap voor stap een opdracht. | You immediately get a 4-digit code. Then you choose an assignment step by step. |
 | `teacher.createClassModal.cancel` | Annuleren | Cancel |
-| `teacher.createClassModal.submit` | Aanmaken | Create |
+| `teacher.createClassModal.submit` | Maak klas en kies een opdracht | Create class and choose an assignment |
 | `teacher.createClassModal.submitLoading` | Aanmaken... | Creating... |
 | `teacher.submissionPlayer.by` | Door: | By: |
 | `teacher.submissionPlayer.loading` | Samples laden... | Loading samples... |
@@ -1616,6 +1687,8 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.classCard.showOnScreen` | Toon op scherm | Show on screen |
 | `teacher.classCard.compositionLabel_one` | compositie | composition |
 | `teacher.classCard.compositionLabel_other` | composities | compositions |
+| `teacher.classCard.compositionCount_one` | {{count}} compositie | {{count}} composition |
+| `teacher.classCard.compositionCount_other` | {{count}} composities | {{count}} compositions |
 | `teacher.classCodeOverlay.label` | Klascode | Class Code |
 | `teacher.classCodeOverlay.escapeHint` | Druk op ESC om te sluiten | Press ESC to close |
 | `teacher.submissionCard.play` | Afspelen | Play |
@@ -1624,11 +1697,12 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.submissionCard.withStoryboard` | Storyboard | Storyboard |
 | `teacher.submissionCard.wip` | In bewerking | In progress |
 | `teacher.submissionCard.lastEdited` | Laatst bewerkt: | Last edited: |
-| `teacher.submissionCard.fromTemplate` | Opdracht | Assignment |
+| `teacher.submissionCard.fromTemplate` | Template | Template |
 | `teacher.submissionCard.fromPraatplaat` | Praatplaat | Sound map |
 | `teacher.submissionCard.new` | Nieuw | New |
 | `teacher.submissionCard.seen` | Beluisterd | Listened |
 | `teacher.submissionCard.reviewed` | Beoordeeld | Reviewed |
+| `teacher.submissionCard.withImage` | Afbeelding | Image |
 | `teacher.praatplaat.sectionTitle` | Praatplaten | Sound maps |
 | `teacher.praatplaat.create` | Nieuwe praatplaat | New sound map |
 | `teacher.praatplaat.createError` | Kon praatplaat niet aanmaken | Could not create sound map |
@@ -1686,6 +1760,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.shareWithTeacher.classNotFound` | Klas niet gevonden. Controleer de code. | Class not found. Check the code. |
 | `teacher.shareWithTeacher.checkingCode` | Code controleren... | Checking code... |
 | `teacher.shareWithTeacher.sendError` | Versturen mislukt. Probeer opnieuw. | Failed to send. Please try again. |
+| `teacher.shareWithTeacher.nameHint` | Alleen je voornaam, of laat leeg voor een schuilnaam. | First name only, or leave it empty for an alias. |
 | `teacher.stats.title` | Statistieken | Statistics |
 | `teacher.stats.subtitle` | Anoniem gebruik van SoundScout — alleen tellingen per dag, zonder persoonsgegevens. | Anonymous SoundScout usage — daily counts only, no personal data. |
 | `teacher.stats.chartTitle` | Sessies per dag (laatste 30 dagen) | Sessions per day (last 30 days) |
@@ -1708,6 +1783,10 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.stats.events.mp3_export` | MP3-exports | MP3 exports |
 | `teacher.stats.events.video_export` | Video-exports | Video exports |
 | `teacher.stats.events.teacher_dashboard_opened` | Docentendashboard geopend | Teacher dashboard opened |
+| `teacher.stats.events.client_error` | Sessies met een fout | Sessions with an error |
+| `teacher.stats.events.first_sound_20s` | Eerste geluid binnen 20 seconden | First sound within 20 seconds |
+| `teacher.stats.events.first_sound_60s` | Eerste geluid binnen 1 minuut | First sound within 1 minute |
+| `teacher.stats.events.first_sound_slow` | Eerste geluid na meer dan 1 minuut | First sound after more than 1 minute |
 | `teacher.share.button` | Delen | Share |
 | `teacher.share.chooseTitle` | Wat wil je delen? | What do you want to share? |
 | `teacher.share.chooseDescription` | Van een praatplaat kun je twee dingen delen: het bord om op te klikken, of de composities als afspeellijst. | A sound map can be shared two ways: the board to click on, or the compositions as a playlist. |
@@ -1715,6 +1794,213 @@ _Stand: 1916 teksten in 51 secties._
 | `teacher.share.chooseBoardHint` | De plaat met klikbare plekken — luisteraars klikken zelf rond | The image with clickable spots — listeners explore it themselves |
 | `teacher.share.chooseAlbum` | De composities | The compositions |
 | `teacher.share.chooseAlbumHint` | Alle ingeleverde composities als afspeellijst achter elkaar | All submitted compositions as one playlist |
+| `teacher.wizard.title` | Opdracht klaarzetten | Set up an assignment |
+| `teacher.wizard.steps.choose` | Kies | Choose |
+| `teacher.wizard.steps.check` | Controleer & pas aan | Check & adjust |
+| `teacher.wizard.steps.board` | Code op het bord | Code on the board |
+| `teacher.wizard.replaceWarning` | {{className}} werkt nu aan {{name}}. Kies je iets nieuws, dan vervang je die. De inzendingen blijven bewaard. | {{className}} is now working on {{name}}. Choosing something new replaces it. Submissions are kept. |
+| `teacher.wizard.replaceWarningShort` | Hiermee vervang je {{name}}. Inzendingen blijven bewaard onder Terugkijken. | This replaces {{name}}. Submissions are kept under Look back. |
+| `teacher.wizard.tabs.own` | Zelf samenstellen | Build it yourself |
+| `teacher.wizard.tabs.ownSub` | kies een vorm en een bron | choose a format and a source |
+| `teacher.wizard.tabs.lesson` | Kant-en-klare les | Ready-made lesson |
+| `teacher.wizard.tabs.lessonSub` | met lesdoel en fases | with learning goal and phases |
+| `teacher.wizard.whatDo` | Wat gaan je leerlingen doen? | What will your students do? |
+| `teacher.wizard.pick.praatplaat` | Kies een plaat | Choose a picture |
+| `teacher.wizard.pick.storyboard` | Kies een storyboard | Choose a storyboard |
+| `teacher.wizard.pick.template` | Kies een template | Choose a template |
+| `teacher.wizard.pick.free` | Kies een thema | Choose a theme |
+| `teacher.wizard.noTemplates` | Je hebt nog geen templates. Maak een compositie in de studio en sla die op het podium op als template. | You don't have any templates yet. Make a composition in the studio and save it as a template on the stage. |
+| `teacher.wizard.noLessons` | Nog geen kant-en-klare lessen. | No ready-made lessons yet. |
+| `teacher.wizard.storyboardScenes_one` | {{count}} scène | {{count}} scene |
+| `teacher.wizard.storyboardScenes_other` | {{count}} scènes | {{count}} scenes |
+| `teacher.wizard.types.praatplaat.plain` | Samen één plaat verklanken | Score one picture together |
+| `teacher.wizard.types.praatplaat.desc` | Iedereen kiest een plek op dezelfde plaat. | Everyone picks a spot on the same picture. |
+| `teacher.wizard.types.storyboard.plain` | Een verhaal op muziek zetten | Set a story to music |
+| `teacher.wizard.types.storyboard.desc` | Meerdere scènes; muziek per scène. | Several scenes; music for each scene. |
+| `teacher.wizard.types.template.plain` | Een begin afmaken | Finish a beginning |
+| `teacher.wizard.types.template.desc` | Jij zet de start klaar, zij maken het af. | You prepare the start, they finish it. |
+| `teacher.wizard.types.free.plain` | Vrij componeren | Free composing |
+| `teacher.wizard.types.free.desc` | Een eigen stuk met geluiden uit één thema. | Their own piece with sounds from one theme. |
+| `teacher.wizard.previewTitle` | Zo ziet de leerling het | What the student sees |
+| `teacher.wizard.previewEmpty` | Kies een opdracht om te zien wat de leerling krijgt. | Choose an assignment to see what the student gets. |
+| `teacher.wizard.previewStart` | Starten | Start |
+| `teacher.wizard.mobilePreview` | Leerlingen zien: {{name}} met {{count}} stapjes uitleg. | Students see: {{name}} with {{count}} short steps. |
+| `teacher.wizard.next` | Volgende | Next |
+| `teacher.wizard.back` | Terug | Back |
+| `teacher.wizard.activate` | Zet klaar | Set it up |
+| `teacher.wizard.activating` | Bezig met klaarzetten… | Setting up… |
+| `teacher.wizard.autoStarting` | De les wordt klaargezet… | Setting up the lesson… |
+| `teacher.wizard.chosenFor` | Voor {{className}} | For {{className}} |
+| `teacher.wizard.change` | Wijzig | Change |
+| `teacher.wizard.settingsTitle` | Instellingen | Settings |
+| `teacher.wizard.settingsHint` | Staan al goed. Je kunt dit later nog wijzigen, ook als de les al loopt. | These are fine as they are. You can change them later, even during the lesson. |
+| `teacher.wizard.settings.card` | Uitleg voor leerlingen | Instructions for students |
+| `teacher.wizard.settings.cardDefault` | Standaarduitleg | Standard instructions |
+| `teacher.wizard.settings.cardFromLesson` | Uitleg van de les | Instructions from the lesson |
+| `teacher.wizard.settings.theme` | Geluiden uit thema | Sounds from theme |
+| `teacher.wizard.settings.duration` | Duur | Duration |
+| `teacher.wizard.settings.durationHint` | zien leerlingen | students see this |
+| `teacher.wizard.settings.durationPlaceholder` | bijv. 2 lessen | e.g. 2 lessons |
+| `teacher.wizard.settings.peer` | Klasgenoten laten luisteren | Let classmates listen |
+| `teacher.wizard.settings.peerHint` | Klasgenoten geven feedback aan elkaar. | Classmates give each other feedback. |
+| `teacher.wizard.settings.peerOn` | Aan · na het inleveren luistert elke leerling naar 3 klasgenoten en geeft sterren | On · after handing in, each student listens to 3 classmates and gives stars |
+| `teacher.wizard.settings.peerOff` | Uit · kun je later aanzetten | Off · you can switch it on later |
+| `teacher.wizard.seasonNotice` | Dit thema is nu buiten seizoen en staat niet in de kiezers van leerlingen. Klaarzetten kan gewoon. | This theme is out of season and hidden from the student pickers. You can still set it up. |
+| `teacher.wizard.activateError` | Kon de opdracht niet klaarzetten. Probeer het opnieuw. | Could not set up the assignment. Please try again. |
+| `teacher.wizard.settingsPartial` | De opdracht staat klaar, maar niet alle instellingen zijn opgeslagen. Controleer ze in de klas onder Meer opties. | The assignment is ready, but not all settings were saved. Check them in the class under More options. |
+| `teacher.codeBoard.ready` | {{className}} · {{name}} staat klaar | {{className}} · {{name}} is ready |
+| `teacher.codeBoard.goTo` | Ga naar | Go to |
+| `teacher.codeBoard.andType` | en typ: | and type: |
+| `teacher.codeBoard.active_one` | {{count}} leerling is bezig of klaar | {{count}} student is working or done |
+| `teacher.codeBoard.active_other` | {{count}} leerlingen zijn bezig of klaar | {{count}} students are working or done |
+| `teacher.codeBoard.activeNone` | Namen verschijnen hier zodra leerlingen hun werk voor het eerst opslaan. | Names appear here as soon as students save their work for the first time. |
+| `teacher.codeBoard.fullscreen` | Volledig scherm | Full screen |
+| `teacher.codeBoard.exitFullscreen` | Volledig scherm sluiten | Exit full screen |
+| `teacher.codeBoard.settings` | Instellingen | Settings |
+| `teacher.codeBoard.toClass` | Naar de klas | To the class |
+| `teacher.codeBoard.settingsLive` | Wijzigingen gelden meteen, ook voor leerlingen die al bezig zijn. | Changes apply immediately, also for students who are already working. |
+| `teacher.codeBoard.done` | Klaar | Done |
+| `teacher.liveSettings.saved` | Opgeslagen | Saved |
+| `teacher.liveSettings.error` | Kon de instelling niet opslaan. Probeer het opnieuw. | Could not save the setting. Please try again. |
+| `teacher.classPage.tabs.prepare` | 1 · Klaarzetten | 1 · Set up |
+| `teacher.classPage.tabs.prepareSub` | opdracht kiezen | choose an assignment |
+| `teacher.classPage.tabs.live` | 2 · Tijdens de les | 2 · During the lesson |
+| `teacher.classPage.tabs.liveSub` | wie is klaar? | who is done? |
+| `teacher.classPage.tabs.review` | 3 · Terugkijken | 3 · Look back |
+| `teacher.classPage.tabs.reviewSub` | eerder werk · delen | earlier work · share |
+| `teacher.classPage.activeSince` | Nu actief · sinds {{date}} | Active · since {{date}} |
+| `teacher.classPage.noActiveTitle` | Er staat nog niets klaar voor {{className}} | Nothing is set up for {{className}} yet |
+| `teacher.classPage.noActiveText` | Leerlingen die code {{code}} intypen, kunnen nu alleen vrij componeren. Kies een opdracht, dan staat die voor ze klaar. | Students who type code {{code}} can only compose freely right now. Choose an assignment and it will be ready for them. |
+| `teacher.classPage.chooseAssignment` | Kies een opdracht | Choose an assignment |
+| `teacher.classPage.present` | Presenteren | Present |
+| `teacher.classPage.feedback` | Feedback geven | Give feedback |
+| `teacher.classPage.newBadge` | {{count}} nieuw | {{count}} new |
+| `teacher.classPage.codeOnBoard` | Op het bord | On the board |
+| `teacher.classPage.backToOverview` | Overzicht | Overview |
+| `teacher.classPage.crumb` | Mijn klassen | My classes |
+| `teacher.classPage.prepare.ready` | {{name}} staat klaar. | {{name}} is ready. |
+| `teacher.classPage.prepare.change` | Andere opdracht kiezen | Choose another assignment |
+| `teacher.classPage.prepare.studentView` | Zoals leerlingen het zien | What students see |
+| `teacher.classPage.prepare.moreOptions` | Meer opties | More options |
+| `teacher.classPage.prepare.stopHint` | leerlingen kunnen dan alleen vrij componeren | students can then only compose freely |
+| `teacher.classPage.prepare.classLabel` | Klas | Class |
+| `teacher.classPage.prepare.deleteClass` | Klas verwijderen… | Delete class… |
+| `teacher.classPage.prepare.deleteClassTitle` | {{className}} verwijderen? | Delete {{className}}? |
+| `teacher.classPage.prepare.deleteClassBody` | De klas, de klascode en alle inzendingen worden verwijderd. Dit kun je niet ongedaan maken. | The class, its code and all submissions will be deleted. This cannot be undone. |
+| `teacher.classPage.prepare.stopAssignment` | Opdracht stoppen… | Stop assignment… |
+| `teacher.classPage.live.title` | Wie is klaar? | Who is done? |
+| `teacher.classPage.live.autoRefresh` | ververst vanzelf | refreshes automatically |
+| `teacher.classPage.live.endLesson.button` | Les afronden | End the lesson |
+| `teacher.classPage.live.endLesson.title` | Les afronden? | End the lesson? |
+| `teacher.classPage.live.endLesson.body` | {{done}} van {{total}} hebben ingeleverd. Afronden maakt het werkblad leeg op alle apparaten van deze klas. Ingeleverd en bewaard werk blijft staan. | {{done}} of {{total}} have handed in. Ending clears the workspace on every device in this class. Work that was handed in or saved stays. |
+| `teacher.classPage.live.endLesson.bodyEmpty` | Afronden maakt het werkblad leeg op alle apparaten van deze klas. Ingeleverd en bewaard werk blijft staan. | Ending clears the workspace on every device in this class. Work that was handed in or saved stays. |
+| `teacher.classPage.live.endLesson.confirm` | Les afronden | End the lesson |
+| `teacher.classPage.live.endLesson.done` | De les is afgerond. Apparaten ruimen op zodra ze weer geopend worden. | The lesson has ended. Devices clear up as soon as they are opened again. |
+| `teacher.classPage.live.endLesson.error` | De les afronden lukte niet. Probeer het opnieuw. | Ending the lesson did not work. Please try again. |
+| `teacher.classPage.live.submitted` | ingeleverd | handed in |
+| `teacher.classPage.live.wip` | nog bezig | still working |
+| `teacher.classPage.live.emptySubmitted` | Nog niets ingeleverd. Zet de code op het bord: leerlingen typen {{code}} in. | Nothing handed in yet. Put the code on the board: students type {{code}}. |
+| `teacher.classPage.live.emptyWip` | Niemand is nog bezig. | Nobody is working yet. |
+| `teacher.classPage.live.sortNote` | Nieuwste bovenaan, op het moment van inleveren. Tik op een naam om te luisteren en feedback te geven. | Newest first, by the moment of handing in. Tap a name to listen and give feedback. |
+| `teacher.classPage.live.activeOnlyNote` | Alleen werk bij {{name}}. Ouder werk vind je onder Terugkijken. | Only work for {{name}}. Older work is under Look back. |
+| `teacher.classPage.live.lastSaved` | laatst opgeslagen {{time}} | last saved {{time}} |
+| `teacher.classPage.status.new` | Nieuw | New |
+| `teacher.classPage.status.seen` | Beluisterd | Listened |
+| `teacher.classPage.status.reviewed` | Feedback gegeven | Feedback given |
+| `teacher.classPage.status.wip` | Bezig | Working |
+| `teacher.classPage.review.title` | (Eerdere) opdrachten | (Earlier) assignments |
+| `teacher.classPage.review.activeBadge` | nu actief | active |
+| `teacher.classPage.review.count_one` | {{count}} compositie | {{count}} composition |
+| `teacher.classPage.review.count_other` | {{count}} composities | {{count}} compositions |
+| `teacher.classPage.review.view` | Bekijk | View |
+| `teacher.classPage.review.more` | Meer acties | More actions |
+| `teacher.classPage.review.share` | Delen met ouders (link) | Share with parents (link) |
+| `teacher.classPage.review.reuse` | Opnieuw gebruiken | Use again |
+| `teacher.classPage.review.remove` | Uit de lijst halen | Remove from list |
+| `teacher.classPage.review.empty` | Nog geen opdrachten. | No assignments yet. |
+| `teacher.classPage.review.peerTitle` | Wat klasgenoten ervan vonden | What classmates thought |
+| `teacher.classPage.review.peerAll` | Bekijk alles | View all |
+| `teacher.classPage.review.peerEmpty` | Nog geen sterren van klasgenoten. Zet 'Klasgenoten laten luisteren' aan onder Klaarzetten → Meer opties. | No stars from classmates yet. Switch on 'Let classmates listen' under Set up → More options. |
+| `teacher.classPage.review.presentAll` | Alle composities presenteren | Present all compositions |
+| `teacher.classPage.time.justNow` | net | just now |
+| `teacher.classPage.time.minutes` | {{count}} min | {{count}} min |
+| `teacher.classPage.time.hours` | {{count}} uur | {{count}} h |
+| `teacher.classPage.stopTitle` | Opdracht stoppen? | Stop this assignment? |
+| `teacher.classPage.stopConfirm` | Leerlingen die code {{code}} intypen, kunnen daarna alleen vrij componeren. Het werk dat al is ingeleverd blijft bewaard. | Students who type code {{code}} can then only compose freely. Work that was already handed in is kept. |
+| `teacher.classPage.stopAction` | Stoppen | Stop |
+| `teacher.feedbackScreen.title` | Feedback geven | Give feedback |
+| `teacher.feedbackScreen.back` | Terug naar de klas | Back to the class |
+| `teacher.feedbackScreen.filters.todo` | Nog doen | To do |
+| `teacher.feedbackScreen.filters.new` | Nieuw | New |
+| `teacher.feedbackScreen.filters.all` | Alles | All |
+| `teacher.feedbackScreen.assignmentAll` | Alle opdrachten | All assignments |
+| `teacher.feedbackScreen.assignmentLabel` | Opdracht | Assignment |
+| `teacher.feedbackScreen.by` | door {{name}} | by {{name}} |
+| `teacher.feedbackScreen.submitted` | ingeleverd · {{time}} | handed in · {{time}} |
+| `teacher.feedbackScreen.spot` | plek op de plaat | spot on the picture |
+| `teacher.feedbackScreen.scene` | Scène {{n}} | Scene {{n}} |
+| `teacher.feedbackScreen.listenHint` | Tik op afspelen of sleep over de tijdlijn (werkt ook met je vinger). | Tap play or drag across the timeline (works with your finger too). |
+| `teacher.feedbackScreen.play` | Afspelen | Play |
+| `teacher.feedbackScreen.pause` | Pauze | Pause |
+| `teacher.feedbackScreen.loading` | Geluiden laden… | Loading sounds… |
+| `teacher.feedbackScreen.step1` | 1. Kies een compliment | 1. Choose a compliment |
+| `teacher.feedbackScreen.step2` | 2. Hoe ver is het? | 2. How far along is it? |
+| `teacher.feedbackScreen.step3` | 3. Een tip | 3. A tip |
+| `teacher.feedbackScreen.step3Hint` | (mag leeg blijven) | (optional) |
+| `teacher.feedbackScreen.levelNone` | nog niet gekozen | not chosen yet |
+| `teacher.feedbackScreen.tips.0` | Probeer eens een stil moment. | Try a moment of silence. |
+| `teacher.feedbackScreen.tips.1` | Laat het geluid langer doorklinken. | Let the sound ring out longer. |
+| `teacher.feedbackScreen.tips.2` | Begin rustig en bouw op. | Start quietly and build up. |
+| `teacher.feedbackScreen.tips.3` | Herhaal je mooiste stukje. | Repeat your favourite part. |
+| `teacher.feedbackScreen.tips.4` | Past het geluid bij jouw plek? | Does the sound fit your spot? |
+| `teacher.feedbackScreen.saveNext` | Opslaan & volgende | Save & next |
+| `teacher.feedbackScreen.saving` | Opslaan… | Saving… |
+| `teacher.feedbackScreen.saved` | Opgeslagen | Saved |
+| `teacher.feedbackScreen.needSomething` | Kies minstens een compliment of sterren. | Choose at least a compliment or stars. |
+| `teacher.feedbackScreen.studentSees` | De leerling ziet dit met de bewaarcode op het Podium. | The student sees this with their save code on the Stage. |
+| `teacher.feedbackScreen.emptyTitle` | Alles heeft feedback | Everything has feedback |
+| `teacher.feedbackScreen.emptyHint` | Nieuwe inzendingen verschijnen hier vanzelf. | New submissions appear here automatically. |
+| `teacher.feedbackScreen.pick` | Kies links een inzending. | Choose a submission on the left. |
+| `teacher.feedbackScreen.delete` | Inzending verwijderen | Delete submission |
+| `teacher.feedbackScreen.noSamples` | Deze compositie heeft geen geluiden om af te spelen. | This composition has no sounds to play. |
+| `teacher.feedbackScreen.doneBack` | Klaar? Terug naar de klas | Done? Back to the class |
+| `teacher.feedbackScreen.peer.title` | Wat klasgenoten zeiden | What classmates said |
+| `teacher.feedbackScreen.peer.count_one` | {{count}} klasgenoot | {{count}} classmate |
+| `teacher.feedbackScreen.peer.count_other` | {{count}} klasgenoten | {{count}} classmates |
+| `teacher.feedbackScreen.peer.avg` | gemiddeld {{avg}} van 3 sterren | average {{avg}} out of 3 stars |
+| `teacher.feedbackScreen.peer.chosen_one` | {{count}}× gekozen | chosen {{count}}× |
+| `teacher.feedbackScreen.peer.chosen_other` | {{count}}× gekozen | chosen {{count}}× |
+| `teacher.feedbackScreen.peer.from` | Van: {{names}} (alleen jij ziet de namen) | From: {{names}} (only you can see the names) |
+| `teacher.feedbackScreen.peer.loadError` | De reacties van klasgenoten konden niet geladen worden. | Classmates' reactions could not be loaded. |
+| `teacher.today.greeting.morning` | Goedemorgen, {{name}} | Good morning, {{name}} |
+| `teacher.today.greeting.afternoon` | Goedemiddag, {{name}} | Good afternoon, {{name}} |
+| `teacher.today.greeting.evening` | Goedenavond, {{name}} | Good evening, {{name}} |
+| `teacher.today.now` | Nu | Now |
+| `teacher.today.otherClasses` | Andere klassen | Other classes |
+| `teacher.today.running` | {{name}} loopt | {{name}} is running |
+| `teacher.today.submitted_one` | {{count}} ingeleverd | {{count}} handed in |
+| `teacher.today.submitted_other` | {{count}} ingeleverd | {{count}} handed in |
+| `teacher.today.noAssignment` | nog geen opdracht | no assignment yet |
+| `teacher.today.nothingReady` | Nog geen opdracht klaargezet | No assignment set up yet |
+| `teacher.today.openClass` | Open klas | Open class |
+| `teacher.today.present` | Presenteren | Present |
+| `teacher.today.codeOnBoard` | Code op het bord | Code on the board |
+| `teacher.today.chooseAssignment` | Opdracht kiezen | Choose assignment |
+| `teacher.today.newClass` | Nieuwe klas | New class |
+| `teacher.today.classesUsed` | {{used}} van {{max}} klassen gebruikt | {{used}} of {{max}} classes used |
+| `teacher.today.maxReachedText` | Verwijder een oude klas (in de klas onder Meer opties) of mail ons voor meer ruimte. | Delete an old class (in the class under More options) or email us for more room. |
+| `teacher.today.welcomeTitle` | Welkom bij SoundScout! | Welcome to SoundScout! |
+| `teacher.today.welcomeText` | Maak een klas. Je krijgt een code van 4 cijfers die je leerlingen intypen. Daarna kies je stap voor stap een opdracht. | Create a class. You get a 4-digit code that your students type in. Then you choose an assignment step by step. |
+| `teacher.today.createFirst` | Maak je eerste klas | Create your first class |
+| `teacher.today.lessonsHint` | Liever eerst rondkijken? | Rather look around first? |
+| `teacher.today.lessonsLink` | Bekijk de lesideeën | Browse the lesson ideas |
+| `teacher.today.howTitle` | Zo zet je een klas op | How to set up a class |
+| `teacher.today.how1Title` | Maak een klas | Create a class |
+| `teacher.today.how1Desc` | Je krijgt meteen een klascode van vier cijfers. | You immediately get a four-digit class code. |
+| `teacher.today.how2Title` | Kies een opdracht | Choose an assignment |
+| `teacher.today.how2Desc` | Zelf samenstellen of een kant-en-klare les; je ziet meteen wat de leerling ziet. | Build it yourself or use a ready-made lesson; you see right away what the student sees. |
+| `teacher.today.how3Title` | Zet de code op het bord | Put the code on the board |
+| `teacher.today.how3Desc` | Leerlingen typen de code in en je ziet hun composities binnenkomen. | Students type the code and you see their compositions come in. |
 
 ## praatplaatImages
 
@@ -1724,6 +2010,7 @@ _Stand: 1916 teksten in 51 secties._
 | `praatplaatImages.robotfabriek` | Robotfabriek | Robot Factory |
 | `praatplaatImages.sportveld` | Sportveld | Sports Field |
 | `praatplaatImages.piratenmarkt` | Piratenmarkt | Pirate market |
+| `praatplaatImages.sinterklaasPaleis` | Het Sinterklaaspaleis | St Nicholas' Palace |
 
 ## praatplaat
 
@@ -1780,8 +2067,8 @@ _Stand: 1916 teksten in 51 secties._
 | Sleutel | NL | EN |
 |---|---|---|
 | `saveOnline.title` | Bewaar online | Save online |
-| `saveOnline.description` | Bewaar je soundscape online en krijg een code. Met die code werk je op elk apparaat verder. | Save your soundscape online and get a code. Use it to keep working on any device. |
-| `saveOnline.nameLabel` | Jouw naam | Your name |
+| `saveOnline.description` | Met een code werk je op elk apparaat verder. | With a code you can carry on on any device. |
+| `saveOnline.nameLabel` | Jouw naam (optioneel) | Your name (optional) |
 | `saveOnline.namePlaceholder` | Bijv. Lisa of Groep 5 | e.g. Lisa |
 | `saveOnline.classCodeLabel` | Klascode (optioneel) | Class code (optional) |
 | `saveOnline.classCodePlaceholder` | 4 cijfers | 4 digits |
@@ -1797,6 +2084,7 @@ _Stand: 1916 teksten in 51 secties._
 | `saveOnline.invalidSecret` | Ongeldige bewaarcode of je hebt geen toegang meer. | Invalid save code or you no longer have access. |
 | `saveOnline.codeNotFound` | Bewaarcode niet gevonden of verlopen. | Save code not found or expired. |
 | `saveOnline.claimError` | De soundscape kon niet worden opgehaald. Probeer het opnieuw. | Could not load the soundscape. Please try again. |
+| `saveOnline.nameHint` | Alleen je voornaam, of laat leeg voor een schuilnaam. | First name only, or leave it empty for an alias. |
 
 ## takeHome
 
@@ -1842,7 +2130,7 @@ _Stand: 1916 teksten in 51 secties._
 | `privacy.dataTitle` | Hoe SoundScout met je gegevens omgaat | How SoundScout handles your data |
 | `privacy.dataText` | Je hebt geen account nodig. Je soundscape wordt bewaard op je eigen apparaat (in de browser). Bewaar je hem online met een bewaarcode, dan staat hij op onze server in de EU, met een automatische schuilnaam. Na 60 dagen zonder gebruik wordt hij automatisch verwijderd. Wie je bewaarcode of link heeft, kan je soundscape openen en veranderen: deel hem dus alleen thuis. | You don't need an account. Your soundscape is stored on your own device (in the browser). If you save it online with a save code, it is stored on our server in the EU, with an automatic nickname. After 60 days without use it is deleted automatically. Anyone who has your save code or link can open and change your soundscape, so only share it at home. |
 | `privacy.classCodeTitle` | Klascode & docent | Class code & teacher |
-| `privacy.classCodeText` | Met een klascode lever je je soundscape in bij je docent. Je werkt dan anoniem: je krijgt een willekeurige schuilnaam, zoals 'Zingende Zeehond'. Zet je achternaam niet in de titel. Je docent hoort je soundscape en kan feedback geven. Klasgenoten die sterren geven, zien niet van wie het is. Heb je een leerlingcode van je docent? Dan heb je altijd dezelfde schuilnaam en kun je op elk apparaat verder werken. Het kaartje met je code is net zo persoonlijk als een wachtwoord: bewaar het goed en deel je code niet. Deelt je docent een klasalbum, dan kan iedereen met die link de soundscapes met schuilnaam beluisteren. Ingeleverd werk wordt maximaal één schooljaar bewaard en daarna automatisch verwijderd. De school is verantwoordelijk voor deze gegevens; SoundScout verwerkt ze in opdracht van de school. | With a class code you hand in your soundscape to your teacher. You work anonymously: you get a random nickname, like 'Singing Seal'. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is. Do you have a student code from your teacher? Then you always have the same nickname and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes with nicknames. Submitted work is kept for at most one school year and then deleted automatically. The school is responsible for this data; SoundScout processes it on behalf of the school. |
+| `privacy.classCodeText` | Met een klascode lever je je soundscape in bij je docent. Je krijgt een willekeurige schuilnaam, zoals 'Zingende Zeehond'. Vul je zelf een naam in, gebruik dan alleen je voornaam. Zet je achternaam niet in de titel. Je docent hoort je soundscape en kan feedback geven. Klasgenoten die sterren geven, zien niet van wie het is. Heb je een leerlingcode van je docent? Dan heb je altijd dezelfde schuilnaam en kun je op elk apparaat verder werken. Het kaartje met je code is net zo persoonlijk als een wachtwoord: bewaar het goed en deel je code niet. Deelt je docent een klasalbum, dan kan iedereen met die link de soundscapes met schuilnaam beluisteren. Ingeleverd werk wordt maximaal één schooljaar bewaard en daarna automatisch verwijderd. De school is verantwoordelijk voor deze gegevens; SoundScout verwerkt ze in opdracht van de school. | With a class code you hand in your soundscape to your teacher. You get a random alias, like 'Singing Seal'. If you type a name yourself, use only your first name. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is. Do you have a student code from your teacher? Then you always have the same alias and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes with aliases. Submitted work is kept for at most one school year and then deleted automatically. The school is responsible for this data; SoundScout processes it on behalf of the school. |
 | `privacy.cookiesTitle` | Cookies, tracking en andere partijen | Cookies, tracking and other parties |
 | `privacy.cookiesText` | SoundScout gebruikt geen cookies, geen tracking en geen advertenties. We tellen alleen anoniem hoe vaak de app wordt gebruikt (aantallen per dag, zonder persoonsgegevens); de instelling 'Do Not Track' wordt gerespecteerd. Op je apparaat bewaren we alleen je soundscapes, je taalkeuze, je bewaarcodes en het werk waar je nu aan werkt (maximaal 12 uur). Op een gedeelde computer haalt "Klaar, ik stop" je werk weg. Online opslag loopt via Supabase (servers in Ierland) en de website staat bij Strato (Duitsland). Open je de uitlegvideo's, dan komen die van YouTube. | SoundScout uses no cookies, no tracking and no ads. We only count anonymously how often the app is used (daily totals, without personal data); the 'Do Not Track' setting is respected. On your device we only store your soundscapes, your language choice, your save codes and the work you are doing now (at most 12 hours). On a shared computer, "I'm done" removes your work. Online storage runs on Supabase (servers in Ireland) and the website is hosted by Strato (Germany). If you open the explainer videos, they come from YouTube. |
 | `privacy.fullLink` | Lees de volledige privacyverklaring | Read the full privacy statement |
@@ -1873,7 +2161,7 @@ _Stand: 1916 teksten in 51 secties._
 | `assignmentLanding.template.storyboardCount_other` | {{count}} afbeeldingen | {{count}} images |
 | `assignmentLanding.praatplaat.kind` | Praatplaat | Sound map |
 | `assignmentLanding.praatplaat.description` | Je kiest straks een plek op deze afbeelding. Daar hoort jouw soundscape bij. | Next, you'll pick a spot on this picture. Your soundscape goes there. |
-| `assignmentLanding.storyboard.kind` | Verhaal in beeld | Story in pictures |
+| `assignmentLanding.storyboard.kind` | Storyboard | Storyboard |
 | `assignmentLanding.storyboard.description` | Maak een soundscape die bij elke scène van dit verhaal past. Je verzamelt eerst geluiden op de kaart. | Make a soundscape that fits each scene of this story. First collect sounds on the map. |
 | `assignmentLanding.free.kind` | Vrije soundscape | Free soundscape |
 | `assignmentLanding.free.description` | Verzamel geluiden op de kaart en maak je eigen soundscape. Laat je fantasie de vrije loop. | Collect sounds on the map and make your own soundscape. Let your imagination run wild. |
@@ -1924,7 +2212,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacherLanding.compose.variants.praatplaat.tag` | Samen · digibord | Together · whiteboard |
 | `teacherLanding.compose.variants.praatplaat.title` | Praatplaat | Sound map |
 | `teacherLanding.compose.variants.praatplaat.description` | De hele klas op één beeld. Elk tweetal verklankt een plek. | The whole class on one image. Each pair gives voice to a spot. |
-| `teacherLanding.compose.variants.storyboard.tag` | Verhaal in scènes | Story in scenes |
+| `teacherLanding.compose.variants.storyboard.tag` | Scène voor scène | Scene by scene |
 | `teacherLanding.compose.variants.storyboard.title` | Storyboard | Storyboard |
 | `teacherLanding.compose.variants.storyboard.description` | Drie tot vier beelden vormen een verhaal — soundtrack per scène. | Three to four images form a story — a soundtrack per scene. |
 | `teacherLanding.compose.variants.vrij.tag` | Open | Open |
@@ -1934,6 +2222,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacherLanding.compose.captions.storyboard` | Een verhaal in drie tot vier scènes — leerlingen maken een soundtrack per beeld. | A story in three to four scenes — students make a soundtrack for each image. |
 | `teacherLanding.compose.captions.vrij` | Een klankcompositie zonder beeld — leerlingen bouwen vrij op de tijdlijn. | A sound composition without an image — students build freely on the timeline. |
 | `teacherLanding.steps.title` | Zo zet je een klas op | How to set up a class |
+| `teacherLanding.steps.animationTitle` | Animatie: de klascode op het bord | Animation: the class code on the board |
 | `teacherLanding.steps.step1.title` | Maak een klas | Create a class |
 | `teacherLanding.steps.step1.description` | Je krijgt meteen een klascode van vier cijfers. | You get a four-digit class code straight away. |
 | `teacherLanding.steps.step2.title` | Kies een opdracht | Choose an assignment |
@@ -1965,12 +2254,13 @@ _Stand: 1916 teksten in 51 secties._
 | `teacherLanding.usp.collect.title` | Geluiden verzamelen als spel | Collecting sounds as a game |
 | `teacherLanding.usp.collect.description` | Leerlingen verkennen locaties en vangen geluiden — muziek maken begint met goed luisteren. | Students explore locations and catch sounds — making music starts with careful listening. |
 | `teacherLanding.usp.noAccounts.title` | Geen leerlingaccounts | No student accounts |
-| `teacherLanding.usp.noAccounts.description` | Eén klascode is genoeg. Leerlingen werken anoniem met een willekeurige schuilnaam; we bewaren alleen hun compositie. | One class code is enough. Students work anonymously with a random nickname; we only store their composition. |
+| `teacherLanding.usp.noAccounts.description` | Eén klascode is genoeg. Bij inleveren krijgen leerlingen automatisch een schuilnaam; we bewaren alleen hun compositie. | One class code is enough. Students get an alias automatically when they hand in; we only store their composition. |
 | `teacherLanding.usp.praatplaat.title` | Praatplaat op het digibord | Sound map on the whiteboard |
 | `teacherLanding.usp.praatplaat.description` | De hele klas plaatst composities op één kijkplaat. Samen luisteren, bespreken en vieren. | The whole class places compositions on one shared picture. Listen, discuss and celebrate together. |
 | `teacherLanding.usp.feedback.title` | Feedback die de cirkel rondmaakt | Feedback that closes the loop |
 | `teacherLanding.usp.feedback.description` | Jij geeft stickers, sterren en een bericht; klasgenoten geven elkaar anoniem complimenten via jouw feedbackkaart. | You give stickers, stars and a message; classmates give each other anonymous compliments using your feedback card. |
 | `teacherLanding.feedbackCycle.title` | De feedback-cirkel | The feedback loop |
+| `teacherLanding.feedbackCycle.animationTitle` | Animatie: de feedback-cirkel | Animation: the feedback cycle |
 | `teacherLanding.feedbackCycle.subtitle` | Van opdracht tot verbeteren — zonder leerlingaccounts. | From assignment to improving — without student accounts. |
 | `teacherLanding.feedbackCycle.steps.assign` | Opdracht | Assignment |
 | `teacherLanding.feedbackCycle.steps.create` | Maken | Create |
@@ -1987,7 +2277,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacherLanding.faq.items.accounts.q` | Moeten leerlingen een account aanmaken? | Do students need to create an account? |
 | `teacherLanding.faq.items.accounts.a` | Nee. Leerlingen werken met de klascode van hun docent en krijgen bij het inleveren automatisch een persoonlijke bewaarcode. Er wordt geen account, e-mailadres of wachtwoord gevraagd. Wil je dat een kind op elk apparaat met dezelfde schuilnaam verder kan, dan zet je optioneel leerlingcodes klaar (bijvoorbeeld ABC-1234); de echte naam schrijf je alleen op het papieren kaartje, nooit in SoundScout. | No. Students use their teacher's class code and automatically receive a personal save code when they submit. No account, email address or password is required. If you want a child to keep working on any device with the same nickname, you can optionally set up student codes (for example ABC-1234); you write the real name on the paper card only, never in SoundScout. |
 | `teacherLanding.faq.items.avg.q` | Is SoundScout AVG-proof? | Is SoundScout GDPR-compliant? |
-| `teacherLanding.faq.items.avg.a` | SoundScout is gebouwd om zo weinig mogelijk te bewaren. Leerlingen werken anoniem met een willekeurige schuilnaam: geen account, geen e-mailadres, geen wachtwoord. Geen cookies, geen tracking, geen advertenties. Ingeleverd werk wordt na één schooljaar automatisch verwijderd. De school blijft verantwoordelijk voor de leerlinggegevens en SoundScout is verwerker; een verwerkersovereenkomst krijg je op aanvraag via hello@soundscout.nl. Alles staat in de privacyverklaring op soundscout.nl/privacy. | SoundScout is built to store as little as possible. Students work anonymously with a random nickname: no account, no email address, no password. No cookies, no tracking, no ads. Submitted work is deleted automatically after one school year. The school remains responsible for student data and SoundScout is the processor; a data processing agreement is available on request via hello@soundscout.nl. Everything is in the privacy statement at soundscout.nl/privacy. |
+| `teacherLanding.faq.items.avg.a` | SoundScout is gebouwd om zo weinig mogelijk te bewaren. Leerlingen hebben geen account, geen e-mailadres en geen wachtwoord. Bij inleveren met een klascode krijgen ze automatisch een schuilnaam. Bij opslaan of delen kan een kind zelf een naam invullen; dat hoeft niet. Wij raden een voornaam of de schuilnaam aan. Geen cookies, geen tracking, geen advertenties. Ingeleverd werk wordt na één schooljaar automatisch verwijderd. De school blijft verantwoordelijk voor de leerlinggegevens en SoundScout is verwerker; een verwerkersovereenkomst krijg je op aanvraag via hello@soundscout.nl. Alles staat in de privacyverklaring op soundscout.nl/privacy. | SoundScout is built to store as little as possible. Children have no account, no e-mail address and no password. When they hand in work with a class code, they get an alias automatically. When saving or sharing, a child can type a name; this is optional. We recommend a first name or the alias. No cookies, no tracking, no ads. Submitted work is deleted automatically after one school year. The school remains responsible for student data and SoundScout is the processor; a data processing agreement is available on request via hello@soundscout.nl. Everything is in the privacy statement at soundscout.nl/privacy. |
 | `teacherLanding.faq.items.devices.q` | Werkt SoundScout op Chromebooks, iPads en het digibord? | Does SoundScout work on Chromebooks, iPads and the whiteboard? |
 | `teacherLanding.faq.items.devices.a` | Ja. SoundScout draait volledig in de browser en is gebouwd voor Chromebooks, iPads, laptops en het digibord. De praatplaat-weergave is speciaal gemaakt voor klassikaal gebruik op het digibord. | Yes. SoundScout runs entirely in the browser and is built for Chromebooks, iPads, laptops and the whiteboard. The sound map view is designed for whole-class use on the whiteboard. |
 | `teacherLanding.faq.items.install.q` | Moet ik iets installeren? | Do I need to install anything? |
@@ -2009,7 +2299,7 @@ _Stand: 1916 teksten in 51 secties._
 | `teacherLanding.privacyBand.title` | Privacy als uitgangspunt | Privacy by design |
 | `teacherLanding.privacyBand.point1` | Geen leerlingaccounts | No student accounts |
 | `teacherLanding.privacyBand.point2` | Geen tracking of advertenties | No tracking or ads |
-| `teacherLanding.privacyBand.point3` | Leerlingen werken anoniem | Students work anonymously |
+| `teacherLanding.privacyBand.point3` | Schuilnaam bij inleveren | Automatic alias when handing in |
 | `teacherLanding.privacyBand.point4` | Verwerkersovereenkomst op aanvraag | Data processing agreement on request |
 | `teacherLanding.privacyBand.link` | Lees hoe we met gegevens omgaan | Read how we handle data |
 | `teacherLanding.footer.privacy` | Privacy | Privacy |
@@ -2062,6 +2352,43 @@ _Stand: 1916 teksten in 51 secties._
 | `album.expiredDescription` | Deze albumlink is verlopen. De docent kan een nieuwe maken. | This album link has expired. The teacher can create a new one. |
 | `album.gestureHint` | Klik op de knop hieronder om het album te openen en de soundscapes te beluisteren. | Click the button below to open the album and listen to the soundscapes. |
 
+## melodie
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `melodie.tabs.label` | Soort sequence | Sequence type |
+| `melodie.tabs.rhythm` | Ritme | Rhythm |
+| `melodie.tabs.melody` | Melodie | Melody |
+| `melodie.switch.title.rhythm` | Nieuw ritme maken? | Make a new rhythm? |
+| `melodie.switch.title.melody` | Nieuwe melodie maken? | Make a new melody? |
+| `melodie.switch.body.rhythm` | In "{{name}}" staat al een melodie. Die blijft bewaard.<br>Wil je een nieuwe sequence voor een ritme beginnen? | "{{name}}" already has a melody. It will be kept.<br>Do you want to start a new sequence for a rhythm? |
+| `melodie.switch.body.melody` | In "{{name}}" staat al een ritme. Dat blijft bewaard.<br>Wil je een nieuwe sequence voor een melodie beginnen? | "{{name}}" already has a rhythm. It will be kept.<br>Do you want to start a new sequence for a melody? |
+| `melodie.switch.confirm.rhythm` | Nieuw ritme | New rhythm |
+| `melodie.switch.confirm.melody` | Nieuwe melodie | New melody |
+| `melodie.voice.title` | Kies een klank | Choose a sound |
+| `melodie.voice.button` | Klank: {{name}} | Sound: {{name}} |
+| `melodie.voice.presets.soft` | Warm | Warm |
+| `melodie.voice.presets.bright` | Helder | Bright |
+| `melodie.voice.presets.pluck` | Tokkel | Pluck |
+| `melodie.voice.previewPreset` | Luister naar {{name}} | Listen to {{name}} |
+| `melodie.voice.fromLibrary` | Geluid uit je bibliotheek | Sound from your library |
+| `melodie.voice.libraryEmpty` | Je bibliotheek is nog leeg. Verzamel eerst geluiden. | Your library is still empty. Collect some sounds first. |
+| `melodie.voice.missing` | Kies een klank | Choose a sound |
+| `melodie.octaves.label` | Octaven | Octaves |
+| `melodie.octaves.count_one` | {{count}} octaaf | {{count}} octave |
+| `melodie.octaves.count_other` | {{count}} octaven | {{count}} octaves |
+| `melodie.octaves.add` | Octaaf erbij | Add an octave |
+| `melodie.octaves.remove` | Octaaf eraf | Remove an octave |
+| `melodie.swing.label` | Swing | Swing |
+| `melodie.swing.straight` | Recht | Straight |
+| `melodie.swing.amount` | {{percent}} procent swing | {{percent}} per cent swing |
+| `melodie.velocity.label` | Sterkte | Strength |
+| `melodie.velocity.loud` | Hard | Loud |
+| `melodie.velocity.medium` | Middel | Medium |
+| `melodie.velocity.soft` | Zacht | Soft |
+| `melodie.cell` | {{note}}, tel {{step}} | {{note}}, beat {{step}} |
+| `melodie.cellActive` | {{note}}, tel {{step}}, {{level}} | {{note}}, beat {{step}}, {{level}} |
+
 ## sequencer
 
 | Sleutel | NL | EN |
@@ -2105,13 +2432,23 @@ _Stand: 1916 teksten in 51 secties._
 | `sequencer.sequences.untitled` | Sequence {{number}} | Sequence {{number}} |
 | `sequencer.sequences.copySuffix` |  (kopie) |  (copy) |
 | `sequencer.sequences.namePlaceholder` | Naam van je sequence | Name of your sequence |
+| `sequencer.sequences.untitledRhythm` | Ritme {{number}} | Rhythm {{number}} |
+| `sequencer.sequences.untitledMelody` | Melodie {{number}} | Melody {{number}} |
 | `sequencer.studio.addSequence` | Sequence toevoegen | Add sequence |
 | `sequencer.studio.editPattern` | Patroon bewerken | Edit pattern |
 | `sequencer.studio.closeTab` | Sequencer sluiten | Close sequencer |
 | `sequencer.studio.libraryHeading` | Sequences | Sequences |
 | `sequencer.studio.deleteWithClips` | Deze sequence staat nog op de montagelijn. Verwijderen haalt ook die blokken weg. | This sequence is still on the timeline. Deleting it also removes those blocks. |
 | `sequencer.studio.playsSequence` | Speelt deze sequence (loopt rond) | Plays this sequence (loops) |
-| `sequencer.studio.firstRunHint` | In de sequencer maak je een ritme dat zichzelf herhaalt. Elk vakje is één tel: klik een vakje aan en je hoort het geluid op dat moment. Kies per spoor een geluid uit je bibliotheek. Klaar? Sleep je sequence vanuit de bibliotheek naar de tijdlijn. | In the sequencer you build a rhythm that repeats itself. Each cell is one beat: click a cell and you hear the sound at that moment. Pick a sound from your library for every track. Done? Drag your sequence from the library onto the timeline. |
+| `sequencer.studio.firstRunHint` | Zo maak je een ritme of een melodie. | This is how you make a rhythm or a melody. |
+| `sequencer.studio.done` | Klaar | Done |
+| `sequencer.studio.savedToast` | {{name}} staat in je bibliotheek. | {{name}} is in your library. |
+| `sequencer.studio.emptyDiscarded` | Er stond nog niets in, dus er is niets bewaard. | It was still empty, so nothing was saved. |
+| `sequencer.studio.chooseTitle` | Wat wil je maken? | What do you want to make? |
+| `sequencer.studio.chooseRhythmText` | Een beat met geluiden uit je bibliotheek. | A beat with sounds from your library. |
+| `sequencer.studio.chooseMelodyText` | Een melodie met tonen die altijd mooi klinken. | A melody with notes that always sound good. |
+| `sequencer.studio.chooseHint` | Je kiest één keer. Wil je daarna het andere? Maak dan een nieuwe sequence. | You choose once. Want the other one later? Make a new sequence. |
+| `sequencer.studio.emptyHint` | Klik in de vakjes. Een lege sequence wordt niet bewaard. | Click the boxes. An empty sequence is not saved. |
 
 ## about
 
@@ -2182,6 +2519,84 @@ _Stand: 1916 teksten in 51 secties._
 | `members.teacher.printHow` | Ga naar soundscout.nl, kies "Ik heb een code" en typ je code. | Go to soundscout.nl, choose "I have a code" and type your code. |
 | `members.teacher.printName` | Naam: | Name: |
 
+## luisterspiegel
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `luisterspiegel.title` | Luisterspiegel | Listening mirror |
+| `luisterspiegel.text` | Zo ziet jouw soundscape eruit. | This is what your soundscape looks like. |
+| `luisterspiegel.empty` | Je soundscape is nog leeg. | Your soundscape is still empty. |
+| `luisterspiegel.done` | Gedaan | Done |
+| `luisterspiegel.skipped` | Overgeslagen | Skipped |
+| `luisterspiegel.part` | Deel {{n}} | Part {{n}} |
+| `luisterspiegel.busiest` | drukst | busiest |
+| `luisterspiegel.silent` | stil | silent |
+| `luisterspiegel.mapLabel` | Vormkaart: {{count}} geluiden in 4 delen. | Form map: {{count}} sounds in 4 parts. |
+| `luisterspiegel.mapLabelBusiest` | Deel {{part}} is het drukst. | Part {{part}} is the busiest. |
+| `luisterspiegel.mapLabelSilent` | Deel {{part}} is stil. | Part {{part}} is silent. |
+| `luisterspiegel.aSound` | een geluid | a sound |
+| `luisterspiegel.answerYes` | Ja, zo wil ik het | Yes, that's how I want it |
+| `luisterspiegel.answerChange` | Ik pas het aan | I'll change it |
+| `luisterspiegel.otherQuestions` | Andere vragen | Other questions |
+| `luisterspiegel.backToStudio` | Terug naar de studio | Back to the studio |
+| `luisterspiegel.next` | Verder | Carry on |
+| `luisterspiegel.skip` | Sla over | Skip |
+| `luisterspiegel.questions.busyPeak1` | Deel {{part}} is het drukst. Is dat ook het spannendste moment? | Part {{part}} is the busiest. Is it the most exciting moment too? |
+| `luisterspiegel.questions.busyPeak2` | In deel {{part}} klinkt het meeste tegelijk. Hoor je elk geluid nog? | The most sounds play at once in part {{part}}. Can you still hear each one? |
+| `luisterspiegel.questions.silence1` | In deel {{part}} is het stil. Wilde je dat zo? | Part {{part}} is silent. Is that what you wanted? |
+| `luisterspiegel.questions.silence2` | Past de stilte in deel {{part}} bij je verhaal? | Does the silence in part {{part}} fit your story? |
+| `luisterspiegel.questions.repeat1` | Je gebruikt {{sound}} vaker. Wil je dat dit geluid terugkomt? | You use {{sound}} more than once. Do you want this sound to come back? |
+| `luisterspiegel.questions.repeat2` | {{sound}} komt terug. Past dat bij je soundscape? | {{sound}} comes back. Does that suit your soundscape? |
+| `luisterspiegel.questions.noRepeat1` | Geen geluid komt terug. Klinkt je soundscape als één geheel? | No sound comes back. Does your soundscape sound like one whole piece? |
+| `luisterspiegel.questions.fewSounds1` | Je koos weinig geluiden. Zijn dit de goede geluiden? | You chose only a few sounds. Are these the right ones? |
+| `luisterspiegel.questions.manySounds1` | Je gebruikt veel geluiden. Hoor je het belangrijkste geluid goed? | You use lots of sounds. Can you hear the most important one clearly? |
+| `luisterspiegel.questions.always1` | Luister naar het begin en het einde. Klinken ze zoals jij wilt? | Listen to the beginning and the end. Do they sound the way you want? |
+| `luisterspiegel.questions.always2` | Kan een luisteraar horen waar jouw soundscape over gaat? | Can a listener hear what your soundscape is about? |
+
+## vervormen
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `vervormen.title` | Vervormen | Transform |
+| `vervormen.button` | Vervormen | Transform |
+| `vervormen.close` | Sluiten | Close |
+| `vervormen.columnSound` | Klank | Sound |
+| `vervormen.columnShape` | Vervormen | Transform |
+| `vervormen.newBadge` | nieuw | new |
+| `vervormen.speed` | Snelheid | Speed |
+| `vervormen.speedOption` | Snelheid {{label}} | Speed {{label}} |
+| `vervormen.speedHint` | Sneller klinkt hoger en korter. | Faster sounds higher and shorter. |
+| `vervormen.reverse` | Achterstevoren | Backwards |
+| `vervormen.echo` | Echo | Echo |
+| `vervormen.echoMuch` | Veel | Lots |
+| `vervormen.off` | Uit | Off |
+| `vervormen.filter` | Filter | Filter |
+| `vervormen.filterDull` | Dof | Dull |
+| `vervormen.filterSharp` | Scherp | Bright |
+| `vervormen.filterOff` | Uit | Off |
+| `vervormen.filterDullValue` | Dof {{value}} | Dull {{value}} |
+| `vervormen.filterSharpValue` | Scherp {{value}} | Bright {{value}} |
+| `vervormen.fadeNone` | Geen | None |
+| `vervormen.fadeLong` | Lang | Long |
+| `vervormen.seconds` | {{value}} s | {{value}} s |
+| `vervormen.resetOne` | Terugzetten | Reset |
+| `vervormen.resetAll` | Alles terugzetten | Reset everything |
+| `vervormen.clipHasEffects` | vervormd | transformed |
+
+## tempo
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `tempo.title` | Tempo | Tempo |
+| `tempo.choose` | Kies het tempo | Choose the tempo |
+| `tempo.slow` | Traag | Slow |
+| `tempo.calm` | Rustig | Calm |
+| `tempo.normal` | Normaal | Normal |
+| `tempo.fast` | Snel | Fast |
+| `tempo.buttonLabel` | Tempo: {{word}} ({{bpm}}) | Tempo: {{word}} ({{bpm}}) |
+| `tempo.locked` | Tempo {{bpm}}: de opdracht bepaalt het tempo | Tempo {{bpm}}: set by the assignment |
+| `tempo.overlap` | overlapt een ander geluid | overlaps another sound |
+
 ## unsavedWork
 
 | Sleutel | NL | EN |
@@ -2190,3 +2605,211 @@ _Stand: 1916 teksten in 51 secties._
 | `unsavedWork.text` | Bewaar hem eerst in Mijn soundscapes, dan raak je niets kwijt. | Save it in My soundscapes first, so you don't lose anything. |
 | `unsavedWork.saveFirst` | Eerst bewaren | Save first |
 | `unsavedWork.discard` | Niet bewaren | Don't save |
+
+## pwa
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `pwa.updateAvailable` | Er is een nieuwe versie van SoundScout. | A new version of SoundScout is ready. |
+| `pwa.updateNow` | Vernieuwen | Refresh |
+| `pwa.later` | Later | Later |
+
+## admin
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `admin.title` | Beheer | Admin |
+| `admin.brand` | SoundScout · Beheer | SoundScout · Admin |
+| `admin.loading` | Laden… | Loading… |
+| `admin.nav.label` | Beheer-onderdelen | Admin sections |
+| `admin.nav.themes` | Thema's | Themes |
+| `admin.nav.editor` | Editor | Editor |
+| `admin.nav.import` | Importeren | Import |
+| `admin.nav.stats` | Statistieken | Statistics |
+| `admin.noAccess.title` | Geen toegang | No access |
+| `admin.noAccess.body` | Dit deel van SoundScout is alleen voor beheerders. Je bent ingelogd als {{email}}. | This part of SoundScout is for administrators only. You are signed in as {{email}}. |
+| `admin.noAccess.back` | Naar het docentendashboard | To the teacher dashboard |
+| `admin.login.title` | Inloggen voor beheer | Sign in to admin |
+| `admin.login.body` | Log in met je docentaccount. Alleen beheerders komen verder. | Sign in with your teacher account. Only administrators can continue. |
+| `admin.backendMissing` | De beheer-database is nog niet ingericht (migratie 043). Je kunt thema's bekijken, bewerken en importeren, maar alleen in dit venster; download je werk als themapakket. | The admin database has not been set up yet (migration 043). You can view, edit and import themes, but only in this window; download your work as a theme pack. |
+| `admin.fallbackNote` | Toegang via de e-maillijst (VITE_ADMIN_EMAILS) omdat migratie 043 nog niet gedraaid is. | Access through the e-mail list (VITE_ADMIN_EMAILS) because migration 043 has not been run yet. |
+| `admin.status.draft` | Concept | Draft |
+| `admin.status.published` | Gepubliceerd | Published |
+| `admin.status.hidden` | Verborgen | Hidden |
+| `admin.status.static` | Ingebouwd | Built in |
+| `admin.themes.title` | Thema's | Themes |
+| `admin.themes.subtitle` | Volgorde = volgorde in de themakiezer van leerlingen. | Order = order in the students' theme picker. |
+| `admin.themes.empty` | Nog geen thema's. | No themes yet. |
+| `admin.themes.summary` | {{season}} · {{locations}} plekken · {{sounds}} geluiden | {{season}} · {{locations}} places · {{sounds}} sounds |
+| `admin.themes.yearRound` | Hele jaar | All year |
+| `admin.themes.season` | {{from}} – {{until}} | {{from}} – {{until}} |
+| `admin.themes.version` | v{{n}} | v{{n}} |
+| `admin.themes.errors` | {{count}} fouten | {{count}} errors |
+| `admin.themes.warnings` | {{count}} waarschuwingen | {{count}} warnings |
+| `admin.themes.moveUp` | {{name}} omhoog | Move {{name}} up |
+| `admin.themes.moveDown` | {{name}} omlaag | Move {{name}} down |
+| `admin.themes.visible` | In de leerlingkiezers | In the student pickers |
+| `admin.themes.visibleHelp` | Uit = alleen via link, opdracht of bewaarcode. | Off = only through a link, assignment or save code. |
+| `admin.themes.hide` | Verbergen | Hide |
+| `admin.themes.unhide` | Weer tonen | Show again |
+| `admin.themes.openEditor` | Open in editor | Open in editor |
+| `admin.themes.preview` | Bekijk als leerling | View as student |
+| `admin.themes.publish` | Publiceren | Publish |
+| `admin.themes.publishBlocked` | Los eerst {{count}} punten op | Fix {{count}} issues first |
+| `admin.themes.noDraft` | Geen nieuw concept om te publiceren | No new draft to publish |
+| `admin.themes.rollback` | Vorige versie | Previous version |
+| `admin.themes.rollbackTo` | Terug naar v{{n}} | Back to v{{n}} |
+| `admin.themes.staticNote` | Ingebouwd in de app (public/themes). Open het in de editor en bewaar een concept om het hier te beheren. | Built into the app (public/themes). Open it in the editor and save a draft to manage it here. |
+| `admin.themes.versions` | Versies | Versions |
+| `admin.themes.versionLive` | live | live |
+| `admin.themes.versionDraft` | concept | draft |
+| `admin.themes.versionOld` | eerder gepubliceerd | published earlier |
+| `admin.themes.seasonFrom` | Zichtbaar van (MM-DD) | Visible from (MM-DD) |
+| `admin.themes.seasonUntil` | tot en met (MM-DD) | until (MM-DD) |
+| `admin.themes.seasonSave` | Seizoen bewaren | Save season |
+| `admin.themes.seasonClear` | Hele jaar | All year |
+| `admin.themes.seasonInvalid` | Vul beide datums in als MM-DD, of laat ze allebei leeg. | Enter both dates as MM-DD, or leave both empty. |
+| `admin.themes.checks` | Automatische controles | Automatic checks |
+| `admin.themes.allGood` | Alles in orde | All good |
+| `admin.themes.refresh` | Vernieuwen | Refresh |
+| `admin.themes.loadError` | Thema's niet geladen: {{message}} | Themes not loaded: {{message}} |
+| `admin.themes.import` | Themapakket importeren | Import theme pack |
+| `admin.confirm.publishTitle` | Publiceren? | Publish? |
+| `admin.confirm.publishBody` | Versie {{version}} van {{name}} gaat live voor alle leerlingen. Een gepubliceerde versie verandert nooit meer; een correctie wordt een nieuwe versie. | Version {{version}} of {{name}} goes live for all students. A published version never changes again; a correction becomes a new version. |
+| `admin.confirm.publish` | Publiceren | Publish |
+| `admin.confirm.rollbackTitle` | Terug naar een vorige versie? | Go back to a previous version? |
+| `admin.confirm.rollbackBody` | {{name}} gaat terug naar versie {{version}}. De nieuwere versie blijft bewaard. | {{name}} goes back to version {{version}}. The newer version is kept. |
+| `admin.confirm.rollback` | Terugzetten | Roll back |
+| `admin.confirm.cancel` | Annuleren | Cancel |
+| `admin.errors.rateLimit` | Even wachten: te veel publicaties in korte tijd. | Please wait: too many publications in a short time. |
+| `admin.errors.forbidden` | Geweigerd door de database: je account is geen beheerder. | Refused by the database: your account is not an administrator. |
+| `admin.errors.invalid` | De database weigert deze versie: {{message}} | The database refuses this version: {{message}} |
+| `admin.errors.generic` | Er ging iets mis: {{message}} | Something went wrong: {{message}} |
+| `admin.editor.title` | Editor · {{name}} | Editor · {{name}} |
+| `admin.editor.chooseTheme` | Kies eerst een thema bij Thema's, of importeer een themapakket. | First choose a theme under Themes, or import a theme pack. |
+| `admin.editor.draftNote` | Concept — wijzigingen staan pas live na publiceren. | Draft — changes go live only after publishing. |
+| `admin.editor.tabs.label` | Onderdelen van de editor | Editor sections |
+| `admin.editor.tabs.hotspots` | Hotspots & geluiden | Hotspots & sounds |
+| `admin.editor.tabs.map` | Kaart | Map |
+| `admin.editor.tabs.images` | Beelden | Images |
+| `admin.editor.tabs.texts` | Teksten | Texts |
+| `admin.editor.locations` | Locaties | Locations |
+| `admin.editor.save` | Concept bewaren | Save draft |
+| `admin.editor.saving` | Bewaren… | Saving… |
+| `admin.editor.saved` | Concept bewaard als v{{version}} | Draft saved as v{{version}} |
+| `admin.editor.download` | Download als themapakket | Download as theme pack |
+| `admin.editor.downloading` | Pakket maken… | Building pack… |
+| `admin.editor.localOnly` | Niet verbonden met de beheer-database: dit concept staat alleen in dit venster. Download het als themapakket om het te bewaren. | Not connected to the admin database: this draft exists only in this window. Download it as a theme pack to keep it. |
+| `admin.editor.unsaved` | Niet bewaarde wijzigingen | Unsaved changes |
+| `admin.editor.publish` | Publiceren | Publish |
+| `admin.editor.publishNeedsSave` | Bewaar eerst het concept | Save the draft first |
+| `admin.editor.publishBlocked` | Los eerst {{count}} punten op | Fix {{count}} issues first |
+| `admin.editor.published` | Versie {{version}} is gepubliceerd | Version {{version}} is published |
+| `admin.editor.preview` | Bekijk als leerling | View as student |
+| `admin.editor.previewNeedsSave` | Bewaar eerst het concept: nieuwe bestanden staan nog alleen op deze computer. | Save the draft first: new files are still only on this computer. |
+| `admin.editor.safeZoneHint` | Sleep een hotspot, of kies hem en gebruik de pijltjestoetsen. Rood = buiten de veilige zone (daar staan knoppen) of te dicht bij een andere. | Drag a hotspot, or select it and use the arrow keys. Red = outside the safe zone (buttons sit there) or too close to another. |
+| `admin.editor.hotspotLabel` | Hotspot {{name}}, x {{x}} %, y {{y}} % | Hotspot {{name}}, x {{x}} %, y {{y}} % |
+| `admin.editor.sounds` | Geluiden op deze plek | Sounds at this place |
+| `admin.editor.addSound` | Geluid toevoegen | Add sound |
+| `admin.editor.listen` | Luister naar {{name}} | Listen to {{name}} |
+| `admin.editor.removeHotspot` | Hotspot verwijderen | Remove hotspot |
+| `admin.editor.removeSound` | Geluid verwijderen | Remove sound |
+| `admin.editor.addHotspot` | Extra hotspot voor dit geluid | Extra hotspot for this sound |
+| `admin.editor.selectHint` | Kies een hotspot om het geluid aan te passen. | Select a hotspot to edit its sound. |
+| `admin.editor.kind` | Soort | Type |
+| `admin.editor.icon` | Icoon | Icon |
+| `admin.editor.color` | Kleur | Colour |
+| `admin.editor.position` | x {{x}} % · y {{y}} % | x {{x}} % · y {{y}} % |
+| `admin.editor.mapHint` | Sleep een locatie naar de juiste plek op de plattegrond. | Drag a location to the right spot on the map. |
+| `admin.editor.markerLabel` | Locatie {{name}} op de kaart, x {{x}} %, y {{y}} % | Location {{name}} on the map, x {{x}} %, y {{y}} % |
+| `admin.editor.issuesTitle` | Controles ({{errors}} fouten, {{warnings}} waarschuwingen) | Checks ({{errors}} errors, {{warnings}} warnings) |
+| `admin.editor.noIssues` | Geen fouten of waarschuwingen. | No errors or warnings. |
+| `admin.editor.credit` | Bron en licentie | Source and licence |
+| `admin.editor.creditRequired` | Verplicht voor nieuwe bestanden, voordat je kunt publiceren. | Required for new files before you can publish. |
+| `admin.soundForm.title` | Nieuw geluid | New sound |
+| `admin.soundForm.duration` | Gemeten duur: {{seconds}} s | Measured length: {{seconds}} s |
+| `admin.soundForm.kind` | Soort | Type |
+| `admin.soundForm.kindSfx` | Geluidseffect (2–8 s) | Sound effect (2–8 s) |
+| `admin.soundForm.kindLoop` | Muziekloop (exact 8,0 s) | Music loop (exactly 8.0 s) |
+| `admin.soundForm.nameNl` | Naam (NL) | Name (NL) |
+| `admin.soundForm.nameEn` | Naam (EN) | Name (EN) |
+| `admin.soundForm.icon` | Icoon (Lucide-naam, bv. Bird) | Icon (Lucide name, e.g. Bird) |
+| `admin.soundForm.color` | Kleur | Colour |
+| `admin.soundForm.source` | Bron (bv. freesound, eigen opname, gegenereerd) | Source (e.g. freesound, own recording, generated) |
+| `admin.soundForm.author` | Maker | Author |
+| `admin.soundForm.licence` | Licentie (bv. CC0, CC BY 4.0) | Licence (e.g. CC0, CC BY 4.0) |
+| `admin.soundForm.licenceUrl` | URL van bron of licentie | URL of source or licence |
+| `admin.soundForm.prompt` | Prompt of job-id (als gegenereerd) | Prompt or job id (if generated) |
+| `admin.soundForm.add` | Toevoegen | Add |
+| `admin.soundForm.cancel` | Annuleren | Cancel |
+| `admin.soundForm.undecodable` | Dit bestand kan niet als geluid worden gelezen. | This file cannot be read as a sound. |
+| `admin.soundForm.tooLarge` | Dit bestand is groter dan 5 MB. | This file is larger than 5 MB. |
+| `admin.soundForm.notAudio` | Kies een geluidsbestand (mp3, m4a, ogg of wav). | Choose a sound file (mp3, m4a, ogg or wav). |
+| `admin.images.mapImage` | Plattegrond ({{lang}}) | Map ({{lang}}) |
+| `admin.images.sizeOk` | Exact 1920×1080 | Exactly 1920×1080 |
+| `admin.images.sizeBad` | {{width}}×{{height}} — moet 1920×1080 zijn | {{width}}×{{height}} — must be 1920×1080 |
+| `admin.images.sizeUnknown` | Maat nog onbekend | Size not known yet |
+| `admin.images.replace` | Beeld vervangen | Replace image |
+| `admin.images.newFile` | Nieuw bestand (nog niet bewaard) | New file (not saved yet) |
+| `admin.images.notImage` | Kies een beeld (jpg, png, webp of avif). | Choose an image (jpg, png, webp or avif). |
+| `admin.images.noReencode` | Het dashboard meldt de maat, het snijdt of comprimeert niets. | The dashboard reports the size; it never crops or compresses. |
+| `admin.texts.intro` | Nederlands is verplicht; een ontbrekende vertaling valt terug op het Nederlands. | Dutch is required; a missing translation falls back to Dutch. |
+| `admin.texts.field` | Tekst | Text |
+| `admin.texts.missing` | ontbreekt | missing |
+| `admin.texts.themeName` | Themanaam | Theme name |
+| `admin.texts.themeDescription` | Themabeschrijving | Theme description |
+| `admin.texts.locationName` | {{name}} — naam | {{name}} — name |
+| `admin.texts.locationDescription` | {{name}} — beschrijving | {{name}} — description |
+| `admin.texts.sampleName` | Geluid {{id}} | Sound {{id}} |
+| `admin.import.title` | Themapakket importeren | Import theme pack |
+| `admin.import.body` | Een .sspack (zip) of een map met manifest.json, de beelden en geluiden en credits.json. Het dashboard controleert alles zelf opnieuw; het rapport uit het pakket wordt alleen getoond. | A .sspack (zip) or a folder with manifest.json, the images and sounds, and credits.json. The dashboard re-runs every check itself; the pack's own report is only displayed. |
+| `admin.import.chooseZip` | Kies een .sspack of .zip | Choose a .sspack or .zip |
+| `admin.import.chooseFolder` | Kies een map | Choose a folder |
+| `admin.import.reading` | Pakket controleren… | Checking pack… |
+| `admin.import.reportTitle` | Controlerapport | Check report |
+| `admin.import.packReport` | Rapport uit het pakket (alleen ter info) | Report from the pack (for information only) |
+| `admin.import.createDraft` | Maak concept | Create draft |
+| `admin.import.createDraftWithErrors` | Maak toch een concept (fouten oplossen in de editor) | Create a draft anyway (fix errors in the editor) |
+| `admin.import.created` | Concept {{id}} aangemaakt | Draft {{id}} created |
+| `admin.import.summary` | {{files}} bestanden · {{errors}} fouten · {{warnings}} waarschuwingen | {{files}} files · {{errors}} errors · {{warnings}} warnings |
+| `admin.import.ok` | Geen fouten | No errors |
+| `admin.import.unreadable` | Geen geldig pakket: {{message}} | Not a valid pack: {{message}} |
+| `admin.import.exists` | Thema {{id}} bestaat al; het pakket wordt een nieuwe conceptversie. | Theme {{id}} already exists; the pack becomes a new draft version. |
+| `admin.preview.banner` | Voorbeeld van een concept — alleen in dit tabblad | Preview of a draft — this tab only |
+| `admin.preview.stop` | Voorbeeld stoppen | Stop preview |
+| `admin.preview.back` | Terug naar beheer | Back to admin |
+| `admin.editorBanner.text` | Deze editor is vervangen door het beheerdashboard. Dit oude gereedschap blijft voorlopig werken. | This editor has been replaced by the admin dashboard. This old tool keeps working for now. |
+| `admin.editorBanner.link` | Naar /beheer | To /beheer |
+| `admin.rules.duplicate-id` | Dubbele id | Duplicate id |
+| `admin.rules.hotspot-unknown-sample` | Hotspot zonder bestaand geluid | Hotspot without an existing sound |
+| `admin.rules.hotspot-location-mismatch` | Hotspot op een andere plek dan zijn geluid | Hotspot in a different place than its sound |
+| `admin.rules.map-unknown-location` | Kaartpositie voor onbekende locatie | Map position for an unknown location |
+| `admin.rules.location-without-position` | Locatie staat niet op de kaart | Location is not on the map |
+| `admin.rules.missing-nl-text` | Nederlandse tekst ontbreekt | Dutch text missing |
+| `admin.rules.missing-translation` | Vertaling ontbreekt | Translation missing |
+| `admin.rules.hotspot-safe-zone` | Hotspot buiten de veilige zone | Hotspot outside the safe zone |
+| `admin.rules.hotspot-spacing` | Hotspots te dicht bij elkaar | Hotspots too close together |
+| `admin.rules.marker-spacing` | Kaartmarkers te dicht bij elkaar | Map markers too close together |
+| `admin.rules.sample-duration` | Verkeerde geluidsduur | Wrong sound length |
+| `admin.rules.sample-without-hotspot` | Geluid zonder hotspot | Sound without a hotspot |
+| `admin.rules.sample-multiple-hotspots` | Geluid met meerdere hotspots | Sound with several hotspots |
+| `admin.rules.pack-no-manifest` | Geen manifest.json in het pakket | No manifest.json in the pack |
+| `admin.rules.pack-bad-json` | Bestand is geen geldige JSON | File is not valid JSON |
+| `admin.rules.pack-schema` | Manifest voldoet niet aan het schema | Manifest does not match the schema |
+| `admin.rules.pack-asset-base` | assetBase hoort niet in een pakket | assetBase does not belong in a pack |
+| `admin.rules.pack-external-file` | Bestand buiten het pakket (niet te controleren) | File outside the pack (cannot be checked) |
+| `admin.rules.pack-missing-file` | Bestand ontbreekt | File missing |
+| `admin.rules.pack-format` | Verkeerd bestandsformaat | Wrong file format |
+| `admin.rules.pack-extension` | Extensie past niet bij de inhoud | Extension does not match the content |
+| `admin.rules.pack-unused-file` | Geluid in het pakket dat niet gebruikt wordt | Sound in the pack that is not used |
+| `admin.rules.file-too-large` | Bestand groter dan 5 MB | File larger than 5 MB |
+| `admin.rules.file-large` | Groot bestand | Large file |
+| `admin.rules.image-size` | Beeld niet exact 1920×1080 | Image not exactly 1920×1080 |
+| `admin.rules.image-size-unknown` | Beeldmaat niet te meten | Image size cannot be measured |
+| `admin.rules.audio-undecodable` | Geluid niet te decoderen | Sound cannot be decoded |
+| `admin.rules.audio-duration-mismatch` | Opgegeven duur klopt niet (gemeten duur gebruikt) | Declared length is wrong (measured length used) |
+| `admin.rules.credit-missing` | Bron of licentie ontbreekt | Source or licence missing |
+| `admin.rules.credit-licence` | Licentie niet toegestaan (NC/ND) | Licence not allowed (NC/ND) |
+| `admin.rules.credit-attribution` | CC BY vraagt maker en URL | CC BY needs author and URL |
+| `admin.severity.error` | fout | error |
+| `admin.severity.warning` | waarschuwing | warning |

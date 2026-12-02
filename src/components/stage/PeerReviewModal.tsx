@@ -32,11 +32,13 @@ interface PeerReviewModalProps {
   onReviewed?: () => void;
   /** Server meldt: maximum bereikt — telt als klaar */
   onCapReached?: () => void;
+  /** Raad-de-plek (migratie 047): toon de plek van klasgenoten niet */
+  hideSpots?: boolean;
 }
 
 type Phase = 'loading' | 'empty' | 'reviewing' | 'done' | 'error' | 'blocked';
 
-export function PeerReviewModal({ isOpen, onClose, classCode, ownSubmissionId, chips, onReviewed, onCapReached }: PeerReviewModalProps) {
+export function PeerReviewModal({ isOpen, onClose, classCode, ownSubmissionId, chips, onReviewed, onCapReached, hideSpots = false }: PeerReviewModalProps) {
   const { t, i18n } = useTranslation();
   const [phase, setPhase] = useState<Phase>('loading');
   const [items, setItems] = useState<PeerReviewItem[]>([]);
@@ -146,7 +148,7 @@ export function PeerReviewModal({ isOpen, onClose, classCode, ownSubmissionId, c
         </p>
       </div>
       <p className="text-xs text-text-muted mb-3">{t('peerReview.starsHint')}</p>
-      <div className="flex flex-col gap-2 mb-4">
+      <div className="flex flex-col gap-2 mb-2">
         {chips.map((chip) => {
           const value = ratings[chip] ?? 0;
           return (
@@ -168,7 +170,8 @@ export function PeerReviewModal({ isOpen, onClose, classCode, ownSubmissionId, c
                     role="radio"
                     aria-checked={value === n}
                     onClick={() => setStars(chip, n)}
-                    title={t('peerReview.starTitle', { stars: n })}
+                    title={t('peerReview.starTitle', { stars: n, word: t(`common.starLevels.${n}`) })}
+                    aria-label={t('peerReview.starTitle', { stars: n, word: t(`common.starLevels.${n}`) })}
                     className="p-1 transition-transform hover:scale-110"
                   >
                     <Star
@@ -186,6 +189,8 @@ export function PeerReviewModal({ isOpen, onClose, classCode, ownSubmissionId, c
         })}
       </div>
 
+      {/* Vangnet: moet het paneel tóch scrollen, dan blijft versturen in beeld */}
+      <div className="sticky -bottom-4 -mx-4 -mb-4 px-4 pb-4 pt-2 bg-bg-surface">
       {submitError && (
         <p role="alert" className="text-error-600 text-sm text-center mb-3">
           {submitError}
@@ -204,6 +209,7 @@ export function PeerReviewModal({ isOpen, onClose, classCode, ownSubmissionId, c
           ? t('peerReview.retry')
           : index + 1 < items.length ? t('peerReview.sendAndNext') : t('peerReview.sendAndFinish')}
       </Button>
+      </div>
     </div>
   );
 
@@ -215,6 +221,8 @@ export function PeerReviewModal({ isOpen, onClose, classCode, ownSubmissionId, c
         mode="peer"
         onClose={handleClose}
         ratingSlot={ratingSlot}
+        /* Raad-de-plek (047): klasgenoten zien de plek niet vóór het raden */
+        hiddenSpotIds={hideSpots ? new Set(playlist.map((s) => s.id)) : null}
       />
     );
   }

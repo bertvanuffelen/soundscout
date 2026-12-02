@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Hotspot as HotspotType, Sample } from '../../types';
 import { DEFAULT_HOTSPOT_RADIUS } from '../../constants/config';
+import { flyToBag } from '../../utils/microMotion';
 
 interface HotspotProps {
   hotspot: HotspotType;
@@ -15,9 +16,15 @@ interface HotspotProps {
 export function Hotspot({ hotspot, sample, disabled, onCollect, onHoverStart, onHoverEnd }: HotspotProps) {
   const { t } = useTranslation();
   const [collected, setCollected] = useState(false);
+  // Een thema mag rondjes kleiner maken (drukke platen met veel bronnen), nooit
+  // groter: oudere manifesten hebben grote radius-waarden die altijd genegeerd
+  // werden. De aanraakmaat van 44 px blijft hoe dan ook de ondergrens.
+  const radius = Math.min(hotspot.radius ?? DEFAULT_HOTSPOT_RADIUS, DEFAULT_HOTSPOT_RADIUS);
 
-  const handleClick = () => {
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled || collected) return;
+    // Vóór het verzamelen: het lege vak in de tas bestaat nu nog
+    flyToBag(e.currentTarget, sample.color);
     setCollected(true);
     onCollect(sample);
   };
@@ -45,7 +52,7 @@ export function Hotspot({ hotspot, sample, disabled, onCollect, onHoverStart, on
       style={{
         left: `${hotspot.x}%`,
         top: `${hotspot.y}%`,
-        width: `${DEFAULT_HOTSPOT_RADIUS * 2}%`,
+        width: `${radius * 2}%`,
         minWidth: '44px',
         minHeight: '44px',
         aspectRatio: '1 / 1',

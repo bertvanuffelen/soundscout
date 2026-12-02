@@ -18,16 +18,17 @@ import {
   type DragMoveEvent,
   type DragStartEvent,
 } from '@dnd-kit/core';
-import { useTimelineStore } from '../stores/timelineStore';
+import { useTimelineStore, NEUTRAL_CLIP_EFFECTS } from '../stores/timelineStore';
 import { useAppStore } from '../stores/appStore';
 import { secondsToBeats, getClipDurationBeats } from '../utils/audio';
-import type { Clip, Sample } from '../types';
+import type { Clip, EffectSound, Sample } from '../types';
 import {
   POINTER_ACTIVATION_DISTANCE,
   TOUCH_ACTIVATION_DELAY_MS,
   TOUCH_ACTIVATION_TOLERANCE,
   TRACK_LABEL_WIDTH_PX,
 } from '../constants/config';
+import { markDropped } from '../utils/microMotion';
 
 function generateClipId(): string {
   return `clip-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -311,14 +312,22 @@ export function useStudioDnD({ samples }: UseStudioDnDOptions) {
 
         const sample = active.data.current?.sample as Sample | undefined;
         if (!sample) return;
+        // Geluidseffect-chip (designronde nov 2026): een gewone clip van het
+        // brongeluid, mét de effecten en de koppeling naar het geluidseffect
+        const effectSound = active.data.current?.effectSound as EffectSound | undefined;
 
         // Smart snap will find the best position
+        const newClipId = generateClipId();
+        markDropped(newClipId);
         addClip(
           toTrackIndex,
           {
-            id: generateClipId(),
+            id: newClipId,
             sampleId: sample.id,
             startBeat,
+            ...(effectSound
+              ? { effects: { ...NEUTRAL_CLIP_EFFECTS, ...effectSound.effects }, effectSoundId: effectSound.id, label: effectSound.name.slice(0, 30) }
+              : {}),
           },
           samples,
         );
