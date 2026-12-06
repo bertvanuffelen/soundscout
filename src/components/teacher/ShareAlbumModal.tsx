@@ -84,7 +84,19 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
   }, [shareUrl]);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={t('album.shareTitle')} size="sm">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('album.shareTitle')}
+      size="sm"
+      className="short:max-w-2xl"
+      footer={(
+        // -mt-2: op desktop exact dezelfde afstand als vóór de vaste voet
+        <Button variant="primary" onClick={onClose} className="w-full -mt-2 phone:mt-0 short:mt-0">
+          {t('common.close')}
+        </Button>
+      )}
+    >
       {submittedCount === 0 ? (
         <div className="bg-warning-50 border border-warning-500 rounded-xl px-4 py-3 mb-2">
           <p className="text-text-main text-sm font-bold mb-1">{t('album.noSubmissions')}</p>
@@ -109,7 +121,9 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
         )}
 
         {shareUrl && shareCode && (
-          <>
+          // Liggende telefoon: code en link links, QR-code rechts (voorstel 11)
+          <div className="short:grid short:grid-cols-2 short:gap-x-6 short:items-start">
+            <div>
             {/* Code groot en prominent (I2, wens Bert 19-7) — zelfde stijl als de
                 klascode in ClassDetail; intypbaar via "Ik heb een code". */}
             <div className="flex justify-center mb-3">
@@ -138,19 +152,17 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
               <QrCode className="w-4 h-4" />
               {showQr ? t('album.hideQr') : t('album.showQr')}
             </Button>
+            </div>
             {showQr && qrDataUrl && (
               <div className="flex justify-center mb-2">
-                <img src={qrDataUrl} alt={t('album.qrAlt')} className="rounded-xl border border-border-subtle" />
+                <img src={qrDataUrl} alt={t('album.qrAlt')} className="rounded-xl border border-border-subtle short:max-h-[calc(100dvh-13rem)] short:w-auto" />
               </div>
             )}
-          </>
+          </div>
         )}
         </>
       )}
 
-      <Button variant="primary" onClick={onClose} className="w-full mt-2">
-        {t('common.close')}
-      </Button>
     </Modal>
   );
 }

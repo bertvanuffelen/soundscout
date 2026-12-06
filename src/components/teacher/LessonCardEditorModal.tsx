@@ -374,6 +374,24 @@ export function LessonCardEditorModal({ isOpen, onClose, card, onSave, prefill =
       onClose={onClose}
       title={card ? t('lessonCards.editor.editTitle') : t('lessonCards.editor.newTitle')}
       size="xl"
+      footer={(
+        // Vaste voet: Opslaan scrollt nooit weg (voorstel 11); op desktop
+        // dezelfde maten als toen de knoppen nog in de inhoud stonden.
+        <div className="flex gap-3 mt-2 pt-4 border-t border-border-subtle phone:mt-0 phone:pt-0 phone:border-t-0 short:mt-0 short:pt-0 short:border-t-0">
+          <Button variant="secondary" onClick={onClose} className="flex-1" disabled={saving}>
+            {t('common.cancel')}
+          </Button>
+          <Button
+            variant="primary"
+            onClick={handleSave}
+            disabled={saving}
+            className="flex-1 inline-flex items-center justify-center gap-1"
+          >
+            {saving && <Loader2 className="w-4 h-4 animate-spin" />}
+            {t('common.save')}
+          </Button>
+        </div>
+      )}
     >
       {error && (
         <div className="bg-error-50 border border-error-200 text-error-700 px-3 py-2 rounded-lg mb-4 text-sm">
@@ -381,7 +399,7 @@ export function LessonCardEditorModal({ isOpen, onClose, card, onSave, prefill =
         </div>
       )}
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_240px] gap-6 items-start">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_240px] short:grid-cols-[minmax(0,1fr)_220px] gap-6 items-start">
       <div className="space-y-6 min-w-0">
         {/* 1. Vorm */}
         <section>
@@ -672,24 +690,9 @@ export function LessonCardEditorModal({ isOpen, onClose, card, onSave, prefill =
       </div>
 
       {/* Voorbeeld: rechts op brede schermen (schuift mee), onderaan op smalle */}
-      <aside className="lg:sticky lg:top-0">{previewEl}</aside>
+      <aside className="lg:sticky lg:top-0 short:sticky short:top-0">{previewEl}</aside>
       </div>
 
-      {/* Footer */}
-      <div className="flex gap-3 mt-6 pt-4 border-t border-border-subtle">
-        <Button variant="secondary" onClick={onClose} className="flex-1" disabled={saving}>
-          {t('common.cancel')}
-        </Button>
-        <Button
-          variant="primary"
-          onClick={handleSave}
-          disabled={saving}
-          className="flex-1 inline-flex items-center justify-center gap-1"
-        >
-          {saving && <Loader2 className="w-4 h-4 animate-spin" />}
-          {t('common.save')}
-        </Button>
-      </div>
     </Modal>
   );
 }

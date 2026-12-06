@@ -18,6 +18,7 @@ import { copyToClipboard } from '../../utils/copyToClipboard';
 import type { CompositionData } from '../../types';
 import { useModalBehavior } from '../../hooks/useModalBehavior';
 import { buildShareLink } from '../../utils/entryLinks';
+import { PHONE_SHEET_OVERLAY, PHONE_SHEET_PANEL, PHONE_CLOSE_BUTTON } from '../ui/phoneSheet';
 
 interface ShareLinkModalProps {
   compositionName: string;
@@ -95,12 +96,12 @@ export function ShareLinkModal({
   }, [shareUrl]);
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+    <div className={`fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 ${PHONE_SHEET_OVERLAY}`}>
       <div
         ref={modalRef}
         role="dialog"
         aria-modal="true"
-        className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md"
+        className={`bg-white rounded-2xl shadow-xl p-6 w-full max-w-md ${PHONE_SHEET_PANEL}`}
       >
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
@@ -110,7 +111,7 @@ export function ShareLinkModal({
           </h2>
           <button
             onClick={onClose}
-            className="text-neutral-400 hover:text-text-muted p-1"
+            className={`text-neutral-400 hover:text-text-muted p-1 ${PHONE_CLOSE_BUTTON}`}
           >
             <X className="w-6 h-6" />
           </button>

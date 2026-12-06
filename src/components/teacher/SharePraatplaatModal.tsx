@@ -113,8 +113,10 @@ export function SharePraatplaatModal({
   }, [shareUrl]);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={t('teacher.praatplaat.shareTitle')} size="sm">
-      <div className="space-y-4">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('teacher.praatplaat.shareTitle')} size="sm" className="short:max-w-2xl">
+      {/* Liggende telefoon: het bord links, de luisterpagina rechts (voorstel 11) */}
+      <div className="space-y-4 short:space-y-0 short:grid short:grid-cols-2 short:gap-x-6 short:items-start">
+        <div className="space-y-4">
         {/* Praatplaat naam */}
         <p className="text-text-muted text-sm">
           {t('teacher.praatplaat.shareDescription', { name: praatplaatName })}
@@ -170,9 +172,10 @@ export function SharePraatplaatModal({
             </div>
           )}
         </div>
+        </div>
 
         {/* --- Luisterpagina (#73) --- */}
-        <div className="border-t border-neutral-200 pt-4">
+        <div className="border-t border-neutral-200 pt-4 short:border-t-0 short:pt-0 short:border-l short:pl-6">
           <h3 className="text-text-main font-semibold text-sm mb-1">
             {t('teacher.praatplaat.shareListenTitle')}
           </h3>

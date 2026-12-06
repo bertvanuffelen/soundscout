@@ -95,6 +95,28 @@ export function ActivateLessonCardModal({
       onClose={onClose}
       title={t('lessonCards.activateModal.chooseClassTitle')}
       size="sm"
+      footer={(
+        // Vaste voet: de hoofdknop scrollt nooit weg (voorstel 11)
+        <div className="flex flex-col gap-3">
+          <Button
+            variant="primary"
+            onClick={() => handleConfirm(true)}
+            disabled={saving}
+            className="w-full inline-flex items-center justify-center gap-1"
+          >
+            {t('lessonCards.activateModal.fast')}
+            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
+          </Button>
+          <div className="flex gap-3">
+            <Button variant="secondary" onClick={onClose} className="flex-1" disabled={saving}>
+              {t('common.cancel')}
+            </Button>
+            <Button variant="secondary" onClick={() => handleConfirm(false)} className="flex-1" disabled={saving}>
+              {t('lessonCards.activateModal.adjustFirst')}
+            </Button>
+          </div>
+        </div>
+      )}
     >
         <>
           <p className="text-text-muted text-sm mb-4">
@@ -107,7 +129,7 @@ export function ActivateLessonCardModal({
             </div>
           )}
 
-          <div className="space-y-2 max-h-[40dvh] overflow-y-auto pr-1 -mr-1 mb-4">
+          <div className="space-y-2 max-h-[40dvh] overflow-y-auto pr-1 -mr-1 phone:max-h-none short:max-h-none">
             {classes.map((c) => (
               <label
                 key={c.id}
@@ -160,25 +182,6 @@ export function ActivateLessonCardModal({
             )}
           </div>
 
-          <div className="flex flex-col gap-3">
-            <Button
-              variant="primary"
-              onClick={() => handleConfirm(true)}
-              disabled={saving}
-              className="w-full inline-flex items-center justify-center gap-1"
-            >
-              {t('lessonCards.activateModal.fast')}
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
-            </Button>
-            <div className="flex gap-3">
-              <Button variant="secondary" onClick={onClose} className="flex-1" disabled={saving}>
-                {t('common.cancel')}
-              </Button>
-              <Button variant="secondary" onClick={() => handleConfirm(false)} className="flex-1" disabled={saving}>
-                {t('lessonCards.activateModal.adjustFirst')}
-              </Button>
-            </div>
-          </div>
         </>
     </Modal>
   );

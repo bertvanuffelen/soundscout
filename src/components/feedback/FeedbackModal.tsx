@@ -159,8 +159,28 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
       size="md"
       closeOnBackdrop={!isSubmitting}
       closeOnEscape={!isSubmitting}
+      className="short:max-w-[720px]"
+      footer={(
+        // Vaste voet: versturen scrollt nooit weg (voorstel 11)
+        <Button
+          onClick={handleSubmit}
+          isLoading={isSubmitting}
+          disabled={isSubmitting || rateLimitSeconds > 0}
+          className="w-full"
+        >
+          <Send className="w-4 h-4 mr-2" />
+          {isSubmitting
+            ? t('feedback.submitting')
+            : mode === 'error'
+              ? t('feedback.submitError')
+              : t('feedback.submitFeedback')
+          }
+        </Button>
+      )}
     >
-      <div className="space-y-4">
+      {/* Liggende telefoon: uitleg links, invullen rechts */}
+      <div className="space-y-4 short:space-y-0 short:grid short:grid-cols-2 short:gap-x-6 short:items-start">
+        <div className="space-y-4">
         {/* Header with app name */}
         <div className="flex items-center gap-2 text-sm text-text-muted border-b border-neutral-200 pb-3 -mt-2">
           <img
@@ -230,6 +250,9 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
           </div>
         )}
 
+        </div>
+
+        <div className="space-y-4">
         {/* Message textarea */}
         <div>
           <label className="block text-sm font-medium text-text-main mb-1">
@@ -283,22 +306,7 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
             {errorMessage}
           </div>
         )}
-
-        {/* Submit button */}
-        <Button
-          onClick={handleSubmit}
-          isLoading={isSubmitting}
-          disabled={isSubmitting || rateLimitSeconds > 0}
-          className="w-full"
-        >
-          <Send className="w-4 h-4 mr-2" />
-          {isSubmitting
-            ? t('feedback.submitting')
-            : mode === 'error'
-              ? t('feedback.submitError')
-              : t('feedback.submitFeedback')
-          }
-        </Button>
+        </div>
       </div>
     </Modal>
   );

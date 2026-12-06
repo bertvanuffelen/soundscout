@@ -10,7 +10,10 @@
    - phone:    elke telefoon, staand of liggend
    - portrait-phone: staande telefoon (< 640px breed)
    short: (hierboven) = liggende telefoon. Spiegel in JS: usePhoneLayout(). */
-@custom-variant phone (@media (max-width: 639px), (orientation: landscape) and (max-height: 540px));
+@custom-variant phone {
+  @media (max-width: 639px) { @slot; }
+  @media (orientation: landscape) and (max-height: 540px) { @slot; }
+}
 @custom-variant portrait-phone (@media (max-width: 639px) and (orientation: portrait));
 
 /* ============================================================
