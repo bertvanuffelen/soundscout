@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DndContext, DragOverlay, pointerWithin, closestCenter, MeasuringStrategy, type CollisionDetection } from '@dnd-kit/core';
-import { Music, Image, Map as MapIcon, Check } from 'lucide-react';
+import { Music, Image, Map as MapIcon, Check, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { useTimelineStore, NEUTRAL_CLIP_EFFECTS } from '../../stores/timelineStore';
 import { useAudioStore } from '../../stores/audioStore';
@@ -21,6 +21,14 @@ import { useAudioCleanup } from '../../hooks/useAudioCleanup';
 import { useRescheduleOnChange } from '../../hooks/useRescheduleOnChange';
 import { useStudioKeyboardShortcuts } from '../../hooks/useStudioKeyboardShortcuts';
 import { useUndoRedoTimeline } from '../../hooks/useUndoRedoTimeline';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { PhoneStudioTopBar } from './mobile/PhoneStudioTopBar';
+import { PhoneClipActionBar } from './mobile/PhoneClipActionBar';
+import { PhoneSoundSheet, OpenSheetButton } from './mobile/PhoneSoundSheet';
+import { useVerticalSwipe } from './mobile/useVerticalSwipe';
+import { ArmedSoundHint } from './mobile/ArmedSoundHint';
+import { useDisarmOnOutsideTap } from './mobile/useDisarmOnOutsideTap';
+import type { ArmedSound } from '../../stores/selectionStore';
 import { SampleLibrary } from './SampleLibrary';
 import { Timeline } from './Timeline';
 import { TransportControls } from './TransportControls';
@@ -513,6 +521,27 @@ export function StudioView() {
     return sample ? t(sample.name) : null;
   }, [selectedLibrarySampleId, librarySamples, t]);
 
+  // --- Telefoonindeling (proefversie): tik en zet neer, geluidenla, inklappen ---
+  const phoneLayout = usePhoneLayout();
+  const armedKey = useSelectionStore((s) => s.armedSound?.key ?? null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [soundsCollapsed, setSoundsCollapsed] = useState(false);
+  const [imageCollapsed, setImageCollapsed] = useState(false);
+  const closeSheet = useCallback(() => setSheetOpen(false), []);
+  const swipeUpToSheet = useVerticalSwipe(() => setSheetOpen(true), 'up');
+  // Een geluid aantikken zet het klaar (of weer weg) en sluit de la
+  const handleArm = useCallback((sound: ArmedSound) => {
+    useSelectionStore.getState().toggleArmedSound(sound);
+    setSheetOpen(false);
+  }, []);
+  useDisarmOnOutsideTap(phoneLayout !== null);
+  // Geen telefoonindeling meer (draaien naar tablet, venster groter) of de
+  // studio verlaten: niets blijft klaarstaan
+  useEffect(() => {
+    if (!phoneLayout) useSelectionStore.getState().disarmSound();
+  }, [phoneLayout]);
+  useEffect(() => () => useSelectionStore.getState().disarmSound(), []);
+
   // Keyboard shortcuts (extracted hook)
   useStudioKeyboardShortcuts({
     isPlaying,
@@ -524,270 +553,151 @@ export function StudioView() {
     onRedo: redo,
   });
 
-  return (
-    <div className="h-dvh flex flex-col overflow-hidden bg-studio-bg md:bg-bg-app">
-      {/* Navigatiebalk — donker kader (designronde nov 2026). Zelfde plek en
-          hoogte als voorheen. De terugknop naar de kaart staat er altijd
-          (wens Bert 17-11); "Verzamel meer geluiden" in de maakbalk doet
-          hetzelfde vanuit de bibliotheek. */}
-      <div className="flex items-center gap-2 px-2 sm:px-4 py-2 sm:py-3 bg-brand-900 text-white border-b border-brand-800">
-        <Button variant="secondary" size="sm" onClick={handleBack} className="inline-flex items-center gap-1.5 shrink-0">
-          <MapIcon className="w-4 h-4" aria-hidden="true" />
-          <span className="hidden sm:inline">{t('studio.backToLocation')}</span>
-          <span className="sm:hidden">{t('common.back')}</span>
-        </Button>
-        <h1 className="type-title text-white">{t('studio.title')}</h1>
-        <ClassSessionBadge variant="dark" />
-        <div className="flex-1" />
-        {/* Desktop storytelling toggle (hidden on mobile — mobile uses tab bar below) */}
-        {hasStorytelling && (
-          <div className="hidden sm:block">
-            <StorytellingToggle viewMode={viewMode} onViewModeChange={setViewMode} allowScenes={allowScenes} />
+  // --- Gedeelde onderdelen (desktop/tablet én telefoon) ---
+
+  // Eén set bibliotheek-props voor álle plekken waar de bibliotheek staat
+  // (kaal, naast het beeld, telefoon-strook/-kolom/-la): nooit uit de pas.
+  const libraryProps = {
+    samples: librarySamples,
+    onPreview: handlePreview,
+    selectedSampleId: selectedLibrarySampleId,
+    onSelectSample: setSelectedLibrarySampleId,
+    sequences,
+    onOpenSequence: handleOpenSequence,
+    onAddSequence: handleAddSequence,
+    onCollectMore: handleBack,
+    onAddEffectSound: handleAddEffectSound,
+    effectSounds: effectSoundItems,
+    onOpenEffectSound: handleOpenEffectSound,
+    onPreviewEffectSound: handlePreviewEffectSound,
+    onPreviewSequence: (id: string) => void handlePreviewSequence(id),
+    previewSequenceId,
+    onStopPreview: handleStopPreview,
+  };
+
+  const clipEdit = selectedClipData ? {
+    clip: selectedClipData.clip,
+    sample: selectedClipData.sample,
+    onTrim: handleTrimClick,
+    onDelete: handleDeleteClick,
+    onDuplicate: handleDuplicate,
+    onClipVolumeChange: handleClipVolumeChange,
+    onClipMuteToggle: handleClipMuteToggle,
+    onClipLabelChange: handleClipLabelChange,
+    onClipEffectsApply: handleClipEffectsApply,
+    onEditPattern: isSequenceSampleId(selectedClipData.clip.sampleId)
+      ? () => {
+          const seqId = getSequenceIdFromSampleId(selectedClipData.clip.sampleId);
+          if (seqId) handleOpenSequence(seqId);
+        }
+      : undefined,
+    locked: templateLockOptions.clipsLocked && (selectedClipData.clip.fromTemplate === true),
+  } : null;
+
+  // Timeline - fixed at bottom above transport controls.
+  // Fase 2: met een geopende sequence vervangt het sequencer-panel de
+  // volledige tijdlijnzone (incl. werkbalk) — "rustig tenzij".
+  const renderTimeline = (phone: boolean) => sequencerOpen ? (
+    <StudioSequencerPanel
+      samples={librarySamples}
+      isFreeMode={composeMode === 'free'}
+      onDone={handleCloseSequencer}
+    />
+  ) : (
+    <Timeline
+      tracks={tracks}
+      /* Clips oplossen via de eigen bibliotheek, niet via het actieve thema.
+         Zonder deze prop viel Track terug op themeGetSampleById: open je een
+         compositie op een ánder apparaat (bewaarcode), dan staat daar thema
+         'basis' actief en werden clips uit een ander thema niet gevonden —
+         lege tijdlijn (bevinding Bert, testronde 4 / punt A3). */
+      samples={samplesWithSequences}
+      bpm={bpm}
+      totalBeats={totalBeats}
+      isPlaying={isPlaying}
+      onSeek={handleSeek}
+      snapPreview={snapPreview}
+      externalScrollRef={timelineScrollRef}
+      onUndo={undo}
+      onRedo={redo}
+      canUndo={canUndo}
+      canRedo={canRedo}
+      selectedLibrarySampleName={phone ? null : selectedLibrarySampleName}
+      onAddToTrack={handleAddToTrack}
+      clipEdit={clipEdit}
+      hideHeader={phone}
+      fill={phone}
+      emptyHint={phone ? t('mobile.studio.emptyHint') : undefined}
+    />
+  );
+
+  // Drag Overlay - hidden when snap preview is visible (only snap preview shows drop location)
+  const dragOverlay = (
+    <DragOverlay>
+      {activeDragSample && !snapPreview ? (
+        activeDragType === 'clip' ? (
+          <div
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg shadow-xl opacity-90"
+            style={{ backgroundColor: activeDragSample.color }}
+          >
+            <SampleIcon name={activeDragSample.icon} size={14} className={getOnSoundTextClass(activeDragSample.color)} />
+            <span className={`text-xs font-extrabold ${getOnSoundTextClass(activeDragSample.color)}`}>
+              {t(activeDragSample.name)}
+            </span>
           </div>
-        )}
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={handleGoToStage}
-          disabled={!hasClips}
-        >
-          {t('studio.toStage')}
-        </Button>
-      </div>
-
-      {/* Mobile tab bar for storytelling (visible only on mobile when storytelling active) */}
-      {hasStorytelling && (
-        <div className="flex sm:hidden border-b border-border-subtle bg-white/90">
-          <button
-            onClick={() => setMobileTab('library')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold transition-colors ${
-              mobileTab === 'library'
-                ? 'text-brand-700 border-b-2 border-brand-700'
-                : 'text-text-muted'
-            }`}
-          >
-            <Music size={14} />
-            {t('composeMode.viewLibrary')}
-          </button>
-          <button
-            onClick={() => setMobileTab('image')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold transition-colors ${
-              mobileTab === 'image'
-                ? 'text-brand-700 border-b-2 border-brand-700'
-                : 'text-text-muted'
-            }`}
-          >
-            <Image size={14} />
-            {t('composeMode.viewImage')}
-          </button>
-        </div>
-      )}
-
-      {/* Feedback woont op het podium (testronde 2): de FeedbackBanner is
-          daarheen verhuisd — de studio blijft de rustige werkplek */}
-
-      {/* Template info banner */}
-      {activeTemplate && (
-        <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 bg-accent-50 border-b border-accent-200 text-xs sm:text-sm text-accent-800">
-          <span className="font-semibold">{t('templates.activeBanner')}</span>
-          <span className="truncate">{activeTemplate.name}</span>
-          {activeTemplate.instructions && (
-            <span className="text-accent-600 italic truncate hidden sm:inline">— {activeTemplate.instructions}</span>
-          )}
-        </div>
-      )}
-
-      {/* DnD Context wrapping Library + Timeline */}
-      <DndContext
-        sensors={sensors}
-        collisionDetection={trackCollisionDetection}
-        measuring={{ droppable: { strategy: MeasuringStrategy.WhileDragging } }}
-        onDragStart={handleDragStart}
-        onDragMove={handleDragMove}
-        onDragEnd={handleDragEnd}
-        onDragCancel={handleDragCancel}
-      >
-        {/* Content area: Library, Split, or Image — depends on storytelling state.
-            (Klikken hier sluit de sequencer niet meer: alleen Klaar of ✕.) */}
-        <div className="contents">
-        {!hasStorytelling ? (
-          /* No storytelling: library only (existing behavior) */
-          <SampleLibrary
-            samples={librarySamples}
-            onPreview={handlePreview}
-            selectedSampleId={selectedLibrarySampleId}
-            onSelectSample={setSelectedLibrarySampleId}
-            sequences={sequences}
-            onOpenSequence={handleOpenSequence}
-            onAddSequence={handleAddSequence}
-                  onCollectMore={handleBack}
-                  onAddEffectSound={handleAddEffectSound}
-                  effectSounds={effectSoundItems}
-                  onOpenEffectSound={handleOpenEffectSound}
-                  onPreviewEffectSound={handlePreviewEffectSound}
-                  onPreviewSequence={(id) => void handlePreviewSequence(id)}
-                  previewSequenceId={previewSequenceId}
-            onStopPreview={handleStopPreview}
-          />
         ) : (
-          <>
-            {/* Desktop layout (sm+) */}
-            <div className="hidden sm:flex flex-1 min-h-0">
-              {effectiveMode === 'scenes' ? (
-                /* Scènes-modus: alle storyboard-beelden als filmstrip, uitgelijnd op de timeline */
-                <StorytellingFilmstrip syncScrollFrom={timelineScrollRef} className="flex-1 min-w-0" />
-              ) : (
-                <>
-                  {effectiveMode !== 'image' && (
-                    <SampleLibrary
-                      samples={librarySamples}
-                      onPreview={handlePreview}
-                      selectedSampleId={selectedLibrarySampleId}
-                      onSelectSample={setSelectedLibrarySampleId}
-                      sequences={sequences}
-                      onOpenSequence={handleOpenSequence}
-                      onAddSequence={handleAddSequence}
-                  onCollectMore={handleBack}
-                  onAddEffectSound={handleAddEffectSound}
-                  effectSounds={effectSoundItems}
-                  onOpenEffectSound={handleOpenEffectSound}
-                  onPreviewEffectSound={handlePreviewEffectSound}
-                  onPreviewSequence={(id) => void handlePreviewSequence(id)}
-                  previewSequenceId={previewSequenceId}
-                      onStopPreview={handleStopPreview}
-                    />
-                  )}
-                  {effectiveMode !== 'library' && (
-                    <StorytellingPanel className={effectiveMode === 'split' ? 'flex-1 min-w-0 border-l border-border-subtle bg-white/90 md:bg-bg-surface' : 'flex-1'} />
-                  )}
-                </>
-              )}
-            </div>
+          <div
+            className="flex items-center gap-2 px-3 py-2 rounded-xl border-2 bg-white shadow-xl opacity-90"
+            style={{ borderColor: activeDragSample.color }}
+          >
+            <SampleIcon name={activeDragSample.icon} size={20} className="text-neutral-700" />
+            <span className="text-sm font-semibold text-neutral-700">
+              {t(activeDragSample.name)}
+            </span>
+          </div>
+        )
+      ) : null}
+    </DragOverlay>
+  );
 
-            {/* Mobile layout (<sm): tabs */}
-            <div className="flex sm:hidden flex-1 min-h-0">
-              {mobileTab === 'library' ? (
-                <SampleLibrary
-                  samples={librarySamples}
-                  onPreview={handlePreview}
-                  selectedSampleId={selectedLibrarySampleId}
-                  onSelectSample={setSelectedLibrarySampleId}
-                  sequences={sequences}
-                  onOpenSequence={handleOpenSequence}
-                  onAddSequence={handleAddSequence}
-                  onCollectMore={handleBack}
-                  onAddEffectSound={handleAddEffectSound}
-                  effectSounds={effectSoundItems}
-                  onOpenEffectSound={handleOpenEffectSound}
-                  onPreviewEffectSound={handlePreviewEffectSound}
-                  onPreviewSequence={(id) => void handlePreviewSequence(id)}
-                  previewSequenceId={previewSequenceId}
-                  onStopPreview={handleStopPreview}
-                />
-              ) : (
-                <StorytellingPanel className="flex-1" />
-              )}
-            </div>
-          </>
-        )}
-        </div>
+  // Modus-bewust: met een open sequencer-tab speelt de grote play-knop
+  // de sequence (rondlopend, eigen engine); anders de compositie.
+  const transportProps = {
+    isPlaying: sequencerOpen ? seqIsPlaying : isPlaying,
+    hasClips: sequencerOpen ? true : hasClips,
+    onPlay: sequencerOpen ? handleSeqPlay : handlePlay,
+    onPause: sequencerOpen ? handleSeqStop : handlePause,
+    onRewind: sequencerOpen ? handleSeqStop : handleRewind,
+    loopMode: sequencerOpen ? ('whole' as const) : loopMode,
+    canLoopSection: sequencerOpen ? false : canLoopSection,
+    onLoopWhole: sequencerOpen ? () => undefined : handleLoopWhole,
+    onLoopSection: sequencerOpen ? () => undefined : handleLoopSection,
+    onLoopOff: sequencerOpen ? () => undefined : handleLoopOff,
+  };
 
-        {/* Timeline - fixed at bottom above transport controls.
-            Fase 2: met een geopende sequence vervangt het sequencer-panel de
-            volledige tijdlijnzone (incl. werkbalk) — "rustig tenzij". */}
-        {sequencerOpen ? (
-          <StudioSequencerPanel
-            samples={librarySamples}
-            isFreeMode={composeMode === 'free'}
-            onDone={handleCloseSequencer}
-          />
-        ) : (
-        <Timeline
-          tracks={tracks}
-          /* Clips oplossen via de eigen bibliotheek, niet via het actieve thema.
-             Zonder deze prop viel Track terug op themeGetSampleById: open je een
-             compositie op een ánder apparaat (bewaarcode), dan staat daar thema
-             'basis' actief en werden clips uit een ander thema niet gevonden —
-             lege tijdlijn (bevinding Bert, testronde 4 / punt A3). */
-          samples={samplesWithSequences}
-          bpm={bpm}
-          totalBeats={totalBeats}
-          isPlaying={isPlaying}
-          onSeek={handleSeek}
-          snapPreview={snapPreview}
-          externalScrollRef={timelineScrollRef}
-          onUndo={undo}
-          onRedo={redo}
-          canUndo={canUndo}
-          canRedo={canRedo}
-          selectedLibrarySampleName={selectedLibrarySampleName}
-          onAddToTrack={handleAddToTrack}
-          clipEdit={selectedClipData ? {
-            clip: selectedClipData.clip,
-            sample: selectedClipData.sample,
-            onTrim: handleTrimClick,
-            onDelete: handleDeleteClick,
-            onDuplicate: handleDuplicate,
-            onClipVolumeChange: handleClipVolumeChange,
-            onClipMuteToggle: handleClipMuteToggle,
-            onClipLabelChange: handleClipLabelChange,
-            onClipEffectsApply: handleClipEffectsApply,
-            onEditPattern: isSequenceSampleId(selectedClipData.clip.sampleId)
-              ? () => {
-                  const seqId = getSequenceIdFromSampleId(selectedClipData.clip.sampleId);
-                  if (seqId) handleOpenSequence(seqId);
-                }
-              : undefined,
-            locked: templateLockOptions.clipsLocked && (selectedClipData.clip.fromTemplate === true),
-          } : null}
-        />
-        )}
+  const dndProps = {
+    sensors,
+    collisionDetection: trackCollisionDetection,
+    measuring: { droppable: { strategy: MeasuringStrategy.WhileDragging } },
+    onDragStart: handleDragStart,
+    onDragMove: handleDragMove,
+    onDragEnd: handleDragEnd,
+    onDragCancel: handleDragCancel,
+  };
 
-        {/* Drag Overlay - hidden when snap preview is visible (only snap preview shows drop location) */}
-        <DragOverlay>
-          {activeDragSample && !snapPreview ? (
-            activeDragType === 'clip' ? (
-              <div
-                className="flex items-center gap-1 px-2 py-1.5 rounded-lg shadow-xl opacity-90"
-                style={{ backgroundColor: activeDragSample.color }}
-              >
-                <SampleIcon name={activeDragSample.icon} size={14} className={getOnSoundTextClass(activeDragSample.color)} />
-                <span className={`text-xs font-extrabold ${getOnSoundTextClass(activeDragSample.color)}`}>
-                  {t(activeDragSample.name)}
-                </span>
-              </div>
-            ) : (
-              <div
-                className="flex items-center gap-2 px-3 py-2 rounded-xl border-2 bg-white shadow-xl opacity-90"
-                style={{ borderColor: activeDragSample.color }}
-              >
-                <SampleIcon name={activeDragSample.icon} size={20} className="text-neutral-700" />
-                <span className="text-sm font-semibold text-neutral-700">
-                  {t(activeDragSample.name)}
-                </span>
-              </div>
-            )
-          ) : null}
-        </DragOverlay>
-      </DndContext>
+  /* Template info banner */
+  const templateBanner = activeTemplate && (
+    <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 bg-accent-50 border-b border-accent-200 text-xs sm:text-sm text-accent-800 shrink-0">
+      <span className="font-semibold">{t('templates.activeBanner')}</span>
+      <span className="truncate">{activeTemplate.name}</span>
+      {activeTemplate.instructions && (
+        <span className="text-accent-600 italic truncate hidden sm:inline">— {activeTemplate.instructions}</span>
+      )}
+    </div>
+  );
 
-      {/* Transport Controls */}
-      {/* Modus-bewust: met een open sequencer-tab speelt de grote play-knop
-          de sequence (rondlopend, eigen engine); anders de compositie. */}
-      <TransportControls
-        isPlaying={sequencerOpen ? seqIsPlaying : isPlaying}
-        hasClips={sequencerOpen ? true : hasClips}
-        onPlay={sequencerOpen ? handleSeqPlay : handlePlay}
-        onPause={sequencerOpen ? handleSeqStop : handlePause}
-        onRewind={sequencerOpen ? handleSeqStop : handleRewind}
-        loopMode={sequencerOpen ? 'whole' : loopMode}
-        canLoopSection={sequencerOpen ? false : canLoopSection}
-        onLoopWhole={sequencerOpen ? () => undefined : handleLoopWhole}
-        onLoopSection={sequencerOpen ? () => undefined : handleLoopSection}
-        onLoopOff={sequencerOpen ? () => undefined : handleLoopOff}
-        trailing={<TempoPicker />}
-      />
-
+  const overlays = (
+    <>
       {/* Geluidseffect stap 1: kies een geluid */}
       <Modal isOpen={effectPickerOpen} onClose={() => setEffectPickerOpen(false)} title={t('studio.effectPickerTitle')} size="md">
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -853,7 +763,7 @@ export function StudioView() {
           key={studioToast.id}
           role="status"
           data-testid="studio-toast"
-          className="fixed left-1/2 -translate-x-1/2 bottom-24 z-toast type-body rounded-full bg-brand-900 text-white px-5 py-3 shadow-xl inline-flex items-center gap-2 max-w-[90vw]"
+          className="fixed left-1/2 -translate-x-1/2 bottom-24 short:bottom-4 z-toast type-body rounded-full bg-brand-900 text-white px-5 py-3 shadow-xl inline-flex items-center gap-2 max-w-[90vw]"
         >
           <Check className="w-4 h-4 text-accent-400 shrink-0" aria-hidden="true" />
           {studioToast.text}
@@ -871,6 +781,249 @@ export function StudioView() {
           onApply={handleTrimApply}
         />
       )}
+    </>
+  );
+
+  // --- Telefoon (proefversie mobiele indeling) ---
+  if (phoneLayout) {
+    const landscape = phoneLayout === 'landscape';
+    const phoneLibraryProps = { ...libraryProps, onArm: handleArm, armedKey };
+    const topBar = (
+      <PhoneStudioTopBar
+        orientation={phoneLayout}
+        onBack={handleBack}
+        onGoToStage={handleGoToStage}
+        canGoToStage={hasClips}
+        onUndo={undo}
+        onRedo={redo}
+        canUndo={canUndo}
+        canRedo={canRedo}
+        samples={samplesWithSequences}
+        scrollRef={timelineScrollRef}
+        transport={landscape ? (
+          <TransportControls {...transportProps} variant="inline" trailing={<TempoPicker placement="down" />} />
+        ) : undefined}
+      />
+    );
+    const armedHint = (
+      <div className="absolute inset-x-0 bottom-2 z-30 flex justify-center pointer-events-none px-3">
+        <ArmedSoundHint />
+      </div>
+    );
+    const collapsedImage = (
+      <button
+        type="button"
+        onClick={() => setImageCollapsed(false)}
+        className="shrink-0 h-11 flex items-center gap-2 px-3 bg-brand-900 text-white border-b border-brand-800 text-sm font-semibold"
+        data-testid="storytelling-expand"
+      >
+        <Image className="w-4 h-4 text-accent-400" aria-hidden="true" />
+        <span className="flex-1 text-left truncate">{t('mobile.studio.expandImage')}</span>
+        <ChevronDown className="w-5 h-5" aria-hidden="true" />
+      </button>
+    );
+
+    if (landscape) {
+      // Beeld bovenin de zijkolom; met een gekozen clip krijgt de actiebalk de hele kolom
+      const showSide = !soundsCollapsed || !!clipEdit;
+      return (
+        <div className="h-dvh flex flex-col overflow-hidden bg-studio-bg" data-phone-layout="landscape">
+          {topBar}
+          {templateBanner}
+          <DndContext {...dndProps}>
+            <div className="flex-1 min-h-0 flex pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+              {showSide && (
+                <div
+                  className={`shrink-0 flex flex-col min-h-0 bg-bg-surface ${hasStorytelling ? 'w-[300px]' : 'w-[180px]'}`}
+                  data-testid="phone-side-column"
+                >
+                  {hasStorytelling && !clipEdit && (
+                    <div className="shrink-0 h-[169px]">
+                      <StorytellingPanel className="h-full" />
+                    </div>
+                  )}
+                  {clipEdit ? (
+                    <PhoneClipActionBar key={clipEdit.clip.id} clipEdit={clipEdit} bpm={bpm} orientation="landscape" onClose={clearSelection} />
+                  ) : (
+                    <SampleLibrary {...phoneLibraryProps} layout="column" columns={hasStorytelling ? 2 : 1} />
+                  )}
+                </div>
+              )}
+              {!clipEdit && (
+                <button
+                  type="button"
+                  onClick={() => setSoundsCollapsed((v) => !v)}
+                  aria-label={soundsCollapsed ? t('mobile.studio.expandSounds') : t('mobile.studio.collapseSounds')}
+                  title={soundsCollapsed ? t('mobile.studio.expandSounds') : t('mobile.studio.collapseSounds')}
+                  aria-expanded={!soundsCollapsed}
+                  data-testid="toggle-sound-column"
+                  className="relative shrink-0 w-6 flex items-center justify-center bg-bg-surface border-x border-border-subtle text-text-muted hover:bg-neutral-100 active:bg-neutral-200 after:absolute after:content-[''] after:inset-y-0 after:-inset-x-2.5"
+                >
+                  {soundsCollapsed ? <ChevronRight className="w-4 h-4" aria-hidden="true" /> : <ChevronLeft className="w-4 h-4" aria-hidden="true" />}
+                </button>
+              )}
+              <div className="relative flex-1 min-w-0 flex flex-col">
+                {renderTimeline(true)}
+                {armedHint}
+              </div>
+            </div>
+            {dragOverlay}
+          </DndContext>
+          {overlays}
+        </div>
+      );
+    }
+
+    // Staand: beeld bovenaan (vol breed), tijdlijn, geluidenstrook of
+    // clip-actiebalk, afspeelbalk op duimhoogte.
+    return (
+      <div className="h-dvh flex flex-col overflow-hidden bg-studio-bg" data-phone-layout="portrait">
+        {topBar}
+        {templateBanner}
+        {hasStorytelling && (imageCollapsed ? collapsedImage : (
+          <div className="shrink-0 w-full aspect-video max-h-[34dvh]">
+            <StorytellingPanel className="h-full" onCollapse={() => setImageCollapsed(true)} />
+          </div>
+        ))}
+        <DndContext {...dndProps}>
+          <div className="relative flex-1 min-h-0 flex flex-col">
+            {renderTimeline(true)}
+            {!sheetOpen && armedHint}
+            <PhoneSoundSheet open={sheetOpen} onClose={closeSheet}>
+              <SampleLibrary
+                {...phoneLibraryProps}
+                layout="sheet"
+                onCollectMore={() => { closeSheet(); handleBack(); }}
+                onAddSequence={() => { closeSheet(); handleAddSequence(); }}
+                onAddEffectSound={() => { closeSheet(); handleAddEffectSound(); }}
+              />
+            </PhoneSoundSheet>
+          </div>
+          {clipEdit ? (
+            <PhoneClipActionBar key={clipEdit.clip.id} clipEdit={clipEdit} bpm={bpm} orientation="portrait" onClose={clearSelection} />
+          ) : !sheetOpen && (
+            <div {...swipeUpToSheet} style={{ touchAction: 'pan-x' }}>
+              <SampleLibrary {...phoneLibraryProps} layout="strip" leading={<OpenSheetButton onOpen={() => setSheetOpen(true)} />} />
+            </div>
+          )}
+          {dragOverlay}
+        </DndContext>
+        <TransportControls {...transportProps} trailing={<TempoPicker />} />
+        {overlays}
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-dvh flex flex-col overflow-hidden bg-studio-bg md:bg-bg-app">
+      {/* Navigatiebalk — donker kader (designronde nov 2026). Zelfde plek en
+          hoogte als voorheen. De terugknop naar de kaart staat er altijd
+          (wens Bert 17-11); "Verzamel meer geluiden" in de maakbalk doet
+          hetzelfde vanuit de bibliotheek. */}
+      <div className="flex items-center gap-2 px-2 sm:px-4 py-2 sm:py-3 bg-brand-900 text-white border-b border-brand-800">
+        <Button variant="secondary" size="sm" onClick={handleBack} className="inline-flex items-center gap-1.5 shrink-0">
+          <MapIcon className="w-4 h-4" aria-hidden="true" />
+          <span className="hidden sm:inline">{t('studio.backToLocation')}</span>
+          <span className="sm:hidden">{t('common.back')}</span>
+        </Button>
+        <h1 className="type-title text-white">{t('studio.title')}</h1>
+        <ClassSessionBadge variant="dark" />
+        <div className="flex-1" />
+        {/* Desktop storytelling toggle (hidden on mobile — mobile uses tab bar below) */}
+        {hasStorytelling && (
+          <div className="hidden sm:block">
+            <StorytellingToggle viewMode={viewMode} onViewModeChange={setViewMode} allowScenes={allowScenes} />
+          </div>
+        )}
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={handleGoToStage}
+          disabled={!hasClips}
+        >
+          {t('studio.toStage')}
+        </Button>
+      </div>
+
+      {/* Mobile tab bar for storytelling (visible only on mobile when storytelling active) */}
+      {hasStorytelling && (
+        <div className="flex sm:hidden border-b border-border-subtle bg-white/90">
+          <button
+            onClick={() => setMobileTab('library')}
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold transition-colors ${
+              mobileTab === 'library'
+                ? 'text-brand-700 border-b-2 border-brand-700'
+                : 'text-text-muted'
+            }`}
+          >
+            <Music size={14} />
+            {t('composeMode.viewLibrary')}
+          </button>
+          <button
+            onClick={() => setMobileTab('image')}
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold transition-colors ${
+              mobileTab === 'image'
+                ? 'text-brand-700 border-b-2 border-brand-700'
+                : 'text-text-muted'
+            }`}
+          >
+            <Image size={14} />
+            {t('composeMode.viewImage')}
+          </button>
+        </div>
+      )}
+
+      {/* Feedback woont op het podium (testronde 2): de FeedbackBanner is
+          daarheen verhuisd — de studio blijft de rustige werkplek */}
+
+      {templateBanner}
+
+      {/* DnD Context wrapping Library + Timeline */}
+      <DndContext {...dndProps}>
+        {/* Content area: Library, Split, or Image — depends on storytelling state.
+            (Klikken hier sluit de sequencer niet meer: alleen Klaar of ✕.) */}
+        <div className="contents">
+        {!hasStorytelling ? (
+          /* No storytelling: library only (existing behavior) */
+          <SampleLibrary {...libraryProps} />
+        ) : (
+          <>
+            {/* Desktop layout (sm+) */}
+            <div className="hidden sm:flex flex-1 min-h-0">
+              {effectiveMode === 'scenes' ? (
+                /* Scènes-modus: alle storyboard-beelden als filmstrip, uitgelijnd op de timeline */
+                <StorytellingFilmstrip syncScrollFrom={timelineScrollRef} className="flex-1 min-w-0" />
+              ) : (
+                <>
+                  {effectiveMode !== 'image' && <SampleLibrary {...libraryProps} />}
+                  {effectiveMode !== 'library' && (
+                    <StorytellingPanel className={effectiveMode === 'split' ? 'flex-1 min-w-0 border-l border-border-subtle bg-white/90 md:bg-bg-surface' : 'flex-1'} />
+                  )}
+                </>
+              )}
+            </div>
+
+            {/* Mobile layout (<sm): tabs — alleen nog voor smalle schermen die
+                geen telefoonindeling krijgen (bijv. smal desktopvenster) */}
+            <div className="flex sm:hidden flex-1 min-h-0">
+              {mobileTab === 'library' ? (
+                <SampleLibrary {...libraryProps} />
+              ) : (
+                <StorytellingPanel className="flex-1" />
+              )}
+            </div>
+          </>
+        )}
+        </div>
+
+        {renderTimeline(false)}
+        {dragOverlay}
+      </DndContext>
+
+      {/* Transport Controls */}
+      <TransportControls {...transportProps} trailing={<TempoPicker />} />
+
+      {overlays}
     </div>
   );
 }

@@ -3328,6 +3328,86 @@
       "wholeImage": "Whole picture",
       "zoomIn": "Zoom in",
       "panHint": "Swipe to look around"
+    },
+    "location": {
+      "tapHint": "Tap a circle in the picture to catch a sound.",
+      "slotHint": "Tap a slot to listen.",
+      "ejectSample": "Remove {{name}}",
+      "recorderCount": "Recorder {{count}}/{{total}}"
+    },
+    "map": {
+      "pickLocation": "Choose a location",
+      "locationsButton": "{{count}} locations",
+      "listTitle": "Locations",
+      "close": "Close",
+      "progress": "{{collected}} of {{total}} sounds"
+    },
+    "praatplaat": {
+      "instructionShort": "Tap your spot on the picture",
+      "chosen": "Your spot is chosen. Tap somewhere else to change it."
+    },
+    "studio": {
+      "allSounds": "All sounds",
+      "sounds": "Sounds",
+      "soundsCount": "{{count}} sounds",
+      "tapTrackHint": "Tap a track to place {{name}}",
+      "sheetHint": "Tap a sound, then tap a track. Dragging works too.",
+      "emptyHint": "Tap a sound, then tap a track",
+      "stopPlacing": "Done placing",
+      "more": "More",
+      "menuTitle": "Timeline",
+      "longer": "Add 8 bars",
+      "shorter": "Remove 8 bars",
+      "measures": "{{maten}} bars",
+      "collapseSounds": "Hide sounds",
+      "expandSounds": "Show sounds",
+      "collapseImage": "Hide picture",
+      "expandImage": "Show picture",
+      "enlargeImage": "Large picture",
+      "editSound": "Edit",
+      "toStageShort": "Stage",
+      "clipBar": "Edit clip",
+      "trim": "Trim",
+      "effects": "Effects",
+      "volume": "Volume",
+      "copy": "Copy",
+      "copyLong": "Make a copy",
+      "delete": "Remove",
+      "deleteLong": "Remove",
+      "label": "Name it",
+      "pattern": "Edit pattern",
+      "closeClip": "Deselect clip",
+      "placed": "{{name}} is on track {{track}}",
+      "noRoom": "No room there. Tap another spot."
+    },
+    "sequencer": {
+      "rotateTip": "Turn your phone to see the whole rhythm.",
+      "rotateTipMelody": "Turn your phone to see more beats.",
+      "closeTip": "Close tip",
+      "page": "Beats {{from}}–{{to}}",
+      "pages": "Which beats you see",
+      "more": "More",
+      "settings": "Settings for {{name}}",
+      "emptyTrack": "Empty track",
+      "tapNameHint": "Tap the name of a sound to trim it, change the volume or choose ring out or cut off.",
+      "rename": "Rename",
+      "length": "Length",
+      "muted": "muted"
+    },
+    "fx": {
+      "fadeHint": "Drag the edges of the wave for fade in and fade out."
+    },
+    "presentation": {
+      "compliment": "Compliment",
+      "previous": "Previous soundscape",
+      "next": "Next soundscape",
+      "closePanel": "Close panel",
+      "feedbackTitle": "Give feedback"
+    },
+    "stage": {
+      "enlarge": "Enlarge image",
+      "scene": "Scene {{n}}",
+      "swipeHint": "Swipe across the image to go to another scene"
     }
   }
 }

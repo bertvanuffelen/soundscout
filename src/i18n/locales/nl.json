@@ -3327,6 +3327,86 @@
       "wholeImage": "Hele plaat",
       "zoomIn": "Groot",
       "panHint": "Veeg om rond te kijken"
+    },
+    "location": {
+      "tapHint": "Tik op een cirkel in de plaat om een geluid te vangen.",
+      "slotHint": "Tik op een vakje om te luisteren.",
+      "ejectSample": "{{name}} verwijderen",
+      "recorderCount": "Recorder {{count}}/{{total}}"
+    },
+    "map": {
+      "pickLocation": "Kies een locatie",
+      "locationsButton": "{{count}} locaties",
+      "listTitle": "Locaties",
+      "close": "Sluiten",
+      "progress": "{{collected}} van {{total}} geluiden"
+    },
+    "praatplaat": {
+      "instructionShort": "Tik op jouw plek op de plaat",
+      "chosen": "Je plek is gekozen. Tik ergens anders om te wisselen."
+    },
+    "studio": {
+      "allSounds": "Alle geluiden",
+      "sounds": "Geluiden",
+      "soundsCount": "{{count}} geluiden",
+      "tapTrackHint": "Tik op een spoor om {{name}} neer te zetten",
+      "sheetHint": "Tik op een geluid en daarna op een spoor. Slepen kan ook.",
+      "emptyHint": "Tik op een geluid en daarna op een spoor",
+      "stopPlacing": "Klaar met neerzetten",
+      "more": "Meer",
+      "menuTitle": "Tijdlijn",
+      "longer": "8 maten erbij",
+      "shorter": "8 maten eraf",
+      "measures": "{{maten}} maten",
+      "collapseSounds": "Geluiden inklappen",
+      "expandSounds": "Geluiden uitklappen",
+      "collapseImage": "Beeld inklappen",
+      "expandImage": "Beeld uitklappen",
+      "enlargeImage": "Beeld groot",
+      "editSound": "Aanpassen",
+      "toStageShort": "Podium",
+      "clipBar": "Clip bewerken",
+      "trim": "Inkorten",
+      "effects": "Vervormen",
+      "volume": "Volume",
+      "copy": "Kopie",
+      "copyLong": "Kopie maken",
+      "delete": "Weg",
+      "deleteLong": "Weghalen",
+      "label": "Naam geven",
+      "pattern": "Patroon bewerken",
+      "closeClip": "Clip loslaten",
+      "placed": "{{name}} staat op spoor {{track}}",
+      "noRoom": "Daar is geen plek. Tik op een ander stukje."
+    },
+    "sequencer": {
+      "rotateTip": "Draai je telefoon: dan zie je het hele ritme.",
+      "rotateTipMelody": "Draai je telefoon: dan zie je meer tellen.",
+      "closeTip": "Tip sluiten",
+      "page": "Tel {{from}}–{{to}}",
+      "pages": "Welke tellen zie je",
+      "more": "Meer",
+      "settings": "Instellingen voor {{name}}",
+      "emptyTrack": "Leeg spoor",
+      "tapNameHint": "Tik op de naam van een geluid voor inkorten, volume en uitklinken of afkappen.",
+      "rename": "Naam wijzigen",
+      "length": "Lengte",
+      "muted": "gedempt"
+    },
+    "fx": {
+      "fadeHint": "Sleep de randen van de golf voor fade in en fade out."
+    },
+    "presentation": {
+      "compliment": "Compliment",
+      "previous": "Vorige soundscape",
+      "next": "Volgende soundscape",
+      "closePanel": "Paneel sluiten",
+      "feedbackTitle": "Feedback geven"
+    },
+    "stage": {
+      "enlarge": "Beeld vergroten",
+      "scene": "Scène {{n}}",
+      "swipeHint": "Veeg over het beeld om naar een andere scène te gaan"
     }
   }
 }
