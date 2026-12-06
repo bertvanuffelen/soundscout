@@ -2,12 +2,13 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDraggable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
-import { Play, Square, MapPin, GripVertical, Grid3x3, Music, Plus as PlusIcon, Map as MapIcon, Wand2, Pencil } from 'lucide-react';
+import { Play, Square, MapPin, GripVertical, Grid3x3, Music, Plus as PlusIcon, Map as MapIcon, Wand2 } from 'lucide-react';
 import type { EffectSound, Sample } from '../../types';
 import type { SequencerSequence } from '../../types/sequencer';
 import { createSequenceSample } from '../../utils/sequencer';
 import { SEQUENCE_COLOR } from '../../types/sequencer';
 import { SampleIcon } from '../../utils/iconMap';
+import { Pencil } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import type { ArmedSound } from '../../stores/selectionStore';
 
@@ -56,8 +57,7 @@ interface SampleLibraryProps {
 }
 
 /** Telefoonmaten voor een chip: minstens 44px hoog, leesbare tekst. */
-const PHONE_CHIP = 'phone:py-0.5 short:py-0.5 phone:min-h-11 short:min-h-11 phone:px-2 short:px-2 phone:gap-1.5 short:gap-1.5 phone:border-2 short:border-2';
-const PHONE_PREVIEW = 'phone:w-9 short:w-9 phone:h-9 short:h-9';
+const PHONE_CHIP = 'phone:py-0.5 phone:min-h-11 phone:px-2 phone:gap-1.5 phone:border-2';
 
 /** Potloodknop op een sequence-/effectchip (alleen in tik-modus). */
 function EditChipButton({ onClick, label }: { onClick: () => void; label: string }) {
@@ -95,6 +95,9 @@ const DraggableEffectSound = memo(function DraggableEffectSound({
   fullWidth?: boolean;
 }) {
   const { t } = useTranslation();
+  // Tik-modus (telefoon): tikken zet klaar; aanpassen via de potloodknop
+  const openEditor = onOpen;
+  if (onArm) onOpen = () => onArm({ key: `fx-${effectSound.id}`, sample: source, effectSound });
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: `fx-${effectSound.id}`,
     data: { type: 'sample', sample: source, effectSound },
@@ -104,34 +107,35 @@ const DraggableEffectSound = memo(function DraggableEffectSound({
     <div
       ref={setNodeRef}
       style={{ ...style, touchAction: 'none', WebkitTouchCallout: 'none', userSelect: 'none', borderColor: source.color }}
-      onClick={() => (onArm ? onArm({ key: `fx-${effectSound.id}`, sample: source, effectSound }) : onOpen?.(effectSound.id))}
+      onClick={() => onOpen?.(effectSound.id)}
       {...listeners}
       {...attributes}
       data-testid="effect-sound-chip"
       data-sound-chip="true"
+      data-full={fullWidth || undefined}
       aria-pressed={onArm ? isArmed : undefined}
-      className={cn(
-        'flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border sm:border-2 border-dashed bg-bg-surface',
-        'transition-all duration-150 select-none shrink-0 cursor-grab active:cursor-grabbing',
-        PHONE_CHIP,
-        isDragging ? 'opacity-30 scale-95' : 'hover:shadow-md active:shadow-sm',
-        isArmed && 'ring-[3px] ring-accent-400 bg-accent-50 shadow-md',
-        fullWidth && 'w-full min-w-0',
-      )}
-      title={onArm ? undefined : t('studio.editEffectSound')}
+      className={`
+        flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border sm:border-2 border-dashed bg-bg-surface
+        transition-all duration-150 select-none shrink-0 cursor-grab active:cursor-grabbing
+        ${isDragging ? 'opacity-30 scale-95' : 'hover:shadow-md active:shadow-sm'}
+        ${PHONE_CHIP}
+        ${isArmed ? 'phone:ring-[3px] phone:ring-accent-400 phone:bg-accent-50 phone:shadow-md' : ''}
+        ${fullWidth ? 'w-full min-w-0' : ''}
+      `}
+      title={t('studio.editEffectSound')}
     >
-      <div className="flex items-center justify-center w-3 sm:w-4 -ml-0.5 sm:-ml-1 phone:hidden short:hidden text-neutral-400 pointer-events-none">
+      <div className="flex items-center justify-center w-3 sm:w-4 -ml-0.5 sm:-ml-1 phone:hidden text-neutral-400 pointer-events-none">
         <GripVertical className="w-3 h-4 sm:w-4 sm:h-5" aria-hidden="true" />
       </div>
-      <div className="w-1 sm:w-2 h-4 sm:h-8 phone:w-1 short:w-1 phone:h-6 short:h-6 rounded-full shrink-0" style={{ backgroundColor: source.color }} />
+      <div className="w-1 sm:w-2 h-4 sm:h-8 phone:w-1 phone:h-6 rounded-full shrink-0" style={{ backgroundColor: source.color }} />
       <Wand2 className="w-3 h-3 sm:w-5 sm:h-5 text-text-main shrink-0" aria-label={t('studio.addEffectSound')} />
-      <span className={cn('text-xs sm:text-sm phone:text-sm short:text-sm font-semibold text-text-main whitespace-nowrap', fullWidth && 'flex-1 min-w-0 truncate')}>{effectSound.name}</span>
-      {onArm && onOpen && <EditChipButton onClick={() => onOpen(effectSound.id)} label={t('mobile.studio.editSound')} />}
+      <span className="text-xs sm:text-sm phone:text-sm font-semibold text-text-main whitespace-nowrap phone:[[data-full]_&]:flex-1 phone:[[data-full]_&]:min-w-0 phone:[[data-full]_&]:truncate">{effectSound.name}</span>
+      {onArm && openEditor && <EditChipButton onClick={() => openEditor(effectSound.id)} label={t('mobile.studio.editSound')} />}
       {onPreview && (
         <button
           onClick={(e) => { e.stopPropagation(); onPreview(effectSound.id); }}
           onPointerDown={(e) => e.stopPropagation()}
-          className="ml-0.5 sm:ml-1 w-6 h-6 sm:w-9 sm:h-9 phone:w-9 short:w-9 phone:h-9 short:h-9 flex items-center justify-center rounded-full cursor-pointer shrink-0 bg-neutral-100 hover:bg-neutral-200 active:bg-neutral-300 text-neutral-500 hover:text-neutral-700 transition-colors"
+          className="ml-0.5 sm:ml-1 w-6 h-6 sm:w-9 sm:h-9 phone:w-9 phone:h-9 flex items-center justify-center rounded-full cursor-pointer shrink-0 bg-neutral-100 hover:bg-neutral-200 active:bg-neutral-300 text-neutral-500 hover:text-neutral-700 transition-colors"
           title={t('recorder.preview')}
           aria-label={`${t('recorder.preview')}: ${effectSound.name}`}
         >
@@ -204,6 +208,9 @@ const DraggableBundle = memo(function DraggableBundle({
 }) {
   const { t } = useTranslation();
   const virtualSample = createSequenceSample(sequence);
+  // Tik-modus (telefoon): tikken zet klaar; patroon bewerken via de potloodknop
+  const openEditor = onOpen;
+  if (onArm) onOpen = () => onArm({ key: `bundle-${sequence.id}`, sample: virtualSample });
   const color = sequence.color ?? SEQUENCE_COLOR;
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({
@@ -226,33 +233,34 @@ const DraggableBundle = memo(function DraggableBundle({
         borderColor: color,
         backgroundColor: `${color}1a`,
       }}
-      onClick={() => (onArm ? onArm({ key: `bundle-${sequence.id}`, sample: virtualSample }) : onOpen?.(sequence.id))}
+      onClick={() => onOpen?.(sequence.id)}
       {...listeners}
       {...attributes}
       data-sound-chip="true"
       data-testid="sequence-chip"
+      data-full={fullWidth || undefined}
       aria-pressed={onArm ? isArmed : undefined}
-      className={cn(
-        'flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border sm:border-2 border-dashed',
-        'transition-all duration-150 select-none shrink-0 cursor-grab active:cursor-grabbing',
-        PHONE_CHIP,
-        isDragging ? 'opacity-30 scale-95' : 'hover:shadow-md active:shadow-sm',
-        isArmed && 'ring-[3px] ring-accent-400 shadow-md',
-        fullWidth && 'w-full min-w-0',
-      )}
-      title={onArm ? undefined : t('sequencer.studio.editPattern')}
+      className={`
+        flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border sm:border-2 border-dashed
+        transition-all duration-150 select-none shrink-0 cursor-grab active:cursor-grabbing
+        ${isDragging ? 'opacity-30 scale-95' : 'hover:shadow-md active:shadow-sm'}
+        ${PHONE_CHIP}
+        ${isArmed ? 'phone:ring-[3px] phone:ring-accent-400 phone:shadow-md' : ''}
+        ${fullWidth ? 'w-full min-w-0' : ''}
+      `}
+      title={t('sequencer.studio.editPattern')}
     >
-      <div className="flex items-center justify-center w-3 sm:w-4 -ml-0.5 sm:-ml-1 phone:hidden short:hidden pointer-events-none" style={{ color }}>
+      <div className="flex items-center justify-center w-3 sm:w-4 -ml-0.5 sm:-ml-1 phone:hidden pointer-events-none" style={{ color }}>
         <GripVertical className="w-3 h-4 sm:w-4 sm:h-5" aria-hidden="true" />
       </div>
       {/* Melodie (V2 Fase 4) = muzieknoot, ritme = raster */}
       {sequence.kind === 'melody'
         ? <Music className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" style={{ color }} aria-hidden="true" />
         : <Grid3x3 className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" style={{ color }} aria-hidden="true" />}
-      <span className={cn('text-xs sm:text-sm phone:text-sm short:text-sm font-semibold whitespace-nowrap text-text-main', fullWidth && 'flex-1 min-w-0 truncate')}>
+      <span className="text-xs sm:text-sm phone:text-sm font-semibold whitespace-nowrap text-text-main phone:[[data-full]_&]:flex-1 phone:[[data-full]_&]:min-w-0 phone:[[data-full]_&]:truncate">
         {sequence.name}
       </span>
-      {onArm && onOpen && <EditChipButton onClick={() => onOpen(sequence.id)} label={t('sequencer.studio.editPattern')} />}
+      {onArm && openEditor && <EditChipButton onClick={() => openEditor(sequence.id)} label={t('sequencer.studio.editPattern')} />}
       {onPreview && (
         <button
           onClick={(e) => { e.stopPropagation(); onPreview(sequence.id); }}
@@ -260,7 +268,7 @@ const DraggableBundle = memo(function DraggableBundle({
           aria-pressed={isPlaying}
           aria-label={`${t('recorder.preview')}: ${sequence.name}`}
           data-testid="sequence-chip-preview"
-          className={`ml-0.5 sm:ml-1 w-6 h-6 sm:w-9 sm:h-9 ${PHONE_PREVIEW} flex items-center justify-center rounded-full cursor-pointer shrink-0 transition-colors ${
+          className={`ml-0.5 sm:ml-1 w-6 h-6 sm:w-9 sm:h-9 phone:w-9 phone:h-9 flex items-center justify-center rounded-full cursor-pointer shrink-0 transition-colors ${
             isPlaying
               ? 'bg-accent-400 text-accent-900 hover:bg-accent-500'
               : 'bg-neutral-100 hover:bg-neutral-200 active:bg-neutral-300 text-neutral-500 hover:text-neutral-700'
@@ -322,34 +330,35 @@ const DraggableSample = memo(function DraggableSample({
       {...attributes}
       data-sound-chip="true"
       data-testid="library-chip"
-      className={cn(
-        'flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border sm:border-2 bg-bg-surface',
-        'transition-all duration-150 select-none shrink-0 cursor-grab active:cursor-grabbing',
-        PHONE_CHIP,
-        isDragging ? 'opacity-30 scale-95' : 'hover:shadow-md active:shadow-sm',
-        isSelected && 'ring-2 phone:ring-[3px] short:ring-[3px] ring-accent-400 border-accent-400 bg-accent-50 phone:shadow-md short:shadow-md',
-        fullWidth && 'w-full min-w-0',
-      )}
+      data-full={fullWidth || undefined}
+      className={`
+        flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border sm:border-2 phone:bg-bg-surface
+        transition-all duration-150 select-none shrink-0 cursor-grab active:cursor-grabbing
+        ${isDragging ? 'opacity-30 scale-95' : 'hover:shadow-md active:shadow-sm'}
+        ${isSelected ? 'ring-2 ring-accent-400 border-accent-400 bg-accent-50 phone:ring-[3px] phone:bg-accent-50 phone:shadow-md' : ''}
+        ${PHONE_CHIP}
+        ${fullWidth ? 'w-full min-w-0' : ''}
+      `}
       title={t('studio.dragToTimeline')}
     >
       {/* Grip icon — visual indicator only */}
-      <div className="flex items-center justify-center w-3 sm:w-4 -ml-0.5 sm:-ml-1 phone:hidden short:hidden text-neutral-400 pointer-events-none">
+      <div className="flex items-center justify-center w-3 sm:w-4 -ml-0.5 sm:-ml-1 phone:hidden text-neutral-400 pointer-events-none">
         <GripVertical className="w-3 h-4 sm:w-4 sm:h-5" aria-hidden="true" />
       </div>
 
       <div
-        className="w-1 sm:w-2 h-4 sm:h-8 phone:w-1 short:w-1 phone:h-6 short:h-6 rounded-full shrink-0"
+        className="w-1 sm:w-2 h-4 sm:h-8 phone:w-1 phone:h-6 rounded-full shrink-0"
         style={{ backgroundColor: sample.color }}
       />
       <SampleIcon name={sample.icon} size={12} className="text-text-main sm:w-5 sm:h-5" />
-      <span className={cn('text-xs sm:text-sm phone:text-sm short:text-sm font-semibold text-text-main whitespace-nowrap', fullWidth && 'flex-1 min-w-0 truncate')}>
+      <span className="text-xs sm:text-sm phone:text-sm font-semibold text-text-main whitespace-nowrap phone:[[data-full]_&]:flex-1 phone:[[data-full]_&]:min-w-0 phone:[[data-full]_&]:truncate">
         {t(sample.name)}
       </span>
       <button
         onClick={(e) => { e.stopPropagation(); onPreview(sample.id); }}
         onPointerDown={(e) => e.stopPropagation()}
         aria-pressed={isPlaying}
-        className={`ml-0.5 sm:ml-1 w-6 h-6 sm:w-9 sm:h-9 ${PHONE_PREVIEW} flex items-center justify-center rounded-full text-sm cursor-pointer shrink-0 transition-colors ${
+        className={`ml-0.5 sm:ml-1 w-6 h-6 sm:w-9 sm:h-9 phone:w-9 phone:h-9 flex items-center justify-center rounded-full text-sm cursor-pointer shrink-0 transition-colors ${
           isPlaying
             ? 'bg-accent-400 text-accent-900 hover:bg-accent-500'
             : 'bg-neutral-100 hover:bg-neutral-200 active:bg-neutral-300 text-neutral-500 hover:text-neutral-700'
@@ -410,7 +419,9 @@ export const SampleLibrary = memo(function SampleLibrary({
     );
   };
 
+  const makeBar = <MakeBar onCollectMore={onCollectMore} onAddSequence={onAddSequence} onAddEffectSound={onAddEffectSound} />;
   const isEmpty = samples.length === 0 && sequences.length === 0 && effectSounds.length === 0;
+
   // Zijkolom en la: chips over de volle breedte (één per regel / per cel)
   const fullWidth = layout === 'column' || layout === 'sheet';
 
@@ -522,8 +533,6 @@ export const SampleLibrary = memo(function SampleLibrary({
     );
   }
 
-  const makeBar = <MakeBar onCollectMore={onCollectMore} onAddSequence={onAddSequence} onAddEffectSound={onAddEffectSound} />;
-
   // --- Telefoon: de geluidenla (alles, met maakbalk en uitleg) ---
   if (layout === 'sheet') {
     const count = samples.length + effectSounds.length + sequences.length;
@@ -552,9 +561,44 @@ export const SampleLibrary = memo(function SampleLibrary({
       <div className="flex flex-col @3xl:flex-row @3xl:items-start gap-2 @3xl:gap-3 min-h-0 flex-1">
         {makeBar}
         <div className="hidden @3xl:block w-px self-stretch bg-border-subtle shrink-0" aria-hidden="true" />
-        {isEmpty ? emptyState : (
+        {isEmpty ? (
+          <div className="min-w-0">
+            <p className="type-body font-semibold text-text-muted italic">{t('studio.emptyLibrary')}</p>
+            <p className="text-xs text-text-muted mt-1 flex items-center gap-1">
+              <MapPin className="w-3 h-3 shrink-0" />
+              {t('studio.emptyLibraryHint')}
+            </p>
+          </div>
+        ) : (
           <div className="flex flex-wrap gap-1.5 sm:gap-2 content-start overflow-y-auto min-h-0 min-w-0 flex-1 @3xl:self-stretch" role="listbox" aria-label={t('studio.library')}>
-            {chips}
+            {samples.map((sample) => (
+              <DraggableSample
+                key={sample.id}
+                sample={sample}
+                onPreview={() => handlePreviewToggle(sample)}
+                isPlaying={playingSampleId === sample.id}
+                isSelected={selectedSampleId === sample.id}
+                onSelect={onSelectSample ? (id) => onSelectSample(selectedSampleId === id ? null : id) : undefined}
+              />
+            ))}
+            {effectSounds.map(({ effectSound, source }) => (
+              <DraggableEffectSound
+                key={effectSound.id}
+                effectSound={effectSound}
+                source={source}
+                onOpen={onOpenEffectSound}
+                onPreview={onPreviewEffectSound}
+              />
+            ))}
+            {sequences.map((sequence) => (
+              <DraggableBundle
+                key={sequence.id}
+                sequence={sequence}
+                onOpen={onOpenSequence}
+                onPreview={onPreviewSequence}
+                isPlaying={previewSequenceId === sequence.id}
+              />
+            ))}
           </div>
         )}
       </div>

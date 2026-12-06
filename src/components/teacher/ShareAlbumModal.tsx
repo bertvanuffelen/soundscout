@@ -13,6 +13,8 @@ import QRCode from 'qrcode';
 import { shareClassAlbum } from '../../lib/albums';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
+import { PhoneModalOptions } from '../ui/ModalPhone';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 import { logger } from '../../utils/logger';
 import { copyToClipboard } from '../../utils/copyToClipboard';
 import { buildAlbumLink } from '../../utils/entryLinks';
@@ -29,6 +31,7 @@ interface ShareAlbumModalProps {
 
 export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName, submittedCount }: ShareAlbumModalProps) {
   const { t } = useTranslation();
+  const phone = usePhoneLayout();
   const [shareCode, setShareCode] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -84,19 +87,16 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
   }, [shareUrl]);
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title={t('album.shareTitle')}
-      size="sm"
-      className="short:max-w-2xl"
+    // Telefoon: "Sluiten" als vaste voet en liggend breder (voorstel 11)
+    <PhoneModalOptions
+      className="landscape-phone:max-w-2xl"
       footer={(
-        // -mt-2: op desktop exact dezelfde afstand als vóór de vaste voet
-        <Button variant="primary" onClick={onClose} className="w-full -mt-2 phone:mt-0 short:mt-0">
+        <Button variant="primary" onClick={onClose} className="w-full">
           {t('common.close')}
         </Button>
       )}
     >
+    <Modal isOpen={isOpen} onClose={onClose} title={t('album.shareTitle')} size="sm">
       {submittedCount === 0 ? (
         <div className="bg-warning-50 border border-warning-500 rounded-xl px-4 py-3 mb-2">
           <p className="text-text-main text-sm font-bold mb-1">{t('album.noSubmissions')}</p>
@@ -121,8 +121,9 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
         )}
 
         {shareUrl && shareCode && (
-          // Liggende telefoon: code en link links, QR-code rechts (voorstel 11)
-          <div className="short:grid short:grid-cols-2 short:gap-x-6 short:items-start">
+          <>
+            {/* Liggende telefoon: code en link links, QR-code rechts (voorstel 11) */}
+            <div className="landscape-phone:grid landscape-phone:grid-cols-2 landscape-phone:gap-x-6 landscape-phone:items-start">
             <div>
             {/* Code groot en prominent (I2, wens Bert 19-7) — zelfde stijl als de
                 klascode in ClassDetail; intypbaar via "Ik heb een code". */}
@@ -155,15 +156,22 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
             </div>
             {showQr && qrDataUrl && (
               <div className="flex justify-center mb-2">
-                <img src={qrDataUrl} alt={t('album.qrAlt')} className="rounded-xl border border-border-subtle short:max-h-[calc(100dvh-13rem)] short:w-auto" />
+                <img src={qrDataUrl} alt={t('album.qrAlt')} className="rounded-xl border border-border-subtle landscape-phone:max-h-[calc(100dvh-13rem)] landscape-phone:w-auto" />
               </div>
             )}
-          </div>
+            </div>
+          </>
         )}
         </>
       )}
 
+      {!phone && (
+      <Button variant="primary" onClick={onClose} className="w-full mt-2">
+        {t('common.close')}
+      </Button>
+      )}
     </Modal>
+    </PhoneModalOptions>
   );
 }
 

@@ -10,8 +10,7 @@ import { VolumePopover } from './VolumePopover';
 import { EffectsModal } from './EffectsModal';
 import TipModal from '../ui/TipModal';
 import { SampleIcon } from '../../utils/iconMap';
-import { getClipPlaybackDuration } from '../../utils/audio';
-import { computeContentEndBeat } from './mobile/useTimelineTools';
+import { getClipPlaybackDuration, getEffectiveClipDurationBeats } from '../../utils/audio';
 import { hasClipEffects } from '../../utils/clipEffectsUi';
 import { MAX_SECTIONS, ZOOM_MIN, ZOOM_MAX, ZOOM_STEP, MAX_TOTAL_BEATS, MIN_TOTAL_BEATS, EXTEND_BEATS_STEP, MAX_TRACK_COUNT } from '../../constants/config';
 import { hasSeenFirstRun, markFirstRunSeen } from '../../utils/firstRun';
@@ -23,7 +22,7 @@ import { useAppStore } from '../../stores/appStore';
 import { useScrub } from '../../hooks/useScrub';
 
 // --- Clip edit props (inline in header bar) ---
-export interface ClipEditProps {
+interface ClipEditProps {
   clip: Clip;
   sample: Sample;
   onTrim: () => void;
@@ -67,8 +66,6 @@ interface TimelineProps {
   externalScrollRef?: RefObject<HTMLDivElement | null>;
   /** Telefoon: de kopbalk zit in de studiobalk (StudioPhoneTopBar) — hier weg. */
   hideHeader?: boolean;
-  /** Telefoon: de tijdlijn vult de vrije hoogte (geen max-hoogte). */
-  fill?: boolean;
   /** Andere tekst bij een lege tijdlijn (telefoon: tik en zet neer). */
   emptyHint?: string;
 }
@@ -96,7 +93,6 @@ export const Timeline = memo(function Timeline({
   sections: propSections,
   externalScrollRef,
   hideHeader = false,
-  fill = false,
   emptyHint,
 }: TimelineProps) {
   const { t } = useTranslation();
@@ -305,10 +301,20 @@ export const Timeline = memo(function Timeline({
   // --- Tijdlijnlengte: "+8"/"−8" maten (B2) ---
   // Einde van de inhoud (laatste clip incl. loop, laatste sectie): de
   // ondergrens voor "−8", zodat inkorten nooit clips of secties afsnijdt.
-  const contentEndBeat = useMemo(
-    () => computeContentEndBeat(tracks, samples, sections, bpm),
-    [tracks, samples, sections, bpm],
-  );
+  const contentEndBeat = useMemo(() => {
+    let end = 0;
+    for (const track of tracks) {
+      for (const clip of track.clips) {
+        const sample = samples?.find((s) => s.id === clip.sampleId);
+        if (!sample) continue;
+        end = Math.max(end, clip.startBeat + getEffectiveClipDurationBeats(clip, sample, bpm));
+      }
+    }
+    for (const section of sections) {
+      end = Math.max(end, section.endBeat);
+    }
+    return end;
+  }, [tracks, samples, sections, bpm]);
 
   const canExtend = totalBeats < MAX_TOTAL_BEATS;
   const canShrink = totalBeats - EXTEND_BEATS_STEP >= Math.max(MIN_TOTAL_BEATS, contentEndBeat);
@@ -359,7 +365,7 @@ export const Timeline = memo(function Timeline({
   }, getBeat);
 
   return (
-    <div className={`flex flex-col ${fill ? 'flex-1 min-h-0' : `shrink-0 ${composeMode === 'free' ? 'max-h-[50dvh]' : 'max-h-[40dvh]'}`}`} role="region" aria-label={t('studio.timeline')}>
+    <div className={`flex flex-col shrink-0 ${composeMode === 'free' ? 'max-h-[50dvh]' : 'max-h-[40dvh]'}`} role="region" aria-label={t('studio.timeline')}>
       {/* --- Header bar: label | clip edit (center) | tools (right) --- */}
       {!hideHeader && (
       <div className="flex items-center px-2 sm:px-4 py-1 sm:py-1.5 bg-white/60 md:bg-bg-surface border-b border-border-subtle border-t">
@@ -856,7 +862,9 @@ export const Timeline = memo(function Timeline({
           {!readOnly && hasNoClips && (
             <div className="absolute inset-0 top-4 flex items-center justify-center pointer-events-none">
               <p className="text-xs sm:text-sm text-text-muted italic">
-                {emptyHint ?? t('studio.dragHint')}
+                {emptyHint ? emptyHint : <>
+                {t('studio.dragHint')}
+                </>}
               </p>
             </div>
           )}
@@ -865,3 +873,6 @@ export const Timeline = memo(function Timeline({
     </div>
   );
 });
+
+// Telefoon (PhoneClipActionBar, PhoneStudioLayout) gebruikt dezelfde clip-bewerkprops
+export type { ClipEditProps };

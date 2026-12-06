@@ -75,20 +75,18 @@ export const Track = memo(function Track({
     [clearSelection],
   );
 
-  // Tik in het clipvlak: met een klaargezet geluid → daar neerzetten
-  // (zelfde regels als loslaten na slepen); anders selectie wissen.
-  const handleClipsAreaClick = useCallback(
+  // Tik in het clipvlak met een klaargezet geluid (telefoon) → daar neerzetten
+  // (zelfde regels als loslaten na slepen). Loopt in de capture-fase en stopt
+  // het event, zodat het gewone klikgedrag (selectie wissen) niet ook loopt.
+  const handleArmedTap = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (e.target !== e.currentTarget) return;
-      if (!readOnly && samples && useSelectionStore.getState().armedSound) {
-        e.stopPropagation();
-        const beat = beatFromTap(e.clientX, e.currentTarget.getBoundingClientRect(), totalBeats);
-        placeArmedSound(trackIndex, beat, samples);
-        return;
-      }
-      clearSelection();
+      if (readOnly || !samples || !useSelectionStore.getState().armedSound) return;
+      e.stopPropagation();
+      const beat = beatFromTap(e.clientX, e.currentTarget.getBoundingClientRect(), totalBeats);
+      placeArmedSound(trackIndex, beat, samples);
     },
-    [readOnly, samples, totalBeats, trackIndex, clearSelection],
+    [readOnly, samples, totalBeats, trackIndex],
   );
 
   const handleVolumeIconClick = useCallback((e: React.MouseEvent) => {
@@ -153,8 +151,10 @@ export const Track = memo(function Track({
       onClick={handleTrackClick}
       data-tap-place={hasArmedSound ? 'true' : undefined}
       className={`
-        relative h-10 sm:h-12 ${readOnly ? 'phone:h-10' : 'phone:h-12'} border-b border-neutral-200 transition-colors duration-150 touch-none phone:touch-pan-x short:touch-pan-x phone:touch-pan-y short:touch-pan-y
-        ${isOver && !readOnly ? 'bg-accent-100/60' : hasArmedSound ? 'bg-accent-50/70' : 'bg-white/40'}
+        relative h-10 sm:h-12 border-b border-neutral-200 transition-colors duration-150 touch-none phone:touch-pan-x phone:touch-pan-y
+        ${isOver && !readOnly ? 'bg-accent-100/60' : 'bg-white/40'}
+        ${readOnly ? 'phone:h-10' : 'phone:h-12'}
+        ${hasArmedSound && !(isOver && !readOnly) ? 'phone:bg-accent-50/70' : ''}
         ${soloTrackIndex !== null && soloTrackIndex !== trackIndex ? 'opacity-40' : ''}
       `}
       style={track.color ? { backgroundColor: `${track.color}12` } : undefined}
@@ -176,6 +176,7 @@ export const Track = memo(function Track({
             className={`
               w-full h-4 flex items-center justify-center rounded transition-colors cursor-pointer
               relative after:absolute after:content-[''] after:inset-x-0 after:-inset-y-2
+              phone:[&>svg]:w-3.5 phone:[&>svg]:h-3.5
               ${trackMuted
                 ? 'text-error-500 hover:text-error-600'
                 : 'text-neutral-400 hover:text-neutral-600'
@@ -183,7 +184,7 @@ export const Track = memo(function Track({
             `}
             title={trackMuted ? t('studio.muted') : t('studio.trackVolume', { track: trackIndex + 1 })}
           >
-            {trackMuted ? <VolumeX size={10} className="phone:w-3.5 short:w-3.5 phone:h-3.5 short:h-3.5" /> : <Volume2 size={10} className="phone:w-3.5 short:w-3.5 phone:h-3.5 short:h-3.5" />}
+            {trackMuted ? <VolumeX size={10} /> : <Volume2 size={10} />}
           </button>
         )}
       </div>
@@ -217,8 +218,9 @@ export const Track = memo(function Track({
 
       {/* Clips area */}
       <div
-        className={`absolute left-4 sm:left-6 portrait-phone:left-6 right-0 top-0 bottom-0 ${hasArmedSound ? 'cursor-copy' : ''}`}
-        onClick={handleClipsAreaClick}
+        className="absolute left-4 sm:left-6 portrait-phone:left-6 right-0 top-0 bottom-0 phone:in-data-[tap-place=true]:cursor-copy"
+        onClick={handleTrackClick}
+        onClickCapture={handleArmedTap}
         data-testid="track-clips-area"
       >
         {/* Section background colors */}

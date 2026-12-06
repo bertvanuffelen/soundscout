@@ -11,6 +11,7 @@ import { Copy, Check, QrCode, Globe, Loader2 } from 'lucide-react';
 import QRCode from 'qrcode';
 import { sharePraatplaat } from '../../lib/praatplaat';
 import { Modal } from '../ui/Modal';
+import { PhoneModalOptions } from '../ui/ModalPhone';
 import { Button } from '../ui/Button';
 import { logger } from '../../utils/logger';
 import { copyToClipboard } from '../../utils/copyToClipboard';
@@ -113,9 +114,11 @@ export function SharePraatplaatModal({
   }, [shareUrl]);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={t('teacher.praatplaat.shareTitle')} size="sm" className="short:max-w-2xl">
+    // Liggende telefoon: breder venster voor de twee kolommen (voorstel 11)
+    <PhoneModalOptions className="landscape-phone:max-w-2xl">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('teacher.praatplaat.shareTitle')} size="sm">
       {/* Liggende telefoon: het bord links, de luisterpagina rechts (voorstel 11) */}
-      <div className="space-y-4 short:space-y-0 short:grid short:grid-cols-2 short:gap-x-6 short:items-start">
+      <div className="space-y-4 landscape-phone:space-y-0 landscape-phone:grid landscape-phone:grid-cols-2 landscape-phone:gap-x-6 landscape-phone:items-start">
         <div className="space-y-4">
         {/* Praatplaat naam */}
         <p className="text-text-muted text-sm">
@@ -175,7 +178,7 @@ export function SharePraatplaatModal({
         </div>
 
         {/* --- Luisterpagina (#73) --- */}
-        <div className="border-t border-neutral-200 pt-4 short:border-t-0 short:pt-0 short:border-l short:pl-6">
+        <div className="border-t border-neutral-200 pt-4 landscape-phone:border-t-0 landscape-phone:pt-0 landscape-phone:border-l landscape-phone:pl-6">
           <h3 className="text-text-main font-semibold text-sm mb-1">
             {t('teacher.praatplaat.shareListenTitle')}
           </h3>
@@ -254,6 +257,7 @@ export function SharePraatplaatModal({
         </div>
       </div>
     </Modal>
+    </PhoneModalOptions>
   );
 }
 

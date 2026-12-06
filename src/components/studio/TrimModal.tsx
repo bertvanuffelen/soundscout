@@ -28,7 +28,7 @@ import { SampleIcon } from '../../utils/iconMap';
 import { useModalBehavior } from '../../hooks/useModalBehavior';
 import { usePreviewPlayhead } from '../../hooks/usePreviewPlayhead';
 import { usePhoneLayout } from '../../hooks/usePhoneLayout';
-import PhoneScreen from '../ui/PhoneScreen';
+import { TrimModalPhone } from './TrimModalPhone';
 
 interface TrimModalProps {
   clip: Clip;
@@ -97,6 +97,22 @@ export const TrimModal = memo(function TrimModal({
   // Update container width on resize
   useEffect(() => {
     if (!isOpen || !containerRef.current) return;
+
+    const updateWidth = () => {
+      if (containerRef.current) {
+        setContainerWidth(containerRef.current.clientWidth);
+      }
+    };
+
+    updateWidth();
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, [isOpen]);
+
+  // Telefoon: het golfvak staat in een ander scherm — meet opnieuw bij wisselen
+  // van indeling en zodra de golfvorm er is
+  useEffect(() => {
+    if (!isOpen || !phone || !containerRef.current) return;
 
     const updateWidth = () => {
       if (containerRef.current) {
@@ -217,179 +233,33 @@ export const TrimModal = memo(function TrimModal({
   const startPercent = waveform ? (trimStart / waveform.duration) * 100 : 0;
   const endPercent = waveform ? (trimEnd / waveform.duration) * 100 : 100;
 
-  // Telefoon: grepen van 44px breed (tikdoel), anders de vertrouwde 24px
-  const handleWidth = phone ? 44 : 24;
-  const renderWaveform = (height: number) => (
-    <div
-      ref={containerRef}
-      className="relative bg-neutral-100 rounded-xl touch-none"
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerLeave={handlePointerUp}
-    >
-      {waveform ? (
-        <>
-          {/* Waveform visualization */}
-          <div className="p-2">
-            <div className="relative">
-              <Waveform
-                data={waveform}
-                color={sample.color}
-                width={containerWidth - 16}
-                height={height}
-                trimRegion={[trimStart, trimEnd]}
-                reversed={reversed}
-              />
-              {/* Afspeellijn van het voorbeeld: per frame verplaatst (usePreviewPlayhead) */}
-              <div
-                ref={playheadLineRef}
-                className="hidden absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-error-500 pointer-events-none"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-
-          {/* Left trim handle */}
-          <div
-            className="absolute top-0 bottom-0 cursor-ew-resize flex items-center justify-center"
-            style={{
-              width: handleWidth,
-              left: `clamp(0px, calc(${startPercent}% - ${handleWidth / 2}px), calc(100% - ${handleWidth}px))`,
-            }}
-            onPointerDown={handlePointerDown('start')}
-          >
-            <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
-          </div>
-
-          {/* Right trim handle */}
-          <div
-            className="absolute top-0 bottom-0 cursor-ew-resize flex items-center justify-center"
-            style={{
-              width: handleWidth,
-              left: `clamp(0px, calc(${endPercent}% - ${handleWidth / 2}px), calc(100% - ${handleWidth}px))`,
-            }}
-            onPointerDown={handlePointerDown('end')}
-          >
-            <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
-          </div>
-        </>
-      ) : (
-        <div className="flex items-center justify-center" style={{ height: height + 16 }}>
-          <span className="text-sm text-neutral-400">{t('common.loading')}</span>
-        </div>
-      )}
-    </div>
-  );
-
-  const timeDisplay = (
-    <div className="flex justify-between mt-3 text-xs">
-      <span className="text-neutral-500 font-mono">
-        {(trimStart * lengthFactor).toFixed(2)}s
-      </span>
-      <span className="font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded" data-testid="trim-duration">
-        {(trimDuration * lengthFactor).toFixed(2)}s
-      </span>
-      <span className="text-neutral-500 font-mono">
-        {(trimEnd * lengthFactor).toFixed(2)}s
-      </span>
-    </div>
-  );
-
-  const previewButton = (
-    <button
-      onClick={handlePreview}
-      className={`flex items-center gap-1.5 px-3 rounded-lg transition-colors ${phone ? 'h-11' : 'py-1.5'} ${
-        isPlaying
-          ? 'bg-error-100 text-error-600 hover:bg-error-200'
-          : 'bg-white border border-neutral-300 hover:bg-neutral-50'
-      }`}
-    >
-      {isPlaying ? <Square size={16} /> : <Play size={16} />}
-      <span className="text-sm font-semibold">
-        {t('studio.trimModal.preview')}
-      </span>
-    </button>
-  );
-
-  const resetButton = (
-    <button
-      onClick={handleReset}
-      className={`text-neutral-500 hover:bg-neutral-200 rounded-lg transition-colors ${phone ? 'w-11 h-11 flex items-center justify-center shrink-0' : 'p-2'}`}
-      title={t('studio.trimModal.reset')}
-      aria-label={t('studio.trimModal.reset')}
-    >
-      <RotateCcw size={16} />
-    </button>
-  );
-
-  const cancelButton = (
-    <button
-      onClick={handleClose}
-      className={`px-4 text-sm text-neutral-600 hover:bg-neutral-200 rounded-lg transition-colors ${phone ? 'h-11' : 'py-1.5'}`}
-    >
-      {t('studio.trimModal.cancel')}
-    </button>
-  );
-
-  const applyButton = (
-    <button
-      onClick={handleApply}
-      className={`px-4 text-sm font-semibold text-white bg-accent-500 hover:bg-accent-600 rounded-lg transition-colors ${phone ? 'h-11' : 'py-1.5'}`}
-    >
-      {t('studio.trimModal.apply')}
-    </button>
-  );
-
-  const titleBlock = (
-    <div className="flex items-center gap-2 min-w-0">
-      <div
-        className="w-4 h-4 rounded-full shrink-0"
-        style={{ backgroundColor: sample.color }}
-      />
-      <SampleIcon name={sample.icon} size={18} className="text-neutral-600 shrink-0" />
-      <h2 id="trim-title" className="text-base font-extrabold text-neutral-900 shrink-0">
-        {t('studio.trimModal.title')}
-      </h2>
-      {phone && <span className="text-sm text-text-muted truncate min-w-0">· {t(sample.name)}</span>}
-    </div>
-  );
-
-  // --- Telefoon: volledig scherm, golf met grepen bovenaan/links, knoppen vast ---
+  // --- Telefoon: volledig scherm (indeling in TrimModalPhone) ---
   if (phone) {
-    const isLandscape = phone === 'landscape';
     return (
-      <PhoneScreen
+      <TrimModalPhone
+        layout={phone}
         dialogRef={modalRef}
-        labelledBy="trim-title"
-        header={
-          <>
-            {titleBlock}
-            {/* Staand: terugzetten in de kop, dan past de voet op 360px */}
-            {!isLandscape && <div className="ml-auto">{resetButton}</div>}
-            <button
-              onClick={handleClose}
-              aria-label={t('studio.trimModal.cancel')}
-              className={`${isLandscape ? 'ml-auto ' : ''}w-11 h-11 shrink-0 flex items-center justify-center hover:bg-neutral-200 rounded-full transition-colors`}
-            >
-              <X size={20} className="text-neutral-500" />
-            </button>
-          </>
-        }
-        footer={
-          <>
-            {previewButton}
-            {isLandscape && resetButton}
-            <div className="flex-1" />
-            {cancelButton}
-            {applyButton}
-          </>
-        }
-      >
-        <div className={isLandscape ? 'h-full flex flex-col justify-center px-4 py-2' : 'px-4 py-4'}>
-          {renderWaveform(isLandscape ? 170 : 200)}
-          {timeDisplay}
-        </div>
-      </PhoneScreen>
+        containerRef={containerRef}
+        playheadLineRef={playheadLineRef}
+        sample={sample}
+        waveform={waveform}
+        containerWidth={containerWidth}
+        trimStart={trimStart}
+        trimEnd={trimEnd}
+        trimDuration={trimDuration}
+        startPercent={startPercent}
+        endPercent={endPercent}
+        lengthFactor={lengthFactor}
+        reversed={reversed}
+        isPlaying={isPlaying}
+        onHandlePointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPreview={handlePreview}
+        onReset={handleReset}
+        onClose={handleClose}
+        onApply={handleApply}
+      />
     );
   }
 
@@ -399,12 +269,20 @@ export const TrimModal = memo(function TrimModal({
         ref={modalRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="trim-title"
         className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 bg-neutral-50">
-          {titleBlock}
+          <div className="flex items-center gap-2">
+            <div
+              className="w-4 h-4 rounded-full"
+              style={{ backgroundColor: sample.color }}
+            />
+            <SampleIcon name={sample.icon} size={18} className="text-neutral-600" />
+            <h2 className="text-base font-extrabold text-neutral-900">
+              {t('studio.trimModal.title')}
+            </h2>
+          </div>
           <button
             onClick={handleClose}
             className="p-1.5 hover:bg-neutral-200 rounded-full transition-colors"
@@ -415,22 +293,118 @@ export const TrimModal = memo(function TrimModal({
 
         {/* Waveform with trim handles */}
         <div className="p-4">
-          {renderWaveform(100)}
+          <div
+            ref={containerRef}
+            className="relative bg-neutral-100 rounded-xl touch-none"
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerLeave={handlePointerUp}
+          >
+            {waveform ? (
+              <>
+                {/* Waveform visualization */}
+                <div className="p-2">
+                  <div className="relative">
+                    <Waveform
+                      data={waveform}
+                      color={sample.color}
+                      width={containerWidth - 16}
+                      height={100}
+                      trimRegion={[trimStart, trimEnd]}
+                      reversed={reversed}
+                    />
+                    {/* Afspeellijn van het voorbeeld: per frame verplaatst (usePreviewPlayhead) */}
+                    <div
+                      ref={playheadLineRef}
+                      className="hidden absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-error-500 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+
+                {/* Left trim handle */}
+                <div
+                  className="absolute top-0 bottom-0 w-6 cursor-ew-resize flex items-center justify-center"
+                  style={{ left: `clamp(0px, calc(${startPercent}% - 12px), calc(100% - 24px))` }}
+                  onPointerDown={handlePointerDown('start')}
+                >
+                  <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
+                </div>
+
+                {/* Right trim handle */}
+                <div
+                  className="absolute top-0 bottom-0 w-6 cursor-ew-resize flex items-center justify-center"
+                  style={{ left: `clamp(0px, calc(${endPercent}% - 12px), calc(100% - 24px))` }}
+                  onPointerDown={handlePointerDown('end')}
+                >
+                  <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
+                </div>
+              </>
+            ) : (
+              <div className="h-[116px] flex items-center justify-center">
+                <span className="text-sm text-neutral-400">{t('common.loading')}</span>
+              </div>
+            )}
+          </div>
 
           {/* Time display */}
-          {timeDisplay}
+          <div className="flex justify-between mt-3 text-xs">
+            <span className="text-neutral-500 font-mono">
+              {(trimStart * lengthFactor).toFixed(2)}s
+            </span>
+            <span className="font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded" data-testid="trim-duration">
+              {(trimDuration * lengthFactor).toFixed(2)}s
+            </span>
+            <span className="text-neutral-500 font-mono">
+              {(trimEnd * lengthFactor).toFixed(2)}s
+            </span>
+          </div>
         </div>
 
         {/* Actions */}
         <div className="flex items-center justify-between px-4 py-3 bg-neutral-50 border-t border-neutral-200">
           <div className="flex items-center gap-2">
-            {previewButton}
-            {resetButton}
+            {/* Preview button */}
+            <button
+              onClick={handlePreview}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${
+                isPlaying
+                  ? 'bg-error-100 text-error-600 hover:bg-error-200'
+                  : 'bg-white border border-neutral-300 hover:bg-neutral-50'
+              }`}
+            >
+              {isPlaying ? <Square size={16} /> : <Play size={16} />}
+              <span className="text-sm font-semibold">
+                {t('studio.trimModal.preview')}
+              </span>
+            </button>
+
+            {/* Reset button */}
+            <button
+              onClick={handleReset}
+              className="p-2 text-neutral-500 hover:bg-neutral-200 rounded-lg transition-colors"
+              title={t('studio.trimModal.reset')}
+            >
+              <RotateCcw size={16} />
+            </button>
           </div>
 
           <div className="flex items-center gap-2">
-            {cancelButton}
-            {applyButton}
+            {/* Cancel button */}
+            <button
+              onClick={handleClose}
+              className="px-4 py-1.5 text-sm text-neutral-600 hover:bg-neutral-200 rounded-lg transition-colors"
+            >
+              {t('studio.trimModal.cancel')}
+            </button>
+
+            {/* Apply button */}
+            <button
+              onClick={handleApply}
+              className="px-4 py-1.5 text-sm font-semibold text-white bg-accent-500 hover:bg-accent-600 rounded-lg transition-colors"
+            >
+              {t('studio.trimModal.apply')}
+            </button>
           </div>
         </div>
       </div>

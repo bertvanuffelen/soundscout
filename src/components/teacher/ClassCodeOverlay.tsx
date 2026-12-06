@@ -33,12 +33,7 @@ export function ClassCodeOverlay({ code, onClose }: ClassCodeOverlayProps) {
   }, [onClose]);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={t('teacher.classCodeOverlay.label')}
-      className="fixed inset-0 z-50 bg-brand-900 flex items-center justify-center p-4"
-    >
+    <div className="fixed inset-0 z-50 bg-brand-900 flex items-center justify-center p-4">
       {/* Telefoon: sluitkruisje rechtsboven, los van de rest (voorstel 11) */}
       {phone && (
         <button
@@ -53,16 +48,17 @@ export function ClassCodeOverlay({ code, onClose }: ClassCodeOverlayProps) {
 
       <div className="text-center">
         {/* Label */}
-        <h2 className="text-4xl sm:text-5xl font-bold text-white mb-8 tracking-wide short:text-3xl short:mb-2">
+        <h2 className="text-4xl sm:text-5xl font-bold text-white mb-8 tracking-wide landscape-phone:text-3xl landscape-phone:mb-2">
           {t('teacher.classCodeOverlay.label')}
         </h2>
 
         {/* Code in very large text */}
-        <div className="text-9xl sm:text-[200px] font-bold text-white tracking-widest font-mono mb-12 short:text-[min(40dvh,160px)] short:leading-none short:mb-0 portrait-phone:text-[min(26vw,8rem)]">
+        <div className="text-9xl sm:text-[200px] font-bold text-white tracking-widest font-mono mb-12 landscape-phone:text-[min(40dvh,160px)] landscape-phone:leading-none landscape-phone:mb-0 portrait-phone:text-[min(26vw,8rem)]">
           {code}
         </div>
 
-        {/* Close button (tablet/desktop; op een telefoon het kruisje rechtsboven) */}
+        {/* Close button */}
+        {/* (tablet/desktop; op een telefoon het kruisje rechtsboven) */}
         {!phone && (
           <Button
             variant="secondary"
@@ -76,7 +72,8 @@ export function ClassCodeOverlay({ code, onClose }: ClassCodeOverlayProps) {
         )}
       </div>
 
-      {/* Hint text at bottom (een telefoon heeft geen ESC-toets) */}
+      {/* Hint text at bottom */}
+      {/* (een telefoon heeft geen ESC-toets) */}
       {!phone && (
         <div className="absolute bottom-4 text-white text-sm opacity-60">
           {t('teacher.classCodeOverlay.escapeHint')}

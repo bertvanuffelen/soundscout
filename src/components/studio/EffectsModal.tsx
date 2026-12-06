@@ -38,7 +38,7 @@ import {
 import { useModalBehavior } from '../../hooks/useModalBehavior';
 import { usePreviewPlayhead } from '../../hooks/usePreviewPlayhead';
 import { usePhoneLayout } from '../../hooks/usePhoneLayout';
-import PhoneScreen from '../ui/PhoneScreen';
+import { EffectsModalPhone, type VervormenSliders } from './EffectsModalPhone';
 
 interface EffectsModalProps {
   clip: Clip;
@@ -153,43 +153,6 @@ function SliderRow({
   );
 }
 
-/**
- * Compacte schuifrij voor de liggende telefoon: naam, schuif en waarde op één
- * regel (≈44px hoog), zodat alles zonder scrollen past op 844×390.
- */
-function CompactSliderRow({
-  label, value, display, min, max, step, neutral = 0, showNeutralMark = false, onChange,
-}: SliderRowProps) {
-  const neutralPercent = ((neutral - min) / (max - min)) * 100;
-  return (
-    <div className="flex items-center gap-2 min-h-11">
-      <span className="text-xs font-semibold text-text-main w-20 shrink-0 truncate">{label}</span>
-      <div className="relative flex-1 flex items-center h-11">
-        {showNeutralMark && (
-          <span
-            aria-hidden="true"
-            className="absolute top-3 bottom-3 w-0.5 -translate-x-1/2 rounded bg-neutral-400 pointer-events-none"
-            style={{ left: `${neutralPercent}%` }}
-          />
-        )}
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={value}
-          onChange={(e) => onChange(Number(e.target.value))}
-          onDoubleClick={() => onChange(neutral)}
-          aria-label={label}
-          aria-valuetext={display}
-          className={cn(RANGE_CLASS, 'relative')}
-        />
-      </div>
-      <span className="text-xs text-text-muted tabular-nums w-16 shrink-0 text-right truncate">{display}</span>
-    </div>
-  );
-}
-
 function ColumnTitle({ children }: { children: ReactNode }) {
   return (
     <p className="type-label text-text-muted">{children}</p>
@@ -264,6 +227,22 @@ export const EffectsModal = memo(function EffectsModal({
   // --- Container width tracking ---
   useEffect(() => {
     if (!isOpen || !containerRef.current) return;
+
+    const updateWidth = () => {
+      if (containerRef.current) {
+        setContainerWidth(containerRef.current.clientWidth);
+      }
+    };
+
+    updateWidth();
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, [isOpen]);
+
+  // Telefoon: het golfvak staat in een ander scherm — meet opnieuw bij wisselen
+  // van indeling en zodra de golfvorm er is
+  useEffect(() => {
+    if (!isOpen || !phone || !containerRef.current) return;
 
     const updateWidth = () => {
       if (containerRef.current) {
@@ -406,313 +385,95 @@ export const EffectsModal = memo(function EffectsModal({
       ? t('vervormen.filterDullValue', { value: Math.abs(values.filter) })
       : t('vervormen.filterSharpValue', { value: values.filter });
 
-  // --- Bouwstenen: dezelfde onderdelen in het venster (tablet/desktop) en
-  // het volledige telefoonscherm (mobiele indeling, voorstel 8) ---
-  const sliders = {
-    pitch: {
-      label: t('studio.pitch'),
-      value: values.pitch,
-      display: values.pitch > 0 ? `+${values.pitch}` : String(values.pitch),
-      min: -12, max: 12, step: 1,
-      left: t('studio.pitchLow'), right: t('studio.pitchHigh'),
-      resetLabel, onChange: (pitch: number) => update({ pitch }),
-    },
-    reverb: {
-      label: t('studio.reverbLabel'),
-      value: values.reverb,
-      display: `${values.reverb}%`,
-      min: 0, max: 100, step: 5,
-      left: t('studio.reverbDry'), right: t('studio.reverbWet'),
-      resetLabel, onChange: (reverb: number) => update({ reverb }),
-    },
-    fadeIn: {
-      label: t('studio.fadeIn'),
-      value: values.fadeIn,
-      display: t('vervormen.seconds', { value: formatSeconds(values.fadeIn, language) }),
-      min: 0, max: Math.max(0, Math.floor((heardDuration - values.fadeOut) * 10) / 10), step: 0.1,
-      left: t('vervormen.fadeNone'), right: t('vervormen.fadeLong'),
-      resetLabel, onChange: (fadeIn: number) => update({ fadeIn: Math.round(fadeIn * 10) / 10 }),
-    },
-    fadeOut: {
-      label: t('studio.fadeOut'),
-      value: values.fadeOut,
-      display: t('vervormen.seconds', { value: formatSeconds(values.fadeOut, language) }),
-      min: 0, max: Math.max(0, Math.floor((heardDuration - values.fadeIn) * 10) / 10), step: 0.1,
-      left: t('vervormen.fadeNone'), right: t('vervormen.fadeLong'),
-      resetLabel, onChange: (fadeOut: number) => update({ fadeOut: Math.round(fadeOut * 10) / 10 }),
-    },
-    echo: {
-      label: t('vervormen.echo'),
-      value: values.echo,
-      display: values.echo === 0 ? t('vervormen.off') : `${values.echo}%`,
-      min: 0, max: 100, step: 5,
-      left: t('vervormen.off'), right: t('vervormen.echoMuch'),
-      resetLabel, onChange: (echo: number) => update({ echo }),
-    },
-    filter: {
-      label: t('vervormen.filter'),
-      value: values.filter,
-      display: filterDisplay,
-      min: -100, max: 100, step: 10,
-      left: t('vervormen.filterDull'), right: t('vervormen.filterSharp'),
-      showNeutralMark: true,
-      resetLabel, onChange: (filter: number) => update({ filter }),
-    },
-  } satisfies Record<string, SliderRowProps>;
-
-  const renderWaveform = (height: number) => (
-    <div
-      ref={containerRef}
-      className="relative bg-neutral-100 rounded-xl touch-none"
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerLeave={handlePointerUp}
-    >
-      {waveform ? (
-        <>
-          <div className="p-2">
-            <div className="relative">
-              <Waveform
-                data={waveform}
-                color={sample.color}
-                width={Math.max(0, containerWidth - 16)}
-                height={height}
-                trimRegion={[trimStart, trimEnd]}
-                fadeRegion={{ fadeIn: fadeInSource, fadeOut: fadeOutSource }}
-                reversed={values.reverse}
-              />
-              {/* Afspeellijn van het voorbeeld: per frame verplaatst (usePreviewPlayhead) */}
-              <div
-                ref={playheadLineRef}
-                className="hidden absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-error-500 pointer-events-none"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-
-          {/* Fade-in-handvat */}
-          <div
-            className="absolute top-0 bottom-0 w-11 cursor-ew-resize flex items-center justify-center"
-            style={{ left: `clamp(0px, calc(${fadeInPercent}% - 22px), calc(100% - 44px))` }}
-            onPointerDown={handlePointerDown('fadeIn')}
-            aria-hidden="true"
-          >
-            <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
-          </div>
-
-          {/* Fade-out-handvat */}
-          <div
-            className="absolute top-0 bottom-0 w-11 cursor-ew-resize flex items-center justify-center"
-            style={{ left: `clamp(0px, calc(${fadeOutPercent}% - 22px), calc(100% - 44px))` }}
-            onPointerDown={handlePointerDown('fadeOut')}
-            aria-hidden="true"
-          >
-            <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
-          </div>
-        </>
-      ) : (
-        <div className="flex items-center justify-center" style={{ height: height + 16 }}>
-          <span className="text-sm text-text-muted">{t('common.loading')}</span>
-        </div>
-      )}
-    </div>
-  );
-
-  const renderSpeedButtons = () => (
-    CLIP_SPEEDS.map((speed) => (
-      <button
-        key={speed}
-        type="button"
-        onClick={() => handleSpeedChange(speed)}
-        aria-pressed={values.speed === speed}
-        aria-label={t('vervormen.speedOption', { label: SPEED_LABELS[speed] })}
-        className={cn(
-          'flex-1 h-11 rounded-lg text-sm font-extrabold border transition-colors',
-          values.speed === speed
-            ? 'bg-accent-400 border-accent-400 text-accent-900'
-            : 'bg-bg-surface border-neutral-300 text-text-muted hover:bg-neutral-50',
-        )}
-      >
-        {SPEED_LABELS[speed]}
-      </button>
-    ))
-  );
-
-  const reverseButton = (
-    <button
-      type="button"
-      onClick={() => update({ reverse: !values.reverse })}
-      aria-pressed={values.reverse}
-      className={cn(
-        'w-full h-11 rounded-lg text-sm font-extrabold border inline-flex items-center justify-center gap-2 transition-colors',
-        values.reverse
-          ? 'bg-accent-400 border-accent-400 text-accent-900'
-          : 'bg-bg-surface border-neutral-300 text-text-muted hover:bg-neutral-50',
-      )}
-    >
-      <Rewind size={16} aria-hidden="true" />
-      {t('vervormen.reverse')}
-    </button>
-  );
-
-  const previewButton = (
-    <button
-      type="button"
-      onClick={handlePreview}
-      aria-pressed={isPlaying}
-      className={cn(
-        'flex items-center justify-center gap-1.5 px-3 h-11 rounded-lg transition-colors',
-        isPlaying
-          ? 'bg-error-100 text-error-600 hover:bg-error-200'
-          : 'bg-bg-surface border border-neutral-300 hover:bg-neutral-50 text-text-main',
-      )}
-    >
-      {isPlaying ? <Square size={16} /> : <Play size={16} />}
-      <span className="text-sm font-semibold">{t('studio.effectsModal.preview')}</span>
-    </button>
-  );
-
-  const resetAllButton = (
-    <button
-      type="button"
-      onClick={handleReset}
-      aria-label={t('vervormen.resetAll')}
-      title={t('vervormen.resetAll')}
-      className="w-11 h-11 shrink-0 flex items-center justify-center text-text-muted hover:bg-neutral-200 rounded-lg transition-colors"
-    >
-      <RotateCcw size={16} />
-    </button>
-  );
-
-  const cancelButton = (
-    <button
-      type="button"
-      onClick={handleClose}
-      className="px-3 h-11 text-sm text-text-muted hover:bg-neutral-200 rounded-lg transition-colors"
-    >
-      {t('studio.effectsModal.cancel')}
-    </button>
-  );
-
-  const applyButton = (
-    <button
-      type="button"
-      onClick={handleApply}
-      disabled={!hasChanges}
-      className="px-4 h-11 text-sm font-semibold text-text-main bg-accent-400 hover:bg-accent-500 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
-    >
-      {applyLabel ?? t('studio.effectsModal.apply')}
-    </button>
-  );
-
-  const handleDelete = onDelete
-    ? () => { audioService.stopPreviewWithEffects(); onDelete(); }
-    : undefined;
-
-  const renderClose = (pushRight: boolean) => (
-    <button
-      type="button"
-      onClick={handleClose}
-      aria-label={t('vervormen.close')}
-      title={t('vervormen.close')}
-      className={cn('w-11 h-11 shrink-0 flex items-center justify-center rounded-full text-text-muted hover:bg-neutral-200 transition-colors', pushRight && 'ml-auto')}
-    >
-      <X size={20} />
-    </button>
-  );
-
-  const titleBlock = (
-    <>
-      <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: sample.color }} />
-      <SampleIcon name={sample.icon} size={18} className="text-text-main shrink-0" />
-      <h2 id="vervormen-title" className="text-base font-extrabold text-text-main shrink-0">
-        {t('vervormen.title')}
-      </h2>
-      <span className="text-sm text-text-muted truncate min-w-0" data-testid="vervormen-duration">
-        · {t(sample.name)} · {t('vervormen.seconds', { value: formatSeconds(heardDuration, language) })}
-      </span>
-    </>
-  );
-
-  // --- Telefoon: volledig scherm, knoppen vast onderaan ---
+  // --- Telefoon: volledig scherm (indeling in EffectsModalPhone) ---
   if (phone) {
-    const isLandscape = phone === 'landscape';
+    const sliders: VervormenSliders = {
+      pitch: {
+        label: t('studio.pitch'),
+        value: values.pitch,
+        display: values.pitch > 0 ? `+${values.pitch}` : String(values.pitch),
+        min: -12, max: 12, step: 1,
+        left: t('studio.pitchLow'), right: t('studio.pitchHigh'),
+        resetLabel, onChange: (pitch: number) => update({ pitch }),
+      },
+      reverb: {
+        label: t('studio.reverbLabel'),
+        value: values.reverb,
+        display: `${values.reverb}%`,
+        min: 0, max: 100, step: 5,
+        left: t('studio.reverbDry'), right: t('studio.reverbWet'),
+        resetLabel, onChange: (reverb: number) => update({ reverb }),
+      },
+      fadeIn: {
+        label: t('studio.fadeIn'),
+        value: values.fadeIn,
+        display: t('vervormen.seconds', { value: formatSeconds(values.fadeIn, language) }),
+        min: 0, max: Math.max(0, Math.floor((heardDuration - values.fadeOut) * 10) / 10), step: 0.1,
+        left: t('vervormen.fadeNone'), right: t('vervormen.fadeLong'),
+        resetLabel, onChange: (fadeIn: number) => update({ fadeIn: Math.round(fadeIn * 10) / 10 }),
+      },
+      fadeOut: {
+        label: t('studio.fadeOut'),
+        value: values.fadeOut,
+        display: t('vervormen.seconds', { value: formatSeconds(values.fadeOut, language) }),
+        min: 0, max: Math.max(0, Math.floor((heardDuration - values.fadeIn) * 10) / 10), step: 0.1,
+        left: t('vervormen.fadeNone'), right: t('vervormen.fadeLong'),
+        resetLabel, onChange: (fadeOut: number) => update({ fadeOut: Math.round(fadeOut * 10) / 10 }),
+      },
+      echo: {
+        label: t('vervormen.echo'),
+        value: values.echo,
+        display: values.echo === 0 ? t('vervormen.off') : `${values.echo}%`,
+        min: 0, max: 100, step: 5,
+        left: t('vervormen.off'), right: t('vervormen.echoMuch'),
+        resetLabel, onChange: (echo: number) => update({ echo }),
+      },
+      filter: {
+        label: t('vervormen.filter'),
+        value: values.filter,
+        display: filterDisplay,
+        min: -100, max: 100, step: 10,
+        left: t('vervormen.filterDull'), right: t('vervormen.filterSharp'),
+        showNeutralMark: true,
+        resetLabel, onChange: (filter: number) => update({ filter }),
+      },
+    };
     return (
-      <PhoneScreen
+      <EffectsModalPhone
+        layout={phone}
         dialogRef={modalRef}
-        labelledBy="vervormen-title"
-        header={
-          <>
-            {titleBlock}
-            {/* Staand: "alles terugzetten" in de kop, dan past de voet op 360px */}
-            {!isLandscape && <div className="ml-auto">{resetAllButton}</div>}
-            {handleDelete && (
-              <button
-                type="button"
-                onClick={handleDelete}
-                data-testid="effect-sound-delete"
-                aria-label={deleteLabel}
-                title={deleteLabel}
-                className={cn('w-11 h-11 shrink-0 flex items-center justify-center text-error-600', isLandscape && 'ml-auto', 'hover:bg-error-50 rounded-lg transition-colors')}
-              >
-                <Trash2 size={18} aria-hidden="true" />
-              </button>
-            )}
-            {renderClose(isLandscape && !handleDelete)}
-          </>
-        }
-        bodyClassName={isLandscape ? 'grid grid-cols-2 overflow-hidden' : undefined}
-        footer={
-          <>
-            {previewButton}
-            {isLandscape && resetAllButton}
-            <div className="flex-1" />
-            {cancelButton}
-            {applyButton}
-          </>
-        }
-      >
-        {isLandscape ? (
-          <>
-            {/* Links: golf (met fade-randen) en de fades */}
-            <div className="min-h-0 overflow-y-auto px-3 py-2 border-r border-border-subtle space-y-1">
-              {renderWaveform(96)}
-              <CompactSliderRow {...sliders.fadeIn} />
-              <CompactSliderRow {...sliders.fadeOut} />
-            </div>
-            {/* Rechts: klank en vervormen */}
-            <div className="min-h-0 overflow-y-auto px-3 py-2 space-y-1">
-              <CompactSliderRow {...sliders.pitch} />
-              <CompactSliderRow {...sliders.reverb} />
-              <CompactSliderRow {...sliders.echo} />
-              <CompactSliderRow {...sliders.filter} />
-              <div className="flex items-center gap-1" role="group" aria-labelledby="vervormen-speed-label">
-                <span id="vervormen-speed-label" className="sr-only">{t('vervormen.speed')}</span>
-                {renderSpeedButtons()}
-                <div className="w-28 shrink-0 ml-1">{reverseButton}</div>
-              </div>
-            </div>
-          </>
-        ) : (
-          <div className="px-4 py-3 space-y-4">
-            {renderWaveform(110)}
-            <p className="text-xs text-text-muted -mt-2">{t('mobile.fx.fadeHint')}</p>
-            <SliderRow {...sliders.pitch} />
-            <SliderRow {...sliders.reverb} />
-            <SliderRow {...sliders.fadeIn} />
-            <SliderRow {...sliders.fadeOut} />
-            <div role="group" aria-labelledby="vervormen-speed-label">
-              <span id="vervormen-speed-label" className="text-xs font-semibold text-text-main">
-                {t('vervormen.speed')}
-              </span>
-              <div className="flex gap-1.5 mt-1">{renderSpeedButtons()}</div>
-            </div>
-            {reverseButton}
-            <SliderRow {...sliders.echo} />
-            <SliderRow {...sliders.filter} />
-          </div>
-        )}
-      </PhoneScreen>
+        containerRef={containerRef}
+        playheadLineRef={playheadLineRef}
+        sample={sample}
+        waveform={waveform}
+        containerWidth={containerWidth}
+        trimStart={trimStart}
+        trimEnd={trimEnd}
+        fadeInSource={fadeInSource}
+        fadeOutSource={fadeOutSource}
+        fadeInPercent={fadeInPercent}
+        fadeOutPercent={fadeOutPercent}
+        reversed={values.reverse}
+        speed={values.speed}
+        speedLabels={SPEED_LABELS}
+        durationText={t('vervormen.seconds', { value: formatSeconds(heardDuration, language) })}
+        sliders={sliders}
+        renderSlider={(props) => <SliderRow {...props} />}
+        isPlaying={isPlaying}
+        hasChanges={hasChanges}
+        applyLabel={applyLabel}
+        deleteLabel={deleteLabel}
+        onHandlePointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onSpeedChange={handleSpeedChange}
+        onToggleReverse={() => update({ reverse: !values.reverse })}
+        onPreview={handlePreview}
+        onReset={handleReset}
+        onClose={handleClose}
+        onApply={handleApply}
+        onDelete={onDelete ? () => { audioService.stopPreviewWithEffects(); onDelete(); } : undefined}
+      />
     );
   }
 
@@ -727,22 +488,137 @@ export const EffectsModal = memo(function EffectsModal({
       >
         {/* --- Kop --- */}
         <div className="flex items-center gap-2 px-4 py-2 border-b border-border-subtle bg-neutral-50 shrink-0">
-          {titleBlock}
-          {renderClose(true)}
+          <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: sample.color }} />
+          <SampleIcon name={sample.icon} size={18} className="text-text-main shrink-0" />
+          <h2 id="vervormen-title" className="text-base font-extrabold text-text-main shrink-0">
+            {t('vervormen.title')}
+          </h2>
+          <span className="text-sm text-text-muted truncate min-w-0" data-testid="vervormen-duration">
+            · {t(sample.name)} · {t('vervormen.seconds', { value: formatSeconds(heardDuration, language) })}
+          </span>
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label={t('vervormen.close')}
+            title={t('vervormen.close')}
+            className="ml-auto w-11 h-11 shrink-0 flex items-center justify-center rounded-full text-text-muted hover:bg-neutral-200 transition-colors"
+          >
+            <X size={20} />
+          </button>
         </div>
 
         <div className="overflow-y-auto min-h-0">
           {/* --- Golfvorm met fade-handvatten --- */}
-          <div className="px-4 pt-4">{renderWaveform(100)}</div>
+          <div className="px-4 pt-4">
+            <div
+              ref={containerRef}
+              className="relative bg-neutral-100 rounded-xl touch-none"
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerLeave={handlePointerUp}
+            >
+              {waveform ? (
+                <>
+                  <div className="p-2">
+                    <div className="relative">
+                      <Waveform
+                        data={waveform}
+                        color={sample.color}
+                        width={Math.max(0, containerWidth - 16)}
+                        height={100}
+                        trimRegion={[trimStart, trimEnd]}
+                        fadeRegion={{ fadeIn: fadeInSource, fadeOut: fadeOutSource }}
+                        reversed={values.reverse}
+                      />
+                      {/* Afspeellijn van het voorbeeld: per frame verplaatst (usePreviewPlayhead) */}
+                      <div
+                        ref={playheadLineRef}
+                        className="hidden absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-error-500 pointer-events-none"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Fade-in-handvat */}
+                  <div
+                    className="absolute top-0 bottom-0 w-11 cursor-ew-resize flex items-center justify-center"
+                    style={{ left: `clamp(0px, calc(${fadeInPercent}% - 22px), calc(100% - 44px))` }}
+                    onPointerDown={handlePointerDown('fadeIn')}
+                    aria-hidden="true"
+                  >
+                    <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
+                  </div>
+
+                  {/* Fade-out-handvat */}
+                  <div
+                    className="absolute top-0 bottom-0 w-11 cursor-ew-resize flex items-center justify-center"
+                    style={{ left: `clamp(0px, calc(${fadeOutPercent}% - 22px), calc(100% - 44px))` }}
+                    onPointerDown={handlePointerDown('fadeOut')}
+                    aria-hidden="true"
+                  >
+                    <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
+                  </div>
+                </>
+              ) : (
+                <div className="h-[116px] flex items-center justify-center">
+                  <span className="text-sm text-text-muted">{t('common.loading')}</span>
+                </div>
+              )}
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 p-4">
             {/* --- Klank (bestaand) --- */}
             <div className="space-y-3">
               <ColumnTitle>{t('vervormen.columnSound')}</ColumnTitle>
-              <SliderRow {...sliders.pitch} />
-              <SliderRow {...sliders.reverb} />
-              <SliderRow {...sliders.fadeIn} />
-              <SliderRow {...sliders.fadeOut} />
+              <SliderRow
+                label={t('studio.pitch')}
+                value={values.pitch}
+                display={values.pitch > 0 ? `+${values.pitch}` : String(values.pitch)}
+                min={-12}
+                max={12}
+                step={1}
+                left={t('studio.pitchLow')}
+                right={t('studio.pitchHigh')}
+                resetLabel={resetLabel}
+                onChange={(pitch) => update({ pitch })}
+              />
+              <SliderRow
+                label={t('studio.reverbLabel')}
+                value={values.reverb}
+                display={`${values.reverb}%`}
+                min={0}
+                max={100}
+                step={5}
+                left={t('studio.reverbDry')}
+                right={t('studio.reverbWet')}
+                resetLabel={resetLabel}
+                onChange={(reverb) => update({ reverb })}
+              />
+              <SliderRow
+                label={t('studio.fadeIn')}
+                value={values.fadeIn}
+                display={t('vervormen.seconds', { value: formatSeconds(values.fadeIn, language) })}
+                min={0}
+                max={Math.max(0, Math.floor((heardDuration - values.fadeOut) * 10) / 10)}
+                step={0.1}
+                left={t('vervormen.fadeNone')}
+                right={t('vervormen.fadeLong')}
+                resetLabel={resetLabel}
+                onChange={(fadeIn) => update({ fadeIn: Math.round(fadeIn * 10) / 10 })}
+              />
+              <SliderRow
+                label={t('studio.fadeOut')}
+                value={values.fadeOut}
+                display={t('vervormen.seconds', { value: formatSeconds(values.fadeOut, language) })}
+                min={0}
+                max={Math.max(0, Math.floor((heardDuration - values.fadeIn) * 10) / 10)}
+                step={0.1}
+                left={t('vervormen.fadeNone')}
+                right={t('vervormen.fadeLong')}
+                resetLabel={resetLabel}
+                onChange={(fadeOut) => update({ fadeOut: Math.round(fadeOut * 10) / 10 })}
+              />
             </div>
 
             {/* --- Vervormen (nieuw) --- */}
@@ -758,13 +634,68 @@ export const EffectsModal = memo(function EffectsModal({
                 <span id="vervormen-speed-label" className="text-xs font-semibold text-text-main">
                   {t('vervormen.speed')}
                 </span>
-                <div className="flex gap-1.5 mt-1">{renderSpeedButtons()}</div>
+                <div className="flex gap-1.5 mt-1">
+                  {CLIP_SPEEDS.map((speed) => (
+                    <button
+                      key={speed}
+                      type="button"
+                      onClick={() => handleSpeedChange(speed)}
+                      aria-pressed={values.speed === speed}
+                      aria-label={t('vervormen.speedOption', { label: SPEED_LABELS[speed] })}
+                      className={cn(
+                        'flex-1 h-11 rounded-lg text-sm font-extrabold border transition-colors',
+                        values.speed === speed
+                          ? 'bg-accent-400 border-accent-400 text-accent-900'
+                          : 'bg-bg-surface border-neutral-300 text-text-muted hover:bg-neutral-50',
+                      )}
+                    >
+                      {SPEED_LABELS[speed]}
+                    </button>
+                  ))}
+                </div>
                 <p className="text-xs text-text-muted mt-1">{t('vervormen.speedHint')}</p>
               </div>
 
-              {reverseButton}
-              <SliderRow {...sliders.echo} />
-              <SliderRow {...sliders.filter} />
+              <button
+                type="button"
+                onClick={() => update({ reverse: !values.reverse })}
+                aria-pressed={values.reverse}
+                className={cn(
+                  'w-full h-11 rounded-lg text-sm font-extrabold border inline-flex items-center justify-center gap-2 transition-colors',
+                  values.reverse
+                    ? 'bg-accent-400 border-accent-400 text-accent-900'
+                    : 'bg-bg-surface border-neutral-300 text-text-muted hover:bg-neutral-50',
+                )}
+              >
+                <Rewind size={16} aria-hidden="true" />
+                {t('vervormen.reverse')}
+              </button>
+
+              <SliderRow
+                label={t('vervormen.echo')}
+                value={values.echo}
+                display={values.echo === 0 ? t('vervormen.off') : `${values.echo}%`}
+                min={0}
+                max={100}
+                step={5}
+                left={t('vervormen.off')}
+                right={t('vervormen.echoMuch')}
+                resetLabel={resetLabel}
+                onChange={(echo) => update({ echo })}
+              />
+              <SliderRow
+                label={t('vervormen.filter')}
+                value={values.filter}
+                display={filterDisplay}
+                min={-100}
+                max={100}
+                step={10}
+                left={t('vervormen.filterDull')}
+                right={t('vervormen.filterSharp')}
+                showNeutralMark
+                resetLabel={resetLabel}
+                onChange={(filter) => update({ filter })}
+              />
             </div>
           </div>
         </div>
@@ -772,15 +703,37 @@ export const EffectsModal = memo(function EffectsModal({
         {/* --- Voet --- */}
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2 bg-neutral-50 border-t border-border-subtle shrink-0">
           <div className="flex items-center gap-1">
-            {previewButton}
-            {resetAllButton}
+            <button
+              type="button"
+              onClick={handlePreview}
+              aria-pressed={isPlaying}
+              className={cn(
+                'flex items-center gap-1.5 px-3 h-11 rounded-lg transition-colors',
+                isPlaying
+                  ? 'bg-error-100 text-error-600 hover:bg-error-200'
+                  : 'bg-bg-surface border border-neutral-300 hover:bg-neutral-50 text-text-main',
+              )}
+            >
+              {isPlaying ? <Square size={16} /> : <Play size={16} />}
+              <span className="text-sm font-semibold">{t('studio.effectsModal.preview')}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleReset}
+              aria-label={t('vervormen.resetAll')}
+              title={t('vervormen.resetAll')}
+              className="w-11 h-11 flex items-center justify-center text-text-muted hover:bg-neutral-200 rounded-lg transition-colors"
+            >
+              <RotateCcw size={16} />
+            </button>
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
-            {handleDelete && (
+            {onDelete && (
               <button
                 type="button"
-                onClick={handleDelete}
+                onClick={() => { audioService.stopPreviewWithEffects(); onDelete(); }}
                 data-testid="effect-sound-delete"
                 className="inline-flex items-center gap-1.5 px-3 h-11 text-sm font-semibold text-error-600 hover:bg-error-50 rounded-lg transition-colors"
               >
@@ -788,11 +741,27 @@ export const EffectsModal = memo(function EffectsModal({
                 {deleteLabel}
               </button>
             )}
-            {cancelButton}
-            {applyButton}
+            <button
+              type="button"
+              onClick={handleClose}
+              className="px-3 h-11 text-sm text-text-muted hover:bg-neutral-200 rounded-lg transition-colors"
+            >
+              {t('studio.effectsModal.cancel')}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleApply}
+              disabled={!hasChanges}
+              className="px-4 h-11 text-sm font-semibold text-text-main bg-accent-400 hover:bg-accent-500 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
+            >
+              {applyLabel ?? t('studio.effectsModal.apply')}
+            </button>
           </div>
         </div>
       </div>
     </div>
   );
 });
+
+export type { SliderRowProps };

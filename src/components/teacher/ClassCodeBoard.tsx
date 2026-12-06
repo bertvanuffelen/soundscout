@@ -22,6 +22,7 @@ import { useFullscreen } from '../../hooks/useFullscreen';
 import { LiveAssignmentSettings } from './LiveAssignmentSettings';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { cn } from '../../utils/cn';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 
 const POLL_MS = 10_000;
 
@@ -40,6 +41,7 @@ export function ClassCodeBoard({ classData, assignment, onToClass, partialSettin
   const rootRef = useRef<HTMLDivElement>(null);
   const { isFullscreen, isSupported, toggle } = useFullscreen(rootRef);
   const [showSettings, setShowSettings] = useState(false);
+  const phone = usePhoneLayout();
   const { submissions, refetch } = useSubmissions(classData.id);
 
   // Vanzelf verversen zolang het scherm open is
@@ -155,45 +157,74 @@ export function ClassCodeBoard({ classData, assignment, onToClass, partialSettin
       {/* Instellingenpaneel */}
       {showSettings && (
         <>
-          <div className="absolute phone:fixed short:fixed inset-0 bg-black/40 z-40" onClick={() => setShowSettings(false)} aria-hidden="true" />
+          <div className="absolute phone:fixed inset-0 bg-black/40 z-40" onClick={() => setShowSettings(false)} aria-hidden="true" />
+          {/* Telefoon: staand paneel van onderen, liggend gecentreerd, vaste voet (voorstel 11) */}
+          {phone ? (
+            <aside
+              role="dialog"
+              aria-modal="true"
+              aria-label={t('teacher.codeBoard.settings')}
+              className={cn(
+                'fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-bg-surface text-text-main shadow-2xl flex flex-col',
+                'portrait-phone:top-auto portrait-phone:max-h-[90dvh] portrait-phone:max-w-none portrait-phone:rounded-t-3xl',
+                'landscape-phone:left-1/2 landscape-phone:-translate-x-1/2 landscape-phone:max-w-[720px]',
+              )}
+            >
+              <div className="shrink-0 flex items-center justify-between gap-3 pl-5 pr-2 pt-2 pb-1 landscape-phone:pt-1">
+                <h2 className="text-lg font-extrabold">{t('teacher.codeBoard.settings')}</h2>
+                <button
+                  type="button"
+                  onClick={() => setShowSettings(false)}
+                  className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-neutral-100"
+                  aria-label={t('common.close')}
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5">
+                <p className="text-xs text-text-muted mb-3 landscape-phone:mb-1">{t('teacher.codeBoard.settingsLive')}</p>
+                <LiveAssignmentSettings assignment={assignment} compact />
+              </div>
+              {/* Vaste voet: "Klaar" scrollt nooit weg */}
+              <div className="shrink-0 px-5 pt-3 pb-5 border-t border-border-subtle landscape-phone:pt-2 landscape-phone:pb-2 portrait-phone:pb-[max(1rem,env(safe-area-inset-bottom))]">
+                <button
+                  type="button"
+                  onClick={() => setShowSettings(false)}
+                  className="w-full rounded-full bg-brand-900 text-white font-extrabold min-h-[48px] landscape-phone:min-h-[44px]"
+                >
+                  {t('teacher.codeBoard.done')}
+                </button>
+              </div>
+            </aside>
+          ) : (
           <aside
             role="dialog"
             aria-modal="true"
             aria-label={t('teacher.codeBoard.settings')}
-            className={cn(
-              'absolute phone:fixed short:fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-bg-surface text-text-main shadow-2xl flex flex-col',
-              // Telefoon staand: paneel van onderen; liggend: volle hoogte, breder,
-              // gecentreerd met twee kolommen (voorstel 11)
-              'portrait-phone:top-auto portrait-phone:max-h-[90dvh] portrait-phone:max-w-none portrait-phone:rounded-t-3xl',
-              'short:left-1/2 short:-translate-x-1/2 short:max-w-[720px]',
-            )}
+            className="absolute top-0 right-0 bottom-0 z-50 w-full max-w-md bg-bg-surface text-text-main shadow-2xl overflow-y-auto p-5"
           >
-            <div className="shrink-0 flex items-center justify-between gap-3 pl-5 pr-2 pt-2 pb-1 short:pt-1">
+            <div className="flex items-center justify-between mb-1">
               <h2 className="text-lg font-extrabold">{t('teacher.codeBoard.settings')}</h2>
               <button
                 type="button"
                 onClick={() => setShowSettings(false)}
-                className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-neutral-100"
+                className="p-2 rounded-full hover:bg-neutral-100"
                 aria-label={t('common.close')}
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5">
-              <p className="text-xs text-text-muted mb-3 short:mb-1">{t('teacher.codeBoard.settingsLive')}</p>
-              <LiveAssignmentSettings assignment={assignment} compact />
-            </div>
-            {/* Vaste voet: "Klaar" scrollt nooit weg */}
-            <div className="shrink-0 px-5 pt-3 pb-5 border-t border-border-subtle short:pt-2 short:pb-2 portrait-phone:pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <button
-                type="button"
-                onClick={() => setShowSettings(false)}
-                className="w-full rounded-full bg-brand-900 text-white font-extrabold min-h-[48px] short:min-h-[44px]"
-              >
-                {t('teacher.codeBoard.done')}
-              </button>
-            </div>
+            <p className="text-xs text-text-muted mb-3">{t('teacher.codeBoard.settingsLive')}</p>
+            <LiveAssignmentSettings assignment={assignment} compact />
+            <button
+              type="button"
+              onClick={() => setShowSettings(false)}
+              className="mt-4 w-full rounded-full bg-brand-900 text-white font-extrabold min-h-[48px]"
+            >
+              {t('teacher.codeBoard.done')}
+            </button>
           </aside>
+          )}
         </>
       )}
     </div>

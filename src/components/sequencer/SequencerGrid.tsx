@@ -17,7 +17,7 @@ import SequencerTrackRow from './SequencerTrackRow';
 import SamplePickerModal from './SamplePickerModal';
 import SequencerTrimModal from './SequencerTrimModal';
 import TrackSettingsPanel from './mobile/TrackSettingsPanel';
-import type { PhoneLayout } from '../../hooks/usePhoneLayout';
+import { useSequencerLayout } from './mobile/SequencerLayoutContext';
 
 interface SequencerGridProps {
   /**
@@ -25,13 +25,9 @@ interface SequencerGridProps {
    * Studio (fase 2): de verzamelde bibliotheek van de leerling.
    */
   samples?: Sample[];
-  /** Mobiele indeling (voorstel 7): telefoonrijen met naamknop. null = desktop */
-  layout?: PhoneLayout;
-  /** Telefoon: zichtbare tellen [van, tot) */
-  stepRange?: readonly [number, number];
 }
 
-export default function SequencerGrid({ samples: samplesProp, layout = null, stepRange }: SequencerGridProps) {
+export default function SequencerGrid({ samples: samplesProp }: SequencerGridProps) {
   const { t } = useTranslation();
   const sequence = useSequencerStore((s) =>
     s.sequences.find((seq) => seq.id === s.activeSequenceId)
@@ -55,6 +51,8 @@ export default function SequencerGrid({ samples: samplesProp, layout = null, ste
   const [pickerTrackId, setPickerTrackId] = useState<string | null>(null);
   const [trimTrackId, setTrimTrackId] = useState<string | null>(null);
   const [removeConfirmId, setRemoveConfirmId] = useState<string | null>(null);
+  // Telefoon (voorstel 7): indeling + zichtbare tellen uit de telefoonschil
+  const { layout, stepRange } = useSequencerLayout();
   const [settingsTrackId, setSettingsTrackId] = useState<string | null>(null);
 
   // --- Playhead-poll (alleen tijdens afspelen) ---
@@ -82,7 +80,7 @@ export default function SequencerGrid({ samples: samplesProp, layout = null, ste
   return (
     <>
       <div className="pb-2">
-        <div className={layout === 'portrait' ? 'flex flex-col gap-3' : 'flex flex-col gap-2'}>
+        <div className="flex flex-col gap-2 portrait-phone:gap-3">
           {sequence.tracks.map((track) => (
             <SequencerTrackRow
               key={track.id}

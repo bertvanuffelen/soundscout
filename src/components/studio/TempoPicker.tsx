@@ -40,10 +40,7 @@ function useTempoLocked(): boolean {
   return activeTemplate !== null && clipsLocked && hasTemplateClips;
 }
 
-export const TempoPicker = memo(function TempoPicker({ placement = 'up' }: {
-  /** Waar de keuzelijst opent: boven de knop (afspeelbalk onderaan) of eronder (studiobalk bovenaan). */
-  placement?: 'up' | 'down';
-} = {}) {
+export const TempoPicker = memo(function TempoPicker() {
   const { t } = useTranslation();
   const bpm = useTimelineStore((s) => s.bpm);
   const setBpm = useTimelineStore((s) => s.setBpm);
@@ -92,10 +89,7 @@ export const TempoPicker = memo(function TempoPicker({ placement = 'up' }: {
           <div
             role="menu"
             aria-label={t('tempo.title')}
-            className={cn(
-              'absolute right-0 z-50 w-52 bg-bg-surface border border-border-subtle rounded-xl shadow-lg p-1.5',
-              placement === 'down' ? 'top-full mt-2 left-0 right-auto' : 'bottom-full mb-2',
-            )}
+            className="absolute bottom-full mb-2 right-0 landscape-phone:bottom-auto landscape-phone:mb-0 landscape-phone:top-full landscape-phone:mt-2 landscape-phone:left-0 landscape-phone:right-auto z-50 w-52 bg-bg-surface border border-border-subtle rounded-xl shadow-lg p-1.5"
           >
             <p className="text-xs text-text-muted px-2 py-1">{t('tempo.choose')}</p>
             {ALLOWED_BPMS.map((option) => {

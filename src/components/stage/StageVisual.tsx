@@ -11,7 +11,7 @@
  * en tijd. Het podium speelt altijd de volledige mix, zonder loop (B22/B23).
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Play, Square, RotateCcw } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
@@ -28,9 +28,8 @@ import { beatsToSeconds, getEffectiveClipEndBeat } from '../../utils/audio';
 import { getActiveImageIndex } from '../../utils/storytelling';
 import { cn } from '../../utils/cn';
 import { useBeatFrame, useDerivedBeat } from '../../hooks/useBeatFrame';
-import { usePhoneLayout, type PhoneLayout } from '../../hooks/usePhoneLayout';
-import { PhoneStoryboardImage } from '../presentation/PhoneStoryboardImage';
-import { ImageLightbox } from '../ui/ImageLightbox';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { StagePhoneStoryboard } from './StagePhoneStoryboard';
 import type { Section } from '../../types';
 
 interface StageVisualProps {
@@ -133,9 +132,18 @@ export function StageVisual({ zoomed, onPlayed }: StageVisualProps) {
       </div>
     );
   } else if (storyboard) {
-    visual = phone
-      ? <PhoneStoryboardVisual playFrom={playFrom} phone={phone} isPlaying={isPlaying} onPlayStop={handlePlayStop} />
-      : <StoryboardVisual playFrom={playFrom} />;
+    visual = <StoryboardVisual playFrom={playFrom} />;
+    if (phone) {
+      const imageCount = storyboard.images.length;
+      visual = (
+        <StagePhoneStoryboard
+          phone={phone}
+          isPlaying={isPlaying}
+          onPlayStop={handlePlayStop}
+          onSelectImage={(i) => playFrom(imageStartBeat(i, totalBeats, imageCount, sections))}
+        />
+      );
+    }
   } else {
     visual = (
       <div className="h-full w-full overflow-hidden bg-bg-surface">
@@ -157,10 +165,14 @@ export function StageVisual({ zoomed, onPlayed }: StageVisualProps) {
   return (
     <section className="flex-1 min-h-0 min-w-0 flex flex-col bg-brand-900">
       {/* Staande telefoon + storyboard: het beeld bepaalt de hoogte (volle breedte, 16:9) */}
-      <div className={cn('min-w-0', phone === 'portrait' && storyboard ? 'shrink-0' : 'flex-1 min-h-[220px] short:min-h-0')}>{visual}</div>
+      {phone === 'portrait' && storyboard ? (
+        <div className="min-w-0 shrink-0" data-phone-storyboard>{visual}</div>
+      ) : (
+      <div className="flex-1 min-h-[220px] min-w-0 landscape-phone:min-h-0">{visual}</div>
+      )}
 
       {/* Afspeelbalk */}
-      <div className="shrink-0 flex items-center gap-3 px-3 sm:px-5 py-3 short:py-2 bg-brand-800">
+      <div className="shrink-0 flex items-center gap-3 px-3 sm:px-5 py-3 landscape-phone:py-2 bg-brand-800">
         <button
           type="button"
           onClick={handlePlayStop}
@@ -270,46 +282,6 @@ function StoryboardVisual({ playFrom }: { playFrom: (beat: number) => void }) {
         </div>
       )}
     </div>
-  );
-}
-
-/** Telefoon: beeld (volle breedte of zo groot als past) met stipjes, vegen en vergroten */
-function PhoneStoryboardVisual({ playFrom, phone, isPlaying, onPlayStop }: {
-  playFrom: (beat: number) => void;
-  phone: Exclude<PhoneLayout, null>;
-  isPlaying: boolean;
-  onPlayStop: () => void;
-}) {
-  const { t } = useTranslation();
-  const storyboard = useAppStore((s) => s.activeStoryboard);
-  const totalBeats = useTimelineStore((s) => s.totalBeats);
-  const sections = useTimelineStore((s) => s.sections);
-  const imageCount = storyboard?.images.length ?? 0;
-  const activeIndex = useDerivedBeat((beat) => getActiveImageIndex(beat, totalBeats, imageCount, sections));
-  const [enlarged, setEnlarged] = useState(false);
-  if (!storyboard) return null;
-  const current = storyboard.images[Math.max(0, Math.min(activeIndex, imageCount - 1))];
-
-  return (
-    <>
-      <PhoneStoryboardImage
-        storyboard={storyboard}
-        activeIndex={activeIndex}
-        fit={phone === 'landscape' ? 'fill' : 'width'}
-        className={phone === 'landscape' ? 'p-2' : undefined}
-        onSelect={(i) => playFrom(imageStartBeat(i, totalBeats, imageCount, sections))}
-        onEnlarge={() => setEnlarged(true)}
-      />
-      {enlarged && current && (
-        <ImageLightbox
-          src={current.url}
-          alt={t(current.label)}
-          onClose={() => setEnlarged(false)}
-          isPlaying={isPlaying}
-          onPlayPause={onPlayStop}
-        />
-      )}
-    </>
   );
 }
 

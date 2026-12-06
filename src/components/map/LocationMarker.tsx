@@ -66,9 +66,11 @@ export function LocationMarker({
       {/* Marker Icon */}
       <div
         className={cn(
-          compact ? 'w-11 h-11 rounded-xl border-[3px]' : sizeClasses[size],
-          compact ? 'shadow-lg flex items-center justify-center' : 'rounded-xl sm:rounded-2xl shadow-lg flex items-center justify-center',
-          compact ? 'transition-colors' : 'border-2 sm:border-4 transition-colors',
+          sizeClasses[size],
+          'rounded-xl sm:rounded-2xl shadow-lg flex items-center justify-center',
+          'border-2 sm:border-4 transition-colors',
+          // Telefoon (compact): vast 44px-vak, ook liggend (≥ 640px breed)
+          compact && 'w-11 h-11 sm:w-11 sm:h-11 sm:rounded-xl border-[3px] sm:border-[3px]',
           isComplete
             ? 'bg-success-100 border-success-400'
             : hasProgress
@@ -85,7 +87,8 @@ export function LocationMarker({
         ) : (
           <MapPin
             className={cn(
-              compact ? 'w-6 h-6' : 'w-5 h-5 sm:w-6 sm:h-6',
+              'w-5 h-5 sm:w-6 sm:h-6',
+              compact && 'w-6 h-6',
               isComplete
                 ? 'text-success-600'
                 : hasProgress

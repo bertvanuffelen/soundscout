@@ -12,6 +12,7 @@ import { MAX_CARD_BULLETS, type CreateCardParams } from '../../lib/assignmentCar
 import type { Opdrachtkaart } from '../../types';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 
 interface AssignmentCardEditorModalProps {
   isOpen: boolean;
@@ -28,6 +29,7 @@ export function AssignmentCardEditorModal({
   onSave,
 }: AssignmentCardEditorModalProps) {
   const { t } = useTranslation();
+  const phone = usePhoneLayout();
   const [title, setTitle] = useState('');
   const [bullets, setBullets] = useState<string[]>(['']);
   const [saving, setSaving] = useState(false);
@@ -75,11 +77,10 @@ export function AssignmentCardEditorModal({
       onClose={onClose}
       title={card ? t('assignmentCards.editTitle') : t('assignmentCards.newTitle')}
       size="md"
-      className="short:max-w-[720px]"
-      footer={(
-        // Vaste voet: Opslaan scrollt nooit weg (voorstel 11). Op desktop
-        // dezelfde maten als toen de knoppen nog in de inhoud stonden.
-        <div className="flex gap-3 mt-2 pt-4 border-t border-border-subtle phone:mt-0 phone:pt-0 phone:border-t-0 short:mt-0 short:pt-0 short:border-t-0">
+      className="landscape-phone:max-w-[720px]"
+      // Telefoon: Opslaan als vaste voet (voorstel 11); tablet/desktop: onderaan de inhoud
+      footer={phone ? (
+        <div className="flex gap-3">
           <Button variant="secondary" size="md" onClick={onClose} className="flex-1">
             {t('common.cancel')}
           </Button>
@@ -94,10 +95,10 @@ export function AssignmentCardEditorModal({
             {t('common.save')}
           </Button>
         </div>
-      )}
+      ) : undefined}
     >
       {/* Liggende telefoon: titel links, punten rechts */}
-      <div className="short:grid short:grid-cols-2 short:gap-x-6 short:items-start">
+      <div className="landscape-phone:grid landscape-phone:grid-cols-2 landscape-phone:gap-x-6 landscape-phone:items-start">
       <div>
       <p className="text-text-muted text-sm mb-4">{t('assignmentCards.editorDescription')}</p>
 
@@ -122,7 +123,6 @@ export function AssignmentCardEditorModal({
       </div>
 
       <div>
-
       {/* Bullets */}
       <div className="flex items-center justify-between mb-2">
         <label className="block text-sm font-medium text-text-main">
@@ -132,7 +132,7 @@ export function AssignmentCardEditorModal({
           {bullets.filter((b) => b.trim()).length}/{MAX_CARD_BULLETS}
         </span>
       </div>
-      <div className="space-y-2 max-h-[40dvh] overflow-y-auto phone:max-h-none short:max-h-none">
+      <div className="space-y-2 max-h-[40dvh] overflow-y-auto phone:max-h-none">
         {bullets.map((bullet, index) => (
           <div key={index} className="flex items-center gap-2">
             <span className="text-text-muted text-sm shrink-0 w-4 text-center">•</span>
@@ -167,6 +167,26 @@ export function AssignmentCardEditorModal({
       </div>
       </div>
 
+      {!phone && (
+      <>
+      {/* Footer */}
+      <div className="flex gap-3 mt-6 pt-4 border-t border-border-subtle">
+        <Button variant="secondary" size="md" onClick={onClose} className="flex-1">
+          {t('common.cancel')}
+        </Button>
+        <Button
+          variant="primary"
+          size="md"
+          onClick={handleSave}
+          disabled={!canSave}
+          className="flex-1 inline-flex items-center justify-center gap-1"
+        >
+          {saving && <Loader2 className="w-4 h-4 animate-spin" />}
+          {t('common.save')}
+        </Button>
+      </div>
+      </>
+      )}
     </Modal>
   );
 }

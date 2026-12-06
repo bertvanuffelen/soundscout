@@ -30,7 +30,8 @@ interface SelectionStore {
   /** Laatste "tik en zet neer"-uitkomst (voor de korte melding) */
   placeFeedback: { at: number; ok: boolean; trackIndex: number } | null;
 
-  /** Select a clip for editing (zet een klaargezet geluid weg) */
+  /** Select a clip for editing */
+  // (zet ook een klaargezet geluid weg — tik en zet neer)
   selectClip: (clipId: string, trackIndex: number) => void;
   /** Clear the current selection */
   clearSelection: () => void;

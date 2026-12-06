@@ -83,7 +83,7 @@ export function FeedbackPanel({ submission, onSave }: FeedbackPanelProps) {
                 }}
                 title={t(`teacher.feedback.stickers.${key}`)}
                 className={cn(
-                  'w-10 h-10 sm:w-11 sm:h-11 phone:w-11 phone:h-11 short:w-11 short:h-11 rounded-xl flex items-center justify-center transition-all',
+                  'w-10 h-10 sm:w-11 sm:h-11 phone:w-11 phone:h-11 rounded-xl flex items-center justify-center transition-all',
                   sticker === key
                     ? 'bg-accent-100 text-accent-700 ring-2 ring-accent-400 scale-110'
                     : 'bg-neutral-100 text-text-muted hover:bg-neutral-200 hover:text-text-main'
@@ -109,7 +109,7 @@ export function FeedbackPanel({ submission, onSave }: FeedbackPanelProps) {
                 autoSave({ sticker, level: next });
               }}
               title={t('teacher.feedback.levelTitle', { level: n, word: t(`common.starLevels.${n}`) })}
-              className="p-1 phone:p-2 short:p-2 transition-transform hover:scale-110"
+              className="p-1 phone:p-2 transition-transform hover:scale-110"
             >
               <Star
                 className={cn(
@@ -123,8 +123,8 @@ export function FeedbackPanel({ submission, onSave }: FeedbackPanelProps) {
           ))}
         </div>
 
-        {/* Tekst + versturen (staande telefoon: knop onder het veld, zodat
-            niets rechts uit beeld loopt — voorstel 11) */}
+        {/* Tekst + versturen */}
+        {/* (staande telefoon: knop onder het veld, zodat niets rechts uit beeld loopt — voorstel 11) */}
         <div className="flex items-center gap-2 flex-1 min-w-[220px] portrait-phone:min-w-0 portrait-phone:basis-full portrait-phone:flex-wrap">
           <input
             type="text"
@@ -132,14 +132,14 @@ export function FeedbackPanel({ submission, onSave }: FeedbackPanelProps) {
             onChange={(e) => { setText(e.target.value.slice(0, 300)); markDirty(); }}
             placeholder={t('teacher.feedback.textPlaceholder')}
             maxLength={300}
-            className="flex-1 portrait-phone:min-w-0 portrait-phone:basis-full phone:min-h-[44px] short:min-h-[44px] px-3 py-2 border-2 border-border-subtle rounded-xl focus:ring-2 focus:ring-accent-400 focus:border-accent-400 outline-none transition-all text-sm text-text-main placeholder:text-text-muted/50 bg-neutral-50"
+            className="flex-1 portrait-phone:min-w-0 portrait-phone:basis-full phone:min-h-[44px] px-3 py-2 border-2 border-border-subtle rounded-xl focus:ring-2 focus:ring-accent-400 focus:border-accent-400 outline-none transition-all text-sm text-text-main placeholder:text-text-muted/50 bg-neutral-50"
           />
           <button
             type="button"
             onClick={handleSave}
             disabled={state === 'saving' || (!hasContent && !submission.feedback_at)}
             className={cn(
-              'inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold transition-colors shrink-0 portrait-phone:w-full portrait-phone:justify-center phone:min-h-[44px] short:min-h-[44px]',
+              'inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold transition-colors shrink-0 portrait-phone:w-full portrait-phone:justify-center phone:min-h-[44px]',
               state === 'saved'
                 ? 'bg-success-100 text-success-700'
                 : 'bg-accent-400 hover:bg-accent-500 text-white disabled:opacity-40 disabled:cursor-not-allowed'

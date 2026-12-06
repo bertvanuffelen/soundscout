@@ -209,7 +209,8 @@ export const Clip = memo(function Clip({
         ${wasJustDropped(clip.id) ? 'animate-clip-settle' : ''}
         ${isMuted ? 'grayscale opacity-40' : ''}
         ${locked ? 'opacity-75' : ''}
-        ${isSelected ? `ring-2 ring-white ring-offset-1 ring-offset-black/20 shadow-lg z-20 ${readOnly ? 'phone:ring-0 phone:shadow-none' : 'phone:ring-[3px] phone:ring-brand-900 phone:ring-offset-0'}` : 'hover:shadow-md'}
+        ${isSelected ? 'ring-2 ring-white ring-offset-1 ring-offset-black/20 shadow-lg z-20' : 'hover:shadow-md'}
+        ${isSelected ? (readOnly ? 'phone:ring-0 phone:shadow-none' : 'phone:ring-[3px] phone:ring-brand-900 phone:ring-offset-0') : ''}
         ${overlapping ? 'outline-2 outline-dashed outline-error-600 -outline-offset-2' : ''}
       `}
       data-overlapping={overlapping ? 'true' : undefined}
@@ -273,7 +274,7 @@ export const Clip = memo(function Clip({
           // anders na 150ms de hele clip i.p.v. de greep (telefoon, test 06-12)
           onTouchStart={(e) => e.stopPropagation()}
           onMouseDown={(e) => e.stopPropagation()}
-          className="absolute right-0 top-0 bottom-0 w-4 sm:w-2 phone:w-5 short:w-5 cursor-ew-resize z-30
+          className="absolute right-0 top-0 bottom-0 w-4 sm:w-2 phone:w-5 cursor-ew-resize z-30
                      hover:bg-white/30 active:bg-white/50 transition-colors
                      after:absolute after:content-[''] after:-inset-x-2 after:inset-y-0"
           style={{ touchAction: 'none' }}

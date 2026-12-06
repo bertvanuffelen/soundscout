@@ -30,6 +30,7 @@ import SequencerGrid from '../SequencerGrid';
 import MelodyEditor from '../MelodyEditor';
 import StepPager from './StepPager';
 import { stepPages } from './stepPages';
+import { SequencerLayoutContext } from './SequencerLayoutContext';
 
 interface PhoneSequencerScreenProps {
   layout: 'portrait' | 'landscape';
@@ -253,11 +254,12 @@ export default function PhoneSequencerScreen({
         className={cn('flex-1 min-h-0 overflow-y-auto', isLandscape ? 'px-2 pt-1.5' : 'px-3 pt-3')}
         style={{ backgroundColor: `${color}0d` }}
       >
+        <SequencerLayoutContext.Provider value={{ layout, stepRange }}>
         {isMelody ? (
-          <MelodyEditor samples={samples} layout={layout} stepRange={stepRange} />
+          <MelodyEditor samples={samples} />
         ) : (
           <>
-            <SequencerGrid samples={samples} layout={layout} stepRange={stepRange} />
+            <SequencerGrid samples={samples} />
             <div className="flex items-center gap-3 pb-3">
               <button
                 type="button"
@@ -288,6 +290,7 @@ export default function PhoneSequencerScreen({
             )}
           </>
         )}
+        </SequencerLayoutContext.Provider>
       </div>
 
       {/* Melodie liggend: schakelaar onderaan als het meer dan 16 tellen zijn */}

@@ -8,7 +8,7 @@ function mockLayout(layout: 'portrait' | 'landscape' | null) {
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches:
       (layout === 'landscape' && query.includes('orientation: landscape'))
-      || (layout === 'portrait' && query.includes('orientation: portrait')),
+      || (layout === 'portrait' && query.includes('max-width: 639px')),
     media: query,
     addEventListener: () => {},
     removeEventListener: () => {},
