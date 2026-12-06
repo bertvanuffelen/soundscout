@@ -19,6 +19,11 @@ interface LocationMarkerProps {
   collected: number;
   total: number;
   onClick: () => void;
+  /**
+   * Telefoon (mobiel voorstel 2): alleen het 44px-pin-vak, zonder naam en
+   * teller — die staan in de locatielijst. De randkleur toont de voortgang.
+   */
+  compact?: boolean;
 }
 
 export function LocationMarker({
@@ -27,6 +32,7 @@ export function LocationMarker({
   collected,
   total,
   onClick,
+  compact = false,
 }: LocationMarkerProps) {
   const { t } = useTranslation();
 
@@ -60,9 +66,9 @@ export function LocationMarker({
       {/* Marker Icon */}
       <div
         className={cn(
-          sizeClasses[size],
-          'rounded-xl sm:rounded-2xl shadow-lg flex items-center justify-center',
-          'border-2 sm:border-4 transition-colors',
+          compact ? 'w-11 h-11 rounded-xl border-[3px]' : sizeClasses[size],
+          compact ? 'shadow-lg flex items-center justify-center' : 'rounded-xl sm:rounded-2xl shadow-lg flex items-center justify-center',
+          compact ? 'transition-colors' : 'border-2 sm:border-4 transition-colors',
           isComplete
             ? 'bg-success-100 border-success-400'
             : hasProgress
@@ -79,7 +85,7 @@ export function LocationMarker({
         ) : (
           <MapPin
             className={cn(
-              'w-5 h-5 sm:w-6 sm:h-6',
+              compact ? 'w-6 h-6' : 'w-5 h-5 sm:w-6 sm:h-6',
               isComplete
                 ? 'text-success-600'
                 : hasProgress
@@ -90,6 +96,7 @@ export function LocationMarker({
         )}
       </div>
 
+      {!compact && (<>
       {/* Location Name - hidden on mobile */}
       <div className="hidden sm:block bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg shadow-md">
         <span className="text-sm font-semibold text-text-main">
@@ -110,6 +117,7 @@ export function LocationMarker({
       >
         {collected}/{total}
       </div>
+      </>)}
     </button>
   );
 }
