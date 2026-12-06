@@ -4,6 +4,15 @@
    schakelt naar twee kolommen zodat de hoofdknop boven de vouw blijft. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 540px));
 
+/* Telefoon-indeling (mobiel voorstel dec 2026). Tailwind kijkt alleen naar
+   de breedte, dus een liggende telefoon (844px) kreeg tabletmaten. Deze
+   varianten herkennen een telefoon aan de hoogte (liggend) of breedte (staand):
+   - phone:    elke telefoon, staand of liggend
+   - portrait-phone: staande telefoon (< 640px breed)
+   short: (hierboven) = liggende telefoon. Spiegel in JS: usePhoneLayout(). */
+@custom-variant phone (@media (max-width: 639px), (orientation: landscape) and (max-height: 540px));
+@custom-variant portrait-phone (@media (max-width: 639px) and (orientation: portrait));
+
 /* ============================================================
    SOUNDSCOUT DESIGN SYSTEM
    ============================================================

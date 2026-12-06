@@ -3321,5 +3321,12 @@
       "error": "fout",
       "warning": "waarschuwing"
     }
+  },
+  "mobile": {
+    "scene": {
+      "wholeImage": "Hele plaat",
+      "zoomIn": "Groot",
+      "panHint": "Veeg om rond te kijken"
+    }
   }
 }

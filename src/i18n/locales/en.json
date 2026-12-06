@@ -3322,5 +3322,12 @@
       "error": "error",
       "warning": "warning"
     }
+  },
+  "mobile": {
+    "scene": {
+      "wholeImage": "Whole picture",
+      "zoomIn": "Zoom in",
+      "panHint": "Swipe to look around"
+    }
   }
 }
