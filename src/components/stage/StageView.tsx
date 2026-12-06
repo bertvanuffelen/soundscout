@@ -407,17 +407,18 @@ export function StageView() {
     <div className="h-dvh flex flex-col bg-brand-900 overflow-hidden">
       {/* Docentbalk: alleen voor een ingelogde docent */}
       {isTeacher && (
-        <div className="shrink-0 flex flex-wrap items-center gap-2 px-3 sm:px-5 py-2 bg-brand-800 text-white">
+        <div className="shrink-0 flex flex-wrap phone:flex-nowrap items-center gap-2 px-3 sm:px-5 py-2 phone:py-1.5 bg-brand-800 text-white">
           <GraduationCap className="w-4 h-4 text-accent-400" aria-hidden="true" />
           <b className="text-sm">{t('podium.teacher.label')}</b>
           <span className="flex-1" />
-          <Button variant="secondary" size="sm" onClick={() => { stopTimeline(); setShowPresentation(true); }}>
-            <Monitor className="w-4 h-4 mr-1.5" aria-hidden="true" />
-            {t('podium.teacher.present')}
+          {/* Telefoon: alleen iconen (44px), zodat de balk één smalle regel blijft */}
+          <Button variant="secondary" size="sm" onClick={() => { stopTimeline(); setShowPresentation(true); }} aria-label={t('podium.teacher.present')} title={t('podium.teacher.present')} className="phone:min-w-11 phone:min-h-11 phone:px-0">
+            <Monitor className="w-4 h-4 mr-1.5 phone:mr-0" aria-hidden="true" />
+            <span className="phone:hidden">{t('podium.teacher.present')}</span>
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => setShowTemplateModal(true)}>
-            <Flag className="w-4 h-4 mr-1.5" aria-hidden="true" />
-            {t('podium.teacher.template')}
+          <Button variant="secondary" size="sm" onClick={() => setShowTemplateModal(true)} aria-label={t('podium.teacher.template')} title={t('podium.teacher.template')} className="phone:min-w-11 phone:min-h-11 phone:px-0">
+            <Flag className="w-4 h-4 mr-1.5 phone:mr-0" aria-hidden="true" />
+            <span className="phone:hidden">{t('podium.teacher.template')}</span>
           </Button>
         </div>
       )}

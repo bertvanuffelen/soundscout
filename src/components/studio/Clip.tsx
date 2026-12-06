@@ -209,7 +209,7 @@ export const Clip = memo(function Clip({
         ${wasJustDropped(clip.id) ? 'animate-clip-settle' : ''}
         ${isMuted ? 'grayscale opacity-40' : ''}
         ${locked ? 'opacity-75' : ''}
-        ${isSelected ? 'ring-2 ring-white ring-offset-1 ring-offset-black/20 phone:ring-[3px] short:ring-[3px] phone:ring-brand-900 short:ring-brand-900 phone:ring-offset-0 short:ring-offset-0 shadow-lg z-20' : 'hover:shadow-md'}
+        ${isSelected ? `ring-2 ring-white ring-offset-1 ring-offset-black/20 shadow-lg z-20 ${readOnly ? 'phone:ring-0 phone:shadow-none' : 'phone:ring-[3px] phone:ring-brand-900 phone:ring-offset-0'}` : 'hover:shadow-md'}
         ${overlapping ? 'outline-2 outline-dashed outline-error-600 -outline-offset-2' : ''}
       `}
       data-overlapping={overlapping ? 'true' : undefined}

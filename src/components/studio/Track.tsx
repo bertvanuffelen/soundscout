@@ -153,7 +153,7 @@ export const Track = memo(function Track({
       onClick={handleTrackClick}
       data-tap-place={hasArmedSound ? 'true' : undefined}
       className={`
-        relative h-10 sm:h-12 phone:h-12 short:h-12 border-b border-neutral-200 transition-colors duration-150 touch-none phone:touch-pan-x short:touch-pan-x phone:touch-pan-y short:touch-pan-y
+        relative h-10 sm:h-12 ${readOnly ? 'phone:h-10' : 'phone:h-12'} border-b border-neutral-200 transition-colors duration-150 touch-none phone:touch-pan-x short:touch-pan-x phone:touch-pan-y short:touch-pan-y
         ${isOver && !readOnly ? 'bg-accent-100/60' : hasArmedSound ? 'bg-accent-50/70' : 'bg-white/40'}
         ${soloTrackIndex !== null && soloTrackIndex !== trackIndex ? 'opacity-40' : ''}
       `}
