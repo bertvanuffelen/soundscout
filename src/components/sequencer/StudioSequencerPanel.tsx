@@ -23,6 +23,8 @@ import { sequenceSampleId } from '../../utils/sequencer';
 import { SEQUENCE_COLOR } from '../../types/sequencer';
 import SequencerGrid from './SequencerGrid';
 import MelodyEditor from './MelodyEditor';
+import PhoneSequencerScreen from './mobile/PhoneSequencerScreen';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 import {
   SEQ_MAX_STEPS,
   SEQ_MIN_STEPS,
@@ -57,6 +59,8 @@ export default function StudioSequencerPanel({
   const [renameOpen, setRenameOpen] = useState(false);
   const [renameValue, setRenameValue] = useState('');
   const [deleteOpen, setDeleteOpen] = useState(false);
+  // Telefoon: de sequencer als eigen volledig scherm (mobiele indeling, voorstel 7)
+  const phone = usePhoneLayout();
 
   // Eenmalige uitleg bij de allereerste keer dat de sequencer opengaat —
   // dit is de enige uitleg die een leerling vanzelf krijgt.
@@ -145,155 +149,17 @@ export default function StudioSequencerPanel({
     setOpenSequenceId(null);
   };
 
-  return (
-    <div
-      className={`flex flex-col shrink-0 ${isFreeMode ? 'max-h-[50dvh]' : 'max-h-[40dvh]'}`}
-      role="region"
-      aria-label={t('sequencer.title')}
-    >
-      {/* --- Modus-bewuste werkbalk: tabs links, sequence-acties rechts --- */}
-      {/* overflow-x-auto: op een smal scherm (tabs Ritme|Melodie erbij) blijft
-          alles bereikbaar zonder dat de pagina horizontaal gaat schuiven */}
-      <div className="flex items-center px-2 sm:px-4 py-1 sm:py-1.5 bg-white/60 md:bg-bg-surface border-b border-border-subtle border-t gap-1 overflow-x-auto">
-        {/* Tabs */}
-        <button
-          type="button"
-          onClick={closeTab}
-          className="type-label text-text-muted px-2 py-1 rounded-md hover:bg-neutral-100 shrink-0"
-        >
-          {t('studio.timeline')}
-        </button>
-        <span
-          className="flex items-center gap-1 px-2 py-1 rounded-md text-xs font-extrabold shrink-0 max-w-40 text-text-main"
-          style={{ backgroundColor: `${sequence.color ?? SEQUENCE_COLOR}33` }}
-        >
-          {isMelody ? (
-            <Music size={12} aria-hidden style={{ color: sequence.color ?? SEQUENCE_COLOR }} />
-          ) : (
-            <Grid3x3 size={12} aria-hidden style={{ color: sequence.color ?? SEQUENCE_COLOR }} />
-          )}
-          <span className="truncate">{sequence.name}</span>
-          <button
-            type="button"
-            onClick={closeTab}
-            aria-label={t('sequencer.studio.closeTab')}
-            className="ml-0.5 hover:opacity-70"
-          >
-            <X size={11} aria-hidden />
-          </button>
-        </span>
+  const isEmpty = isMelody
+    ? (sequence.melody?.notes.length ?? 0) === 0
+    : sequence.tracks.every((tr) => tr.steps.every((st) => !st));
+  const openRename = () => {
+    setRenameValue(sequence.name);
+    setRenameOpen(true);
+  };
 
-        {/* Soort: vast per sequence (designronde nov 2026 — geen tabs meer) */}
-        <span className="type-label text-text-muted shrink-0 px-1">
-          {isMelody ? t('melodie.tabs.melody') : t('melodie.tabs.rhythm')}
-        </span>
-
-        <div className="flex-1" />
-
-        {/* Sequence-acties */}
-        <button
-          type="button"
-          onClick={() => {
-            setRenameValue(sequence.name);
-            setRenameOpen(true);
-          }}
-          aria-label={t('sequencer.sequences.rename')}
-          title={t('sequencer.sequences.rename')}
-          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-neutral-100 rounded-lg text-neutral-600"
-        >
-          <Pencil size={14} aria-hidden />
-        </button>
-        <button
-          type="button"
-          onClick={handleDuplicate}
-          aria-label={t('sequencer.sequences.duplicate')}
-          title={t('sequencer.sequences.duplicate')}
-          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-neutral-100 rounded-lg text-neutral-600"
-        >
-          <Copy size={14} aria-hidden />
-        </button>
-        <button
-          type="button"
-          onClick={() => setDeleteOpen(true)}
-          aria-label={t('sequencer.sequences.delete')}
-          title={t('sequencer.sequences.delete')}
-          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-error-50 rounded-lg text-error-500"
-        >
-          <Trash2 size={14} aria-hidden />
-        </button>
-
-        <span className="w-px h-4 bg-border-subtle mx-1" aria-hidden />
-
-        {/* Lengte ± */}
-        <button
-          type="button"
-          onClick={() => setLength(-SEQ_STEP_INCREMENT)}
-          disabled={sequence.lengthSteps <= SEQ_MIN_STEPS}
-          aria-label={t('sequencer.length.remove')}
-          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-neutral-100 rounded-lg text-neutral-600 disabled:opacity-40"
-        >
-          <Minus size={14} aria-hidden />
-        </button>
-        <span className="text-xs font-semibold text-text-muted tabular-nums whitespace-nowrap">
-          {t('sequencer.length.bars', {
-            beats: sequence.lengthSteps,
-            bars: sequence.lengthSteps / 4,
-          })}
-        </span>
-        <button
-          type="button"
-          onClick={() => setLength(SEQ_STEP_INCREMENT)}
-          disabled={sequence.lengthSteps >= SEQ_MAX_STEPS}
-          aria-label={t('sequencer.length.add')}
-          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-neutral-100 rounded-lg text-neutral-600 disabled:opacity-40"
-        >
-          <Plus size={14} aria-hidden />
-        </button>
-
-        <span className="w-px h-4 bg-border-subtle mx-1" aria-hidden />
-
-        {/* Klaar: terug naar de tijdlijn (alles is al bewaard) */}
-        <button
-          type="button"
-          onClick={closeTab}
-          data-testid="sequencer-done"
-          className="type-body font-extrabold inline-flex items-center gap-1.5 rounded-full bg-accent-400 hover:bg-accent-500 text-accent-900 px-4 min-h-11 shrink-0"
-        >
-          <Check size={16} aria-hidden />
-          {t('sequencer.studio.done')}
-        </button>
-      </div>
-
-      {/* Lege sequence? Zeg dat hij niet bewaard wordt */}
-      {(isMelody ? (sequence.melody?.notes.length ?? 0) === 0 : sequence.tracks.every((tr) => tr.steps.every((st) => !st))) && (
-        <p className="text-xs text-text-muted px-2 sm:px-4 pt-1.5">{t('sequencer.studio.emptyHint')}</p>
-      )}
-
-      {/* --- Grid (zelfde plek als de tijdlijnsporen) --- */}
-      <div
-        className="overflow-y-auto min-h-0 flex-1 px-2 sm:px-4 py-2"
-        style={{ backgroundColor: `${sequence.color ?? SEQUENCE_COLOR}0d` }}
-      >
-        {isMelody ? (
-          <MelodyEditor samples={samples} />
-        ) : (
-          <>
-            <SequencerGrid samples={samples} />
-            <div className="mt-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => useSequencerStore.getState().addTrack()}
-                disabled={sequence.tracks.length >= 8}
-              >
-                <Plus className="w-4 h-4 mr-1.5" aria-hidden />
-                {t('sequencer.addTrack')}
-              </Button>
-            </div>
-          </>
-        )}
-      </div>
-
+  // --- Modals: dezelfde in beide indelingen ---
+  const modals = (
+    <>
       {/* --- Eenmalige uitleg (leerling) --- */}
       <TipModal
         isOpen={showFirstRunHint}
@@ -373,6 +239,173 @@ export default function StudioSequencerPanel({
           </Button>
         </div>
       </Modal>
+    </>
+  );
+
+  if (phone) {
+    return (
+      <PhoneSequencerScreen
+        layout={phone}
+        sequence={sequence}
+        samples={samples}
+        isEmpty={isEmpty}
+        onDone={closeTab}
+        onRename={openRename}
+        onDuplicate={handleDuplicate}
+        onDelete={() => setDeleteOpen(true)}
+      >
+        {modals}
+      </PhoneSequencerScreen>
+    );
+  }
+
+  return (
+    <div
+      className={`flex flex-col shrink-0 ${isFreeMode ? 'max-h-[50dvh]' : 'max-h-[40dvh]'}`}
+      role="region"
+      aria-label={t('sequencer.title')}
+    >
+      {/* --- Modus-bewuste werkbalk: tabs links, sequence-acties rechts --- */}
+      {/* overflow-x-auto: op een smal scherm (tabs Ritme|Melodie erbij) blijft
+          alles bereikbaar zonder dat de pagina horizontaal gaat schuiven */}
+      <div className="flex items-center px-2 sm:px-4 py-1 sm:py-1.5 bg-white/60 md:bg-bg-surface border-b border-border-subtle border-t gap-1 overflow-x-auto">
+        {/* Tabs */}
+        <button
+          type="button"
+          onClick={closeTab}
+          className="type-label text-text-muted px-2 py-1 rounded-md hover:bg-neutral-100 shrink-0"
+        >
+          {t('studio.timeline')}
+        </button>
+        <span
+          className="flex items-center gap-1 px-2 py-1 rounded-md text-xs font-extrabold shrink-0 max-w-40 text-text-main"
+          style={{ backgroundColor: `${sequence.color ?? SEQUENCE_COLOR}33` }}
+        >
+          {isMelody ? (
+            <Music size={12} aria-hidden style={{ color: sequence.color ?? SEQUENCE_COLOR }} />
+          ) : (
+            <Grid3x3 size={12} aria-hidden style={{ color: sequence.color ?? SEQUENCE_COLOR }} />
+          )}
+          <span className="truncate">{sequence.name}</span>
+          <button
+            type="button"
+            onClick={closeTab}
+            aria-label={t('sequencer.studio.closeTab')}
+            className="ml-0.5 hover:opacity-70"
+          >
+            <X size={11} aria-hidden />
+          </button>
+        </span>
+
+        {/* Soort: vast per sequence (designronde nov 2026 — geen tabs meer) */}
+        <span className="type-label text-text-muted shrink-0 px-1">
+          {isMelody ? t('melodie.tabs.melody') : t('melodie.tabs.rhythm')}
+        </span>
+
+        <div className="flex-1" />
+
+        {/* Sequence-acties */}
+        <button
+          type="button"
+          onClick={openRename}
+          aria-label={t('sequencer.sequences.rename')}
+          title={t('sequencer.sequences.rename')}
+          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-neutral-100 rounded-lg text-neutral-600"
+        >
+          <Pencil size={14} aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={handleDuplicate}
+          aria-label={t('sequencer.sequences.duplicate')}
+          title={t('sequencer.sequences.duplicate')}
+          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-neutral-100 rounded-lg text-neutral-600"
+        >
+          <Copy size={14} aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={() => setDeleteOpen(true)}
+          aria-label={t('sequencer.sequences.delete')}
+          title={t('sequencer.sequences.delete')}
+          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-error-50 rounded-lg text-error-500"
+        >
+          <Trash2 size={14} aria-hidden />
+        </button>
+
+        <span className="w-px h-4 bg-border-subtle mx-1" aria-hidden />
+
+        {/* Lengte ± */}
+        <button
+          type="button"
+          onClick={() => setLength(-SEQ_STEP_INCREMENT)}
+          disabled={sequence.lengthSteps <= SEQ_MIN_STEPS}
+          aria-label={t('sequencer.length.remove')}
+          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-neutral-100 rounded-lg text-neutral-600 disabled:opacity-40"
+        >
+          <Minus size={14} aria-hidden />
+        </button>
+        <span className="text-xs font-semibold text-text-muted tabular-nums whitespace-nowrap">
+          {t('sequencer.length.bars', {
+            beats: sequence.lengthSteps,
+            bars: sequence.lengthSteps / 4,
+          })}
+        </span>
+        <button
+          type="button"
+          onClick={() => setLength(SEQ_STEP_INCREMENT)}
+          disabled={sequence.lengthSteps >= SEQ_MAX_STEPS}
+          aria-label={t('sequencer.length.add')}
+          className="p-1 sm:p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center hover:bg-neutral-100 rounded-lg text-neutral-600 disabled:opacity-40"
+        >
+          <Plus size={14} aria-hidden />
+        </button>
+
+        <span className="w-px h-4 bg-border-subtle mx-1" aria-hidden />
+
+        {/* Klaar: terug naar de tijdlijn (alles is al bewaard) */}
+        <button
+          type="button"
+          onClick={closeTab}
+          data-testid="sequencer-done"
+          className="type-body font-extrabold inline-flex items-center gap-1.5 rounded-full bg-accent-400 hover:bg-accent-500 text-accent-900 px-4 min-h-11 shrink-0"
+        >
+          <Check size={16} aria-hidden />
+          {t('sequencer.studio.done')}
+        </button>
+      </div>
+
+      {/* Lege sequence? Zeg dat hij niet bewaard wordt */}
+      {isEmpty && (
+        <p className="text-xs text-text-muted px-2 sm:px-4 pt-1.5">{t('sequencer.studio.emptyHint')}</p>
+      )}
+
+      {/* --- Grid (zelfde plek als de tijdlijnsporen) --- */}
+      <div
+        className="overflow-y-auto min-h-0 flex-1 px-2 sm:px-4 py-2"
+        style={{ backgroundColor: `${sequence.color ?? SEQUENCE_COLOR}0d` }}
+      >
+        {isMelody ? (
+          <MelodyEditor samples={samples} />
+        ) : (
+          <>
+            <SequencerGrid samples={samples} />
+            <div className="mt-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => useSequencerStore.getState().addTrack()}
+                disabled={sequence.tracks.length >= 8}
+              >
+                <Plus className="w-4 h-4 mr-1.5" aria-hidden />
+                {t('sequencer.addTrack')}
+              </Button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {modals}
     </div>
   );
 }

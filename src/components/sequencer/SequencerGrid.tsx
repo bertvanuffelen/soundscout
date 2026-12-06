@@ -16,6 +16,8 @@ import { sequencerEngine } from '../../services/SequencerEngine';
 import SequencerTrackRow from './SequencerTrackRow';
 import SamplePickerModal from './SamplePickerModal';
 import SequencerTrimModal from './SequencerTrimModal';
+import TrackSettingsPanel from './mobile/TrackSettingsPanel';
+import type { PhoneLayout } from '../../hooks/usePhoneLayout';
 
 interface SequencerGridProps {
   /**
@@ -23,9 +25,13 @@ interface SequencerGridProps {
    * Studio (fase 2): de verzamelde bibliotheek van de leerling.
    */
   samples?: Sample[];
+  /** Mobiele indeling (voorstel 7): telefoonrijen met naamknop. null = desktop */
+  layout?: PhoneLayout;
+  /** Telefoon: zichtbare tellen [van, tot) */
+  stepRange?: readonly [number, number];
 }
 
-export default function SequencerGrid({ samples: samplesProp }: SequencerGridProps) {
+export default function SequencerGrid({ samples: samplesProp, layout = null, stepRange }: SequencerGridProps) {
   const { t } = useTranslation();
   const sequence = useSequencerStore((s) =>
     s.sequences.find((seq) => seq.id === s.activeSequenceId)
@@ -49,6 +55,7 @@ export default function SequencerGrid({ samples: samplesProp }: SequencerGridPro
   const [pickerTrackId, setPickerTrackId] = useState<string | null>(null);
   const [trimTrackId, setTrimTrackId] = useState<string | null>(null);
   const [removeConfirmId, setRemoveConfirmId] = useState<string | null>(null);
+  const [settingsTrackId, setSettingsTrackId] = useState<string | null>(null);
 
   // --- Playhead-poll (alleen tijdens afspelen) ---
   useEffect(() => {
@@ -70,11 +77,12 @@ export default function SequencerGrid({ samples: samplesProp }: SequencerGridPro
   const trimSample = trimTrack?.sampleId
     ? getSampleById(trimTrack.sampleId)
     : undefined;
+  const settingsTrack = sequence.tracks.find((tr) => tr.id === settingsTrackId);
 
   return (
     <>
       <div className="pb-2">
-        <div className="flex flex-col gap-2">
+        <div className={layout === 'portrait' ? 'flex flex-col gap-3' : 'flex flex-col gap-2'}>
           {sequence.tracks.map((track) => (
             <SequencerTrackRow
               key={track.id}
@@ -94,10 +102,34 @@ export default function SequencerGrid({ samples: samplesProp }: SequencerGridPro
                 sequencerEngine.setTrackVolume(track.id, volume);
               }}
               onRemove={() => setRemoveConfirmId(track.id)}
+              layout={layout}
+              stepRange={stepRange}
+              onOpenSettings={() => setSettingsTrackId(track.id)}
             />
           ))}
         </div>
       </div>
+
+      {/* --- Spoorinstellingen (telefoon: achter de naam van het geluid) --- */}
+      {layout && (
+        <TrackSettingsPanel
+          isOpen={!!settingsTrack}
+          track={settingsTrack}
+          sample={settingsTrack?.sampleId ? getSampleById(settingsTrack.sampleId) : undefined}
+          canRemove={sequence.tracks.length > 1}
+          onClose={() => setSettingsTrackId(null)}
+          onOpenPicker={() => { setSettingsTrackId(null); setPickerTrackId(settingsTrackId); }}
+          onOpenTrim={() => { setSettingsTrackId(null); setTrimTrackId(settingsTrackId); }}
+          onSetMode={(mode) => settingsTrackId && setTrackMode(settingsTrackId, mode)}
+          onToggleMute={() => settingsTrackId && toggleTrackMute(settingsTrackId)}
+          onSetVolume={(volume) => {
+            if (!settingsTrackId) return;
+            setTrackVolume(settingsTrackId, volume);
+            sequencerEngine.setTrackVolume(settingsTrackId, volume);
+          }}
+          onRemove={() => { setSettingsTrackId(null); setRemoveConfirmId(settingsTrackId); }}
+        />
+      )}
 
       {/* --- Sample-picker --- */}
       <SamplePickerModal

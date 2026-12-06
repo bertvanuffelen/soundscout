@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Play, RotateCcw, Square } from 'lucide-react';
+import { Play, RotateCcw, Square, X } from 'lucide-react';
 import { Button, Modal } from '../ui';
 import { Waveform } from '../studio/Waveform';
 import type { Sample } from '../../types';
@@ -19,6 +19,9 @@ import { MIN_TRIM_DURATION_SECONDS } from '../../constants/config';
 import { useSequencerStore } from '../../stores/sequencerStore';
 import { sequencerEngine } from '../../services/SequencerEngine';
 import { stepSpanCells } from '../../utils/sequencer';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { useModalBehavior } from '../../hooks/useModalBehavior';
+import PhoneScreen from '../ui/PhoneScreen';
 
 interface SequencerTrimModalProps {
   isOpen: boolean;
@@ -47,6 +50,8 @@ export default function SequencerTrimModal({
   const [dragging, setDragging] = useState<'start' | 'end' | null>(null);
   const [isPreviewing, setIsPreviewing] = useState(false);
   const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Telefoon: volledig scherm i.p.v. zwevend venster (mobiele indeling, voorstel 8)
+  const phone = usePhoneLayout();
 
   // Golfvorm laden (buffer zo nodig eerst binnenhalen via de engine)
   useEffect(() => {
@@ -87,7 +92,7 @@ export default function SequencerTrimModal({
     updateWidth();
     window.addEventListener('resize', updateWidth);
     return () => window.removeEventListener('resize', updateWidth);
-  }, [isOpen, waveform]);
+  }, [isOpen, waveform, phone]);
 
   const handleTrimChange = useCallback(
     (newStart: number, newEnd: number) => {
@@ -160,99 +165,146 @@ export default function SequencerTrimModal({
     onClose();
   }, [onClose]);
 
+  // Dialog-gedrag voor het telefoonscherm (de gewone Modal regelt dit zelf)
+  const phoneDialogRef = useModalBehavior(handleClose, { isOpen: isOpen && !!phone });
+
   const trimDuration = trimEnd - trimStart;
   const startPercent = waveform ? (trimStart / waveform.duration) * 100 : 0;
   const endPercent = waveform ? (trimEnd / waveform.duration) * 100 : 100;
+
+  // Telefoon: grepen van 44px breed (tikdoel)
+  const handleWidth = phone ? 44 : 24;
+  const waveformBlock = (height: number) => (
+    <div
+      ref={containerRef}
+      className="relative bg-neutral-100 rounded-xl touch-none"
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerLeave={handlePointerUp}
+    >
+      {waveform ? (
+        <>
+          <div className="p-2">
+            <Waveform
+              data={waveform}
+              color={sample.color}
+              width={Math.max(50, containerWidth - 16)}
+              height={height}
+              trimRegion={[trimStart, trimEnd]}
+            />
+          </div>
+          {([['start', startPercent], ['end', endPercent]] as const).map(([handle, percent]) => (
+            <div
+              key={handle}
+              className="absolute top-0 bottom-0 cursor-ew-resize flex items-center justify-center"
+              style={{
+                width: handleWidth,
+                left: `clamp(0px, calc(${percent}% - ${handleWidth / 2}px), calc(100% - ${handleWidth}px))`,
+              }}
+              onPointerDown={handlePointerDown(handle)}
+            >
+              <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
+            </div>
+          ))}
+        </>
+      ) : (
+        <div className="flex items-center justify-center" style={{ height: height + 16 }}>
+          <span className="text-sm text-text-muted">{t('common.loading')}</span>
+        </div>
+      )}
+    </div>
+  );
+
+  const timeDisplay = (
+    <div className="flex justify-between items-center mt-3 mb-5 text-xs">
+      <span className="text-text-muted font-mono">{trimStart.toFixed(2)}s</span>
+      <span className="font-semibold text-text-main bg-neutral-100 px-2 py-0.5 rounded">
+        {trimDuration.toFixed(2)}s ·{' '}
+        {t('sequencer.trim.cells', { cells: stepSpanCells(trimDuration, bpm) })}
+      </span>
+      <span className="text-text-muted font-mono">{trimEnd.toFixed(2)}s</span>
+    </div>
+  );
+
+  const actions = (
+    <>
+      <Button variant="secondary" size="sm" onClick={handlePreview} className={phone ? 'min-h-11' : undefined}>
+        {isPreviewing ? (
+          <Square className="w-4 h-4 mr-1.5" aria-hidden />
+        ) : (
+          <Play className="w-4 h-4 mr-1.5" aria-hidden />
+        )}
+        {t('sequencer.preview')}
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={() => {
+          setTrimStart(0);
+          setTrimEnd(sample.duration);
+        }}
+        className="!text-text-muted hover:!bg-neutral-100"
+        aria-label={t('common.retry')}
+      >
+        <RotateCcw className="w-4 h-4" aria-hidden />
+      </Button>
+      <div className="flex-1" />
+      <Button variant="secondary" size="sm" onClick={handleClose} className={phone ? 'min-h-11' : undefined}>
+        {t('common.cancel')}
+      </Button>
+      <Button variant="primary" size="sm" onClick={handleApply} className={phone ? 'min-h-11' : undefined}>
+        {t('sequencer.trim.save')}
+      </Button>
+    </>
+  );
+
+  // --- Telefoon: volledig scherm, knoppen vast onderaan ---
+  if (phone && isOpen) {
+    const isLandscape = phone === 'landscape';
+    return (
+      <PhoneScreen
+        dialogRef={phoneDialogRef}
+        labelledBy="seq-trim-title"
+        header={
+          <>
+            <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: sample.color }} aria-hidden />
+            <h2 id="seq-trim-title" className="text-base font-extrabold text-text-main shrink-0">
+              {t('sequencer.trim.title')}
+            </h2>
+            <span className="text-sm text-text-muted truncate min-w-0">· {t(sample.name)}</span>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label={t('common.close')}
+              className="ml-auto w-11 h-11 shrink-0 flex items-center justify-center rounded-full text-text-muted hover:bg-neutral-200"
+            >
+              <X size={20} aria-hidden />
+            </button>
+          </>
+        }
+        footer={actions}
+      >
+        <div className={isLandscape ? 'h-full flex flex-col justify-center px-4 py-2' : 'px-4 py-4'}>
+          <p className="text-xs text-text-muted mb-2">{t('sequencer.trim.hint')}</p>
+          {waveformBlock(isLandscape ? 150 : 200)}
+          {timeDisplay}
+        </div>
+      </PhoneScreen>
+    );
+  }
 
   return (
     <Modal isOpen={isOpen} onClose={handleClose} title={t('sequencer.trim.title')} size="lg">
       <p className="text-xs text-text-muted mb-3">{t('sequencer.trim.hint')}</p>
 
       {/* Golfvorm met handvatten */}
-      <div
-        ref={containerRef}
-        className="relative bg-neutral-100 rounded-xl touch-none"
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerLeave={handlePointerUp}
-      >
-        {waveform ? (
-          <>
-            <div className="p-2">
-              <Waveform
-                data={waveform}
-                color={sample.color}
-                width={Math.max(50, containerWidth - 16)}
-                height={100}
-                trimRegion={[trimStart, trimEnd]}
-              />
-            </div>
-            <div
-              className="absolute top-0 bottom-0 w-6 cursor-ew-resize flex items-center justify-center"
-              style={{
-                left: `clamp(0px, calc(${startPercent}% - 12px), calc(100% - 24px))`,
-              }}
-              onPointerDown={handlePointerDown('start')}
-            >
-              <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
-            </div>
-            <div
-              className="absolute top-0 bottom-0 w-6 cursor-ew-resize flex items-center justify-center"
-              style={{
-                left: `clamp(0px, calc(${endPercent}% - 12px), calc(100% - 24px))`,
-              }}
-              onPointerDown={handlePointerDown('end')}
-            >
-              <div className="w-1.5 h-12 bg-accent-500 rounded-full shadow-md" />
-            </div>
-          </>
-        ) : (
-          <div className="h-[116px] flex items-center justify-center">
-            <span className="text-sm text-text-muted">{t('common.loading')}</span>
-          </div>
-        )}
-      </div>
+      {waveformBlock(100)}
 
       {/* Tijd + vakjes-indicatie */}
-      <div className="flex justify-between items-center mt-3 mb-5 text-xs">
-        <span className="text-text-muted font-mono">{trimStart.toFixed(2)}s</span>
-        <span className="font-semibold text-text-main bg-neutral-100 px-2 py-0.5 rounded">
-          {trimDuration.toFixed(2)}s ·{' '}
-          {t('sequencer.trim.cells', { cells: stepSpanCells(trimDuration, bpm) })}
-        </span>
-        <span className="text-text-muted font-mono">{trimEnd.toFixed(2)}s</span>
-      </div>
+      {timeDisplay}
 
       {/* Acties */}
-      <div className="flex items-center gap-2">
-        <Button variant="secondary" size="sm" onClick={handlePreview}>
-          {isPreviewing ? (
-            <Square className="w-4 h-4 mr-1.5" aria-hidden />
-          ) : (
-            <Play className="w-4 h-4 mr-1.5" aria-hidden />
-          )}
-          {t('sequencer.preview')}
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => {
-            setTrimStart(0);
-            setTrimEnd(sample.duration);
-          }}
-          className="!text-text-muted hover:!bg-neutral-100"
-          aria-label={t('common.retry')}
-        >
-          <RotateCcw className="w-4 h-4" aria-hidden />
-        </Button>
-        <div className="flex-1" />
-        <Button variant="secondary" size="sm" onClick={handleClose}>
-          {t('common.cancel')}
-        </Button>
-        <Button variant="primary" size="sm" onClick={handleApply}>
-          {t('sequencer.trim.save')}
-        </Button>
-      </div>
+      <div className="flex items-center gap-2">{actions}</div>
     </Modal>
   );
 }
