@@ -7,8 +7,9 @@
  * - rechts "Jouw soundscape": opdrachtkaart en stappen (StageMission)
  *
  * De stappen komen uit `deriveStageSteps`; inleveren, bewaren en versies
- * uit `useStageSave` + `handInVersions`. Op een telefoon staan beeld en
- * stappen onder elkaar.
+ * uit `useStageSave` + `handInVersions`. Staande telefoon: beeld en stappen
+ * onder elkaar. Liggende telefoon (voorstel 9): links kop + beeld + speler,
+ * rechts de stappen — beide zonder scrollen in beeld.
  */
 
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
@@ -50,6 +51,8 @@ import { logger } from '../../utils/logger';
 import type { ActiveAssignment } from '../../lib/assignments';
 import { HandInCelebration } from './HandInCelebration';
 import { DiscardWorkModal } from '../common/DiscardWorkModal';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { cn } from '../../utils/cn';
 
 export function StageView() {
   const { t, i18n } = useTranslation();
@@ -88,6 +91,7 @@ export function StageView() {
   const sequences = useTimelineStore((s) => s.sequences);
   const { stopAll, stopTimeline } = useAudioEngine();
   const { isTeacher } = useAuth();
+  const phone = usePhoneLayout();
 
   useAudioCleanup();
   // Docentwijzigingen live meenemen (fase 4.1)
@@ -332,6 +336,73 @@ export function StageView() {
       )
       : <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-bold text-text-muted whitespace-nowrap">{t('podium.noClass')}</span>;
 
+
+  // Titel: licht in de kop, donker in de linkerkolom van een liggende telefoon
+  const titleField = (dark: boolean) => (
+    <label className={cn('flex-1 min-w-0 flex items-center gap-2 rounded-xl px-2 py-1', dark ? 'hover:bg-white/10 focus-within:bg-white/10' : 'hover:bg-neutral-50 focus-within:bg-neutral-50')}>
+      <input
+        type="text"
+        value={compositionName}
+        onChange={(e) => setCompositionName(e.target.value)}
+        readOnly={titleLocked}
+        placeholder={t('podium.titlePlaceholder')}
+        aria-label={t('podium.titleLabel')}
+        maxLength={40}
+        className={cn('flex-1 min-w-0 bg-transparent font-extrabold focus:outline-none truncate', dark ? 'text-base text-white placeholder:text-white/50' : 'text-lg sm:text-xl text-text-main placeholder:text-text-muted/60')}
+      />
+      {titleLocked
+        ? <Lock className={cn('w-4 h-4 shrink-0', dark ? 'text-white/60' : 'text-text-muted')} aria-hidden="true" />
+        : <Pencil className={cn('w-4 h-4 shrink-0', dark ? 'text-white/60' : 'text-text-muted')} aria-hidden="true" />}
+    </label>
+  );
+
+  const mission = (
+    <StageMission
+      steps={steps}
+      session={classSession}
+      isPraatplaat={isPraatplaat}
+      toasts={toasts}
+      onListen={handleListen}
+      listened={listened}
+      title={compositionName}
+      onTitleChange={setCompositionName}
+      titleLocked={titleLocked}
+      mirrorTracks={tracks}
+      mirrorSamples={mirrorSamples}
+      mirrorResult={mirrorResult}
+      onMirrorDone={setMirrorResult}
+      zoomed={zoomed}
+      onToggleZoom={() => setZoomed((v) => !v)}
+      onMoveSpot={handleMoveSpot}
+      isSubmitting={isSubmitting}
+      versionInfo={versionInfo}
+      onHandIn={handIn}
+      onlineSaveCode={onlineSaveCode}
+      isSavingOnline={isSavingOnline}
+      onSave={() => void saveOnline()}
+      onJoinClass={() => setShowJoin(true)}
+      onFeedbackRead={handleFeedbackRead}
+      peerDone={peerDone}
+      onStartPeer={handleStartPeer}
+      hasVideo={!!activeStoryboard}
+      exportState={exportState}
+      exportProgress={progress}
+      videoExportState={videoExportState}
+      videoProgress={videoProgress}
+      exportMessages={exportMessages}
+      onExportMp3={handleExport}
+      onExportVideo={handleVideoExport}
+      cardCode={cardCode}
+      onOpenCard={() => setShowCard(true)}
+      onShare={() => setShowShareLinkModal(true)}
+      onBackToStudio={handleBackToStudio}
+      onMoreSounds={handleMoreSounds}
+      onNew={() => { setNewWorkError(null); setShowNewModal(true); }}
+      onFinish={() => setShowFinish(true)}
+      canFinish={!!classSession && submissionSynced}
+    />
+  );
+
   return (
     <div className="h-dvh flex flex-col bg-brand-900 overflow-hidden">
       {/* Docentbalk: alleen voor een ingelogde docent */}
@@ -351,84 +422,62 @@ export function StageView() {
         </div>
       )}
 
-      {/* Kop: studio · titel · status */}
+      {/* Kop: studio · titel · status (liggende telefoon: in de linkerkolom) */}
+      {phone !== 'landscape' && (
       <header className="shrink-0 flex items-center gap-2 sm:gap-3 bg-bg-surface border-b border-border-subtle px-3 sm:px-5 py-2.5">
         <Button variant="secondary" size="sm" onClick={handleBackToStudio} disabled={isSubmitting} aria-label={t('stage.backToStudio')}>
           <ArrowLeft className="w-4 h-4 sm:mr-1.5" aria-hidden="true" />
           <span className="hidden sm:inline">{t('podium.studio')}</span>
         </Button>
-        <label className="flex-1 min-w-0 flex items-center gap-2 rounded-xl px-2 py-1 hover:bg-neutral-50 focus-within:bg-neutral-50">
-          <input
-            type="text"
-            value={compositionName}
-            onChange={(e) => setCompositionName(e.target.value)}
-            readOnly={titleLocked}
-            placeholder={t('podium.titlePlaceholder')}
-            aria-label={t('podium.titleLabel')}
-            maxLength={40}
-            className="flex-1 min-w-0 bg-transparent text-lg sm:text-xl font-extrabold text-text-main placeholder:text-text-muted/60 focus:outline-none truncate"
-          />
-          {titleLocked
-            ? <Lock className="w-4 h-4 text-text-muted shrink-0" aria-hidden="true" />
-            : <Pencil className="w-4 h-4 text-text-muted shrink-0" aria-hidden="true" />}
-        </label>
+        {titleField(false)}
         <div className="shrink-0">{statusChip}</div>
       </header>
+      )}
 
-      {/* Beeld + stappen */}
+      {/* Liggende telefoon: links kop + beeld + speler, rechts de stappen */}
+      {phone === 'landscape' ? (
+      <main className="flex-1 min-h-0 flex flex-row">
+        <div className="w-[470px] max-w-[56%] shrink-0 min-h-0 flex flex-col bg-brand-900">
+          <div className="shrink-0 flex items-center gap-1.5 px-2 pt-1.5">
+            <button
+              type="button"
+              onClick={handleBackToStudio}
+              disabled={isSubmitting}
+              aria-label={t('stage.backToStudio')}
+              title={t('stage.backToStudio')}
+              className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white disabled:opacity-50 transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" aria-hidden="true" />
+            </button>
+            {titleField(true)}
+            <div className="shrink-0">{statusChip}</div>
+          </div>
+          <div className="flex-1 min-h-0 flex">
+            <StageVisual zoomed={zoomed} onPlayed={() => setListened(true)} />
+          </div>
+        </div>
+        <aside className="flex-1 min-w-0 overflow-y-auto bg-bg-app px-3 py-3">
+          {mission}
+        </aside>
+      </main>
+      ) : (
       <main className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
         {/* min-h = beeld (min 220px) + afspeelbalk (80px): op een liggende
             telefoon is 46dvh maar ±170px en viel de inhoud over de stappen */}
-        <div className="h-[46dvh] min-h-[300px] lg:h-auto lg:min-h-0 lg:flex-1 min-w-0 flex shrink-0 lg:shrink">
+        <div className={cn(
+          'min-w-0 flex shrink-0 lg:shrink',
+          // Staande telefoon + storyboard: beeld op volle breedte bepaalt de hoogte
+          phone === 'portrait' && activeStoryboard && !isPraatplaat
+            ? ''
+            : 'h-[46dvh] min-h-[300px] lg:h-auto lg:min-h-0 lg:flex-1',
+        )}>
           <StageVisual zoomed={zoomed} onPlayed={() => setListened(true)} />
         </div>
         <aside className="lg:w-[360px] shrink-0 bg-bg-app lg:overflow-y-auto px-4 py-4">
-          <StageMission
-            steps={steps}
-            session={classSession}
-            isPraatplaat={isPraatplaat}
-            toasts={toasts}
-            onListen={handleListen}
-            listened={listened}
-            title={compositionName}
-            onTitleChange={setCompositionName}
-            titleLocked={titleLocked}
-            mirrorTracks={tracks}
-            mirrorSamples={mirrorSamples}
-            mirrorResult={mirrorResult}
-            onMirrorDone={setMirrorResult}
-            zoomed={zoomed}
-            onToggleZoom={() => setZoomed((v) => !v)}
-            onMoveSpot={handleMoveSpot}
-            isSubmitting={isSubmitting}
-            versionInfo={versionInfo}
-            onHandIn={handIn}
-            onlineSaveCode={onlineSaveCode}
-            isSavingOnline={isSavingOnline}
-            onSave={() => void saveOnline()}
-            onJoinClass={() => setShowJoin(true)}
-            onFeedbackRead={handleFeedbackRead}
-            peerDone={peerDone}
-            onStartPeer={handleStartPeer}
-            hasVideo={!!activeStoryboard}
-            exportState={exportState}
-            exportProgress={progress}
-            videoExportState={videoExportState}
-            videoProgress={videoProgress}
-            exportMessages={exportMessages}
-            onExportMp3={handleExport}
-            onExportVideo={handleVideoExport}
-            cardCode={cardCode}
-            onOpenCard={() => setShowCard(true)}
-            onShare={() => setShowShareLinkModal(true)}
-            onBackToStudio={handleBackToStudio}
-            onMoreSounds={handleMoreSounds}
-            onNew={() => { setNewWorkError(null); setShowNewModal(true); }}
-            onFinish={() => setShowFinish(true)}
-            canFinish={!!classSession && submissionSynced}
-          />
+          {mission}
         </aside>
       </main>
+      )}
 
       {/* Klas: nog één voor deze opdracht of zelf iets nieuws (A2) */}
       {classSession && (
