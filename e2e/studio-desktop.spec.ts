@@ -81,9 +81,8 @@ for (const vp of SIZES) {
       const t1 = await center(page, track, 1);
       await drag(page, await center(page, chip, 1), { x: t1.box.x + t1.box.width * 0.2, y: t1.y });
       const total = (s: ClipState[][]) => s.reduce((n, t) => n + t.length, 0);
-      // Het eerste en het tweede clipje in schermvolgorde (het spoor waar de
+      // Het tweede clipje in schermvolgorde (het spoor waar de
       // tweede sleep landt hangt af van de sleep-overlay, dus niet vastgepind).
-      const first = (s: ClipState[][]) => s.flat()[0];
       const second = (s: ClipState[][]) => s.flat()[1];
       let state = await clips(page);
       expect(state[0], 'sleep naar spoor 1').toHaveLength(1);
