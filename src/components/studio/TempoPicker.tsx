@@ -89,7 +89,7 @@ export const TempoPicker = memo(function TempoPicker() {
           <div
             role="menu"
             aria-label={t('tempo.title')}
-            className="absolute bottom-full mb-2 right-0 z-50 w-52 bg-bg-surface border border-border-subtle rounded-xl shadow-lg p-1.5"
+            className="absolute bottom-full mb-2 right-0 landscape-phone:bottom-auto landscape-phone:mb-0 landscape-phone:top-full landscape-phone:mt-2 landscape-phone:left-0 landscape-phone:right-auto z-50 w-52 bg-bg-surface border border-border-subtle rounded-xl shadow-lg p-1.5"
           >
             <p className="text-xs text-text-muted px-2 py-1">{t('tempo.choose')}</p>
             {ALLOWED_BPMS.map((option) => {

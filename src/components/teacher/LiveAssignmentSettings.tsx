@@ -89,6 +89,10 @@ export function LiveAssignmentSettings({ assignment, onChanged, compact = false 
   );
 
   return (
+    // Liggende telefoon (compact = codebord-paneel): twee kolommen, zodat
+    // het paneel niet hoeft te scrollen voor de knop (voorstel 11). De
+    // binnenste div valt dan weg (contents); daarbuiten een gewone div.
+    <div className={compact ? 'landscape-phone:grid landscape-phone:grid-cols-2 landscape-phone:gap-x-6 landscape-phone:*:contents' : undefined}>
     <div>
       <div className={row}>
         <label htmlFor={`ls-card-${assignment.id}`} className="text-sm font-semibold text-text-main">
@@ -245,11 +249,12 @@ export function LiveAssignmentSettings({ assignment, onChanged, compact = false 
         </div>
       )}
 
-      <div className="py-3 border-t border-border-subtle">
+      <div className="py-3 border-t border-border-subtle landscape-phone:col-span-2">
         <PeerReviewSettings assignmentId={assignment.id} bare />
       </div>
 
-      {error && <p role="alert" className="text-error-600 text-xs mt-1">{error}</p>}
+      {error && <p role="alert" className="text-error-600 text-xs mt-1 landscape-phone:col-span-2">{error}</p>}
+    </div>
     </div>
   );
 }

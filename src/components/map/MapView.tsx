@@ -17,12 +17,15 @@ import { LocationMarker } from './LocationMarker';
 import TipModal from '../ui/TipModal';
 import { hasSeenFirstRun, markFirstRunSeen } from '../../utils/firstRun';
 import { getMapBackgroundImage } from '../../data/themes';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { MapViewPhone, type MapMarker } from './MapViewPhone';
 
 export function MapView() {
   const { t, i18n } = useTranslation();
   const goToStart = useAppStore((s) => s.goToStart);
   const goToLocation = useAppStore((s) => s.goToLocation);
   const goToStudio = useAppStore((s) => s.goToStudio);
+  const phone = usePhoneLayout();
 
   // Eenmalige hint (week 3): wat doe je op deze kaart?
   const [showMapHint, setShowMapHint] = useState(() => !hasSeenFirstRun('map-hint'));
@@ -64,6 +67,27 @@ export function MapView() {
       <div className="min-h-dvh flex items-center justify-center bg-brand-900">
         <div className="text-brand-300">{t('map.loadingTheme')}</div>
       </div>
+    );
+  }
+
+  // --- Telefoon (mobiel voorstel 2): de plattegrond vult het scherm (MapViewPhone) ---
+  if (phone) {
+    const markers: MapMarker[] = mapConfig.locationPositions.flatMap((pos) => {
+      const location = locations.find((l) => l.id === pos.locationId);
+      if (!location) return [];
+      return [{ position: pos, location, ...getCollectedCountForLocation(pos.locationId) }];
+    });
+    return (
+      <MapViewPhone
+        layout={phone}
+        mapBackground={mapBackground}
+        markers={markers}
+        onSelectLocation={handleLocationClick}
+        onBack={goToStart}
+        onStudio={goToStudio}
+        showHint={showMapHint}
+        onDismissHint={dismissMapHint}
+      />
     );
   }
 

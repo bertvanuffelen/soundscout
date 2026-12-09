@@ -37,6 +37,8 @@ import {
 } from '../../utils/clipEffectsUi';
 import { useModalBehavior } from '../../hooks/useModalBehavior';
 import { usePreviewPlayhead } from '../../hooks/usePreviewPlayhead';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { EffectsModalPhone, type VervormenSliders } from './EffectsModalPhone';
 
 interface EffectsModalProps {
   clip: Clip;
@@ -170,6 +172,8 @@ export const EffectsModal = memo(function EffectsModal({
 }: EffectsModalProps) {
   const { t, i18n } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
+  // Telefoon: volledig scherm i.p.v. zwevend venster (mobiele indeling, voorstel 8)
+  const phone = usePhoneLayout();
 
   // --- Waveform data ---
   const [waveform, setWaveform] = useState<WaveformData | null>(null);
@@ -234,6 +238,22 @@ export const EffectsModal = memo(function EffectsModal({
     window.addEventListener('resize', updateWidth);
     return () => window.removeEventListener('resize', updateWidth);
   }, [isOpen]);
+
+  // Telefoon: het golfvak staat in een ander scherm — meet opnieuw bij wisselen
+  // van indeling en zodra de golfvorm er is
+  useEffect(() => {
+    if (!isOpen || !phone || !containerRef.current) return;
+
+    const updateWidth = () => {
+      if (containerRef.current) {
+        setContainerWidth(containerRef.current.clientWidth);
+      }
+    };
+
+    updateWidth();
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, [isOpen, phone, waveform]);
 
   const update = useCallback((patch: Partial<VervormenValues>) => {
     setValues((prev) => ({ ...prev, ...patch }));
@@ -364,6 +384,98 @@ export const EffectsModal = memo(function EffectsModal({
     : values.filter < 0
       ? t('vervormen.filterDullValue', { value: Math.abs(values.filter) })
       : t('vervormen.filterSharpValue', { value: values.filter });
+
+  // --- Telefoon: volledig scherm (indeling in EffectsModalPhone) ---
+  if (phone) {
+    const sliders: VervormenSliders = {
+      pitch: {
+        label: t('studio.pitch'),
+        value: values.pitch,
+        display: values.pitch > 0 ? `+${values.pitch}` : String(values.pitch),
+        min: -12, max: 12, step: 1,
+        left: t('studio.pitchLow'), right: t('studio.pitchHigh'),
+        resetLabel, onChange: (pitch: number) => update({ pitch }),
+      },
+      reverb: {
+        label: t('studio.reverbLabel'),
+        value: values.reverb,
+        display: `${values.reverb}%`,
+        min: 0, max: 100, step: 5,
+        left: t('studio.reverbDry'), right: t('studio.reverbWet'),
+        resetLabel, onChange: (reverb: number) => update({ reverb }),
+      },
+      fadeIn: {
+        label: t('studio.fadeIn'),
+        value: values.fadeIn,
+        display: t('vervormen.seconds', { value: formatSeconds(values.fadeIn, language) }),
+        min: 0, max: Math.max(0, Math.floor((heardDuration - values.fadeOut) * 10) / 10), step: 0.1,
+        left: t('vervormen.fadeNone'), right: t('vervormen.fadeLong'),
+        resetLabel, onChange: (fadeIn: number) => update({ fadeIn: Math.round(fadeIn * 10) / 10 }),
+      },
+      fadeOut: {
+        label: t('studio.fadeOut'),
+        value: values.fadeOut,
+        display: t('vervormen.seconds', { value: formatSeconds(values.fadeOut, language) }),
+        min: 0, max: Math.max(0, Math.floor((heardDuration - values.fadeIn) * 10) / 10), step: 0.1,
+        left: t('vervormen.fadeNone'), right: t('vervormen.fadeLong'),
+        resetLabel, onChange: (fadeOut: number) => update({ fadeOut: Math.round(fadeOut * 10) / 10 }),
+      },
+      echo: {
+        label: t('vervormen.echo'),
+        value: values.echo,
+        display: values.echo === 0 ? t('vervormen.off') : `${values.echo}%`,
+        min: 0, max: 100, step: 5,
+        left: t('vervormen.off'), right: t('vervormen.echoMuch'),
+        resetLabel, onChange: (echo: number) => update({ echo }),
+      },
+      filter: {
+        label: t('vervormen.filter'),
+        value: values.filter,
+        display: filterDisplay,
+        min: -100, max: 100, step: 10,
+        left: t('vervormen.filterDull'), right: t('vervormen.filterSharp'),
+        showNeutralMark: true,
+        resetLabel, onChange: (filter: number) => update({ filter }),
+      },
+    };
+    return (
+      <EffectsModalPhone
+        layout={phone}
+        dialogRef={modalRef}
+        containerRef={containerRef}
+        playheadLineRef={playheadLineRef}
+        sample={sample}
+        waveform={waveform}
+        containerWidth={containerWidth}
+        trimStart={trimStart}
+        trimEnd={trimEnd}
+        fadeInSource={fadeInSource}
+        fadeOutSource={fadeOutSource}
+        fadeInPercent={fadeInPercent}
+        fadeOutPercent={fadeOutPercent}
+        reversed={values.reverse}
+        speed={values.speed}
+        speedLabels={SPEED_LABELS}
+        durationText={t('vervormen.seconds', { value: formatSeconds(heardDuration, language) })}
+        sliders={sliders}
+        renderSlider={(props) => <SliderRow {...props} />}
+        isPlaying={isPlaying}
+        hasChanges={hasChanges}
+        applyLabel={applyLabel}
+        deleteLabel={deleteLabel}
+        onHandlePointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onSpeedChange={handleSpeedChange}
+        onToggleReverse={() => update({ reverse: !values.reverse })}
+        onPreview={handlePreview}
+        onReset={handleReset}
+        onClose={handleClose}
+        onApply={handleApply}
+        onDelete={onDelete ? () => { audioService.stopPreviewWithEffects(); onDelete(); } : undefined}
+      />
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
@@ -651,3 +763,5 @@ export const EffectsModal = memo(function EffectsModal({
     </div>
   );
 });
+
+export type { SliderRowProps };

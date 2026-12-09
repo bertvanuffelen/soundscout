@@ -19,6 +19,8 @@ import { MIN_TRIM_DURATION_SECONDS } from '../../constants/config';
 import { useSequencerStore } from '../../stores/sequencerStore';
 import { sequencerEngine } from '../../services/SequencerEngine';
 import { stepSpanCells } from '../../utils/sequencer';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import SequencerTrimPhone from './mobile/SequencerTrimPhone';
 
 interface SequencerTrimModalProps {
   isOpen: boolean;
@@ -47,6 +49,8 @@ export default function SequencerTrimModal({
   const [dragging, setDragging] = useState<'start' | 'end' | null>(null);
   const [isPreviewing, setIsPreviewing] = useState(false);
   const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Telefoon: volledig scherm i.p.v. zwevend venster (mobiele indeling, voorstel 8)
+  const phone = usePhoneLayout();
 
   // Golfvorm laden (buffer zo nodig eerst binnenhalen via de engine)
   useEffect(() => {
@@ -88,6 +92,15 @@ export default function SequencerTrimModal({
     window.addEventListener('resize', updateWidth);
     return () => window.removeEventListener('resize', updateWidth);
   }, [isOpen, waveform]);
+
+  // Telefoon ↔ venster wisselt van golfvormkader: breedte opnieuw meten
+  useEffect(() => {
+    if (!isOpen) return;
+    const id = requestAnimationFrame(() => {
+      if (containerRef.current) setContainerWidth(containerRef.current.clientWidth);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [isOpen, phone]);
 
   const handleTrimChange = useCallback(
     (newStart: number, newEnd: number) => {
@@ -163,6 +176,33 @@ export default function SequencerTrimModal({
   const trimDuration = trimEnd - trimStart;
   const startPercent = waveform ? (trimStart / waveform.duration) * 100 : 0;
   const endPercent = waveform ? (trimEnd / waveform.duration) * 100 : 100;
+
+  // --- Telefoon: volledig scherm, knoppen vast onderaan ---
+  if (phone && isOpen) {
+    return (
+      <SequencerTrimPhone
+        layout={phone}
+        sample={sample}
+        waveform={waveform}
+        containerRef={containerRef}
+        containerWidth={containerWidth}
+        trimStart={trimStart}
+        trimEnd={trimEnd}
+        bpm={bpm}
+        isPreviewing={isPreviewing}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPreview={handlePreview}
+        onReset={() => {
+          setTrimStart(0);
+          setTrimEnd(sample.duration);
+        }}
+        onClose={handleClose}
+        onApply={handleApply}
+      />
+    );
+  }
 
   return (
     <Modal isOpen={isOpen} onClose={handleClose} title={t('sequencer.trim.title')} size="lg">

@@ -1,0 +1,6 @@
+{
+  "src/components/ui/Modal.tsx": {
+    "max": 1,
+    "reason": "Alleen hernoemd: 'export function Modal({' werd 'function ModalDesktop({' (body ongewijzigd). De nieuwe export Modal kiest ModalPhone op een telefoon, anders ModalDesktop. Een vroege return vóór de hooks van de oude body kan niet (rules of hooks; dubbele Escape/focus-trap)."
+  }
+}

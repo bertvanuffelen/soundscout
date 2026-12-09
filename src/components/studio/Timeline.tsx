@@ -64,6 +64,10 @@ interface TimelineProps {
   /** Optionele externe scroll-container-ref (Feature F): laat de studio-filmstrip
    *  dezelfde horizontale scroll delen. Default = interne ref. */
   externalScrollRef?: RefObject<HTMLDivElement | null>;
+  /** Telefoon: de kopbalk zit in de studiobalk (StudioPhoneTopBar) — hier weg. */
+  hideHeader?: boolean;
+  /** Andere tekst bij een lege tijdlijn (telefoon: tik en zet neer). */
+  emptyHint?: string;
 }
 
 const NOOP_SEEK = () => {};
@@ -88,6 +92,8 @@ export const Timeline = memo(function Timeline({
   clipEdit,
   sections: propSections,
   externalScrollRef,
+  hideHeader = false,
+  emptyHint,
 }: TimelineProps) {
   const { t } = useTranslation();
   const internalScrollRef = useRef<HTMLDivElement>(null);
@@ -361,6 +367,7 @@ export const Timeline = memo(function Timeline({
   return (
     <div className={`flex flex-col shrink-0 ${composeMode === 'free' ? 'max-h-[50dvh]' : 'max-h-[40dvh]'}`} role="region" aria-label={t('studio.timeline')}>
       {/* --- Header bar: label | clip edit (center) | tools (right) --- */}
+      {!hideHeader && (
       <div className="flex items-center px-2 sm:px-4 py-1 sm:py-1.5 bg-white/60 md:bg-bg-surface border-b border-border-subtle border-t">
         {/* Left: timeline label */}
         <h2 className="type-label text-text-muted shrink-0">
@@ -655,6 +662,7 @@ export const Timeline = memo(function Timeline({
           )}
         </div>
       </div>
+      )}
 
       {/* Eenmalige tip: clip-tools zitten achter selectie (week 3). Als
           opvallende TipModal (testronde 2 — de oude balk viel niet op) */}
@@ -723,8 +731,8 @@ export const Timeline = memo(function Timeline({
           {sections.length > 0 && (
             <div className="relative border-b border-border-subtle shrink-0">
               {/* Track label spacer */}
-              <div className="absolute left-0 top-0 bottom-0 w-4 sm:w-6 bg-neutral-200/50 z-10" />
-              <div className="ml-5 sm:ml-6">
+              <div className="absolute left-0 top-0 bottom-0 w-4 sm:w-6 portrait-phone:w-6 bg-neutral-200/50 z-10" />
+              <div className="ml-5 sm:ml-6 portrait-phone:ml-6">
                 <SectionBar
                   sections={sections}
                   totalBeats={totalBeats}
@@ -741,10 +749,10 @@ export const Timeline = memo(function Timeline({
           {/* Ruler strip - 16px with measure lines */}
           <div className="relative h-4 shrink-0 border-b border-border-subtle bg-neutral-100/80">
             {/* Track label spacer */}
-            <div className="absolute left-0 top-0 bottom-0 w-4 sm:w-6 bg-neutral-200/50" />
+            <div className="absolute left-0 top-0 bottom-0 w-4 sm:w-6 portrait-phone:w-6 bg-neutral-200/50" />
 
             {/* Measure lines in ruler (every 4 beats) */}
-            <div className="absolute inset-0 left-4 sm:left-6">
+            <div className="absolute inset-0 left-4 sm:left-6 portrait-phone:left-6">
               {gridLines
                 .filter((b) => b % 4 === 0)
                 .map((beat) => {
@@ -780,7 +788,7 @@ export const Timeline = memo(function Timeline({
           </div>
 
           {/* Grid lines for tracks */}
-          <div className="absolute top-4 inset-x-0 bottom-0 left-4 sm:left-6 pointer-events-none">
+          <div className="absolute top-4 inset-x-0 bottom-0 left-4 sm:left-6 portrait-phone:left-6 pointer-events-none">
             {gridLines.map((beat) => {
               const leftPercent = (beat / totalBeats) * 100;
               const isMajor = beat % 4 === 0;
@@ -833,7 +841,7 @@ export const Timeline = memo(function Timeline({
               smalle liniaal alleen was op touch nauwelijks te raken. */}
           {readOnly && onSeek && (
             <div
-              className="absolute top-4 inset-x-0 bottom-0 left-4 sm:left-6 z-[15] cursor-pointer"
+              className="absolute top-4 inset-x-0 bottom-0 left-4 sm:left-6 portrait-phone:left-6 z-[15] cursor-pointer"
               style={{ touchAction: 'pan-y' }}
               data-testid="timeline-scrub-surface"
               {...trackScrub.handlers('self', 'deferred')}
@@ -843,7 +851,7 @@ export const Timeline = memo(function Timeline({
           {/* Playhead-lijn door de sporen — op wrapper-niveau zodat hij met
               bottom-0 exact tot de laatste rij loopt (het handvat zit in de
               liniaal, zie Playhead.tsx) */}
-          <div className="absolute top-4 inset-x-0 bottom-0 left-4 sm:left-6 pointer-events-none z-20">
+          <div className="absolute top-4 inset-x-0 bottom-0 left-4 sm:left-6 portrait-phone:left-6 pointer-events-none z-20">
             <div
               ref={playheadLineRef}
               className="absolute top-0 bottom-0 w-0.5 bg-error-500 -translate-x-1/2"
@@ -854,7 +862,9 @@ export const Timeline = memo(function Timeline({
           {!readOnly && hasNoClips && (
             <div className="absolute inset-0 top-4 flex items-center justify-center pointer-events-none">
               <p className="text-xs sm:text-sm text-text-muted italic">
+                {emptyHint ? emptyHint : <>
                 {t('studio.dragHint')}
+                </>}
               </p>
             </div>
           )}
@@ -863,3 +873,6 @@ export const Timeline = memo(function Timeline({
     </div>
   );
 });
+
+// Telefoon (PhoneClipActionBar, PhoneStudioLayout) gebruikt dezelfde clip-bewerkprops
+export type { ClipEditProps };

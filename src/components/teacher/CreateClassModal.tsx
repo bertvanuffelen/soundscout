@@ -43,8 +43,8 @@ export function CreateClassModal({ onClose, onCreate }: CreateClassModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 portrait-phone:items-end portrait-phone:p-0 portrait-phone:pt-[max(1rem,env(safe-area-inset-top))] landscape-phone:py-2">
+      <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md portrait-phone:max-w-none portrait-phone:rounded-b-none portrait-phone:rounded-t-3xl portrait-phone:max-h-[90dvh] portrait-phone:overflow-y-auto portrait-phone:overscroll-contain portrait-phone:pb-[max(1.5rem,env(safe-area-inset-bottom))] landscape-phone:max-h-[calc(100dvh-1rem)] landscape-phone:overflow-y-auto landscape-phone:overscroll-contain">
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold text-text-main">
@@ -52,7 +52,7 @@ export function CreateClassModal({ onClose, onCreate }: CreateClassModalProps) {
           </h2>
           <button
             onClick={onClose}
-            className="text-neutral-400 hover:text-neutral-600 p-1"
+            className="text-neutral-400 hover:text-neutral-600 p-1 phone:inline-flex phone:items-center phone:justify-center phone:min-w-11 phone:min-h-11"
             disabled={loading}
           >
             <X className="w-6 h-6" />

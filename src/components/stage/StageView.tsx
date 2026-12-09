@@ -9,6 +9,8 @@
  * De stappen komen uit `deriveStageSteps`; inleveren, bewaren en versies
  * uit `useStageSave` + `handInVersions`. Op een telefoon staan beeld en
  * stappen onder elkaar.
+ * Liggende telefoon (voorstel 9): links kop + beeld + speler, rechts de
+ * stappen — beide zonder scrollen in beeld (kop: StagePhoneLandscapeHeader).
  */
 
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
@@ -50,6 +52,8 @@ import { logger } from '../../utils/logger';
 import type { ActiveAssignment } from '../../lib/assignments';
 import { HandInCelebration } from './HandInCelebration';
 import { DiscardWorkModal } from '../common/DiscardWorkModal';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { StagePhoneLandscapeHeader } from './StagePhoneLayout';
 
 export function StageView() {
   const { t, i18n } = useTranslation();
@@ -88,6 +92,7 @@ export function StageView() {
   const sequences = useTimelineStore((s) => s.sequences);
   const { stopAll, stopTimeline } = useAudioEngine();
   const { isTeacher } = useAuth();
+  const phone = usePhoneLayout();
 
   useAudioCleanup();
   // Docentwijzigingen live meenemen (fase 4.1)
@@ -336,21 +341,29 @@ export function StageView() {
     <div className="h-dvh flex flex-col bg-brand-900 overflow-hidden">
       {/* Docentbalk: alleen voor een ingelogde docent */}
       {isTeacher && (
-        <div className="shrink-0 flex flex-wrap items-center gap-2 px-3 sm:px-5 py-2 bg-brand-800 text-white">
+        <div className="shrink-0 flex flex-wrap items-center gap-2 px-3 sm:px-5 py-2 bg-brand-800 text-white phone:flex-nowrap phone:py-1.5 phone:[&>button]:min-w-11 phone:[&>button]:min-h-11 phone:[&>button]:px-0">
           <GraduationCap className="w-4 h-4 text-accent-400" aria-hidden="true" />
           <b className="text-sm">{t('podium.teacher.label')}</b>
           <span className="flex-1" />
           <Button variant="secondary" size="sm" onClick={() => { stopTimeline(); setShowPresentation(true); }}>
-            <Monitor className="w-4 h-4 mr-1.5" aria-hidden="true" />
+            <Monitor className="w-4 h-4 mr-1.5 phone:mr-0" aria-hidden="true" />
+            {/* Telefoon: alleen iconen (44px), zodat de balk één smalle regel blijft */}
+            <span className="phone:sr-only">
             {t('podium.teacher.present')}
+            </span>
           </Button>
           <Button variant="secondary" size="sm" onClick={() => setShowTemplateModal(true)}>
-            <Flag className="w-4 h-4 mr-1.5" aria-hidden="true" />
+            <Flag className="w-4 h-4 mr-1.5 phone:mr-0" aria-hidden="true" />
+            <span className="phone:sr-only">
             {t('podium.teacher.template')}
+            </span>
           </Button>
         </div>
       )}
 
+      {/* Liggende telefoon: de kop staat in de linkerkolom (StagePhoneLandscapeHeader) */}
+      {phone !== 'landscape' && (
+      <>
       {/* Kop: studio · titel · status */}
       <header className="shrink-0 flex items-center gap-2 sm:gap-3 bg-bg-surface border-b border-border-subtle px-3 sm:px-5 py-2.5">
         <Button variant="secondary" size="sm" onClick={handleBackToStudio} disabled={isSubmitting} aria-label={t('stage.backToStudio')}>
@@ -374,15 +387,29 @@ export function StageView() {
         </label>
         <div className="shrink-0">{statusChip}</div>
       </header>
+      </>
+      )}
 
       {/* Beeld + stappen */}
-      <main className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
+      <main className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden landscape-phone:flex-row landscape-phone:overflow-visible">
         {/* min-h = beeld (min 220px) + afspeelbalk (80px): op een liggende
             telefoon is 46dvh maar ±170px en viel de inhoud over de stappen */}
-        <div className="h-[46dvh] min-h-[300px] lg:h-auto lg:min-h-0 lg:flex-1 min-w-0 flex shrink-0 lg:shrink">
+        <div className="h-[46dvh] min-h-[300px] lg:h-auto lg:min-h-0 lg:flex-1 min-w-0 flex shrink-0 lg:shrink phone:[&:has([data-phone-storyboard])]:h-auto phone:[&:has([data-phone-storyboard])]:min-h-0 landscape-phone:h-auto landscape-phone:min-h-0 landscape-phone:w-[470px] landscape-phone:max-w-[56%] landscape-phone:flex-col landscape-phone:bg-brand-900">
+          {/* Staande telefoon + storyboard: het beeld op volle breedte bepaalt de hoogte
+              (StageVisual markeert dat met data-phone-storyboard) */}
+          {phone === 'landscape' && (
+            <StagePhoneLandscapeHeader
+              onBackToStudio={handleBackToStudio}
+              isSubmitting={isSubmitting}
+              title={compositionName}
+              onTitleChange={setCompositionName}
+              titleLocked={titleLocked}
+              statusChip={statusChip}
+            />
+          )}
           <StageVisual zoomed={zoomed} onPlayed={() => setListened(true)} />
         </div>
-        <aside className="lg:w-[360px] shrink-0 bg-bg-app lg:overflow-y-auto px-4 py-4">
+        <aside className="lg:w-[360px] shrink-0 bg-bg-app lg:overflow-y-auto px-4 py-4 landscape-phone:flex-1 landscape-phone:min-w-0 landscape-phone:overflow-y-auto landscape-phone:px-3 landscape-phone:py-3">
           <StageMission
             steps={steps}
             session={classSession}

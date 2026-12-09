@@ -17,6 +17,8 @@ import { useThemeStore } from '../../stores/themeStore';
 import { getThemeSummary, DEFAULT_THEME_ID } from '../../data/themes';
 import { Button } from '../ui/Button';
 import { praatplaatToStoryboard } from '../../utils/praatplaatStoryboard';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { PraatplaatSelectPhone } from './PraatplaatSelectPhone';
 
 export function PraatplaatSelectScreen() {
   const { t } = useTranslation();
@@ -26,6 +28,7 @@ export function PraatplaatSelectScreen() {
   const setComposeMode = useAppStore((s) => s.setComposeMode);
   const goToMap = useAppStore((s) => s.goToMap);
   const goToStart = useAppStore((s) => s.goToStart);
+  const phone = usePhoneLayout();
 
   // Plek verzetten vanaf het podium: begin bij de huidige plek
   const [selectedPos, setSelectedPos] = useState<{ x: number; y: number } | null>(
@@ -117,6 +120,25 @@ export function PraatplaatSelectScreen() {
     // Fallback — zou niet moeten voorkomen
     goToStart();
     return null;
+  }
+
+  // --- Telefoon (mobiel voorstel 3): de plaat vult het scherm; zelfde staat en handlers ---
+  if (phone) {
+    return (
+      <PraatplaatSelectPhone
+        layout={phone}
+        name={activePraatplaat.name}
+        imageUrl={activePraatplaat.imageUrl}
+        ratio={imageRatio}
+        onImageRatio={setImageRatio}
+        selectedPos={selectedPos}
+        frameRef={imageRef}
+        onImageClick={handleImageClick}
+        onKeyDown={handleKeyDown}
+        onBack={handleBack}
+        onConfirm={handleConfirm}
+      />
+    );
   }
 
   return (

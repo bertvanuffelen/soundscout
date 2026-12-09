@@ -10,6 +10,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bug, HelpCircle, MessageSquare, ChevronDown, ChevronUp, Send, Check, X } from 'lucide-react';
 import { Modal, Button } from '../ui';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 import {
   sendFeedback,
   validateFeedback,
@@ -34,6 +35,7 @@ const CATEGORIES: { id: FeedbackCategory; icon: typeof Bug }[] = [
 
 export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModalProps) {
   const { t } = useTranslation();
+  const phone = usePhoneLayout();
 
   // Form state
   const [category, setCategory] = useState<FeedbackCategory | null>(null);
@@ -159,8 +161,28 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
       size="md"
       closeOnBackdrop={!isSubmitting}
       closeOnEscape={!isSubmitting}
+      className="landscape-phone:max-w-[720px]"
+      // Telefoon: versturen als vaste voet (voorstel 11); tablet/desktop: onderaan de inhoud
+      footer={phone ? (
+        <Button
+          onClick={handleSubmit}
+          isLoading={isSubmitting}
+          disabled={isSubmitting || rateLimitSeconds > 0}
+          className="w-full"
+        >
+          <Send className="w-4 h-4 mr-2" />
+          {isSubmitting
+            ? t('feedback.submitting')
+            : mode === 'error'
+              ? t('feedback.submitError')
+              : t('feedback.submitFeedback')
+          }
+        </Button>
+      ) : undefined}
     >
-      <div className="space-y-4">
+      {/* Liggende telefoon: uitleg links, invullen rechts */}
+      <div className="space-y-4 landscape-phone:space-y-0 landscape-phone:grid landscape-phone:grid-cols-2 landscape-phone:gap-x-6 landscape-phone:items-start">
+        <div className="space-y-4">
         {/* Header with app name */}
         <div className="flex items-center gap-2 text-sm text-text-muted border-b border-neutral-200 pb-3 -mt-2">
           <img
@@ -230,6 +252,9 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
           </div>
         )}
 
+        </div>
+
+        <div className="space-y-4">
         {/* Message textarea */}
         <div>
           <label className="block text-sm font-medium text-text-main mb-1">
@@ -284,6 +309,7 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
           </div>
         )}
 
+        {!phone && (<>
         {/* Submit button */}
         <Button
           onClick={handleSubmit}
@@ -299,6 +325,8 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
               : t('feedback.submitFeedback')
           }
         </Button>
+        </>)}
+        </div>
       </div>
     </Modal>
   );

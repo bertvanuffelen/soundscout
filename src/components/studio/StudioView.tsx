@@ -21,6 +21,10 @@ import { useAudioCleanup } from '../../hooks/useAudioCleanup';
 import { useRescheduleOnChange } from '../../hooks/useRescheduleOnChange';
 import { useStudioKeyboardShortcuts } from '../../hooks/useStudioKeyboardShortcuts';
 import { useUndoRedoTimeline } from '../../hooks/useUndoRedoTimeline';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { PhoneStudioTopBar } from './mobile/PhoneStudioTopBar';
+import { PhoneStudioLayout } from './mobile/PhoneStudioLayout';
+import { useDisarmOnOutsideTap } from './mobile/useDisarmOnOutsideTap';
 import { SampleLibrary } from './SampleLibrary';
 import { Timeline } from './Timeline';
 import { TransportControls } from './TransportControls';
@@ -524,8 +528,129 @@ export function StudioView() {
     onRedo: redo,
   });
 
+  // --- Telefoonindeling (staand én liggend) ---
+  // Eigen opbouw in PhoneStudioLayout (binnen de DndContext) + PhoneStudioTopBar;
+  // de templatebanner, DragOverlay, afspeelbalk (staand) en vensters hieronder
+  // zijn gedeeld. Desktop/tablet (phoneLayout === null) blijft ongewijzigd.
+  const phoneLayout = usePhoneLayout();
+  useDisarmOnOutsideTap(phoneLayout !== null);
+  // Geen telefoonindeling meer (draaien naar tablet, venster groter) of de
+  // studio verlaten: niets blijft klaarstaan
+  useEffect(() => {
+    if (!phoneLayout) useSelectionStore.getState().disarmSound();
+  }, [phoneLayout]);
+  useEffect(() => () => useSelectionStore.getState().disarmSound(), []);
+
+  const phoneClipEdit = selectedClipData ? {
+    clip: selectedClipData.clip,
+    sample: selectedClipData.sample,
+    onTrim: handleTrimClick,
+    onDelete: handleDeleteClick,
+    onDuplicate: handleDuplicate,
+    onClipVolumeChange: handleClipVolumeChange,
+    onClipMuteToggle: handleClipMuteToggle,
+    onClipLabelChange: handleClipLabelChange,
+    onClipEffectsApply: handleClipEffectsApply,
+    onEditPattern: isSequenceSampleId(selectedClipData.clip.sampleId)
+      ? () => {
+          const seqId = getSequenceIdFromSampleId(selectedClipData.clip.sampleId);
+          if (seqId) handleOpenSequence(seqId);
+        }
+      : undefined,
+    locked: templateLockOptions.clipsLocked && (selectedClipData.clip.fromTemplate === true),
+  } : null;
+
+  const phoneView = phoneLayout && (
+    <PhoneStudioLayout
+      orientation={phoneLayout}
+      libraryProps={{
+        samples: librarySamples,
+        onPreview: handlePreview,
+        selectedSampleId: selectedLibrarySampleId,
+        onSelectSample: setSelectedLibrarySampleId,
+        sequences,
+        onOpenSequence: handleOpenSequence,
+        onAddSequence: handleAddSequence,
+        onCollectMore: handleBack,
+        onAddEffectSound: handleAddEffectSound,
+        effectSounds: effectSoundItems,
+        onOpenEffectSound: handleOpenEffectSound,
+        onPreviewEffectSound: handlePreviewEffectSound,
+        onPreviewSequence: (id) => void handlePreviewSequence(id),
+        previewSequenceId,
+        onStopPreview: handleStopPreview,
+      }}
+      clipEdit={phoneClipEdit}
+      bpm={bpm}
+      onClearSelection={clearSelection}
+      hasStorytelling={hasStorytelling}
+      timeline={sequencerOpen ? (
+        <StudioSequencerPanel
+          samples={librarySamples}
+          isFreeMode={composeMode === 'free'}
+          onDone={handleCloseSequencer}
+        />
+      ) : (
+        <Timeline
+          tracks={tracks}
+          samples={samplesWithSequences}
+          bpm={bpm}
+          totalBeats={totalBeats}
+          isPlaying={isPlaying}
+          onSeek={handleSeek}
+          snapPreview={snapPreview}
+          externalScrollRef={timelineScrollRef}
+          onUndo={undo}
+          onRedo={redo}
+          canUndo={canUndo}
+          canRedo={canRedo}
+          selectedLibrarySampleName={null}
+          onAddToTrack={handleAddToTrack}
+          clipEdit={phoneClipEdit}
+          hideHeader
+          emptyHint={t('mobile.studio.emptyHint')}
+        />
+      )}
+    />
+  );
+
+  // Liggend: de afspeelknoppen staan in de bovenbalk (zelfde modus-bewuste
+  // bediening als de afspeelbalk hieronder; keuzelijsten klappen omlaag)
+  const phoneTopBar = phoneLayout && (
+    <PhoneStudioTopBar
+      orientation={phoneLayout}
+      onBack={handleBack}
+      onGoToStage={handleGoToStage}
+      canGoToStage={hasClips}
+      onUndo={undo}
+      onRedo={redo}
+      canUndo={canUndo}
+      canRedo={canRedo}
+      samples={samplesWithSequences}
+      scrollRef={timelineScrollRef}
+      transport={phoneLayout === 'landscape' ? (
+        <TransportControls
+          isPlaying={sequencerOpen ? seqIsPlaying : isPlaying}
+          hasClips={sequencerOpen ? true : hasClips}
+          onPlay={sequencerOpen ? handleSeqPlay : handlePlay}
+          onPause={sequencerOpen ? handleSeqStop : handlePause}
+          onRewind={sequencerOpen ? handleSeqStop : handleRewind}
+          loopMode={sequencerOpen ? 'whole' : loopMode}
+          canLoopSection={sequencerOpen ? false : canLoopSection}
+          onLoopWhole={sequencerOpen ? () => undefined : handleLoopWhole}
+          onLoopSection={sequencerOpen ? () => undefined : handleLoopSection}
+          onLoopOff={sequencerOpen ? () => undefined : handleLoopOff}
+          trailing={<TempoPicker />}
+        />
+      ) : undefined}
+    />
+  );
+
   return (
-    <div className="h-dvh flex flex-col overflow-hidden bg-studio-bg md:bg-bg-app">
+    <div className="h-dvh flex flex-col overflow-hidden bg-studio-bg md:bg-bg-app phone:bg-studio-bg">
+      {phoneTopBar}
+      {!phoneLayout && (
+      <>
       {/* Navigatiebalk — donker kader (designronde nov 2026). Zelfde plek en
           hoogte als voorheen. De terugknop naar de kaart staat er altijd
           (wens Bert 17-11); "Verzamel meer geluiden" in de maakbalk doet
@@ -582,13 +707,15 @@ export function StudioView() {
           </button>
         </div>
       )}
+      </>
+      )}
 
       {/* Feedback woont op het podium (testronde 2): de FeedbackBanner is
           daarheen verhuisd — de studio blijft de rustige werkplek */}
 
       {/* Template info banner */}
       {activeTemplate && (
-        <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 bg-accent-50 border-b border-accent-200 text-xs sm:text-sm text-accent-800">
+        <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 bg-accent-50 border-b border-accent-200 text-xs sm:text-sm text-accent-800 phone:shrink-0">
           <span className="font-semibold">{t('templates.activeBanner')}</span>
           <span className="truncate">{activeTemplate.name}</span>
           {activeTemplate.instructions && (
@@ -607,6 +734,9 @@ export function StudioView() {
         onDragEnd={handleDragEnd}
         onDragCancel={handleDragCancel}
       >
+        {phoneView}
+        {!phoneLayout && (
+        <>
         {/* Content area: Library, Split, or Image — depends on storytelling state.
             (Klikken hier sluit de sequencer niet meer: alleen Klaar of ✕.) */}
         <div className="contents">
@@ -742,6 +872,8 @@ export function StudioView() {
           } : null}
         />
         )}
+        </>
+        )}
 
         {/* Drag Overlay - hidden when snap preview is visible (only snap preview shows drop location) */}
         <DragOverlay>
@@ -774,6 +906,7 @@ export function StudioView() {
       {/* Transport Controls */}
       {/* Modus-bewust: met een open sequencer-tab speelt de grote play-knop
           de sequence (rondlopend, eigen engine); anders de compositie. */}
+      {phoneLayout !== 'landscape' && (
       <TransportControls
         isPlaying={sequencerOpen ? seqIsPlaying : isPlaying}
         hasClips={sequencerOpen ? true : hasClips}
@@ -787,6 +920,7 @@ export function StudioView() {
         onLoopOff={sequencerOpen ? () => undefined : handleLoopOff}
         trailing={<TempoPicker />}
       />
+      )}
 
       {/* Geluidseffect stap 1: kies een geluid */}
       <Modal isOpen={effectPickerOpen} onClose={() => setEffectPickerOpen(false)} title={t('studio.effectPickerTitle')} size="md">
@@ -853,7 +987,7 @@ export function StudioView() {
           key={studioToast.id}
           role="status"
           data-testid="studio-toast"
-          className="fixed left-1/2 -translate-x-1/2 bottom-24 z-toast type-body rounded-full bg-brand-900 text-white px-5 py-3 shadow-xl inline-flex items-center gap-2 max-w-[90vw]"
+          className="fixed left-1/2 -translate-x-1/2 bottom-24 landscape-phone:bottom-4 z-toast type-body rounded-full bg-brand-900 text-white px-5 py-3 shadow-xl inline-flex items-center gap-2 max-w-[90vw]"
         >
           <Check className="w-4 h-4 text-accent-400 shrink-0" aria-hidden="true" />
           {studioToast.text}

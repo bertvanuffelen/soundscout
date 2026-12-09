@@ -365,6 +365,21 @@ A praatplaat (sound map) is a class activity where students create compositions 
 
 **Key files**: `src/lib/praatplaat.ts` (Supabase client), `src/hooks/usePraatplaten.ts` (teacher hook), `src/components/praatplaat/` (PraatplaatSelectScreen, PraatplaatViewer, SharedPraatplaatViewer, PraatplaatSpot), `src/utils/praatplaatClustering.ts` (generic clustering), `src/components/teacher/` (PraatplaatCard, CreatePraatplaatModal, SharePraatplaatModal).
 
+### Telefoonindeling (dec 2026)
+
+Op een telefoon heeft de app een eigen indeling; desktop en tablet zijn daarbij **niet** veranderd. Eén codebasis: logica (stores, audio, opslaan) bestaat één keer, alleen de indeling is op een telefoon anders.
+
+- **Herkenning — één regel, twee spiegels**: CSS-varianten in `src/index.css` en `usePhoneLayout()` (`src/hooks/usePhoneLayout.ts`, geeft `'portrait' | 'landscape' | null`).
+  - `landscape-phone:` = liggend, ≤ 540px hoog **én** ≤ 960px breed (de breedtegrens houdt een laag desktopvenster of ingezoomde Chromebook erbuiten)
+  - `portrait-phone:` = elk ander scherm smaller dan 640px
+  - `phone:` = die twee samen
+  - `short:` is van vóór de telefoonindeling (geen breedtegrens) — **niet** voor nieuw werk gebruiken.
+- **Naad per scherm**: het bestaande component houdt de code van desktop/tablet en krijgt bovenaan `if (phone) return <XPhone … />`. De telefoonweergave staat in een eigen bestand (`XPhone.tsx` naast het scherm, of een map `mobile/`) en krijgt state en handlers via props — nooit eigen kopieën van logica. Voorbeelden: `Modal` → `ModalPhone`, `Scene` → `ScenePhone`, `StudioView` → `studio/mobile/PhoneStudioLayout`, `PresentationSurface` → `PresentationSurfacePhone`, `LocationScene` → `LocationScenePhone`, `MapView` → `MapViewPhone`.
+- **Kleine verschillen** (maat, marge, verbergen): alleen een `phone:`/`portrait-phone:`/`landscape-phone:`-klasse erbij op de bestaande regel.
+- **Harde regel bij telefoonwerk**: in bestanden die al bestonden mag je alleen regels **toevoegen**, of een bestaande regel uitbreiden met telefoon-klassen. Geen bestaande regel wijzigen of weghalen. Bewaker: `npm run check:desktop` (`scripts/check-desktop-untouched.mjs`, vergelijkt met `origin/main`; uitzonderingen met reden in `scripts/desktop-allowlist.json`). Draai hem op elke branch met telefoonwerk — niet in CI, want gewoon desktopwerk mag bestaande regels wél wijzigen.
+- **Vangnet**: `e2e/layout.spec.ts` (schermfoto's per formaat, incl. beide telefoonformaten) en `e2e/studio-desktop.spec.ts` (bediening met de muis op 1366×768, 1024×768 en 768×1024: slepen, verplaatsen, loopgreep, dupliceren, vervormen, inkorten, afspelen).
+- Telefoonteksten staan onder `mobile.*` in de i18n-bestanden.
+
 ### i18n
 
 Translation files at `src/i18n/locales/{nl,en}.json`. Uses `useTranslation()` hook. Keys are nested (e.g., `studio.timeline`, `samples.park-birds`). Some content arrays (e.g., `teacher.guide.sections.*.content`) mix plain strings with structured objects `{ type: 'heading', text: string }` — rendered via `isStructuredItem()` type guard in `TeacherGuideScreen`.
