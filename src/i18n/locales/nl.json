@@ -1034,6 +1034,29 @@
             "text": "De klas raadt de plek. Waar hoorde je dat aan?"
           }
         ]
+      },
+      "kerst": {
+        "title": "Kerst: hoe klinkt het huis van de kerstman?",
+        "level": "Groep 3–8",
+        "goal": "Leerlingen maken een soundscape van één kamer in het huis van de kerstman en ervaren hoe volgorde en lagen een verhaal vertellen.",
+        "phases": [
+          {
+            "name": "Oriënteren",
+            "text": "Bekijk samen de plaat. Wat hoor je in elke kamer?"
+          },
+          {
+            "name": "Onderzoeken",
+            "text": "Kies één kamer. Verzamel zes geluiden die jij erbij vindt passen."
+          },
+          {
+            "name": "Uitvoeren",
+            "text": "Begin rustig, bouw op in lagen en lever in."
+          },
+          {
+            "name": "Evalueren",
+            "text": "De klas raadt de kamer. Waar hoorde je dat aan?"
+          }
+        ]
       }
     },
     "sectionSubtitle": "Kant-en-klare lessen: kies er een, kies een klas en controleer wat je leerlingen zien. Maak ook je eigen leskaarten.",
@@ -2384,7 +2407,8 @@
     "robotfabriek": "Robotfabriek",
     "sportveld": "Sportveld",
     "piratenmarkt": "Piratenmarkt",
-    "sinterklaasPaleis": "Het Sinterklaaspaleis"
+    "sinterklaasPaleis": "Het Sinterklaaspaleis",
+    "kersthuis": "Het huis van de kerstman"
   },
   "praatplaat": {
     "select": {

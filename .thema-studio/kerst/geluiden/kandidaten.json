@@ -1,0 +1,4548 @@
+[
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-smid",
+  "nl": "Smid",
+  "en": "Blacksmith",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-smid__fs475416.mp3",
+    "type": "freesound",
+    "naam": "Metal hit_1(sword, hammer, blacksmith).wav",
+    "auteur": "o_ciz",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/o_ciz/sounds/475416/",
+    "duur": 2.0,
+    "bronduur": 4.0,
+    "bewerking": "stilte-trim, gain +11.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-smid__fs434339.mp3",
+    "type": "freesound",
+    "naam": "Hammer hitting an anvil",
+    "auteur": "draftcraft",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/draftcraft/sounds/434339/",
+    "duur": 7.5,
+    "bronduur": 19.64,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +7.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-smid__fs841804.mp3",
+    "type": "freesound",
+    "naam": "Metallic Slam (Anvil)",
+    "auteur": "OOF9",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/OOF9/sounds/841804/",
+    "duur": 2.0,
+    "bronduur": 3.52,
+    "bewerking": "stilte-trim, gain -7.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-blaasbalg",
+  "nl": "Blaasbalg",
+  "en": "Bellows",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-blaasbalg__hergebruik-stoomboot-kolen.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/stoomboot/stoomboot-kolen.mp3",
+    "naam": "Forge - Adding coal",
+    "auteur": "ldezem",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ldezem/sounds/386143/",
+    "duur": 2.26
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-blaasbalg__fs368498.mp3",
+    "type": "freesound",
+    "naam": "bellows.wav",
+    "auteur": "lensson",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/lensson/sounds/368498/",
+    "duur": 5.33,
+    "bronduur": 5.88,
+    "bewerking": "stilte-trim, gain +8.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-glas",
+  "nl": "Glasblazer",
+  "en": "Glassblower",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-glas__fs35631.mp3",
+    "type": "freesound",
+    "naam": "crystal_glass.wav",
+    "auteur": "reinsamba",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/reinsamba/sounds/35631/",
+    "duur": 2.0,
+    "bronduur": 4.82,
+    "bewerking": "stilte-trim, gain +2.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-glas__fs89925.mp3",
+    "type": "freesound",
+    "naam": "sot19.aif",
+    "auteur": "lsprice",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/lsprice/sounds/89925/",
+    "duur": 2.0,
+    "bronduur": 1.33,
+    "bewerking": "stilte-trim, gain +21.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-glas__fs89924.mp3",
+    "type": "freesound",
+    "naam": "sot18.aif",
+    "auteur": "lsprice",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/lsprice/sounds/89924/",
+    "duur": 2.0,
+    "bronduur": 1.73,
+    "bewerking": "stilte-trim, gain +23.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-brug",
+  "nl": "Ophaalbrug",
+  "en": "Drawbridge",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-brug__hergebruik-haven-katrol.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/piraten/haven/haven-katrol.mp3",
+    "naam": "Creaking Metal Wire of Wooden Gate",
+    "auteur": "qubodup",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/qubodup/sounds/861827/",
+    "duur": 2.67
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-brug__fs336888.mp3",
+    "type": "freesound",
+    "naam": "Gate-Heavy-OpenClose-WAV.wav",
+    "auteur": "Omnisis",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Omnisis/sounds/336888/",
+    "duur": 7.5,
+    "bronduur": 9.81,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain -13.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-brug__fs701115.mp3",
+    "type": "freesound",
+    "naam": "big-metal-chain_w_lift_elevator_servo_ascending_up_or_down_movement_.mp3",
+    "auteur": "Artninja",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/Artninja/sounds/701115/",
+    "duur": 7.5,
+    "bronduur": 12.08,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain -3.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-poort",
+  "nl": "Poort",
+  "en": "Gate",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-poort__hergebruik-huiskamer-deur.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-deur.mp3",
+    "naam": "Squeaky door opened quickly.wav",
+    "auteur": "CastIronCarousel",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/CastIronCarousel/sounds/216878/",
+    "duur": 2.4
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-poort__hergebruik-grogkroeg-deur.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/piraten/grogkroeg/grogkroeg-deur.mp3",
+    "naam": "Bedroom wooden  door close mic-ed mono - Post Squeak no knocks.wav",
+    "auteur": "MattRuthSound",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/MattRuthSound/sounds/381964/",
+    "duur": 1.2
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-poort__fs402464.mp3",
+    "type": "freesound",
+    "naam": "Door Open Close Heavy Wooden Medium Creak Seal Theatre",
+    "auteur": "LampEight",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/LampEight/sounds/402464/",
+    "duur": 6.68,
+    "bronduur": 6.83,
+    "bewerking": "stilte-trim, gain +18.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-poort__fs402465.mp3",
+    "type": "freesound",
+    "naam": "Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre",
+    "auteur": "LampEight",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/LampEight/sounds/402465/",
+    "duur": 3.33,
+    "bronduur": 3.91,
+    "bewerking": "stilte-trim, gain +4.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-vuurwerk",
+  "nl": "Vuurwerk",
+  "en": "Fireworks",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-vuurwerk__fs455545.mp3",
+    "type": "freesound",
+    "naam": "Firework Battery #1",
+    "auteur": "Kinoton",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Kinoton/sounds/455545/",
+    "duur": 7.5,
+    "bronduur": 16.25,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +4.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-vuurwerk__fs588199.mp3",
+    "type": "freesound",
+    "naam": "Firework Whistlers",
+    "auteur": "el_boss",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/el_boss/sounds/588199/",
+    "duur": 6.66,
+    "bronduur": 6.66,
+    "bewerking": "stilte-trim, gain -6.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-vuurwerk__fs336008.mp3",
+    "type": "freesound",
+    "naam": "Whistle and Explosion Single_Firework",
+    "auteur": "Rudmer_Rotteveel",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/336008/",
+    "duur": 2.0,
+    "bronduur": 2.39,
+    "bewerking": "stilte-trim, gain +8.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-ijs",
+  "nl": "Glijden op het ijs",
+  "en": "Sliding on ice",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-ijs__fs735421.mp3",
+    "type": "freesound",
+    "naam": "BF_slide the wall",
+    "auteur": "maatre",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/maatre/sounds/735421/",
+    "duur": 2.0,
+    "bronduur": 1.86,
+    "bewerking": "stilte-trim, gain +8.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-ijs__fs514299.mp3",
+    "type": "freesound",
+    "naam": "body falling on rug",
+    "auteur": "Futuretechman",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Futuretechman/sounds/514299/",
+    "duur": 2.0,
+    "bronduur": 1.47,
+    "bewerking": "stilte-trim, gain +7.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-ijs__fs810194.mp3",
+    "type": "freesound",
+    "naam": "slip and fall",
+    "auteur": "mokasza",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/mokasza/sounds/810194/",
+    "duur": 2.37,
+    "bronduur": 3.04,
+    "bewerking": "stilte-trim, gain -4.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-zaag",
+  "nl": "Houtsnijder",
+  "en": "Woodcarver",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-zaag__fs566037.mp3",
+    "type": "freesound",
+    "naam": "deeper saw wood.wav",
+    "auteur": "Pagey1969",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Pagey1969/sounds/566037/",
+    "duur": 7.5,
+    "bronduur": 12.25,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-zaag__fs566040.mp3",
+    "type": "freesound",
+    "naam": "Saw wood 3.wav",
+    "auteur": "Pagey1969",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Pagey1969/sounds/566040/",
+    "duur": 7.5,
+    "bronduur": 14.67,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +6.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-zaag__fs135859.mp3",
+    "type": "freesound",
+    "naam": "WOOD_SAW_SHORT_001.wav",
+    "auteur": "JoelAudio",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/JoelAudio/sounds/135859/",
+    "duur": 2.0,
+    "bronduur": 1.7,
+    "bewerking": "stilte-trim, gain +3.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-kaars",
+  "nl": "Kaarsenmaker",
+  "en": "Candle maker",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-kaars__fs334674.mp3",
+    "type": "freesound",
+    "naam": "Intense Sizzling 2",
+    "auteur": "Yoyodaman234",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Yoyodaman234/sounds/334674/",
+    "duur": 4.0,
+    "bronduur": 7.34,
+    "bewerking": "stilte-trim, gain +5.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-kaars__fs862443.mp3",
+    "type": "freesound",
+    "naam": "Hot Water Spilling out while Boiling Eggs",
+    "auteur": "bassimat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/bassimat/sounds/862443/",
+    "duur": 3.25,
+    "bronduur": 3.25,
+    "bewerking": "stilte-trim, gain +13.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-trompet",
+  "nl": "Herautstrompet",
+  "en": "Herald trumpet",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-trompet__fs242207.mp3",
+    "type": "freesound",
+    "naam": "fanfare.mp3",
+    "auteur": "Wagna",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Wagna/sounds/242207/",
+    "duur": 7.69,
+    "bronduur": 8.14,
+    "bewerking": "stilte-trim, gain -2.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-trompet__fs242208.mp3",
+    "type": "freesound",
+    "naam": "failfare.mp3",
+    "auteur": "Wagna",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Wagna/sounds/242208/",
+    "duur": 2.16,
+    "bronduur": 3.06,
+    "bewerking": "stilte-trim, gain -0.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-trompet__fs400163.mp3",
+    "type": "freesound",
+    "naam": "Fanfare short.wav",
+    "auteur": "vitovsky1",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/vitovsky1/sounds/400163/",
+    "duur": 2.97,
+    "bronduur": 6.13,
+    "bewerking": "stilte-trim, gain -3.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-uil",
+  "nl": "Robotuil",
+  "en": "Robot owl",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-uil__fs784609.mp3",
+    "type": "freesound",
+    "naam": "Birds of Prey - Barred Owl Hooting, Distant",
+    "auteur": "TheKingOfGeeks360",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/TheKingOfGeeks360/sounds/784609/",
+    "duur": 2.0,
+    "bronduur": 2.86,
+    "bewerking": "stilte-trim, gain +22.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-uil__fs871237.mp3",
+    "type": "freesound",
+    "naam": "Owl-1",
+    "auteur": "SyntaxSeed",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/SyntaxSeed/sounds/871237/",
+    "duur": 4.0,
+    "bronduur": 4.0,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-uil__fs871238.mp3",
+    "type": "freesound",
+    "naam": "Owl-2",
+    "auteur": "SyntaxSeed",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/SyntaxSeed/sounds/871238/",
+    "duur": 2.0,
+    "bronduur": 2.88,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-uil__fs465697.mp3",
+    "type": "freesound",
+    "naam": "Owl Hoot",
+    "auteur": "Breviceps",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Breviceps/sounds/465697/",
+    "duur": 3.74,
+    "bronduur": 4.39,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-uil__fs398734.mp3",
+    "type": "freesound",
+    "naam": "owl.wav",
+    "auteur": "Anthousai",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Anthousai/sounds/398734/",
+    "duur": 3.5,
+    "bronduur": 4.0,
+    "bewerking": "stilte-trim, gain +13.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-uil__fs361899.mp3",
+    "type": "freesound",
+    "naam": "owl.wav",
+    "auteur": "AndrewJonesFoto",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/AndrewJonesFoto/sounds/361899/",
+    "duur": 7.5,
+    "bronduur": 15.25,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +2.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-uil__fs415153.mp3",
+    "type": "freesound",
+    "naam": "Owl Hooting.mp3",
+    "auteur": "howebzar",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/howebzar/sounds/415153/",
+    "duur": 4.56,
+    "bronduur": 5.86,
+    "bewerking": "stilte-trim, gain +18.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-uil__fs655380.mp3",
+    "type": "freesound",
+    "naam": "Tawny Owl",
+    "auteur": "faxfaxfax",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/faxfaxfax/sounds/655380/",
+    "duur": 6.34,
+    "bronduur": 7.18,
+    "bewerking": "stilte-trim, gain +2.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-uil__fs479588.mp3",
+    "type": "freesound",
+    "naam": "R01-27-Great Horned Owl Hoot.wav",
+    "auteur": "craigsmith",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/479588/",
+    "duur": 7.5,
+    "bronduur": 9.35,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +12.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-handbel",
+  "nl": "Handbel kerstman",
+  "en": "Santa's hand bell",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-handbel__hergebruik-bakkerij-ovenbel.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/bakkerij/bakkerij-ovenbel.mp3",
+    "naam": "Ringing bell - happy.wav",
+    "auteur": "domrodrig",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/domrodrig/sounds/116779/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-handbel__hergebruik-stoomboot-bel.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/stoomboot/stoomboot-bel.mp3",
+    "naam": "Ship Bell Single Ring",
+    "auteur": "Sojan",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sojan/sounds/353233/",
+    "duur": 2.01
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-handbel__fs503134.mp3",
+    "type": "freesound",
+    "naam": "Small Bell Ringing.wav",
+    "auteur": "se2001",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/se2001/sounds/503134/",
+    "duur": 7.5,
+    "bronduur": 14.14,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +4.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-handbel__fs767307.mp3",
+    "type": "freesound",
+    "naam": "BELLHand_Ringing Small Hand Bell_HvD_OwSFX",
+    "auteur": "Hano_van_Dalen",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Hano_van_Dalen/sounds/767307/",
+    "duur": 7.5,
+    "bronduur": 11.33,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-hond",
+  "nl": "Robothond met worstjes",
+  "en": "Robot dog with sausages",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-hond__hergebruik-stoomboot-hond.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/stoomboot/stoomboot-hond.mp3",
+    "naam": "Puppy Bark",
+    "auteur": "AntumDeluge",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/AntumDeluge/sounds/583142/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-hond__hergebruik-huiskamer-hond.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-hond.mp3",
+    "naam": "dog tripple bark",
+    "auteur": "crazymonke9",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/crazymonke9/sounds/418108/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-hond__fs612856.mp3",
+    "type": "freesound",
+    "naam": "Dogs bark and howl",
+    "auteur": "Weak_Hero",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Weak_Hero/sounds/612856/",
+    "duur": 6.25,
+    "bronduur": 6.53,
+    "bewerking": "stilte-trim, gain +10.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-hond__fs625496.mp3",
+    "type": "freesound",
+    "naam": "Animal Dog Bark 21.wav",
+    "auteur": "abhisheky948",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/abhisheky948/sounds/625496/",
+    "duur": 2.0,
+    "bronduur": 1.78,
+    "bewerking": "stilte-trim, gain +6.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-kat",
+  "nl": "Kat duwt sneeuw van het dak",
+  "en": "Cat knocks snow off the roof",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-kat__hergebruik-dak-kat.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-kat.mp3",
+    "naam": "cat meow",
+    "auteur": "tuberatanka",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/tuberatanka/sounds/110011/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-kat__hergebruik-dak-sneeuw.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-sneeuw.mp3",
+    "naam": "gegenereerd: “A big heap of wet snow sliding down a tiled roof with a soft rushing whoosh, then one heavy muffled thump as it lands, clean and dry, no music, no reverb, no voices”",
+    "auteur": "Higgsfield `mirelo_text_to_audio` (job `58ca11b2-3e83-45e2-ad86-be44ea86af0d`)",
+    "licentie": "eigen gebruik, geen vermelding nodig",
+    "url": "—",
+    "duur": 4.0
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-kat__fs110011.mp3",
+    "type": "freesound",
+    "naam": "cat meow",
+    "auteur": "tuberatanka",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/tuberatanka/sounds/110011/",
+    "duur": 2.0,
+    "bronduur": 1.54,
+    "bewerking": "stilte-trim, gain -9.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-kat__fs732520.mp3",
+    "type": "freesound",
+    "naam": "Young Cat Meow",
+    "auteur": "Lukey1028",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Lukey1028/sounds/732520/",
+    "duur": 2.0,
+    "bronduur": 1.18,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-ladder",
+  "nl": "Wiebelende ladder",
+  "en": "Wobbly ladder",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-ladder__hergebruik-dak-ladder.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-ladder.mp3",
+    "naam": "boots on aluminum ladder 01",
+    "auteur": "Eelke",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/Eelke/sounds/462598/",
+    "duur": 6.54
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-ladder__fs767343.mp3",
+    "type": "freesound",
+    "naam": "Climbing Metal Ladder hands and feet",
+    "auteur": "DeqstersLab",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/DeqstersLab/sounds/767343/",
+    "duur": 7.5,
+    "bronduur": 15.49,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +1.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-pakjes",
+  "nl": "Pakjes vallen van de slee",
+  "en": "Presents fall off the sledge",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-pakjes__hergebruik-stoomboot-pakjes.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/stoomboot/stoomboot-pakjes.mp3",
+    "naam": "falling shoe boxes 2.wav",
+    "auteur": "fresco",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/fresco/sounds/33798/",
+    "duur": 5.35
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-pakjes__fs321294.mp3",
+    "type": "freesound",
+    "naam": "plastic_boxes_fall_01.wav",
+    "auteur": "goldendiaphragm",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/goldendiaphragm/sounds/321294/",
+    "duur": 2.27,
+    "bronduur": 2.56,
+    "bewerking": "stilte-trim, gain -2.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-pakjes__fs762533.mp3",
+    "type": "freesound",
+    "naam": "Boxes Fall on Wood Surface",
+    "auteur": "oscaraudiogeek",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/oscaraudiogeek/sounds/762533/",
+    "duur": 7.5,
+    "bronduur": 18.03,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +9.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-kruiwagen",
+  "nl": "Kruiwagen met blokken",
+  "en": "Wheelbarrow of logs",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-kruiwagen__hergebruik-haven-kist.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/piraten/haven/haven-kist.mp3",
+    "naam": "Boards Fall 1",
+    "auteur": "AleXZavesa",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/AleXZavesa/sounds/853901/",
+    "duur": 1.99
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-kruiwagen__fs554128.mp3",
+    "type": "freesound",
+    "naam": "Foley_Wood_Log_Small_Fall_CloseGround_Stereo_DR05.wav",
+    "auteur": "Nox_Sound",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Nox_Sound/sounds/554128/",
+    "duur": 7.5,
+    "bronduur": 14.65,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +2.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-kruiwagen__fs801813.mp3",
+    "type": "freesound",
+    "naam": "Picking up a log from a pile - XY",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/801813/",
+    "duur": 2.0,
+    "bronduur": 1.19,
+    "bewerking": "stilte-trim, gain +4.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-sneeuwbal",
+  "nl": "Sneeuwballengevecht",
+  "en": "Snowball fight",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-sneeuwbal__fs378057.mp3",
+    "type": "freesound",
+    "naam": "sfx_snowball_hit-01.wav",
+    "auteur": "bajko",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/bajko/sounds/378057/",
+    "duur": 2.0,
+    "bronduur": 1.12,
+    "bewerking": "stilte-trim, gain +0.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-sneeuwbal__fs167076.mp3",
+    "type": "freesound",
+    "naam": "JM_IMPACT_01a - Snow on cement.wav",
+    "auteur": "Julien_Matthey",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Julien_Matthey/sounds/167076/",
+    "duur": 2.0,
+    "bronduur": 1.44,
+    "bewerking": "stilte-trim, gain +8.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-sneeuwbal__fs65927.mp3",
+    "type": "freesound",
+    "naam": "snowball to window1.wav",
+    "auteur": "juskiddink",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/juskiddink/sounds/65927/",
+    "duur": 2.0,
+    "bronduur": 2.61,
+    "bewerking": "stilte-trim, gain +4.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-ijsscheur",
+  "nl": "IJs breekt",
+  "en": "Ice cracks",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-ijsscheur__hergebruik-stoomboot-plons.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/stoomboot/stoomboot-plons.mp3",
+    "naam": "Big Water Splash",
+    "auteur": "qubodup",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/qubodup/sounds/442773/",
+    "duur": 2.12
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-ijsscheur__fs262635.mp3",
+    "type": "freesound",
+    "naam": "Ice Crack 1",
+    "auteur": "j_p_higgins",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/j_p_higgins/sounds/262635/",
+    "duur": 2.0,
+    "bronduur": 1.1,
+    "bewerking": "stilte-trim, gain +14.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-ijsscheur__fs262634.mp3",
+    "type": "freesound",
+    "naam": "Ice Crack 2",
+    "auteur": "j_p_higgins",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/j_p_higgins/sounds/262634/",
+    "duur": 2.0,
+    "bronduur": 1.71,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-slee",
+  "nl": "Slee crasht",
+  "en": "Toboggan crash",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-slee__fs863338.mp3",
+    "type": "freesound",
+    "naam": "Sledging (SoundAction 359)",
+    "auteur": "alexarje",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/alexarje/sounds/863338/",
+    "duur": 7.98,
+    "bronduur": 8.0,
+    "bewerking": "stilte-trim, gain -2.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-slee__fs29514.mp3",
+    "type": "freesound",
+    "naam": "Sledding-LookOutBelow.wav",
+    "auteur": "daveincamas",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/daveincamas/sounds/29514/",
+    "duur": 7.5,
+    "bronduur": 9.07,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain -3.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-poppenkast",
+  "nl": "Poppenkast",
+  "en": "Puppet theatre",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": []
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-bekers",
+  "nl": "Dienblad met bekers",
+  "en": "Tray of mugs",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-bekers__fs498515.mp3",
+    "type": "freesound",
+    "naam": "4-Clinking ceramic cup.wav",
+    "auteur": "16HPanskaZavadovsky_Igor",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/16HPanskaZavadovsky_Igor/sounds/498515/",
+    "duur": 7.5,
+    "bronduur": 17.78,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +13.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-bekers__fs848942.mp3",
+    "type": "freesound",
+    "naam": "Cup Glasses And Cutlery Clinks",
+    "auteur": "IENBA",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/IENBA/sounds/848942/",
+    "duur": 7.5,
+    "bronduur": 13.24,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +22.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-schaatsen",
+  "nl": "Schaatsen",
+  "en": "Ice skating",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-schaatsen__fs816834.mp3",
+    "type": "freesound",
+    "naam": "ice skating 2 edit",
+    "auteur": "Luisa_Sanchez",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Luisa_Sanchez/sounds/816834/",
+    "duur": 6.19,
+    "bronduur": 6.62,
+    "bewerking": "stilte-trim, gain +4.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-schaatsen__fs813414.mp3",
+    "type": "freesound",
+    "naam": "Ice skating",
+    "auteur": "Luisa_Sanchez",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Luisa_Sanchez/sounds/813414/",
+    "duur": 5.91,
+    "bronduur": 6.62,
+    "bewerking": "stilte-trim, gain +22.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-schaatsen__fs593623.mp3",
+    "type": "freesound",
+    "naam": "Skates on Ice.wav",
+    "auteur": "Rehanjo",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Rehanjo/sounds/593623/",
+    "duur": 6.49,
+    "bronduur": 6.64,
+    "bewerking": "stilte-trim, gain +10.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kasteel",
+  "sampleId": "kasteel-sterretje",
+  "nl": "Vuurpijl sist te vroeg weg",
+  "en": "Rocket fizzes off",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kasteel/kasteel-sterretje__fs870291.mp3",
+    "type": "freesound",
+    "naam": "sparkler_loop1",
+    "auteur": "funkysandwich",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/funkysandwich/sounds/870291/",
+    "duur": 3.38,
+    "bronduur": 3.38,
+    "bewerking": "stilte-trim, gain +16.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-sterretje__fs870292.mp3",
+    "type": "freesound",
+    "naam": "sparkler_loop2",
+    "auteur": "funkysandwich",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/funkysandwich/sounds/870292/",
+    "duur": 7.5,
+    "bronduur": 8.55,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +18.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kasteel/kasteel-sterretje__fs461085.mp3",
+    "type": "freesound",
+    "naam": "1.5_sparkler.wav",
+    "auteur": "15GKovacovaJulie",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/15GKovacovaJulie/sounds/461085/",
+    "duur": 4.15,
+    "bronduur": 7.88,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-chocolademelk",
+  "nl": "Chocolademelk",
+  "en": "Hot chocolate",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-chocolademelk__hergebruik-voodoohut-ketel.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/piraten/voodoohut/voodoohut-ketel.mp3",
+    "naam": "boiling bubbles 1.wav",
+    "auteur": "Jace",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/Jace/sounds/19841/",
+    "duur": 8.0
+   },
+   {
+    "bestand": "kandidaten/plein/plein-chocolademelk__fs456382.mp3",
+    "type": "freesound",
+    "naam": "Boiling Pot of Water",
+    "auteur": "monsterthing",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/monsterthing/sounds/456382/",
+    "duur": 7.5,
+    "bronduur": 14.38,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-chocolademelk__fs556764.mp3",
+    "type": "freesound",
+    "naam": "Kettle Rolling Boil",
+    "auteur": "jashngooyen",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/jashngooyen/sounds/556764/",
+    "duur": 7.5,
+    "bronduur": 15.53,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +9.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-poffertjes",
+  "nl": "Poffertjes",
+  "en": "Mini pancakes",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-poffertjes__fs871870.mp3",
+    "type": "freesound",
+    "naam": "frying pan open Shakshouka",
+    "auteur": "gustavoganso",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/gustavoganso/sounds/871870/",
+    "duur": 7.5,
+    "bronduur": 11.25,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +21.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-poffertjes__fs239639.mp3",
+    "type": "freesound",
+    "naam": "BACON FRYING SIZZLE POP.wav",
+    "auteur": "applauseav",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/applauseav/sounds/239639/",
+    "duur": 7.5,
+    "bronduur": 14.91,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +17.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-poffertjes__fs274499.mp3",
+    "type": "freesound",
+    "naam": "crepe swoosh.wav",
+    "auteur": "tonikasan",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/tonikasan/sounds/274499/",
+    "duur": 3.55,
+    "bronduur": 3.64,
+    "bewerking": "stilte-trim, gain -0.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-kastanjes",
+  "nl": "Kastanjes",
+  "en": "Roasted chestnuts",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-kastanjes__fs399078.mp3",
+    "type": "freesound",
+    "naam": "Popcorn pop",
+    "auteur": "misjoc",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/misjoc/sounds/399078/",
+    "duur": 7.5,
+    "bronduur": 13.0,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +14.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-kastanjes__fs652638.mp3",
+    "type": "freesound",
+    "naam": "popcorn_popping_sfx.mp3",
+    "auteur": "Jkkarr2020",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Jkkarr2020/sounds/652638/",
+    "duur": 7.27,
+    "bronduur": 7.3,
+    "bewerking": "stilte-trim, gain +12.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-kastanjes__fs178542.mp3",
+    "type": "freesound",
+    "naam": "Popcorn Popping in a Bag.wav",
+    "auteur": "Kat466",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Kat466/sounds/178542/",
+    "duur": 7.5,
+    "bronduur": 24.44,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +17.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-draaimolen",
+  "nl": "Draaimolen",
+  "en": "Carousel",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-draaimolen__fs675548.mp3",
+    "type": "freesound",
+    "naam": "S41-15a Mechanical noise of a merry-go-round; carousel — take 2; wooden machine.wav",
+    "auteur": "craigsmith",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/675548/",
+    "duur": 7.5,
+    "bronduur": 13.27,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-draaimolen__fs675547.mp3",
+    "type": "freesound",
+    "naam": "S41-15 Mechanical noise of a merry-go-round; carousel — take 1; wooden machine.wav",
+    "auteur": "craigsmith",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/675547/",
+    "duur": 7.5,
+    "bronduur": 10.47,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-draaimolen__fs411030.mp3",
+    "type": "freesound",
+    "naam": "bell.mp3",
+    "auteur": "1519050",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/1519050/sounds/411030/",
+    "duur": 6.05,
+    "bronduur": 6.07,
+    "bewerking": "stilte-trim, gain -6.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-draaimolen__fs336178.mp3",
+    "type": "freesound",
+    "naam": "Carousel Slowing Down",
+    "auteur": "Ev-Dawg",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/Ev-Dawg/sounds/336178/",
+    "duur": 5.5,
+    "bronduur": 5.5,
+    "bewerking": "stilte-trim, gain +6.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-draaimolen__fs863084.mp3",
+    "type": "freesound",
+    "naam": "Playground carousel (SoundAction 106)",
+    "auteur": "alexarje",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/alexarje/sounds/863084/",
+    "duur": 7.5,
+    "bronduur": 11.01,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +1.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-draaimolen__fs75439.mp3",
+    "type": "freesound",
+    "naam": "washington_carousel.mp3",
+    "auteur": "NoiseCollector",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/NoiseCollector/sounds/75439/",
+    "duur": 7.5,
+    "bronduur": 13.68,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +15.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-draaimolen__fs98228.mp3",
+    "type": "freesound",
+    "naam": "VA State Fair # 3  (Merry-Go-Round Music Climax).wav",
+    "auteur": "Smokey_B",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/Smokey_B/sounds/98228/",
+    "duur": 7.5,
+    "bronduur": 23.96,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +13.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-ballen",
+  "nl": "Kerstballen",
+  "en": "Baubles",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-ballen__fs467298.mp3",
+    "type": "freesound",
+    "naam": "Christmas ornament box slam.wav",
+    "auteur": "XfiXy8",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/XfiXy8/sounds/467298/",
+    "duur": 2.06,
+    "bronduur": 4.46,
+    "bewerking": "stilte-trim, gain +1.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-ballen__fs608677.mp3",
+    "type": "freesound",
+    "naam": "Small Crack",
+    "auteur": "eben-frostey",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/eben-frostey/sounds/608677/",
+    "duur": 2.0,
+    "bronduur": 0.72,
+    "bewerking": "stilte-trim, gain -2.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-lichtjes",
+  "nl": "Lichtjes aan",
+  "en": "Lights on",
+  "soort": "kern",
+  "route": "H",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-lichtjes__fs540308.mp3",
+    "type": "freesound",
+    "naam": "very old fluorecent light.mp3",
+    "auteur": "Tairblenn",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Tairblenn/sounds/540308/",
+    "duur": 3.79,
+    "bronduur": 4.23,
+    "bewerking": "stilte-trim, gain +10.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-lichtjes__fs595787.mp3",
+    "type": "freesound",
+    "naam": "Light switch and startup",
+    "auteur": "Clagnar",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Clagnar/sounds/595787/",
+    "duur": 4.09,
+    "bronduur": 4.75,
+    "bewerking": "stilte-trim, gain +19.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-sneeuwbal",
+  "nl": "Sneeuwbal",
+  "en": "Snowball",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-sneeuwbal__fs238895.mp3",
+    "type": "freesound",
+    "naam": "FX_SNOWBALL_HITS_WINDOW_OUTSIDE.wav",
+    "auteur": "Olichite",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Olichite/sounds/238895/",
+    "duur": 2.0,
+    "bronduur": 1.42,
+    "bewerking": "stilte-trim, gain +0.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-sneeuwbal__fs446606.mp3",
+    "type": "freesound",
+    "naam": "SnowBall",
+    "auteur": "Nicolas4677",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Nicolas4677/sounds/446606/",
+    "duur": 2.0,
+    "bronduur": 1.0,
+    "bewerking": "stilte-trim, gain +23.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-sneeuwbal__fs65926.mp3",
+    "type": "freesound",
+    "naam": "snowball to wall.wav",
+    "auteur": "juskiddink",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/juskiddink/sounds/65926/",
+    "duur": 2.0,
+    "bronduur": 4.5,
+    "bewerking": "stilte-trim, gain +16.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-bel",
+  "nl": "Handbel",
+  "en": "Hand bell",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-bel__hergebruik-bakkerij-ovenbel.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/bakkerij/bakkerij-ovenbel.mp3",
+    "naam": "Ringing bell - happy.wav",
+    "auteur": "domrodrig",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/domrodrig/sounds/116779/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/plein/plein-bel__fs369998.mp3",
+    "type": "freesound",
+    "naam": "chromatic handbells 12 tones a#1.wav",
+    "auteur": "radwoc",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/radwoc/sounds/369998/",
+    "duur": 7.5,
+    "bronduur": 19.51,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +3.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-bel__fs532649.mp3",
+    "type": "freesound",
+    "naam": "Single bell.m4a",
+    "auteur": "brittgym98",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/brittgym98/sounds/532649/",
+    "duur": 2.2,
+    "bronduur": 2.2,
+    "bewerking": "stilte-trim, gain +0.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-kassa",
+  "nl": "Kassa",
+  "en": "Till",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-kassa__fs378269.mp3",
+    "type": "freesound",
+    "naam": "16. Cash-register_closing.wav",
+    "auteur": "13GPanska_Jirova_Tereza",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/13GPanska_Jirova_Tereza/sounds/378269/",
+    "duur": 2.0,
+    "bronduur": 1.88,
+    "bewerking": "stilte-trim, gain +15.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-kassa__fs83915.mp3",
+    "type": "freesound",
+    "naam": "cash register.wav",
+    "auteur": "cognito perceptu",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/cognito%20perceptu/sounds/83915/",
+    "duur": 7.5,
+    "bronduur": 16.86,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +0.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-kassa__fs878619.mp3",
+    "type": "freesound",
+    "naam": "Purchase Ka-Ching",
+    "auteur": "Qvantor",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Qvantor/sounds/878619/",
+    "duur": 2.0,
+    "bronduur": 1.22,
+    "bewerking": "stilte-trim, gain +6.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-ballonnen",
+  "nl": "Ballon knapt",
+  "en": "Balloon pops",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-ballonnen__hergebruik-stoomboot-ballonnen.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/stoomboot/stoomboot-ballonnen.mp3",
+    "naam": "Squeak 001",
+    "auteur": "mjvilches",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/mjvilches/sounds/362198/",
+    "duur": 2.91
+   },
+   {
+    "bestand": "kandidaten/plein/plein-ballonnen__fs82116.mp3",
+    "type": "freesound",
+    "naam": "Balloon-Burst-04.wav",
+    "auteur": "Gniffelbaf",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Gniffelbaf/sounds/82116/",
+    "duur": 2.0,
+    "bronduur": 1.11,
+    "bewerking": "stilte-trim, gain -1.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-ballonnen__fs82112.mp3",
+    "type": "freesound",
+    "naam": "Balloon-Burst-02.wav",
+    "auteur": "Gniffelbaf",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Gniffelbaf/sounds/82112/",
+    "duur": 2.0,
+    "bronduur": 1.73,
+    "bewerking": "stilte-trim, gain -7.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-hond",
+  "nl": "Robothond",
+  "en": "Robot dog",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-hond__hergebruik-pakjeskamer-hond.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/pakjeskamer/pakjeskamer-hond.mp3",
+    "naam": "Animal Dog Bark 21.wav",
+    "auteur": "abhisheky948",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/abhisheky948/sounds/625496/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/plein/plein-hond__hergebruik-stoomboot-hond.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/stoomboot/stoomboot-hond.mp3",
+    "naam": "Puppy Bark",
+    "auteur": "AntumDeluge",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/AntumDeluge/sounds/583142/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/plein/plein-hond__fs484297.mp3",
+    "type": "freesound",
+    "naam": "Small dog bark",
+    "auteur": "giddster",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/giddster/sounds/484297/",
+    "duur": 2.0,
+    "bronduur": 1.99,
+    "bewerking": "stilte-trim, gain +2.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-hond__fs528284.mp3",
+    "type": "freesound",
+    "naam": "small dog barking sound effect",
+    "auteur": "Garuda1982",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Garuda1982/sounds/528284/",
+    "duur": 7.5,
+    "bronduur": 16.02,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +5.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-klokkentoren",
+  "nl": "Klokkentoren",
+  "en": "Clock tower bell",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-klokkentoren__hergebruik-dak-torenklok.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-torenklok.mp3",
+    "naam": "Church Bell.wav",
+    "auteur": "MVMTech",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/MVMTech/sounds/569356/",
+    "duur": 4.98
+   },
+   {
+    "bestand": "kandidaten/plein/plein-klokkentoren__fs57070.mp3",
+    "type": "freesound",
+    "naam": "sorana bells_uno_casa.wav",
+    "auteur": "dADDoiT",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/dADDoiT/sounds/57070/",
+    "duur": 7.5,
+    "bronduur": 13.85,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +2.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-klokkentoren__fs168251.mp3",
+    "type": "freesound",
+    "naam": "Bell Ring Plaza",
+    "auteur": "gmarchisio",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/gmarchisio/sounds/168251/",
+    "duur": 7.5,
+    "bronduur": 9.25,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +5.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-kampvuur",
+  "nl": "Kampvuur",
+  "en": "Campfire",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-kampvuur__hergebruik-huiskamer-haard.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-haard.mp3",
+    "naam": "fire-crackling.wav",
+    "auteur": "jmehlferber",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/jmehlferber/sounds/370938/",
+    "duur": 7.0
+   },
+   {
+    "bestand": "kandidaten/plein/plein-kampvuur__fs558967.mp3",
+    "type": "freesound",
+    "naam": "Ambiance_Campfire_Loop_Stereo.wav",
+    "auteur": "Nox_Sound",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Nox_Sound/sounds/558967/",
+    "duur": 7.5,
+    "bronduur": 12.73,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +10.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-kampvuur__fs714566.mp3",
+    "type": "freesound",
+    "naam": "Fire Crackling - Cozy Campfire & Fireplace SFX",
+    "auteur": "LilMati",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/LilMati/sounds/714566/",
+    "duur": 2.0,
+    "bronduur": 5.0,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-rendier",
+  "nl": "Rendier met tuigbellen",
+  "en": "Reindeer with harness bells",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-rendier__hergebruik-dak-hoeven.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-hoeven.mp3",
+    "naam": "SFX - Horse - Walk.wav",
+    "auteur": "MrFizzywig",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/MrFizzywig/sounds/581833/",
+    "duur": 7.48
+   },
+   {
+    "bestand": "kandidaten/plein/plein-rendier__fs691324.mp3",
+    "type": "freesound",
+    "naam": "Single jingle bells shaking 042 - Weak - Smooth 9",
+    "auteur": "Wastefield",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Wastefield/sounds/691324/",
+    "duur": 2.65,
+    "bronduur": 2.65,
+    "bewerking": "stilte-trim, gain +23.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-rendier__fs691322.mp3",
+    "type": "freesound",
+    "naam": "Single jingle bells shaking 041 - Weak - Short 7",
+    "auteur": "Wastefield",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Wastefield/sounds/691322/",
+    "duur": 2.78,
+    "bronduur": 2.78,
+    "bewerking": "stilte-trim, gain +22.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-papegaai",
+  "nl": "Papegaai van Finn",
+  "en": "Finn's parrot",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-papegaai__fs845711.mp3",
+    "type": "freesound",
+    "naam": "Parrots - Umbrella Cockatoos",
+    "auteur": "TheKingOfGeeks360",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/TheKingOfGeeks360/sounds/845711/",
+    "duur": 7.5,
+    "bronduur": 9.72,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain -2.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-papegaai__fs384373.mp3",
+    "type": "freesound",
+    "naam": "polly.mp3",
+    "auteur": "Willfree",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Willfree/sounds/384373/",
+    "duur": 4.03,
+    "bronduur": 4.49,
+    "bewerking": "stilte-trim, gain -1.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-slee",
+  "nl": "Volle slee",
+  "en": "Loaded sleigh",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-slee__fs541353.mp3",
+    "type": "freesound",
+    "naam": "Sleigh Bell Long 02.wav",
+    "auteur": "JoshuaPomeroy",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/JoshuaPomeroy/sounds/541353/",
+    "duur": 2.0,
+    "bronduur": 0.86,
+    "bewerking": "stilte-trim, gain -5.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-slee__fs541357.mp3",
+    "type": "freesound",
+    "naam": "Sleigh Bell Mid 02.wav",
+    "auteur": "JoshuaPomeroy",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/JoshuaPomeroy/sounds/541357/",
+    "duur": 2.0,
+    "bronduur": 0.58,
+    "bewerking": "stilte-trim, gain -0.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-slee__fs541358.mp3",
+    "type": "freesound",
+    "naam": "Sleigh Bell Mid 01.wav",
+    "auteur": "JoshuaPomeroy",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/JoshuaPomeroy/sounds/541358/",
+    "duur": 2.0,
+    "bronduur": 0.61,
+    "bewerking": "stilte-trim, gain -4.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "plein",
+  "sampleId": "plein-trompet",
+  "nl": "Trompetje",
+  "en": "Little trumpet",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/plein/plein-trompet__fs126409.mp3",
+    "type": "freesound",
+    "naam": "toy trumpet.wav",
+    "auteur": "wildebrasje",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/wildebrasje/sounds/126409/",
+    "duur": 2.0,
+    "bronduur": 1.27,
+    "bewerking": "stilte-trim, gain +3.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/plein/plein-trompet__fs564695.mp3",
+    "type": "freesound",
+    "naam": "Horn Toy (Claun like sound) 2",
+    "auteur": "Matislav",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Matislav/sounds/564695/",
+    "duur": 2.0,
+    "bronduur": 1.04,
+    "bewerking": "stilte-trim, gain +5.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-trein",
+  "nl": "Speelgoedtrein",
+  "en": "Toy train",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-trein__hergebruik-pakjeskamer-trein.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/pakjeskamer/pakjeskamer-trein.mp3",
+    "naam": "Toy Train Whistle3.aif",
+    "auteur": "timgormly",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/timgormly/sounds/162803/",
+    "duur": 2.66
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-trein__fs533587.mp3",
+    "type": "freesound",
+    "naam": "mini gauge steam engine running on track.ogg",
+    "auteur": "devangjawale",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/devangjawale/sounds/533587/",
+    "duur": 7.49,
+    "bronduur": 7.49,
+    "bewerking": "stilte-trim, gain +4.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-trein__fs162816.mp3",
+    "type": "freesound",
+    "naam": "Toy Train Whistle1.aif",
+    "auteur": "timgormly",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/timgormly/sounds/162816/",
+    "duur": 2.86,
+    "bronduur": 3.3,
+    "bewerking": "stilte-trim, gain +7.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-trein__fs162803.mp3",
+    "type": "freesound",
+    "naam": "Toy Train Whistle3.aif",
+    "auteur": "timgormly",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/timgormly/sounds/162803/",
+    "duur": 2.49,
+    "bronduur": 2.68,
+    "bewerking": "stilte-trim, gain +8.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-opwind",
+  "nl": "Opwindautootje",
+  "en": "Wind-up car",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-opwind__fs118816.mp3",
+    "type": "freesound",
+    "naam": "Wind Up Toy.wav",
+    "auteur": "lmbubec",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/lmbubec/sounds/118816/",
+    "duur": 7.5,
+    "bronduur": 10.6,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-opwind__fs849687.mp3",
+    "type": "freesound",
+    "naam": "Pulling String Of A Toy",
+    "auteur": "TILE_SFX",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/TILE_SFX/sounds/849687/",
+    "duur": 5.32,
+    "bronduur": 5.42,
+    "bewerking": "stilte-trim, gain +18.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-opwind__fs586149.mp3",
+    "type": "freesound",
+    "naam": "clockwork_toy.wav",
+    "auteur": "ChemiCatz",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ChemiCatz/sounds/586149/",
+    "duur": 7.5,
+    "bronduur": 17.2,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +4.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-zaag",
+  "nl": "Zaag",
+  "en": "Saw",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-zaag__fs708202.mp3",
+    "type": "freesound",
+    "naam": "Sawing into plank of wood using hand saw: Fast movement, scraping sounds, hollow sounding. Pauses in movement. Recorded with ZoomH6, with Rifle Microphone.",
+    "auteur": "Kate_is_yellow",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Kate_is_yellow/sounds/708202/",
+    "duur": 7.5,
+    "bronduur": 18.56,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +17.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-zaag__fs566038.mp3",
+    "type": "freesound",
+    "naam": "deeper saw 2.wav",
+    "auteur": "Pagey1969",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Pagey1969/sounds/566038/",
+    "duur": 7.5,
+    "bronduur": 12.48,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +6.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-zaag__fs135860.mp3",
+    "type": "freesound",
+    "naam": "WOOD_SAW_LONG_001.wav",
+    "auteur": "JoelAudio",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/JoelAudio/sounds/135860/",
+    "duur": 7.5,
+    "bronduur": 12.45,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +2.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-hamer",
+  "nl": "Hamertje",
+  "en": "Little hammer",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-hamer__hergebruik-jungle-kokosnoot.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/piraten/jungle/jungle-kokosnoot.mp3",
+    "naam": "Hits on wood",
+    "auteur": "Aiwha",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/Aiwha/sounds/190027/",
+    "duur": 3.49
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-hamer__fs850175.mp3",
+    "type": "freesound",
+    "naam": "nailing.wav",
+    "auteur": "Mihacappy",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Mihacappy/sounds/850175/",
+    "duur": 7.5,
+    "bronduur": 17.58,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +7.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-hamer__fs342542.mp3",
+    "type": "freesound",
+    "naam": "Outside Hammer",
+    "auteur": "sgrowe",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/sgrowe/sounds/342542/",
+    "duur": 2.0,
+    "bronduur": 1.4,
+    "bewerking": "stilte-trim, gain +23.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-verf",
+  "nl": "Verfspuit",
+  "en": "Paint sprayer",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-verf__hergebruik-pakjeskamer-stoom.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/pakjeskamer/pakjeskamer-stoom.mp3",
+    "naam": "Steam/hiss",
+    "auteur": "wubitog",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/wubitog/sounds/234782/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-verf__fs200376.mp3",
+    "type": "freesound",
+    "naam": "Spray Paint Shake Slow Five.wav",
+    "auteur": "cbakos",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/cbakos/sounds/200376/",
+    "duur": 2.0,
+    "bronduur": 3.37,
+    "bewerking": "stilte-trim, gain +13.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-verf__fs200372.mp3",
+    "type": "freesound",
+    "naam": "Spray Paint Shake  Four.wav",
+    "auteur": "cbakos",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/cbakos/sounds/200372/",
+    "duur": 2.0,
+    "bronduur": 3.14,
+    "bewerking": "stilte-trim, gain +12.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-xylofoon",
+  "nl": "Speelgoedxylofoon",
+  "en": "Toy xylophone",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-xylofoon__fs501300.mp3",
+    "type": "freesound",
+    "naam": "Toy Xylophone",
+    "auteur": "JappeHallunken",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/JappeHallunken/sounds/501300/",
+    "duur": 7.5,
+    "bronduur": 13.96,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +13.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-xylofoon__fs273880.mp3",
+    "type": "freesound",
+    "naam": "Xylo N&D 75 F4.aif",
+    "auteur": "beskhu",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/beskhu/sounds/273880/",
+    "duur": 2.0,
+    "bronduur": 4.5,
+    "bewerking": "stilte-trim, gain -0.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-xylofoon__fs823182.mp3",
+    "type": "freesound",
+    "naam": "glissando_xylophone",
+    "auteur": "HappyPizzaBread",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/HappyPizzaBread/sounds/823182/",
+    "duur": 2.0,
+    "bronduur": 1.65,
+    "bewerking": "stilte-trim, gain -5.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-toeter",
+  "nl": "Toeter",
+  "en": "Toy horn",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-toeter__fs564697.mp3",
+    "type": "freesound",
+    "naam": "Horn Toy (Claun like sound) 3",
+    "auteur": "Matislav",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Matislav/sounds/564697/",
+    "duur": 2.0,
+    "bronduur": 1.12,
+    "bewerking": "stilte-trim, gain +0.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-toeter__fs564696.mp3",
+    "type": "freesound",
+    "naam": "Horn Toy (Claun like sound) 1",
+    "auteur": "Matislav",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Matislav/sounds/564696/",
+    "duur": 2.0,
+    "bronduur": 1.31,
+    "bewerking": "stilte-trim, gain +0.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-toeter__fs629923.mp3",
+    "type": "freesound",
+    "naam": "horn bicycle various squeezes +birds.flac",
+    "auteur": "kyles",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/629923/",
+    "duur": 7.24,
+    "bronduur": 7.74,
+    "bewerking": "stilte-trim, gain +6.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-rammelaar",
+  "nl": "Rammelaar",
+  "en": "Rattle",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-rammelaar__fs383234.mp3",
+    "type": "freesound",
+    "naam": "baby rattle sound effect",
+    "auteur": "deleted_user_7146007",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/deleted_user_7146007/sounds/383234/",
+    "duur": 4.28,
+    "bronduur": 4.33,
+    "bewerking": "stilte-trim, gain +8.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-rammelaar__fs517617.mp3",
+    "type": "freesound",
+    "naam": "RATTLE - 2",
+    "auteur": "SamuelGremaud",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/SamuelGremaud/sounds/517617/",
+    "duur": 7.5,
+    "bronduur": 16.35,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +1.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-rammelaar__fs625604.mp3",
+    "type": "freesound",
+    "naam": "Toy Tambourine 4 - Intense Shake 2.wav",
+    "auteur": "alexanderdanner",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/alexanderdanner/sounds/625604/",
+    "duur": 7.5,
+    "bronduur": 14.26,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +1.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-band",
+  "nl": "Lopende band",
+  "en": "Conveyor belt",
+  "soort": "kern",
+  "route": "H",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-band__hergebruik-pakjeskamer-lopendeband.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/pakjeskamer/pakjeskamer-lopendeband.mp3",
+    "naam": "gegenereerd: “A small factory conveyor belt with a steady electric motor hum and evenly spaced rhythmic roller clicks, constant speed, clean and dry, no music, no reverb, no voices”",
+    "auteur": "Higgsfield `mirelo_text_to_audio` (job `a4f9b162-d1df-4710-a6b3-99afb0c91c1c`)",
+    "licentie": "eigen gebruik, geen vermelding nodig",
+    "url": "—",
+    "duur": 5.0
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-band__fs478247.mp3",
+    "type": "freesound",
+    "naam": "Conveyor belt",
+    "auteur": "TiesWijnen",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/TiesWijnen/sounds/478247/",
+    "duur": 7.5,
+    "bronduur": 16.5,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-pop",
+  "nl": "Lopende pop",
+  "en": "Walking doll",
+  "soort": "kern",
+  "route": "H",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-pop__fs490126.mp3",
+    "type": "freesound",
+    "naam": "steps",
+    "auteur": "manuelaurreaf",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/manuelaurreaf/sounds/490126/",
+    "duur": 2.0,
+    "bronduur": 2.47,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-pop__fs557594.mp3",
+    "type": "freesound",
+    "naam": "Battle Mech walks (fast & slow sequence)",
+    "auteur": "Breviceps",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Breviceps/sounds/557594/",
+    "duur": 6.79,
+    "bronduur": 6.86,
+    "bewerking": "stilte-trim, gain -1.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-pop__fs729437.mp3",
+    "type": "freesound",
+    "naam": "Robot walk, looped",
+    "auteur": "Magnesus",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Magnesus/sounds/729437/",
+    "duur": 2.0,
+    "bronduur": 1.22,
+    "bewerking": "stilte-trim, gain +9.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-inpak",
+  "nl": "Inpakpapier",
+  "en": "Wrapping paper",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-inpak__hergebruik-pakjeskamer-papier.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/pakjeskamer/pakjeskamer-papier.mp3",
+    "naam": "Paper Bag and Bottle Wrap Up FF390.aif",
+    "auteur": "martinimeniscus",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/martinimeniscus/sounds/199346/",
+    "duur": 5.49
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-inpak__hergebruik-huiskamer-papier.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-papier.mp3",
+    "naam": "tearing paper_03.wav",
+    "auteur": "Dymewiz",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/Dymewiz/sounds/111107/",
+    "duur": 4.56
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-inpak__fs199346.mp3",
+    "type": "freesound",
+    "naam": "Paper Bag and Bottle Wrap Up FF390.aif",
+    "auteur": "martinimeniscus",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/martinimeniscus/sounds/199346/",
+    "duur": 7.86,
+    "bronduur": 9.14,
+    "bewerking": "stilte-trim, gain +20.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-lassen",
+  "nl": "Lassen",
+  "en": "Welding",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-lassen__fs393820.mp3",
+    "type": "freesound",
+    "naam": "Welding Electricity Sparks",
+    "auteur": "Wakerone",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Wakerone/sounds/393820/",
+    "duur": 7.5,
+    "bronduur": 14.35,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-lassen__fs396240.mp3",
+    "type": "freesound",
+    "naam": "Welding_Electric Sparks.wav",
+    "auteur": "weaveofkev",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/weaveofkev/sounds/396240/",
+    "duur": 4.2,
+    "bronduur": 4.5,
+    "bewerking": "stilte-trim, gain +11.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-lassen__fs393066.mp3",
+    "type": "freesound",
+    "naam": "Electric Zap - Electricity 2",
+    "auteur": "Wakerone",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Wakerone/sounds/393066/",
+    "duur": 7.5,
+    "bronduur": 11.8,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +2.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-duveltje",
+  "nl": "Duveltje-uit-een-doosje",
+  "en": "Jack-in-the-box",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-duveltje__fs882274.mp3",
+    "type": "freesound",
+    "naam": "Comedic Spring Boing Doorstop",
+    "auteur": "Qvantor",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Qvantor/sounds/882274/",
+    "duur": 2.0,
+    "bronduur": 1.39,
+    "bewerking": "stilte-trim, gain +4.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-duveltje__fs882272.mp3",
+    "type": "freesound",
+    "naam": "Cartoon Boing",
+    "auteur": "Qvantor",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Qvantor/sounds/882272/",
+    "duur": 2.0,
+    "bronduur": 1.14,
+    "bewerking": "stilte-trim, gain +5.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-duveltje__fs883242.mp3",
+    "type": "freesound",
+    "naam": "Cartoon Comedy Boing Spring Pop (88.2kHz 24-bit SFX)",
+    "auteur": "CHAKRACOMPOSER",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/CHAKRACOMPOSER/sounds/883242/",
+    "duur": 2.0,
+    "bronduur": 1.06,
+    "bewerking": "stilte-trim, gain -0.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-tol",
+  "nl": "Tol",
+  "en": "Spinning top",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-tol__fs12714.mp3",
+    "type": "freesound",
+    "naam": "musical top.wav",
+    "auteur": "NoiseCollector",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/NoiseCollector/sounds/12714/",
+    "duur": 7.5,
+    "bronduur": 19.36,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain -1.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-tol__fs40811.mp3",
+    "type": "freesound",
+    "naam": "some spinning tops by fresco.wav",
+    "auteur": "fresco",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/fresco/sounds/40811/",
+    "duur": 7.5,
+    "bronduur": 12.39,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +9.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-tol__fs176570.mp3",
+    "type": "freesound",
+    "naam": "Wobble Top.aif",
+    "auteur": "Housed1J",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Housed1J/sounds/176570/",
+    "duur": 3.96,
+    "bronduur": 4.05,
+    "bewerking": "stilte-trim, gain +19.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-trommel",
+  "nl": "Speelgoedtrommel",
+  "en": "Toy drum",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-trommel__fs668730.mp3",
+    "type": "freesound",
+    "naam": "2023-01-07-childrens-toy-2x-contact-013.wav",
+    "auteur": "ilmari_freesound",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ilmari_freesound/sounds/668730/",
+    "duur": 7.5,
+    "bronduur": 15.29,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +6.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-trommel__fs668729.mp3",
+    "type": "freesound",
+    "naam": "2023-01-07-childrens-toy-2x-contact-011.wav",
+    "auteur": "ilmari_freesound",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ilmari_freesound/sounds/668729/",
+    "duur": 7.5,
+    "bronduur": 18.9,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +6.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-trommel__fs673498.mp3",
+    "type": "freesound",
+    "naam": "Cutlery Snare Drum 2",
+    "auteur": "TheEndOfACycle",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/TheEndOfACycle/sounds/673498/",
+    "duur": 2.0,
+    "bronduur": 1.35,
+    "bewerking": "stilte-trim, gain +7.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-niezen",
+  "nl": "Niezen in glitter",
+  "en": "Sneezing into glitter",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-niezen__hergebruik-bakkerij-niezen.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/bakkerij/bakkerij-niezen.mp3",
+    "naam": "Sneeze, Single, B.wav",
+    "auteur": "InspectorJ",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/InspectorJ/sounds/368804/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-niezen__fs167641.mp3",
+    "type": "freesound",
+    "naam": "Sneeze 02.aiff",
+    "auteur": "SoundCollectah",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/SoundCollectah/sounds/167641/",
+    "duur": 2.0,
+    "bronduur": 1.8,
+    "bewerking": "stilte-trim, gain -13.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-niezen__fs167640.mp3",
+    "type": "freesound",
+    "naam": "Sneeze 03.aiff",
+    "auteur": "SoundCollectah",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/SoundCollectah/sounds/167640/",
+    "duur": 2.0,
+    "bronduur": 2.22,
+    "bewerking": "stilte-trim, gain -11.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-vliegtuig",
+  "nl": "Speelgoedvliegtuig",
+  "en": "Toy aeroplane",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-vliegtuig__fs479812.mp3",
+    "type": "freesound",
+    "naam": "R01-30-Buzzing Sound.wav",
+    "auteur": "craigsmith",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/479812/",
+    "duur": 7.5,
+    "bronduur": 14.23,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +11.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-vliegtuig__fs347973.mp3",
+    "type": "freesound",
+    "naam": "Propeller plane flyby.flac",
+    "auteur": "YuriNikolai",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/YuriNikolai/sounds/347973/",
+    "duur": 3.26,
+    "bronduur": 3.32,
+    "bewerking": "stilte-trim, gain +2.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-knikkers",
+  "nl": "Knikkers rollen weg",
+  "en": "Marbles roll away",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-knikkers__hergebruik-bakkerij-strooien.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/bakkerij/bakkerij-strooien.mp3",
+    "naam": "Nuts Drop Hazelnut",
+    "auteur": "EminYILDIRIM",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/EminYILDIRIM/sounds/536089/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-knikkers__fs628994.mp3",
+    "type": "freesound",
+    "naam": "Marbles_Bouncing on wooden floor 1.wav",
+    "auteur": "KaleidacousticsAudio",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/KaleidacousticsAudio/sounds/628994/",
+    "duur": 4.92,
+    "bronduur": 6.47,
+    "bewerking": "stilte-trim, gain +9.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-knikkers__fs458136.mp3",
+    "type": "freesound",
+    "naam": "Ball in hole.wav",
+    "auteur": "NeatoEnt",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/NeatoEnt/sounds/458136/",
+    "duur": 7.5,
+    "bronduur": 11.41,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-koekoek",
+  "nl": "Koekoeksklok",
+  "en": "Cuckoo clock",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-koekoek__fs462929.mp3",
+    "type": "freesound",
+    "naam": "Cuckoo Clock Ticking.aif",
+    "auteur": "DiArchangeli",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/DiArchangeli/sounds/462929/",
+    "duur": 6.49,
+    "bronduur": 7.17,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-koekoek__fs462930.mp3",
+    "type": "freesound",
+    "naam": "Cuckoo Clock Chimes 12.aif",
+    "auteur": "DiArchangeli",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/DiArchangeli/sounds/462930/",
+    "duur": 7.5,
+    "bronduur": 14.12,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain -0.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-koekoek__fs88725.mp3",
+    "type": "freesound",
+    "naam": "Cuckoo Clock-Half hour.wav",
+    "auteur": "lonemonk",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/lonemonk/sounds/88725/",
+    "duur": 7.5,
+    "bronduur": 10.83,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +15.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-naaimachine",
+  "nl": "Naaimachine",
+  "en": "Sewing machine",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-naaimachine__fs699197.mp3",
+    "type": "freesound",
+    "naam": "Sewing Machine Short 02",
+    "auteur": "Rudmer_Rotteveel",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/699197/",
+    "duur": 2.0,
+    "bronduur": 1.83,
+    "bewerking": "stilte-trim, gain +3.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-naaimachine__fs699195.mp3",
+    "type": "freesound",
+    "naam": "Sewing Machine Longer 01",
+    "auteur": "Rudmer_Rotteveel",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/699195/",
+    "duur": 3.48,
+    "bronduur": 3.86,
+    "bewerking": "stilte-trim, gain -2.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-naaimachine__fs765455.mp3",
+    "type": "freesound",
+    "naam": "Insert Thread into Sewing Machine",
+    "auteur": "AnkeLambrechts2024",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/AnkeLambrechts2024/sounds/765455/",
+    "duur": 7.5,
+    "bronduur": 15.65,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +15.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-kat",
+  "nl": "Kat met bolletje wol",
+  "en": "Cat with yarn",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-kat__hergebruik-dak-kat.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-kat.mp3",
+    "naam": "cat meow",
+    "auteur": "tuberatanka",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/tuberatanka/sounds/110011/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-kat__fs51809.mp3",
+    "type": "freesound",
+    "naam": "kitten meow evil really cool.aiff",
+    "auteur": "kyles",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/51809/",
+    "duur": 4.09,
+    "bronduur": 4.34,
+    "bewerking": "stilte-trim, gain -4.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-kat__fs196251.mp3",
+    "type": "freesound",
+    "naam": "Kitten Meowing.wav",
+    "auteur": "lolamadeus",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/lolamadeus/sounds/196251/",
+    "duur": 7.5,
+    "bronduur": 8.62,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +10.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-fluitketel",
+  "nl": "Fluitketel",
+  "en": "Whistling kettle",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-fluitketel__fs181718.mp3",
+    "type": "freesound",
+    "naam": "whistling teapot.wav",
+    "auteur": "keweldog",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/keweldog/sounds/181718/",
+    "duur": 7.5,
+    "bronduur": 13.73,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +4.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-fluitketel__fs749692.mp3",
+    "type": "freesound",
+    "naam": "teapot whistling",
+    "auteur": "hemogobblin",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/hemogobblin/sounds/749692/",
+    "duur": 7.5,
+    "bronduur": 12.84,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +19.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-fluitketel__fs235771.mp3",
+    "type": "freesound",
+    "naam": "TeaKettle_Whistle_01.wav",
+    "auteur": "Lex777",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/Lex777/sounds/235771/",
+    "duur": 3.53,
+    "bronduur": 4.16,
+    "bewerking": "stilte-trim, gain +20.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-stofzuiger",
+  "nl": "Stofzuigerrobot",
+  "en": "Robot vacuum",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-stofzuiger__fs817670.mp3",
+    "type": "freesound",
+    "naam": "250726 - Vacuum cleaner - Philips PowerPro 7000 series - Top handle n bucket lock Opening",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/817670/",
+    "duur": 2.0,
+    "bronduur": 3.41,
+    "bewerking": "stilte-trim, gain +10.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-stofzuiger__fs817669.mp3",
+    "type": "freesound",
+    "naam": "250726 - Vacuum cleaner - Philips PowerPro 7000 series - Top handle n bucket lock Opening n closing",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/817669/",
+    "duur": 3.28,
+    "bronduur": 4.81,
+    "bewerking": "stilte-trim, gain +17.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-stofzuiger__fs875419.mp3",
+    "type": "freesound",
+    "naam": "MOTRSrvo_Robotic Servo Short Arm Movement",
+    "auteur": "harrisonlace",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/harrisonlace/sounds/875419/",
+    "duur": 2.0,
+    "bronduur": 1.07,
+    "bewerking": "stilte-trim, gain -0.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-speeldoos",
+  "nl": "Speeldoos",
+  "en": "Music box",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-speeldoos__fs338986.mp3",
+    "type": "freesound",
+    "naam": "Music Box Melody 1",
+    "auteur": "DRFX",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/DRFX/sounds/338986/",
+    "duur": 7.5,
+    "bronduur": 16.05,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +0.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-speeldoos__fs625234.mp3",
+    "type": "freesound",
+    "naam": "Music Box 2 (G)",
+    "auteur": "sonically_sound",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/sonically_sound/sounds/625234/",
+    "duur": 7.5,
+    "bronduur": 9.6,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +3.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-speeldoos__fs72652.mp3",
+    "type": "freesound",
+    "naam": "Music box 03.wav",
+    "auteur": "LG",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/LG/sounds/72652/",
+    "duur": 7.5,
+    "bronduur": 18.08,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +12.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-hobbelpaard",
+  "nl": "Hobbelpaard",
+  "en": "Rocking horse",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-hobbelpaard__hergebruik-pakjeskamer-hobbelpaard.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/pakjeskamer/pakjeskamer-hobbelpaard.mp3",
+    "naam": "Creaking Wood 2.wav",
+    "auteur": "Greg_Surr",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Greg_Surr/sounds/590153/",
+    "duur": 3.62
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-hobbelpaard__fs590154.mp3",
+    "type": "freesound",
+    "naam": "Creaking Wood 13.wav",
+    "auteur": "Greg_Surr",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Greg_Surr/sounds/590154/",
+    "duur": 2.0,
+    "bronduur": 1.25,
+    "bewerking": "stilte-trim, gain +6.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-hobbelpaard__fs590155.mp3",
+    "type": "freesound",
+    "naam": "Creaking Wood 6.wav",
+    "auteur": "Greg_Surr",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Greg_Surr/sounds/590155/",
+    "duur": 2.0,
+    "bronduur": 2.42,
+    "bewerking": "stilte-trim, gain +3.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-hobbelpaard__fs590156.mp3",
+    "type": "freesound",
+    "naam": "Creaking Wood 5.wav",
+    "auteur": "Greg_Surr",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Greg_Surr/sounds/590156/",
+    "duur": 2.46,
+    "bronduur": 3.39,
+    "bewerking": "stilte-trim, gain +4.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-teddyberen",
+  "nl": "Teddyberen vallen",
+  "en": "Teddy bears topple",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-teddyberen__hergebruik-stoomboot-pakjes.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/stoomboot/stoomboot-pakjes.mp3",
+    "naam": "falling shoe boxes 2.wav",
+    "auteur": "fresco",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/fresco/sounds/33798/",
+    "duur": 5.35
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-teddyberen__fs343661.mp3",
+    "type": "freesound",
+    "naam": "9a_G#_Soft.wav",
+    "auteur": "Framing_Noise",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Framing_Noise/sounds/343661/",
+    "duur": 2.0,
+    "bronduur": 1.93,
+    "bewerking": "stilte-trim, gain +16.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-teddyberen__fs343656.mp3",
+    "type": "freesound",
+    "naam": "1a_F#_Soft.wav",
+    "auteur": "Framing_Noise",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Framing_Noise/sounds/343656/",
+    "duur": 2.0,
+    "bronduur": 4.47,
+    "bewerking": "stilte-trim, gain +9.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-teddyberen__fs594517.mp3",
+    "type": "freesound",
+    "naam": "Pillow falling 21100214.wav",
+    "auteur": "werrie.f_",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/werrie.f_/sounds/594517/",
+    "duur": 2.73,
+    "bronduur": 2.73,
+    "bewerking": "stilte-trim, gain +13.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "werkplaats",
+  "sampleId": "werkplaats-bal",
+  "nl": "Bal knapt",
+  "en": "Ball pops",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-bal__fs842785.mp3",
+    "type": "freesound",
+    "naam": "Air Pump",
+    "auteur": "SieuAmThanh",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/SieuAmThanh/sounds/842785/",
+    "duur": 7.5,
+    "bronduur": 18.5,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-bal__fs438909.mp3",
+    "type": "freesound",
+    "naam": "pump for air bed.wav",
+    "auteur": "Kiyoshiakira",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Kiyoshiakira/sounds/438909/",
+    "duur": 7.5,
+    "bronduur": 10.89,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain -3.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-bal__fs152532.mp3",
+    "type": "freesound",
+    "naam": "Electronics-Electric_Air_Pump-02.wav",
+    "auteur": "DWOBoyle",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/DWOBoyle/sounds/152532/",
+    "duur": 6.4,
+    "bronduur": 6.92,
+    "bewerking": "stilte-trim, gain -4.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-bal__fs747278.mp3",
+    "type": "freesound",
+    "naam": "Balloon or Rubber Ball pop",
+    "auteur": "ZyrofomeAnimations",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ZyrofomeAnimations/sounds/747278/",
+    "duur": 2.0,
+    "bronduur": 1.83,
+    "bewerking": "stilte-trim, gain +0.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-bal__fs376497.mp3",
+    "type": "freesound",
+    "naam": "Ball Pump Close.wav",
+    "auteur": "cribbler",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/cribbler/sounds/376497/",
+    "duur": 7.23,
+    "bronduur": 7.76,
+    "bewerking": "stilte-trim, gain +10.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-bal__fs734957.mp3",
+    "type": "freesound",
+    "naam": "Pumping air into a balloon",
+    "auteur": "birdman5454",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/birdman5454/sounds/734957/",
+    "duur": 7.5,
+    "bronduur": 12.61,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +15.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/werkplaats/werkplaats-bal__fssamengesteld-bal.mp3",
+    "type": "freesound",
+    "naam": "pomp + knal (samengesteld: 'Ball Pump Close.wav' + 'Balloon or Rubber Ball pop')",
+    "auteur": "cribbler + ZyrofomeAnimations",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/cribbler/sounds/376497/ + https://freesound.org/people/ZyrofomeAnimations/sounds/747278/",
+    "duur": 3.82,
+    "bronduur": 0,
+    "bewerking": "stilte-trim, gain +7.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-hoeven",
+  "nl": "Hoeven",
+  "en": "Hooves",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-hoeven__hergebruik-dak-hoeven.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-hoeven.mp3",
+    "naam": "SFX - Horse - Walk.wav",
+    "auteur": "MrFizzywig",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/MrFizzywig/sounds/581833/",
+    "duur": 7.48
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-hoeven__fs187610.mp3",
+    "type": "freesound",
+    "naam": "Horse_Hooves_Hard_Floor_Interior.wav",
+    "auteur": "bewagne",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/bewagne/sounds/187610/",
+    "duur": 7.5,
+    "bronduur": 17.51,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +14.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-hoeven__fs490751.mp3",
+    "type": "freesound",
+    "naam": "Horse Galloping.wav",
+    "auteur": "Jordishaw",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/Jordishaw/sounds/490751/",
+    "duur": 5.31,
+    "bronduur": 5.5,
+    "bewerking": "stilte-trim, gain +16.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-snuiven",
+  "nl": "Rendier snuift",
+  "en": "Reindeer snorts",
+  "soort": "kern",
+  "route": "H",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-snuiven__fs475483.mp3",
+    "type": "freesound",
+    "naam": "Horse(snort)_3.wav",
+    "auteur": "o_ciz",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/o_ciz/sounds/475483/",
+    "duur": 2.0,
+    "bronduur": 2.5,
+    "bewerking": "stilte-trim, gain +12.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-snuiven__fs538697.mp3",
+    "type": "freesound",
+    "naam": "horse snort.wav",
+    "auteur": "bruno.auzet",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/538697/",
+    "duur": 7.5,
+    "bronduur": 10.11,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-slee",
+  "nl": "Sleebellen",
+  "en": "Sleigh bells",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-slee__fs877657.mp3",
+    "type": "freesound",
+    "naam": "Sleigh bells shaking 1",
+    "auteur": "ondrosik",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ondrosik/sounds/877657/",
+    "duur": 3.29,
+    "bronduur": 5.4,
+    "bewerking": "stilte-trim, gain +8.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-slee__fs877658.mp3",
+    "type": "freesound",
+    "naam": "Sleigh bells shaking 2",
+    "auteur": "ondrosik",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ondrosik/sounds/877658/",
+    "duur": 2.89,
+    "bronduur": 5.11,
+    "bewerking": "stilte-trim, gain +8.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-slee__fs413169.mp3",
+    "type": "freesound",
+    "naam": "jingled bells 1_11025 Hz_.wav (approx)",
+    "auteur": "tec_studio",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/tec_studio/sounds/413169/",
+    "duur": 2.48,
+    "bronduur": 2.48,
+    "bewerking": "stilte-trim, gain -4.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-poetsen",
+  "nl": "Poetsen",
+  "en": "Polishing",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-poetsen__fs655643.mp3",
+    "type": "freesound",
+    "naam": "Shoe polishing - constant wiping - 221098_AshtiHari_SD100_Term4.wav",
+    "auteur": "221098HariPotter",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/221098HariPotter/sounds/655643/",
+    "duur": 4.53,
+    "bronduur": 5.17,
+    "bewerking": "stilte-trim, gain +23.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-poetsen__fs873898.mp3",
+    "type": "freesound",
+    "naam": "Clothing",
+    "auteur": "cb9382",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/cb9382/sounds/873898/",
+    "duur": 7.5,
+    "bronduur": 10.43,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +22.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-staldeur",
+  "nl": "Staldeur",
+  "en": "Stable door",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-staldeur__hergebruik-grogkroeg-deur.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/piraten/grogkroeg/grogkroeg-deur.mp3",
+    "naam": "Bedroom wooden  door close mic-ed mono - Post Squeak no knocks.wav",
+    "auteur": "MattRuthSound",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/MattRuthSound/sounds/381964/",
+    "duur": 1.2
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-staldeur__hergebruik-huiskamer-deur.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-deur.mp3",
+    "naam": "Squeaky door opened quickly.wav",
+    "auteur": "CastIronCarousel",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/CastIronCarousel/sounds/216878/",
+    "duur": 2.4
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-staldeur__fs855583.mp3",
+    "type": "freesound",
+    "naam": "Kitchen cupboard door creak close",
+    "auteur": "ApeinCave",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ApeinCave/sounds/855583/",
+    "duur": 5.19,
+    "bronduur": 5.61,
+    "bewerking": "stilte-trim, gain -1.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-staldeur__fs389811.mp3",
+    "type": "freesound",
+    "naam": "Wooden Door Slamming Open.wav",
+    "auteur": "krnash",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/krnash/sounds/389811/",
+    "duur": 2.0,
+    "bronduur": 2.59,
+    "bewerking": "stilte-trim, gain +5.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-hooi",
+  "nl": "Hooi",
+  "en": "Hay",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-hooi__fs708545.mp3",
+    "type": "freesound",
+    "naam": "Hay moving in a box",
+    "auteur": "StellahUwU",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/StellahUwU/sounds/708545/",
+    "duur": 7.5,
+    "bronduur": 10.61,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-emmer",
+  "nl": "Emmer valt",
+  "en": "Bucket falls",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-emmer__hergebruik-pakjeskamer-blik.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/pakjeskamer/pakjeskamer-blik.mp3",
+    "naam": "tin_can1.wav",
+    "auteur": "PhreaKsAccount",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/PhreaKsAccount/sounds/46276/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-emmer__fs762047.mp3",
+    "type": "freesound",
+    "naam": "Galvanised Bucket Kick 1",
+    "auteur": "trpete",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/trpete/sounds/762047/",
+    "duur": 2.0,
+    "bronduur": 2.2,
+    "bewerking": "stilte-trim, gain -0.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-emmer__fs762050.mp3",
+    "type": "freesound",
+    "naam": "Galvanised Bucket Kick 3",
+    "auteur": "trpete",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/trpete/sounds/762050/",
+    "duur": 2.0,
+    "bronduur": 1.94,
+    "bewerking": "stilte-trim, gain -1.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-motor",
+  "nl": "Sleemotor",
+  "en": "Sleigh engine",
+  "soort": "kern",
+  "route": "H",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-motor__fs222804.mp3",
+    "type": "freesound",
+    "naam": "engine-idle.wav",
+    "auteur": "gthall",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/gthall/sounds/222804/",
+    "duur": 4.28,
+    "bronduur": 4.3,
+    "bewerking": "stilte-trim, gain +11.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-motor__fs222805.mp3",
+    "type": "freesound",
+    "naam": "engine-idle-2.wav",
+    "auteur": "gthall",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/gthall/sounds/222805/",
+    "duur": 2.77,
+    "bronduur": 2.78,
+    "bewerking": "stilte-trim, gain +14.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-motor__fs379381.mp3",
+    "type": "freesound",
+    "naam": "bus_engine_from start to shutdown_outside.wav",
+    "auteur": "13FPanska_Sychra_Petr",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/13FPanska_Sychra_Petr/sounds/379381/",
+    "duur": 7.5,
+    "bronduur": 16.7,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-klok",
+  "nl": "Stalklok",
+  "en": "Stable clock",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-klok__hergebruik-huiskamer-klok.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-klok.mp3",
+    "naam": "Old clock tick-tock",
+    "auteur": "Duasun",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Duasun/sounds/323626/",
+    "duur": 6.0
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-klok__hergebruik-huiskamer-klokslag.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-klokslag.mp3",
+    "naam": "clock chime.wav",
+    "auteur": "speakingmusic",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/speakingmusic/sounds/586631/",
+    "duur": 7.72
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-klok__fs396427.mp3",
+    "type": "freesound",
+    "naam": "Timer with Chime.wav",
+    "auteur": "Joedozer",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Joedozer/sounds/396427/",
+    "duur": 7.5,
+    "bronduur": 12.45,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-klok__fs724190.mp3",
+    "type": "freesound",
+    "naam": "Clock chime 5",
+    "auteur": "dianegray26",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/dianegray26/sounds/724190/",
+    "duur": 7.5,
+    "bronduur": 19.91,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +5.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-kat",
+  "nl": "Robotkat",
+  "en": "Robot cat",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-kat__hergebruik-dak-kat.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-kat.mp3",
+    "naam": "cat meow",
+    "auteur": "tuberatanka",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/tuberatanka/sounds/110011/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-kat__fs730104.mp3",
+    "type": "freesound",
+    "naam": "Cat meowing for food 7",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/730104/",
+    "duur": 7.5,
+    "bronduur": 8.77,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-kat__fs730099.mp3",
+    "type": "freesound",
+    "naam": "Cat meowing for food 2",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/730099/",
+    "duur": 7.5,
+    "bronduur": 11.17,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +6.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-sneeuw",
+  "nl": "Sneeuw van het dak",
+  "en": "Snow slides off",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-sneeuw__hergebruik-dak-sneeuw.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-sneeuw.mp3",
+    "naam": "gegenereerd: “A big heap of wet snow sliding down a tiled roof with a soft rushing whoosh, then one heavy muffled thump as it lands, clean and dry, no music, no reverb, no voices”",
+    "auteur": "Higgsfield `mirelo_text_to_audio` (job `58ca11b2-3e83-45e2-ad86-be44ea86af0d`)",
+    "licentie": "eigen gebruik, geen vermelding nodig",
+    "url": "—",
+    "duur": 4.0
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-sneeuw__fs457528.mp3",
+    "type": "freesound",
+    "naam": "Avalanche Hit",
+    "auteur": "Breviceps",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Breviceps/sounds/457528/",
+    "duur": 2.26,
+    "bronduur": 2.26,
+    "bewerking": "stilte-trim, gain +3.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-muis",
+  "nl": "Robotmuis",
+  "en": "Robot mouse",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-muis__hergebruik-bakkerij-muis.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/bakkerij/bakkerij-muis.mp3",
+    "naam": "Mouse",
+    "auteur": "AntumDeluge",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/AntumDeluge/sounds/188043/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-muis__fs435708.mp3",
+    "type": "freesound",
+    "naam": "Mouse squeak.m4a",
+    "auteur": "Alexepoch_YT",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Alexepoch_YT/sounds/435708/",
+    "duur": 7.5,
+    "bronduur": 10.33,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain -1.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-muis__fs154381.mp3",
+    "type": "freesound",
+    "naam": "squeak.wav",
+    "auteur": "semccab",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/semccab/sounds/154381/",
+    "duur": 2.0,
+    "bronduur": 1.27,
+    "bewerking": "stilte-trim, gain +13.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-uil",
+  "nl": "Uil op de hooizolder",
+  "en": "Owl in the hayloft",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-uil__fs159726.mp3",
+    "type": "freesound",
+    "naam": "Owl Hooting with far away dog barking",
+    "auteur": "gfrog",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/gfrog/sounds/159726/",
+    "duur": 7.5,
+    "bronduur": 8.01,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +14.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-uil__fs871240.mp3",
+    "type": "freesound",
+    "naam": "Owl-4",
+    "auteur": "SyntaxSeed",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/SyntaxSeed/sounds/871240/",
+    "duur": 2.0,
+    "bronduur": 5.1,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-uil__fs698683.mp3",
+    "type": "freesound",
+    "naam": "owls.wav",
+    "auteur": "drdock",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/drdock/sounds/698683/",
+    "duur": 7.5,
+    "bronduur": 12.52,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +15.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-vonken",
+  "nl": "Gewei maakt kortsluiting",
+  "en": "Antlers short-circuit",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-vonken__fs881276.mp3",
+    "type": "freesound",
+    "naam": "Electric Sparks",
+    "auteur": "Qvantor",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Qvantor/sounds/881276/",
+    "duur": 2.0,
+    "bronduur": 1.79,
+    "bewerking": "stilte-trim, gain +4.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-vonken__fs853286.mp3",
+    "type": "freesound",
+    "naam": "Tesla Tower Zap - Electric Zap Short - Game SFX",
+    "auteur": "el_boss",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/el_boss/sounds/853286/",
+    "duur": 2.0,
+    "bronduur": 1.44,
+    "bewerking": "stilte-trim, gain +19.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-vonken__fs315918.mp3",
+    "type": "freesound",
+    "naam": "electric zap.aiff",
+    "auteur": "bevibeldesign",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/bevibeldesign/sounds/315918/",
+    "duur": 2.0,
+    "bronduur": 2.06,
+    "bewerking": "stilte-trim, gain -1.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-trog",
+  "nl": "Waterbak loopt over",
+  "en": "Water trough overflows",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-trog__hergebruik-jungle-waterval.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/piraten/jungle/jungle-waterval.mp3",
+    "naam": "little waterfall.m4a",
+    "auteur": "HelenaMRose",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/HelenaMRose/sounds/515891/",
+    "duur": 8.0
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-trog__fs243553.mp3",
+    "type": "freesound",
+    "naam": "ZOOM0009.flac",
+    "auteur": "residentsparking",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/residentsparking/sounds/243553/",
+    "duur": 7.5,
+    "bronduur": 15.24,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +11.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-trog__fs243550.mp3",
+    "type": "freesound",
+    "naam": "ZOOM0004.flac",
+    "auteur": "residentsparking",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/residentsparking/sounds/243550/",
+    "duur": 7.5,
+    "bronduur": 15.35,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +7.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-bal",
+  "nl": "Rendier schopt een bal",
+  "en": "Reindeer kicks a ball",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-bal__fs496733.mp3",
+    "type": "freesound",
+    "naam": "10-1 Kicking a ball",
+    "auteur": "16GPanskaKomarkova_Marina",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/16GPanskaKomarkova_Marina/sounds/496733/",
+    "duur": 2.0,
+    "bronduur": 5.06,
+    "bewerking": "stilte-trim, gain +18.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-bal__fs496736.mp3",
+    "type": "freesound",
+    "naam": "10-2 Kicking a ball",
+    "auteur": "16GPanskaKomarkova_Marina",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/16GPanskaKomarkova_Marina/sounds/496736/",
+    "duur": 2.0,
+    "bronduur": 4.51,
+    "bewerking": "stilte-trim, gain +18.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-bal__fs863238.mp3",
+    "type": "freesound",
+    "naam": "Ball on stairs (SoundAction 260)",
+    "auteur": "alexarje",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/alexarje/sounds/863238/",
+    "duur": 7.5,
+    "bronduur": 15.0,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +6.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-kruiwagen",
+  "nl": "Kruiwagen met hooi",
+  "en": "Wheelbarrow of hay",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-kruiwagen__hergebruik-pakjeskamer-steekwagen.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/pakjeskamer/pakjeskamer-steekwagen.mp3",
+    "naam": "Vehicle Wheels Trolley Large Short 1",
+    "auteur": "Sheyvan",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sheyvan/sounds/570094/",
+    "duur": 2.13
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-kruiwagen__fs516309.mp3",
+    "type": "freesound",
+    "naam": "Old Metal Wheelbarrow",
+    "auteur": "andersmmg",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/andersmmg/sounds/516309/",
+    "duur": 6.18,
+    "bronduur": 6.4,
+    "bewerking": "stilte-trim, gain +17.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-bezem",
+  "nl": "Vegen",
+  "en": "Sweeping",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-bezem__fs515146.mp3",
+    "type": "freesound",
+    "naam": "Broom Sweep Tile Floor.wav",
+    "auteur": "blwuens",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/blwuens/sounds/515146/",
+    "duur": 7.5,
+    "bronduur": 17.83,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-bezem__fs594144.mp3",
+    "type": "freesound",
+    "naam": "Sweeping on carpet with broom.wav",
+    "auteur": "Kiano.ow",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Kiano.ow/sounds/594144/",
+    "duur": 7.5,
+    "bronduur": 13.02,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +15.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-bezem__fs471740.mp3",
+    "type": "freesound",
+    "naam": "Sweeping broom",
+    "auteur": "JuanFG",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/JuanFG/sounds/471740/",
+    "duur": 5.86,
+    "bronduur": 6.41,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-papegaai",
+  "nl": "Papegaai van Finn",
+  "en": "Finn's parrot",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-papegaai__fs844340.mp3",
+    "type": "freesound",
+    "naam": "Parrots - Sulfur-crested Cockatoo",
+    "auteur": "TheKingOfGeeks360",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/TheKingOfGeeks360/sounds/844340/",
+    "duur": 2.0,
+    "bronduur": 1.37,
+    "bewerking": "stilte-trim, gain -8.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/rendierstal/rendierstal-papegaai__fs479587.mp3",
+    "type": "freesound",
+    "naam": "R01-25-Squawking Gulls or Parrots.wav",
+    "auteur": "craigsmith",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/craigsmith/sounds/479587/",
+    "duur": 7.5,
+    "bronduur": 16.3,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +13.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "rendierstal",
+  "sampleId": "rendierstal-wortels",
+  "nl": "Wortels vallen",
+  "en": "Carrots tumble",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": []
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-glazen",
+  "nl": "Proosten",
+  "en": "Clinking glasses",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-glazen__fs771254.mp3",
+    "type": "freesound",
+    "naam": "Two Small Wine Glasses Clinking Sound",
+    "auteur": "olehenriksen",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/olehenriksen/sounds/771254/",
+    "duur": 2.0,
+    "bronduur": 5.05,
+    "bewerking": "stilte-trim, gain +13.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-glazen__fs458408.mp3",
+    "type": "freesound",
+    "naam": "Glass Ding / Toast with champagne glasses",
+    "auteur": "Breviceps",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Breviceps/sounds/458408/",
+    "duur": 3.28,
+    "bronduur": 3.32,
+    "bewerking": "stilte-trim, gain -5.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-glazen__fs451659.mp3",
+    "type": "freesound",
+    "naam": "Giant Beer Glass",
+    "auteur": "steffcaffrey",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/steffcaffrey/sounds/451659/",
+    "duur": 2.0,
+    "bronduur": 4.25,
+    "bewerking": "stilte-trim, gain +5.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-kraker",
+  "nl": "Knalbonbon",
+  "en": "Cracker",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kraker__fs178056.mp3",
+    "type": "freesound",
+    "naam": "folder snapped shut.wav",
+    "auteur": "Eneasz",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Eneasz/sounds/178056/",
+    "duur": 2.0,
+    "bronduur": 1.16,
+    "bewerking": "stilte-trim, gain +4.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kraker__fs861368.mp3",
+    "type": "freesound",
+    "naam": "Break Snap Light Crack Paper Tube",
+    "auteur": "ChristopherJngs",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ChristopherJngs/sounds/861368/",
+    "duur": 7.5,
+    "bronduur": 10.22,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kraker__fs810168.mp3",
+    "type": "freesound",
+    "naam": "Crisp paper",
+    "auteur": "mokasza",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/mokasza/sounds/810168/",
+    "duur": 2.84,
+    "bronduur": 3.04,
+    "bewerking": "stilte-trim, gain +3.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-bel",
+  "nl": "Tafelbel",
+  "en": "Table bell",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-bel__hergebruik-bakkerij-ovenbel.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/bakkerij/bakkerij-ovenbel.mp3",
+    "naam": "Ringing bell - happy.wav",
+    "auteur": "domrodrig",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/domrodrig/sounds/116779/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-bel__fs791501.mp3",
+    "type": "freesound",
+    "naam": "Bell 11.2 OS",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/791501/",
+    "duur": 2.0,
+    "bronduur": 4.19,
+    "bewerking": "stilte-trim, gain -3.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-bel__fs532751.mp3",
+    "type": "freesound",
+    "naam": "hotel bell",
+    "auteur": "iwanPlays",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/iwanPlays/sounds/532751/",
+    "duur": 2.0,
+    "bronduur": 4.0,
+    "bewerking": "stilte-trim, gain +3.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-bestek",
+  "nl": "Bestek",
+  "en": "Cutlery",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-bestek__fs813448.mp3",
+    "type": "freesound",
+    "naam": "Scraping cutlery on a plate",
+    "auteur": "Luisa_Sanchez",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Luisa_Sanchez/sounds/813448/",
+    "duur": 3.12,
+    "bronduur": 11.48,
+    "bewerking": "stilte-trim, gain +8.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-bestek__fs816982.mp3",
+    "type": "freesound",
+    "naam": "scraping cutlery on a plate",
+    "auteur": "Luisa_Sanchez",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Luisa_Sanchez/sounds/816982/",
+    "duur": 3.12,
+    "bronduur": 4.09,
+    "bewerking": "stilte-trim, gain +10.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-bestek__fs450783.mp3",
+    "type": "freesound",
+    "naam": "cutlery utensil spoon fork knife down plate nice detail roomy.wav",
+    "auteur": "kyles",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/450783/",
+    "duur": 7.5,
+    "bronduur": 8.59,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +11.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-haard",
+  "nl": "Open haard",
+  "en": "Fireplace",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-haard__hergebruik-huiskamer-haard.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-haard.mp3",
+    "naam": "fire-crackling.wav",
+    "auteur": "jmehlferber",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/jmehlferber/sounds/370938/",
+    "duur": 7.0
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-haard__fs410404.mp3",
+    "type": "freesound",
+    "naam": "fire crackling, fireplace, BBQ",
+    "auteur": "AlexanderChe",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/AlexanderChe/sounds/410404/",
+    "duur": 7.5,
+    "bronduur": 16.65,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +22.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-haard__fs658872.mp3",
+    "type": "freesound",
+    "naam": "crackling fire stereo.wav",
+    "auteur": "oldbean3",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/oldbean3/sounds/658872/",
+    "duur": 7.89,
+    "bronduur": 18.75,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-schaal",
+  "nl": "Schaal valt",
+  "en": "Dish drops",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-schaal__hergebruik-dak-dakpan.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-dakpan.mp3",
+    "naam": "tiles smashing.mp3",
+    "auteur": "ToaTom",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/ToaTom/sounds/148036/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-schaal__fs566450.mp3",
+    "type": "freesound",
+    "naam": "break07.wav",
+    "auteur": "Johnny97",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Johnny97/sounds/566450/",
+    "duur": 2.0,
+    "bronduur": 2.25,
+    "bewerking": "stilte-trim, gain +9.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-schaal__fs566446.mp3",
+    "type": "freesound",
+    "naam": "break03.wav",
+    "auteur": "Johnny97",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Johnny97/sounds/566446/",
+    "duur": 2.0,
+    "bronduur": 1.54,
+    "bewerking": "stilte-trim, gain +2.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-kurk",
+  "nl": "Kurk",
+  "en": "Cork pop",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kurk__fs533740.mp3",
+    "type": "freesound",
+    "naam": "Cork Popping.wav",
+    "auteur": "jewelconnor",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/jewelconnor/sounds/533740/",
+    "duur": 2.66,
+    "bronduur": 2.66,
+    "bewerking": "stilte-trim, gain +19.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kurk__fs575527.mp3",
+    "type": "freesound",
+    "naam": "Cork pop",
+    "auteur": "dr19",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/dr19/sounds/575527/",
+    "duur": 3.06,
+    "bronduur": 3.81,
+    "bewerking": "stilte-trim, gain +11.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kurk__fs763598.mp3",
+    "type": "freesound",
+    "naam": "FOODMisc-Int_Champagne Bottle pop_JvZ_OwSFX",
+    "auteur": "Joshua_van_Zyl",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Joshua_van_Zyl/sounds/763598/",
+    "duur": 2.0,
+    "bronduur": 6.5,
+    "bewerking": "stilte-trim, gain -0.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-lachen",
+  "nl": "Lachen",
+  "en": "Laughter",
+  "soort": "kern",
+  "route": "H",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-lachen__fs416703.mp3",
+    "type": "freesound",
+    "naam": "Laugh Group of Children.wav",
+    "auteur": "FunWithSound",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/FunWithSound/sounds/416703/",
+    "duur": 6.72,
+    "bronduur": 6.72,
+    "bewerking": "stilte-trim, gain -2.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-lachen__fs371562.mp3",
+    "type": "freesound",
+    "naam": "Sitcom Laughter with Applause, Small Audience",
+    "auteur": "Kinoton",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Kinoton/sounds/371562/",
+    "duur": 5.0,
+    "bronduur": 5.8,
+    "bewerking": "stilte-trim, gain +2.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-lachen__fs324894.mp3",
+    "type": "freesound",
+    "naam": "Crowd laugh.wav",
+    "auteur": "deleted_user_2104797",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/deleted_user_2104797/sounds/324894/",
+    "duur": 2.0,
+    "bronduur": 3.31,
+    "bewerking": "stilte-trim, gain +5.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-boer",
+  "nl": "Boertje",
+  "en": "Burp",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-boer__fs399761.mp3",
+    "type": "freesound",
+    "naam": "Burp 8",
+    "auteur": "tehteho",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/tehteho/sounds/399761/",
+    "duur": 2.0,
+    "bronduur": 1.02,
+    "bewerking": "stilte-trim, gain +6.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-boer__fs399752.mp3",
+    "type": "freesound",
+    "naam": "Burp 10",
+    "auteur": "tehteho",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/tehteho/sounds/399752/",
+    "duur": 2.0,
+    "bronduur": 1.29,
+    "bewerking": "stilte-trim, gain +4.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-boer__fs860218.mp3",
+    "type": "freesound",
+    "naam": "Woman Burping 4",
+    "auteur": "Valerie-Vivegnis",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/Valerie-Vivegnis/sounds/860218/",
+    "duur": 2.0,
+    "bronduur": 2.26,
+    "bewerking": "stilte-trim, gain +9.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-klok",
+  "nl": "Staande klok",
+  "en": "Grandfather clock",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-klok__hergebruik-huiskamer-klokslag.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-klokslag.mp3",
+    "naam": "clock chime.wav",
+    "auteur": "speakingmusic",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/speakingmusic/sounds/586631/",
+    "duur": 7.72
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-klok__hergebruik-dak-torenklok.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-torenklok.mp3",
+    "naam": "Church Bell.wav",
+    "auteur": "MVMTech",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/MVMTech/sounds/569356/",
+    "duur": 4.98
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-klok__fs415061.mp3",
+    "type": "freesound",
+    "naam": "Clock Chime_tubebells_handbells_vibes.wav",
+    "auteur": "gsb1039",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/gsb1039/sounds/415061/",
+    "duur": 7.5,
+    "bronduur": 19.01,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +1.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-klok__fs54636.mp3",
+    "type": "freesound",
+    "naam": "MorfarsKlocka5.wav",
+    "auteur": "mawiks",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/mawiks/sounds/54636/",
+    "duur": 7.5,
+    "bronduur": 11.35,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +5.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-stoel",
+  "nl": "Stoel schuift",
+  "en": "Chair scrapes",
+  "soort": "kern",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-stoel__hergebruik-huiskamer-stoel.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-stoel.mp3",
+    "naam": "Creaking Chair straining under stress long slow stress strain.wav",
+    "auteur": "MattRuthSound",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/MattRuthSound/sounds/528986/",
+    "duur": 3.42
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-stoel__fs455673.mp3",
+    "type": "freesound",
+    "naam": "chair wood old push slide across concrete floor scrape.flac",
+    "auteur": "kyles",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/455673/",
+    "duur": 7.5,
+    "bronduur": 13.74,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +1.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-stoel__fs832998.mp3",
+    "type": "freesound",
+    "naam": "Chair Scrape",
+    "auteur": "bangcorrupt",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/bangcorrupt/sounds/832998/",
+    "duur": 7.18,
+    "bronduur": 8.51,
+    "bewerking": "stilte-trim, gain +1.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-hond",
+  "nl": "Hond bedelt",
+  "en": "Dog begs",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-hond__hergebruik-huiskamer-hond.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/huiskamer/huiskamer-hond.mp3",
+    "naam": "dog tripple bark",
+    "auteur": "crazymonke9",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/crazymonke9/sounds/418108/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-hond__fs450180.mp3",
+    "type": "freesound",
+    "naam": "sled dog bark whine distant echo.flac",
+    "auteur": "kyles",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/kyles/sounds/450180/",
+    "duur": 7.5,
+    "bronduur": 17.31,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain -0.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-hond__fs276085.mp3",
+    "type": "freesound",
+    "naam": "stray dog.wav",
+    "auteur": "rsn267",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/rsn267/sounds/276085/",
+    "duur": 2.54,
+    "bronduur": 2.65,
+    "bewerking": "stilte-trim, gain +2.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-kat",
+  "nl": "Kat steelt een kippenpoot",
+  "en": "Cat steals a drumstick",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kat__hergebruik-dak-kat.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/sinterklaas/dak/dak-kat.mp3",
+    "naam": "cat meow",
+    "auteur": "tuberatanka",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/tuberatanka/sounds/110011/",
+    "duur": 2.0
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kat__fs730098.mp3",
+    "type": "freesound",
+    "naam": "Cat meowing for food 1",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/730098/",
+    "duur": 2.0,
+    "bronduur": 1.18,
+    "bewerking": "stilte-trim, gain -1.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kat__fs730101.mp3",
+    "type": "freesound",
+    "naam": "Cat meowing for food 4",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/730101/",
+    "duur": 7.5,
+    "bronduur": 13.03,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +7.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-kroonluchter",
+  "nl": "Robot aan de kroonluchter",
+  "en": "Robot on the chandelier",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kroonluchter__hergebruik-voodoohut-windgong.mp3",
+    "type": "hergebruik",
+    "origineel": "public/audio/themes/piraten/voodoohut/voodoohut-windgong.mp3",
+    "naam": "wind chimes - single 03.wav",
+    "auteur": "Anthousai",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Anthousai/sounds/398492/",
+    "duur": 3.19
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kroonluchter__fs611674.mp3",
+    "type": "freesound",
+    "naam": "glass_tinkling_211106-120037_pitch.wav",
+    "auteur": "genel",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/genel/sounds/611674/",
+    "duur": 4.42,
+    "bronduur": 4.77,
+    "bewerking": "stilte-trim, gain -10.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kroonluchter__fs382982.mp3",
+    "type": "freesound",
+    "naam": "Champagne glasses",
+    "auteur": "idabrandao",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/idabrandao/sounds/382982/",
+    "duur": 3.59,
+    "bronduur": 3.75,
+    "bewerking": "stilte-trim, gain +2.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kroonluchter__fs36365.mp3",
+    "type": "freesound",
+    "naam": "clareira-sininho.wav",
+    "auteur": "matiasromero",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/matiasromero/sounds/36365/",
+    "duur": 2.03,
+    "bronduur": 2.03,
+    "bewerking": "stilte-trim, gain +2.8 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-soep",
+  "nl": "Soep slurpen",
+  "en": "Slurping soup",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-soep__fs447384.mp3",
+    "type": "freesound",
+    "naam": "slurp and swallow",
+    "auteur": "florianreichelt",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/florianreichelt/sounds/447384/",
+    "duur": 6.15,
+    "bronduur": 8.26,
+    "bewerking": "stilte-trim, gain +22.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-soep__fs447388.mp3",
+    "type": "freesound",
+    "naam": "sipping a coffee",
+    "auteur": "florianreichelt",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/florianreichelt/sounds/447388/",
+    "duur": 5.6,
+    "bronduur": 7.49,
+    "bewerking": "stilte-trim, gain +20.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-soep__fs157121.mp3",
+    "type": "freesound",
+    "naam": "Soup slurp",
+    "auteur": "Slave2theLight",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/Slave2theLight/sounds/157121/",
+    "duur": 7.16,
+    "bronduur": 7.66,
+    "bewerking": "stilte-trim, gain +24.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-knalpatroon",
+  "nl": "Confettikanon",
+  "en": "Party popper",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-knalpatroon__fs184133.mp3",
+    "type": "freesound",
+    "naam": "IRtincanpopperinmicmono.wav",
+    "auteur": "NoiseCollector",
+    "licentie": "CC BY 3.0",
+    "url": "https://freesound.org/people/NoiseCollector/sounds/184133/",
+    "duur": 2.0,
+    "bronduur": 3.09,
+    "bewerking": "stilte-trim, gain -9.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-knalpatroon__fs26349.mp3",
+    "type": "freesound",
+    "naam": "partypopper.flac",
+    "auteur": "Streety",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Streety/sounds/26349/",
+    "duur": 2.0,
+    "bronduur": 0.61,
+    "bewerking": "stilte-trim, gain +2.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-papegaai",
+  "nl": "Papegaai van Finn",
+  "en": "Finn's parrot",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-papegaai__fs777592.mp3",
+    "type": "freesound",
+    "naam": "Parrots - Amazon; High-pitched Whimper",
+    "auteur": "TheKingOfGeeks360",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/TheKingOfGeeks360/sounds/777592/",
+    "duur": 2.0,
+    "bronduur": 1.49,
+    "bewerking": "stilte-trim, gain -8.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-papegaai__fs498399.mp3",
+    "type": "freesound",
+    "naam": "Parrots talking",
+    "auteur": "16FVolejnikovaA",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/16FVolejnikovaA/sounds/498399/",
+    "duur": 7.5,
+    "bronduur": 17.04,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +5.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-papegaai__fs849698.mp3",
+    "type": "freesound",
+    "naam": "Parrots - Amazon; \"Is that Good?\"",
+    "auteur": "TheKingOfGeeks360",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/TheKingOfGeeks360/sounds/849698/",
+    "duur": 2.0,
+    "bronduur": 0.59,
+    "bewerking": "stilte-trim, gain +9.4 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-dienblad",
+  "nl": "Dienblad met glazen",
+  "en": "Tray of glasses",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-dienblad__fs396752.mp3",
+    "type": "freesound",
+    "naam": "Bottle Roll.wav",
+    "auteur": "columbia23",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/columbia23/sounds/396752/",
+    "duur": 2.61,
+    "bronduur": 4.0,
+    "bewerking": "stilte-trim, gain +17.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-dienblad__fs718600.mp3",
+    "type": "freesound",
+    "naam": "Glasses clatter",
+    "auteur": "478oUUGLdhedgLJ",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/478oUUGLdhedgLJ/sounds/718600/",
+    "duur": 2.0,
+    "bronduur": 0.63,
+    "bewerking": "stilte-trim, gain +9.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ },
+ {
+  "locatie": "kerstdiner",
+  "sampleId": "kerstdiner-kerstboom",
+  "nl": "Belletje in de kerstboom",
+  "en": "Bell on the Christmas tree",
+  "soort": "extra",
+  "route": "F",
+  "kandidaten": [
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kerstboom__fs851620.mp3",
+    "type": "freesound",
+    "naam": "Double small cowbells jingle",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/851620/",
+    "duur": 7.5,
+    "bronduur": 10.79,
+    "bewerking": "stilte-trim, ingekort tot 7,5 s, gain +8.3 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kerstboom__fs851618.mp3",
+    "type": "freesound",
+    "naam": "Double small cowbells jingle 2",
+    "auteur": "Sadiquecat",
+    "licentie": "CC0 1.0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/851618/",
+    "duur": 5.82,
+    "bronduur": 6.28,
+    "bewerking": "stilte-trim, gain +7.9 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   },
+   {
+    "bestand": "kandidaten/kerstdiner/kerstdiner-kerstboom__fs30153.mp3",
+    "type": "freesound",
+    "naam": "BellLittleMediumShake.wav",
+    "auteur": "HerbertBoland",
+    "licentie": "CC BY 4.0",
+    "url": "https://freesound.org/people/HerbertBoland/sounds/30153/",
+    "duur": 3.26,
+    "bronduur": 3.33,
+    "bewerking": "stilte-trim, gain +1.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps"
+   }
+  ]
+ }
+]

@@ -18,7 +18,7 @@
 - `\|` is een echte pipe in de tekst.
 - Een lege cel betekent: leeg laten in de app (zelden nodig).
 
-_Stand: 2509 teksten in 57 secties._
+_Stand: 2521 teksten in 57 secties._
 
 ## app
 
@@ -955,6 +955,17 @@ _Stand: 2509 teksten in 57 secties._
 | `lessonCards.builtin.sinterklaas.phases.2.text` | Begin zacht, bouw op in lagen en lever in. | Start quietly, build up in layers and hand in. |
 | `lessonCards.builtin.sinterklaas.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.sinterklaas.phases.3.text` | De klas raadt de plek. Waar hoorde je dat aan? | The class guesses the spot. What gave it away? |
+| `lessonCards.builtin.kerst.title` | Kerst: hoe klinkt het huis van de kerstman? | Christmas: what does Santa's house sound like? |
+| `lessonCards.builtin.kerst.level` | Groep 3–8 | Ages 6–12 |
+| `lessonCards.builtin.kerst.goal` | Leerlingen maken een soundscape van één kamer in het huis van de kerstman en ervaren hoe volgorde en lagen een verhaal vertellen. | Pupils make a soundscape of one room in Santa's house and discover how order and layers tell a story. |
+| `lessonCards.builtin.kerst.phases.0.name` | Oriënteren | Orient |
+| `lessonCards.builtin.kerst.phases.0.text` | Bekijk samen de plaat. Wat hoor je in elke kamer? | Look at the picture together. What do you hear in each room? |
+| `lessonCards.builtin.kerst.phases.1.name` | Onderzoeken | Explore |
+| `lessonCards.builtin.kerst.phases.1.text` | Kies één kamer. Verzamel zes geluiden die jij erbij vindt passen. | Choose one room. Collect six sounds you think fit. |
+| `lessonCards.builtin.kerst.phases.2.name` | Uitvoeren | Perform |
+| `lessonCards.builtin.kerst.phases.2.text` | Begin rustig, bouw op in lagen en lever in. | Start calmly, build up in layers and hand it in. |
+| `lessonCards.builtin.kerst.phases.3.name` | Evalueren | Evaluate |
+| `lessonCards.builtin.kerst.phases.3.text` | De klas raadt de kamer. Waar hoorde je dat aan? | The class guesses the room. What gave it away? |
 | `lessonCards.sectionSubtitle` | Kant-en-klare lessen: kies er een, kies een klas en controleer wat je leerlingen zien. Maak ook je eigen leskaarten. | Ready-made lessons: pick one, choose a class and check what your students will see. Or create your own. |
 | `lessonCards.newButton` | Nieuwe leskaart | New lesson card |
 | `lessonCards.builtinBadge` | Ingebouwd | Built-in |
@@ -2011,6 +2022,7 @@ _Stand: 2509 teksten in 57 secties._
 | `praatplaatImages.sportveld` | Sportveld | Sports Field |
 | `praatplaatImages.piratenmarkt` | Piratenmarkt | Pirate market |
 | `praatplaatImages.sinterklaasPaleis` | Het Sinterklaaspaleis | St Nicholas' Palace |
+| `praatplaatImages.kersthuis` | Het huis van de kerstman | Santa's House |
 
 ## praatplaat
 

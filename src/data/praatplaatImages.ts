@@ -85,6 +85,17 @@ export const praatplaatImages: PraatplaatImage[] = [
     availableFor: 'teacher',
     themeId: 'sinterklaas',
   },
+  {
+    // De plaat van de kant-en-klare Kerstles (migratie 049): het huis van de
+    // kerstman. Goedgekeurd door Bert op 12-12-2026. Zichtbaar zodra het thema
+    // `kerst` publiek is.
+    id: 'pp-kersthuis',
+    nameKey: 'praatplaatImages.kersthuis',
+    imageUrl: '/images/praatplaten/kersthuis.jpg',
+    category: 'feest',
+    availableFor: 'both',
+    themeId: 'kerst',
+  },
 ];
 
 /**
