@@ -493,11 +493,12 @@ VITE_ADMIN_EMAILS=xxx@example.com      # Comma-separated; these teacher accounts
 
 Status, besluiten en test- en uitrolmomenten van SoundScout staan in het
 kennisdossier, zodat Jarvis en andere AI's kunnen zien waar SoundScout staat:
-`/Users/bertvanuffelen/Library/CloudStorage/OneDrive-HogeschoolRotterdam/Kennis/1_ZZP/soundscout/werkdocument.md`
+`/Users/bertvanuffelen/Kennis/1_ZZP/soundscout/werkdocument.md`
+(De oude OneDrive-map `…/OneDrive-HogeschoolRotterdam/Kennis/` is een archief: daar nooit lezen of schrijven.)
 
 Technische to-do's blijven in `docs/TODO.md` en komen **nooit** in het dossier.
 Berts eigen handelingen (testen, mailen, demo maken) staan in
-`Kennis/taken.md` (project `App Dev`, sub `App - SoundScout`).
+`~/Kennis/taken.md` (project `App Dev`, sub `App - SoundScout`).
 
 **Schrijf naar het dossier bij:**
 - een upload of deploy naar soundscout.nl
