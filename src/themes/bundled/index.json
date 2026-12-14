@@ -216,6 +216,107 @@
     {
       "assetBase": "/",
       "colors": {
+        "accent": "#D93B3B",
+        "mapBackground": "#F4F1E8",
+        "primary": "#1E6B47"
+      },
+      "id": "kerst",
+      "isPublic": true,
+      "locationCount": 5,
+      "locations": [
+        {
+          "id": "kasteel",
+          "image": "images/themes/kerst/kasteel.jpg"
+        },
+        {
+          "id": "plein",
+          "image": "images/themes/kerst/plein.jpg"
+        },
+        {
+          "id": "werkplaats",
+          "image": "images/themes/kerst/werkplaats.jpg"
+        },
+        {
+          "id": "rendierstal",
+          "image": "images/themes/kerst/rendierstal.jpg"
+        },
+        {
+          "id": "kerstdiner",
+          "image": "images/themes/kerst/kerstdiner.jpg"
+        }
+      ],
+      "manifest": "kerst/manifest.json",
+      "map": {
+        "image": {
+          "en": "images/themes/kerst/plattegrond-en.jpg",
+          "nl": "images/themes/kerst/plattegrond.jpg"
+        }
+      },
+      "sampleCount": 74,
+      "season": {
+        "from": "12-07",
+        "until": "01-06"
+      },
+      "sort": 16,
+      "texts": {
+        "en": {
+          "description": "Sleigh bells, a giant Christmas tree and a runaway reindeer.",
+          "locations": {
+            "kasteel": {
+              "description": "Blacksmith, glassblower and fireworks round the drawbridge",
+              "name": "The Christmas Castle"
+            },
+            "kerstdiner": {
+              "description": "Toasts, crackers and a cake that nearly falls",
+              "name": "The Christmas Dinner"
+            },
+            "plein": {
+              "description": "Stalls, a giant tree and snowballs",
+              "name": "The Christmas Square"
+            },
+            "rendierstal": {
+              "description": "The sleigh gets ready for the big night",
+              "name": "The Reindeer Stable"
+            },
+            "werkplaats": {
+              "description": "Elves build and test the toys",
+              "name": "Santa's Workshop"
+            }
+          },
+          "name": "Christmas"
+        },
+        "nl": {
+          "description": "Sleebellen, een reuzenkerstboom en een rendier op hol.",
+          "locations": {
+            "kasteel": {
+              "description": "Smid, glasblazer en vuurwerk rond de ophaalbrug",
+              "name": "Het kerstkasteel"
+            },
+            "kerstdiner": {
+              "description": "Proosten, knallen en een taart die bijna valt",
+              "name": "Het kerstdiner"
+            },
+            "plein": {
+              "description": "Kraampjes, een reuzenboom en sneeuwballen",
+              "name": "Het kerstplein"
+            },
+            "rendierstal": {
+              "description": "De slee wordt klaargemaakt voor de grote nacht",
+              "name": "De rendierstal"
+            },
+            "werkplaats": {
+              "description": "Elfjes maken en testen het speelgoed",
+              "name": "De werkplaats"
+            }
+          },
+          "name": "Kerst"
+        }
+      },
+      "version": 1
+    },
+    {
+      "assetBase": "/",
+      "colors": {
         "accent": "#60A5FA",
         "mapBackground": "#E0F2FE",
         "primary": "#3B82F6"

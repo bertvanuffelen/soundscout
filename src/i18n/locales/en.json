@@ -1035,6 +1035,29 @@
             "text": "The class guesses the spot. What gave it away?"
           }
         ]
+      },
+      "kerst": {
+        "title": "Christmas: what does Santa's house sound like?",
+        "level": "Ages 6–12",
+        "goal": "Pupils make a soundscape of one room in Santa's house and discover how order and layers tell a story.",
+        "phases": [
+          {
+            "name": "Orient",
+            "text": "Look at the picture together. What do you hear in each room?"
+          },
+          {
+            "name": "Explore",
+            "text": "Choose one room. Collect six sounds you think fit."
+          },
+          {
+            "name": "Perform",
+            "text": "Start calmly, build up in layers and hand it in."
+          },
+          {
+            "name": "Evaluate",
+            "text": "The class guesses the room. What gave it away?"
+          }
+        ]
       }
     },
     "sectionSubtitle": "Ready-made lessons: pick one, choose a class and check what your students will see. Or create your own.",
@@ -2385,7 +2408,8 @@
     "robotfabriek": "Robot Factory",
     "sportveld": "Sports Field",
     "piratenmarkt": "Pirate market",
-    "sinterklaasPaleis": "St Nicholas' Palace"
+    "sinterklaasPaleis": "St Nicholas' Palace",
+    "kersthuis": "Santa's House"
   },
   "praatplaat": {
     "select": {

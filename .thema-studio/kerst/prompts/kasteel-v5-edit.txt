@@ -1,0 +1,32 @@
+Edit the attached image. Output 16:9 in 2K resolution. Keep the whole picture exactly the same
+— composition, castle, drawing style, colours, lighting and every existing character in the
+same place and pose — and change ONLY the following:
+
+1. The big round green robot dressed as Father Christmas on the balcony above the gate: give
+   him a classic red Christmas hat — a floppy red velvet hat with a wide white felt trim and a
+   white pompom at the tip hanging to one side. His small green leaf sprout pokes out through
+   a little hole at the top of the hat. Keep his face screen, cyan eyes, beard, coat, bell and
+   pose exactly the same.
+
+2. Fill the empty spots with more small, busy robots doing something you can hear:
+   - on the empty ice under the drawbridge: two small robots skating into each other and a
+     robot fishing through a hole in the ice, its line tangled;
+   - in the front left corner by the market stall: a robot candle maker dipping candles in a
+     steaming pot of wax, one long candle drooping;
+   - on the snowy slope on the right: a small robot puppet theatre stall with little robot
+     puppets on strings, the puppeteer robot tangled in the strings;
+   - next to the gate: a robot woodcarver sawing a wooden nutcracker robot figure that falls
+     apart;
+   - on the castle wall on the left: a robot on a wobbling ladder hanging up fairy lights,
+     tangled in the wire.
+
+3. Recolour about half of the plain silver/grey background robots into bright colours
+   (orange, blue, teal, yellow, pink, purple, copper, green), so that at most one robot in five
+   stays silver. Do not recolour the six main characters (the red blacksmith, the purple robot
+   at the barrel organ, the gold glassblower, the copper herald with the parrot, the small teal
+   robot on the toboggan, the green Father Christmas).
+
+Every robot keeps its dark screen face with glowing eyes and a simple mouth line, never a
+human face, never a nose; every character has exactly two arms.
+Negative: no text, letters, numbers, words or sound-effect words anywhere; no human faces,
+also not on puppets or nutcrackers; no logos or watermarks; no border.

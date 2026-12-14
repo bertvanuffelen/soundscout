@@ -85,7 +85,7 @@ describe('register met een nieuw (seizoens)thema uit een map', () => {
   afterAll(() => setThemeRepository(createStaticThemeRepository({ bundled: [] })));
 
   it('verschijnt in de lijst na het verversen van de index, met teksten in i18n', () => {
-    expect(getThemeSummaries().map((s) => s.id)).toEqual(['basis', 'winterspelen', 'piraten', 'sinterklaas']);
+    expect(getThemeSummaries().map((s) => s.id)).toEqual(['basis', 'kerst', 'winterspelen', 'piraten', 'sinterklaas']);
     expect(isValidTheme('sinterklaas')).toBe(true);
     expect(i18n.t('themes.sinterklaas.name', { lng: 'nl' })).toBe('Sinterklaas');
     expect(i18n.t('themes.sinterklaas.name', { lng: 'en' })).toBe('Saint Nicholas');

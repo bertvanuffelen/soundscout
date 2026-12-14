@@ -137,7 +137,7 @@ describe('samenvoegen met de statische thema\'s', () => {
 describe('terugvallen: de leerling-app breekt nooit door de beheer-backend', () => {
   it('Supabase niet ingesteld → alleen statisch', async () => {
     const ids = (await repo(null).listThemes()).map((t) => t.id);
-    expect(ids.sort()).toEqual(['basis', 'piraten', 'sinterklaas', 'winterspelen']);
+    expect(ids.sort()).toEqual(['basis', 'kerst', 'piraten', 'sinterklaas', 'winterspelen']);
   });
 
   it('migratie nog niet gedraaid → statisch, en niet elke keer opnieuw proberen', async () => {
@@ -151,15 +151,15 @@ describe('terugvallen: de leerling-app breekt nooit door de beheer-backend', () 
 
   it('onbereikbaar → laatst geziene lijst uit de opslag (offline), anders statisch', async () => {
     const cache = memoryStore();
-    await repo(source([row(dashboardTheme('kerst'))]), { cache }).listThemes();
+    await repo(source([row(dashboardTheme('pasen'))]), { cache }).listThemes();
     expect(cache.data.size).toBe(1);
 
     const offline = repo(source(new TypeError('Failed to fetch')), { cache });
-    expect((await offline.listThemes()).map((t) => t.id)).toContain('kerst');
-    expect((await offline.getTheme('kerst'))?.id).toBe('kerst');
+    expect((await offline.listThemes()).map((t) => t.id)).toContain('pasen');
+    expect((await offline.getTheme('pasen'))?.id).toBe('pasen');
 
     const noCache = repo(source(new TypeError('Failed to fetch')));
-    expect((await noCache.listThemes()).map((t) => t.id)).not.toContain('kerst');
+    expect((await noCache.listThemes()).map((t) => t.id)).not.toContain('pasen');
     expect((await noCache.getTheme('winterspelen'))?.id).toBe('winterspelen');
   });
 

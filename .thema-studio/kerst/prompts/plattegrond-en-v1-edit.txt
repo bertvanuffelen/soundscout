@@ -1,0 +1,13 @@
+Reproduce the attached map illustration EXACTLY: same composition, zones, robots, faces,
+colours, line work, lighting, banners and framing — pixel for pixel wherever possible. Change
+ONLY the words on the five ribbon banners, replacing the Dutch labels by English ones in
+exactly the same hand-painted capital lettering, size, colour and banner shape:
+- the banner by the castle that says "HET KERSTKASTEEL" now says "THE CHRISTMAS CASTLE"
+- the banner by the square that says "HET KERSTPLEIN" now says "THE CHRISTMAS SQUARE"
+- the banner by the workshop that says "DE WERKPLAATS" now says "THE WORKSHOP"
+- the banner by the barn that says "DE RENDIERSTAL" now says "THE REINDEER STABLE"
+- the banner by the dining hall that says "HET KERSTDINER" now says "THE CHRISTMAS DINNER"
+Spell every English label exactly as written. Everything else stays identical, including all
+colours and every robot face.
+Negative: no other text, letters or numbers; no Dutch words left on any banner; do not change
+any robot, face, object, colour, tint or position.

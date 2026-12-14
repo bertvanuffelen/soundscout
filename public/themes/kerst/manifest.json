@@ -1,0 +1,1549 @@
+{
+  "assetBase": "/",
+  "colors": {
+    "accent": "#D93B3B",
+    "mapBackground": "#F4F1E8",
+    "primary": "#1E6B47"
+  },
+  "id": "kerst",
+  "isPublic": true,
+  "locations": [
+    {
+      "hotspots": [
+        {
+          "id": "kasteel-smid",
+          "radius": 2.75,
+          "sampleId": "kasteel-smid",
+          "visualHint": "pulse",
+          "x": 8.9,
+          "y": 75.8
+        },
+        {
+          "id": "kasteel-blaasbalg",
+          "radius": 2.75,
+          "sampleId": "kasteel-blaasbalg",
+          "visualHint": "pulse",
+          "x": 19.3,
+          "y": 85.9
+        },
+        {
+          "id": "kasteel-glas",
+          "radius": 2.75,
+          "sampleId": "kasteel-glas",
+          "visualHint": "pulse",
+          "x": 29.1,
+          "y": 52.1
+        },
+        {
+          "id": "kasteel-brug",
+          "radius": 2.75,
+          "sampleId": "kasteel-brug",
+          "visualHint": "pulse",
+          "x": 43.1,
+          "y": 78.3
+        },
+        {
+          "id": "kasteel-poort",
+          "radius": 2.75,
+          "sampleId": "kasteel-poort",
+          "visualHint": "pulse",
+          "x": 54.3,
+          "y": 43.6
+        },
+        {
+          "id": "kasteel-vuurwerk",
+          "radius": 2.75,
+          "sampleId": "kasteel-vuurwerk",
+          "visualHint": "pulse",
+          "x": 38.3,
+          "y": 12.0
+        },
+        {
+          "id": "kasteel-ijs",
+          "radius": 2.75,
+          "sampleId": "kasteel-ijs",
+          "visualHint": "pulse",
+          "x": 87.2,
+          "y": 88.0
+        },
+        {
+          "id": "kasteel-trompet",
+          "radius": 2.75,
+          "sampleId": "kasteel-trompet",
+          "visualHint": "pulse",
+          "x": 66.4,
+          "y": 45.5
+        },
+        {
+          "id": "kasteel-handbel",
+          "radius": 2.75,
+          "sampleId": "kasteel-handbel",
+          "visualHint": "pulse",
+          "x": 60.1,
+          "y": 19.8
+        },
+        {
+          "id": "kasteel-slee",
+          "radius": 2.75,
+          "sampleId": "kasteel-slee",
+          "visualHint": "pulse",
+          "x": 86,
+          "y": 50
+        },
+        {
+          "id": "kasteel-kruiwagen",
+          "radius": 2.75,
+          "sampleId": "kasteel-kruiwagen",
+          "visualHint": "pulse",
+          "x": 58.8,
+          "y": 88.0
+        },
+        {
+          "id": "kasteel-ladder",
+          "radius": 2.75,
+          "sampleId": "kasteel-ladder",
+          "visualHint": "pulse",
+          "x": 42.9,
+          "y": 35.6
+        },
+        {
+          "id": "kasteel-pakjes",
+          "radius": 2.75,
+          "sampleId": "kasteel-pakjes",
+          "visualHint": "pulse",
+          "x": 9.8,
+          "y": 54.6
+        },
+        {
+          "id": "kasteel-schaatsen",
+          "radius": 2.75,
+          "sampleId": "kasteel-schaatsen",
+          "visualHint": "pulse",
+          "x": 70.0,
+          "y": 80.2
+        }
+      ],
+      "id": "kasteel",
+      "image": "images/themes/kerst/kasteel.jpg"
+    },
+    {
+      "hotspots": [
+        {
+          "id": "plein-chocolademelk",
+          "radius": 2.75,
+          "sampleId": "plein-chocolademelk",
+          "visualHint": "pulse",
+          "x": 90.7,
+          "y": 56.8
+        },
+        {
+          "id": "plein-poffertjes",
+          "radius": 2.75,
+          "sampleId": "plein-poffertjes",
+          "visualHint": "pulse",
+          "x": 60.5,
+          "y": 80.2
+        },
+        {
+          "id": "plein-kastanjes",
+          "radius": 2.75,
+          "sampleId": "plein-kastanjes",
+          "visualHint": "pulse",
+          "x": 30.9,
+          "y": 75.6
+        },
+        {
+          "id": "plein-lichtjes",
+          "radius": 2.75,
+          "sampleId": "plein-lichtjes",
+          "visualHint": "pulse",
+          "x": 55.8,
+          "y": 12.0
+        },
+        {
+          "id": "plein-ballen",
+          "radius": 2.75,
+          "sampleId": "plein-ballen",
+          "visualHint": "pulse",
+          "x": 44.5,
+          "y": 30.4
+        },
+        {
+          "id": "plein-sneeuwbal",
+          "radius": 2.75,
+          "sampleId": "plein-sneeuwbal",
+          "visualHint": "pulse",
+          "x": 78.8,
+          "y": 57.6
+        },
+        {
+          "id": "plein-bel",
+          "radius": 2.75,
+          "sampleId": "plein-bel",
+          "visualHint": "pulse",
+          "x": 67.6,
+          "y": 49.9
+        },
+        {
+          "id": "plein-kassa",
+          "radius": 2.75,
+          "sampleId": "plein-kassa",
+          "visualHint": "pulse",
+          "x": 7.2,
+          "y": 78.6
+        },
+        {
+          "id": "plein-ballonnen",
+          "radius": 2.75,
+          "sampleId": "plein-ballonnen",
+          "visualHint": "pulse",
+          "x": 7.6,
+          "y": 41.1
+        },
+        {
+          "id": "plein-hond",
+          "radius": 2.75,
+          "sampleId": "plein-hond",
+          "visualHint": "pulse",
+          "x": 18.9,
+          "y": 74.4
+        },
+        {
+          "id": "plein-kampvuur",
+          "radius": 2.75,
+          "sampleId": "plein-kampvuur",
+          "visualHint": "pulse",
+          "x": 40.6,
+          "y": 88.0
+        },
+        {
+          "id": "plein-klokkentoren",
+          "radius": 2.75,
+          "sampleId": "plein-klokkentoren",
+          "visualHint": "pulse",
+          "x": 78.7,
+          "y": 12.0
+        },
+        {
+          "id": "plein-rendier",
+          "radius": 2.75,
+          "sampleId": "plein-rendier",
+          "visualHint": "pulse",
+          "x": 72.3,
+          "y": 77.1
+        },
+        {
+          "id": "plein-slee",
+          "radius": 2.75,
+          "sampleId": "plein-slee",
+          "visualHint": "pulse",
+          "x": 20.0,
+          "y": 53.3
+        },
+        {
+          "id": "plein-trompet",
+          "radius": 2.75,
+          "sampleId": "plein-trompet",
+          "visualHint": "pulse",
+          "x": 48.8,
+          "y": 72.6
+        }
+      ],
+      "id": "plein",
+      "image": "images/themes/kerst/plein.jpg"
+    },
+    {
+      "hotspots": [
+        {
+          "id": "werkplaats-trein",
+          "radius": 2.75,
+          "sampleId": "werkplaats-trein",
+          "visualHint": "pulse",
+          "x": 20.9,
+          "y": 48.1
+        },
+        {
+          "id": "werkplaats-opwind",
+          "radius": 2.75,
+          "sampleId": "werkplaats-opwind",
+          "visualHint": "pulse",
+          "x": 15.0,
+          "y": 88.0
+        },
+        {
+          "id": "werkplaats-zaag",
+          "radius": 2.75,
+          "sampleId": "werkplaats-zaag",
+          "visualHint": "pulse",
+          "x": 10,
+          "y": 38
+        },
+        {
+          "id": "werkplaats-verf",
+          "radius": 2.75,
+          "sampleId": "werkplaats-verf",
+          "visualHint": "pulse",
+          "x": 8.7,
+          "y": 69.8
+        },
+        {
+          "id": "werkplaats-xylofoon",
+          "radius": 2.75,
+          "sampleId": "werkplaats-xylofoon",
+          "visualHint": "pulse",
+          "x": 32.3,
+          "y": 64.5
+        },
+        {
+          "id": "werkplaats-toeter",
+          "radius": 2.75,
+          "sampleId": "werkplaats-toeter",
+          "visualHint": "pulse",
+          "x": 41.8,
+          "y": 51.8
+        },
+        {
+          "id": "werkplaats-rammelaar",
+          "radius": 2.75,
+          "sampleId": "werkplaats-rammelaar",
+          "visualHint": "pulse",
+          "x": 20.6,
+          "y": 69.3
+        },
+        {
+          "id": "werkplaats-band",
+          "radius": 2.75,
+          "sampleId": "werkplaats-band",
+          "visualHint": "pulse",
+          "x": 42.1,
+          "y": 86.4
+        },
+        {
+          "id": "werkplaats-pop",
+          "radius": 2.75,
+          "sampleId": "werkplaats-pop",
+          "visualHint": "pulse",
+          "x": 50.3,
+          "y": 71.0
+        },
+        {
+          "id": "werkplaats-inpak",
+          "radius": 2.75,
+          "sampleId": "werkplaats-inpak",
+          "visualHint": "pulse",
+          "x": 84.9,
+          "y": 74.1
+        },
+        {
+          "id": "werkplaats-lassen",
+          "radius": 2.75,
+          "sampleId": "werkplaats-lassen",
+          "visualHint": "pulse",
+          "x": 53.7,
+          "y": 50.5
+        },
+        {
+          "id": "werkplaats-duveltje",
+          "radius": 2.75,
+          "sampleId": "werkplaats-duveltje",
+          "visualHint": "pulse",
+          "x": 62.2,
+          "y": 65.5
+        },
+        {
+          "id": "werkplaats-koekoek",
+          "radius": 2.75,
+          "sampleId": "werkplaats-koekoek",
+          "visualHint": "pulse",
+          "x": 60.5,
+          "y": 22.4
+        },
+        {
+          "id": "werkplaats-tol",
+          "radius": 2.75,
+          "sampleId": "werkplaats-tol",
+          "visualHint": "pulse",
+          "x": 64.7,
+          "y": 42.2
+        },
+        {
+          "id": "werkplaats-fluitketel",
+          "radius": 2.75,
+          "sampleId": "werkplaats-fluitketel",
+          "visualHint": "pulse",
+          "x": 96.0,
+          "y": 82.3
+        }
+      ],
+      "id": "werkplaats",
+      "image": "images/themes/kerst/werkplaats.jpg"
+    },
+    {
+      "hotspots": [
+        {
+          "id": "rendierstal-hoeven",
+          "radius": 2.75,
+          "sampleId": "rendierstal-hoeven",
+          "visualHint": "pulse",
+          "x": 38.9,
+          "y": 86.8
+        },
+        {
+          "id": "rendierstal-snuiven",
+          "radius": 2.75,
+          "sampleId": "rendierstal-snuiven",
+          "visualHint": "pulse",
+          "x": 26.6,
+          "y": 86.5
+        },
+        {
+          "id": "rendierstal-slee",
+          "radius": 2.75,
+          "sampleId": "rendierstal-slee",
+          "visualHint": "pulse",
+          "x": 39.6,
+          "y": 60.6
+        },
+        {
+          "id": "rendierstal-poetsen",
+          "radius": 2.75,
+          "sampleId": "rendierstal-poetsen",
+          "visualHint": "pulse",
+          "x": 51.1,
+          "y": 67.9
+        },
+        {
+          "id": "rendierstal-motor",
+          "radius": 2.75,
+          "sampleId": "rendierstal-motor",
+          "visualHint": "pulse",
+          "x": 55.3,
+          "y": 47.8
+        },
+        {
+          "id": "rendierstal-sneeuw",
+          "radius": 2.75,
+          "sampleId": "rendierstal-sneeuw",
+          "visualHint": "pulse",
+          "x": 46.2,
+          "y": 29.5
+        },
+        {
+          "id": "rendierstal-kat",
+          "radius": 2.75,
+          "sampleId": "rendierstal-kat",
+          "visualHint": "pulse",
+          "x": 21.9,
+          "y": 12.0
+        },
+        {
+          "id": "rendierstal-uil",
+          "radius": 2.75,
+          "sampleId": "rendierstal-uil",
+          "visualHint": "pulse",
+          "x": 64.9,
+          "y": 12.0
+        },
+        {
+          "id": "rendierstal-vonken",
+          "radius": 2.75,
+          "sampleId": "rendierstal-vonken",
+          "visualHint": "pulse",
+          "x": 77.5,
+          "y": 42.7
+        },
+        {
+          "id": "rendierstal-trog",
+          "radius": 2.75,
+          "sampleId": "rendierstal-trog",
+          "visualHint": "pulse",
+          "x": 79.5,
+          "y": 73.5
+        },
+        {
+          "id": "rendierstal-staldeur",
+          "radius": 2.75,
+          "sampleId": "rendierstal-staldeur",
+          "visualHint": "pulse",
+          "x": 24.9,
+          "y": 54.4
+        },
+        {
+          "id": "rendierstal-muis",
+          "radius": 2.75,
+          "sampleId": "rendierstal-muis",
+          "visualHint": "pulse",
+          "x": 52.9,
+          "y": 12.0
+        },
+        {
+          "id": "rendierstal-bal",
+          "radius": 2.75,
+          "sampleId": "rendierstal-bal",
+          "visualHint": "pulse",
+          "x": 63.1,
+          "y": 68.1
+        },
+        {
+          "id": "rendierstal-bezem",
+          "radius": 2.75,
+          "sampleId": "rendierstal-bezem",
+          "visualHint": "pulse",
+          "x": 30.1,
+          "y": 27.3
+        },
+        {
+          "id": "rendierstal-klok",
+          "radius": 2.75,
+          "sampleId": "rendierstal-klok",
+          "visualHint": "pulse",
+          "x": 63.9,
+          "y": 33.1
+        }
+      ],
+      "id": "rendierstal",
+      "image": "images/themes/kerst/rendierstal.jpg"
+    },
+    {
+      "hotspots": [
+        {
+          "id": "kerstdiner-glazen",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-glazen",
+          "visualHint": "pulse",
+          "x": 32,
+          "y": 36
+        },
+        {
+          "id": "kerstdiner-knalpatroon",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-knalpatroon",
+          "visualHint": "pulse",
+          "x": 61.1,
+          "y": 66.9
+        },
+        {
+          "id": "kerstdiner-schaal",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-schaal",
+          "visualHint": "pulse",
+          "x": 57.5,
+          "y": 29.2
+        },
+        {
+          "id": "kerstdiner-klok",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-klok",
+          "visualHint": "pulse",
+          "x": 23.9,
+          "y": 20.1
+        },
+        {
+          "id": "kerstdiner-lachen",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-lachen",
+          "visualHint": "pulse",
+          "x": 82.5,
+          "y": 49.0
+        },
+        {
+          "id": "kerstdiner-haard",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-haard",
+          "visualHint": "pulse",
+          "x": 73.4,
+          "y": 30.5
+        },
+        {
+          "id": "kerstdiner-kurk",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-kurk",
+          "visualHint": "pulse",
+          "x": 45.0,
+          "y": 36.0
+        },
+        {
+          "id": "kerstdiner-boer",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-boer",
+          "visualHint": "pulse",
+          "x": 71.1,
+          "y": 55.4
+        },
+        {
+          "id": "kerstdiner-bestek",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-bestek",
+          "visualHint": "pulse",
+          "x": 42.8,
+          "y": 85.3
+        },
+        {
+          "id": "kerstdiner-papegaai",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-papegaai",
+          "visualHint": "pulse",
+          "x": 54.2,
+          "y": 49.6
+        },
+        {
+          "id": "kerstdiner-bel",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-bel",
+          "visualHint": "pulse",
+          "x": 43.3,
+          "y": 59.2
+        },
+        {
+          "id": "kerstdiner-hond",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-hond",
+          "visualHint": "pulse",
+          "x": 60.0,
+          "y": 88.0
+        },
+        {
+          "id": "kerstdiner-kerstboom",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-kerstboom",
+          "visualHint": "pulse",
+          "x": 95,
+          "y": 35.3
+        },
+        {
+          "id": "kerstdiner-kroonluchter",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-kroonluchter",
+          "visualHint": "pulse",
+          "x": 50.5,
+          "y": 12.0
+        },
+        {
+          "id": "kerstdiner-soep",
+          "radius": 2.75,
+          "sampleId": "kerstdiner-soep",
+          "visualHint": "pulse",
+          "x": 20.9,
+          "y": 53.1
+        }
+      ],
+      "id": "kerstdiner",
+      "image": "images/themes/kerst/kerstdiner.jpg"
+    }
+  ],
+  "map": {
+    "image": {
+      "en": "images/themes/kerst/plattegrond-en.jpg",
+      "nl": "images/themes/kerst/plattegrond.jpg"
+    },
+    "positions": [
+      {
+        "locationId": "kasteel",
+        "x": 23,
+        "y": 22
+      },
+      {
+        "locationId": "plein",
+        "x": 50,
+        "y": 40
+      },
+      {
+        "locationId": "werkplaats",
+        "x": 80,
+        "y": 26
+      },
+      {
+        "locationId": "rendierstal",
+        "x": 85,
+        "y": 70
+      },
+      {
+        "locationId": "kerstdiner",
+        "x": 20,
+        "y": 66
+      }
+    ]
+  },
+  "samples": [
+    {
+      "color": "#D93B3B",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kasteel/kasteel-smid.mp3",
+      "icon": "Swords",
+      "id": "kasteel-smid",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 5.33,
+      "file": "audio/themes/kerst/kasteel/kasteel-blaasbalg.mp3",
+      "icon": "Wind",
+      "id": "kasteel-blaasbalg",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kasteel/kasteel-glas.mp3",
+      "icon": "Circle",
+      "id": "kasteel-glas",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/kasteel/kasteel-brug.mp3",
+      "icon": "Castle",
+      "id": "kasteel-brug",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#78716C",
+      "duration": 2.4,
+      "file": "audio/themes/kerst/kasteel/kasteel-poort.mp3",
+      "icon": "DoorOpen",
+      "id": "kasteel-poort",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#7C3AED",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/kasteel/kasteel-vuurwerk.mp3",
+      "icon": "PartyPopper",
+      "id": "kasteel-vuurwerk",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#0E7490",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kasteel/kasteel-ijs.mp3",
+      "icon": "Snowflake",
+      "id": "kasteel-ijs",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.97,
+      "file": "audio/themes/kerst/kasteel/kasteel-trompet.mp3",
+      "icon": "Megaphone",
+      "id": "kasteel-trompet",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/kasteel/kasteel-handbel.mp3",
+      "icon": "BellRing",
+      "id": "kasteel-handbel",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#2B6CB0",
+      "duration": 7.98,
+      "file": "audio/themes/kerst/kasteel/kasteel-slee.mp3",
+      "icon": "Snowflake",
+      "id": "kasteel-slee",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 2.05,
+      "file": "audio/themes/kerst/kasteel/kasteel-kruiwagen.mp3",
+      "icon": "Box",
+      "id": "kasteel-kruiwagen",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#78716C",
+      "duration": 6.54,
+      "file": "audio/themes/kerst/kasteel/kasteel-ladder.mp3",
+      "icon": "Grid",
+      "id": "kasteel-ladder",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 5.35,
+      "file": "audio/themes/kerst/kasteel/kasteel-pakjes.mp3",
+      "icon": "Gift",
+      "id": "kasteel-pakjes",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#2B6CB0",
+      "duration": 6.49,
+      "file": "audio/themes/kerst/kasteel/kasteel-schaatsen.mp3",
+      "icon": "Snowflake",
+      "id": "kasteel-schaatsen",
+      "kind": "sfx",
+      "locationId": "kasteel"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/plein/plein-chocolademelk.mp3",
+      "icon": "Coffee",
+      "id": "plein-chocolademelk",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 3.55,
+      "file": "audio/themes/kerst/plein/plein-poffertjes.mp3",
+      "icon": "Cookie",
+      "id": "plein-poffertjes",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/plein/plein-kastanjes.mp3",
+      "icon": "Flame",
+      "id": "plein-kastanjes",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 4.09,
+      "file": "audio/themes/kerst/plein/plein-lichtjes.mp3",
+      "icon": "Zap",
+      "id": "plein-lichtjes",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/plein/plein-ballen.mp3",
+      "icon": "CircleDot",
+      "id": "plein-ballen",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#0E7490",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/plein/plein-sneeuwbal.mp3",
+      "icon": "Snowflake",
+      "id": "plein-sneeuwbal",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/plein/plein-bel.mp3",
+      "icon": "Bell",
+      "id": "plein-bel",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#1E6B47",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/plein/plein-kassa.mp3",
+      "icon": "Box",
+      "id": "plein-kassa",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#7C3AED",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/plein/plein-ballonnen.mp3",
+      "icon": "PartyPopper",
+      "id": "plein-ballonnen",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#78716C",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/plein/plein-hond.mp3",
+      "icon": "Dog",
+      "id": "plein-hond",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 7.0,
+      "file": "audio/themes/kerst/plein/plein-kampvuur.mp3",
+      "icon": "Flame",
+      "id": "plein-kampvuur",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 4.98,
+      "file": "audio/themes/kerst/plein/plein-klokkentoren.mp3",
+      "icon": "Bell",
+      "id": "plein-klokkentoren",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 2.78,
+      "file": "audio/themes/kerst/plein/plein-rendier.mp3",
+      "icon": "Footprints",
+      "id": "plein-rendier",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/plein/plein-slee.mp3",
+      "icon": "Gift",
+      "id": "plein-slee",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/plein/plein-trompet.mp3",
+      "icon": "Megaphone",
+      "id": "plein-trompet",
+      "kind": "sfx",
+      "locationId": "plein"
+    },
+    {
+      "color": "#2B6CB0",
+      "duration": 2.66,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-trein.mp3",
+      "icon": "TrainFront",
+      "id": "werkplaats-trein",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-opwind.mp3",
+      "icon": "Cog",
+      "id": "werkplaats-opwind",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-zaag.mp3",
+      "icon": "Scissors",
+      "id": "werkplaats-zaag",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-verf.mp3",
+      "icon": "Droplet",
+      "id": "werkplaats-verf",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#7C3AED",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-xylofoon.mp3",
+      "icon": "Music",
+      "id": "werkplaats-xylofoon",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-toeter.mp3",
+      "icon": "Megaphone",
+      "id": "werkplaats-toeter",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#0E7490",
+      "duration": 4.28,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-rammelaar.mp3",
+      "icon": "Disc",
+      "id": "werkplaats-rammelaar",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#78716C",
+      "duration": 5.0,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-band.mp3",
+      "icon": "Package",
+      "id": "werkplaats-band",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#2B6CB0",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-pop.mp3",
+      "icon": "Bot",
+      "id": "werkplaats-pop",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#1E6B47",
+      "duration": 5.49,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-inpak.mp3",
+      "icon": "Gift",
+      "id": "werkplaats-inpak",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-lassen.mp3",
+      "icon": "Zap",
+      "id": "werkplaats-lassen",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-duveltje.mp3",
+      "icon": "Box",
+      "id": "werkplaats-duveltje",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-koekoek.mp3",
+      "icon": "Clock",
+      "id": "werkplaats-koekoek",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#0E7490",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-tol.mp3",
+      "icon": "Disc",
+      "id": "werkplaats-tol",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#78716C",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/werkplaats/werkplaats-fluitketel.mp3",
+      "icon": "Coffee",
+      "id": "werkplaats-fluitketel",
+      "kind": "sfx",
+      "locationId": "werkplaats"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-hoeven.mp3",
+      "icon": "Footprints",
+      "id": "rendierstal-hoeven",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#78716C",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-snuiven.mp3",
+      "icon": "Wind",
+      "id": "rendierstal-snuiven",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.89,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-slee.mp3",
+      "icon": "Bell",
+      "id": "rendierstal-slee",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#0E7490",
+      "duration": 4.53,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-poetsen.mp3",
+      "icon": "Droplet",
+      "id": "rendierstal-poetsen",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#78716C",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-motor.mp3",
+      "icon": "Cloud",
+      "id": "rendierstal-motor",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#2B6CB0",
+      "duration": 4.0,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-sneeuw.mp3",
+      "icon": "Snowflake",
+      "id": "rendierstal-sneeuw",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#7C3AED",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-kat.mp3",
+      "icon": "Cat",
+      "id": "rendierstal-kat",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-uil.mp3",
+      "icon": "Bird",
+      "id": "rendierstal-uil",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-vonken.mp3",
+      "icon": "Zap",
+      "id": "rendierstal-vonken",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#0E7490",
+      "duration": 8.0,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-trog.mp3",
+      "icon": "Waves",
+      "id": "rendierstal-trog",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 2.05,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-staldeur.mp3",
+      "icon": "DoorOpen",
+      "id": "rendierstal-staldeur",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#78716C",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-muis.mp3",
+      "icon": "Rat",
+      "id": "rendierstal-muis",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#78716C",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-bal.mp3",
+      "icon": "CircleDot",
+      "id": "rendierstal-bal",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-bezem.mp3",
+      "icon": "Shovel",
+      "id": "rendierstal-bezem",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 6.0,
+      "file": "audio/themes/kerst/rendierstal/rendierstal-klok.mp3",
+      "icon": "Clock",
+      "id": "rendierstal-klok",
+      "kind": "sfx",
+      "locationId": "rendierstal"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-glazen.mp3",
+      "icon": "Beer",
+      "id": "kerstdiner-glazen",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-knalpatroon.mp3",
+      "icon": "PartyPopper",
+      "id": "kerstdiner-knalpatroon",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#78716C",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-schaal.mp3",
+      "icon": "Disc",
+      "id": "kerstdiner-schaal",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-klok.mp3",
+      "icon": "Clock",
+      "id": "kerstdiner-klok",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-lachen.mp3",
+      "icon": "Smile",
+      "id": "kerstdiner-lachen",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#D93B3B",
+      "duration": 7.5,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-haard.mp3",
+      "icon": "Flame",
+      "id": "kerstdiner-haard",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#1E6B47",
+      "duration": 3.06,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-kurk.mp3",
+      "icon": "CupSoda",
+      "id": "kerstdiner-kurk",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#1E6B47",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-boer.mp3",
+      "icon": "SmilePlus",
+      "id": "kerstdiner-boer",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#78716C",
+      "duration": 3.12,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-bestek.mp3",
+      "icon": "Utensils",
+      "id": "kerstdiner-bestek",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#2B6CB0",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-papegaai.mp3",
+      "icon": "Bird",
+      "id": "kerstdiner-papegaai",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 2.0,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-bel.mp3",
+      "icon": "BellRing",
+      "id": "kerstdiner-bel",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#78716C",
+      "duration": 2.54,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-hond.mp3",
+      "icon": "Dog",
+      "id": "kerstdiner-hond",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#1E6B47",
+      "duration": 3.26,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-kerstboom.mp3",
+      "icon": "Bell",
+      "id": "kerstdiner-kerstboom",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#E0A526",
+      "duration": 4.42,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-kroonluchter.mp3",
+      "icon": "Zap",
+      "id": "kerstdiner-kroonluchter",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    },
+    {
+      "color": "#8B5A2B",
+      "duration": 5.6,
+      "file": "audio/themes/kerst/kerstdiner/kerstdiner-soep.mp3",
+      "icon": "Utensils",
+      "id": "kerstdiner-soep",
+      "kind": "sfx",
+      "locationId": "kerstdiner"
+    }
+  ],
+  "schemaVersion": 1,
+  "season": {
+    "from": "12-07",
+    "until": "01-06"
+  },
+  "sort": 16,
+  "status": "published",
+  "texts": {
+    "en": {
+      "description": "Sleigh bells, a giant Christmas tree and a runaway reindeer.",
+      "locations": {
+        "kasteel": {
+          "description": "Blacksmith, glassblower and fireworks round the drawbridge",
+          "name": "The Christmas Castle"
+        },
+        "kerstdiner": {
+          "description": "Toasts, crackers and a cake that nearly falls",
+          "name": "The Christmas Dinner"
+        },
+        "plein": {
+          "description": "Stalls, a giant tree and snowballs",
+          "name": "The Christmas Square"
+        },
+        "rendierstal": {
+          "description": "The sleigh gets ready for the big night",
+          "name": "The Reindeer Stable"
+        },
+        "werkplaats": {
+          "description": "Elves build and test the toys",
+          "name": "Santa's Workshop"
+        }
+      },
+      "name": "Christmas",
+      "samples": {
+        "kasteel-blaasbalg": "Bellows",
+        "kasteel-brug": "Drawbridge",
+        "kasteel-glas": "Glassblower",
+        "kasteel-handbel": "Santa's hand bell",
+        "kasteel-ijs": "Sliding on ice",
+        "kasteel-kruiwagen": "Wheelbarrow of logs",
+        "kasteel-ladder": "Wobbly ladder",
+        "kasteel-pakjes": "Presents fall off the sledge",
+        "kasteel-poort": "Gate",
+        "kasteel-schaatsen": "Ice skating",
+        "kasteel-slee": "Toboggan crash",
+        "kasteel-smid": "Blacksmith",
+        "kasteel-trompet": "Herald trumpet",
+        "kasteel-vuurwerk": "Fireworks",
+        "kerstdiner-bel": "Table bell",
+        "kerstdiner-bestek": "Cutlery",
+        "kerstdiner-boer": "Burp",
+        "kerstdiner-glazen": "Clinking glasses",
+        "kerstdiner-haard": "Fireplace",
+        "kerstdiner-hond": "Dog begs",
+        "kerstdiner-kerstboom": "Bell on the Christmas tree",
+        "kerstdiner-klok": "Grandfather clock",
+        "kerstdiner-knalpatroon": "Christmas cracker",
+        "kerstdiner-kroonluchter": "Robot on the chandelier",
+        "kerstdiner-kurk": "Cork pop",
+        "kerstdiner-lachen": "Laughter",
+        "kerstdiner-papegaai": "Finn's parrot",
+        "kerstdiner-schaal": "Dish drops",
+        "kerstdiner-soep": "Slurping soup",
+        "plein-ballen": "Baubles",
+        "plein-ballonnen": "Balloon pops",
+        "plein-bel": "Hand bell",
+        "plein-chocolademelk": "Hot chocolate",
+        "plein-hond": "Robot dog",
+        "plein-kampvuur": "Campfire",
+        "plein-kassa": "Till",
+        "plein-kastanjes": "Roasted chestnuts",
+        "plein-klokkentoren": "Clock tower bell",
+        "plein-lichtjes": "Lights on",
+        "plein-poffertjes": "Mini pancakes",
+        "plein-rendier": "Reindeer with harness bells",
+        "plein-slee": "Loaded sleigh",
+        "plein-sneeuwbal": "Snowball",
+        "plein-trompet": "Little trumpet",
+        "rendierstal-bal": "Reindeer kicks a ball",
+        "rendierstal-bezem": "Sweeping",
+        "rendierstal-hoeven": "Hooves",
+        "rendierstal-kat": "Robot cat",
+        "rendierstal-klok": "Stable clock",
+        "rendierstal-motor": "Sleigh engine",
+        "rendierstal-muis": "Robot mouse",
+        "rendierstal-poetsen": "Polishing",
+        "rendierstal-slee": "Sleigh bells",
+        "rendierstal-sneeuw": "Snow slides off",
+        "rendierstal-snuiven": "Reindeer snorts",
+        "rendierstal-staldeur": "Stable door",
+        "rendierstal-trog": "Water trough overflows",
+        "rendierstal-uil": "Owl in the hayloft",
+        "rendierstal-vonken": "Antlers short-circuit",
+        "werkplaats-band": "Conveyor belt",
+        "werkplaats-duveltje": "Jack-in-the-box",
+        "werkplaats-fluitketel": "Whistling kettle",
+        "werkplaats-inpak": "Wrapping paper",
+        "werkplaats-koekoek": "Cuckoo clock",
+        "werkplaats-lassen": "Welding",
+        "werkplaats-opwind": "Wind-up car",
+        "werkplaats-pop": "Walking doll",
+        "werkplaats-rammelaar": "Rattle",
+        "werkplaats-toeter": "Toy horn",
+        "werkplaats-tol": "Spinning top",
+        "werkplaats-trein": "Toy train",
+        "werkplaats-verf": "Paint sprayer",
+        "werkplaats-xylofoon": "Toy xylophone",
+        "werkplaats-zaag": "Saw"
+      }
+    },
+    "nl": {
+      "description": "Sleebellen, een reuzenkerstboom en een rendier op hol.",
+      "locations": {
+        "kasteel": {
+          "description": "Smid, glasblazer en vuurwerk rond de ophaalbrug",
+          "name": "Het kerstkasteel"
+        },
+        "kerstdiner": {
+          "description": "Proosten, knallen en een taart die bijna valt",
+          "name": "Het kerstdiner"
+        },
+        "plein": {
+          "description": "Kraampjes, een reuzenboom en sneeuwballen",
+          "name": "Het kerstplein"
+        },
+        "rendierstal": {
+          "description": "De slee wordt klaargemaakt voor de grote nacht",
+          "name": "De rendierstal"
+        },
+        "werkplaats": {
+          "description": "Elfjes maken en testen het speelgoed",
+          "name": "De werkplaats"
+        }
+      },
+      "name": "Kerst",
+      "samples": {
+        "kasteel-blaasbalg": "Blaasbalg",
+        "kasteel-brug": "Ophaalbrug",
+        "kasteel-glas": "Glasblazer",
+        "kasteel-handbel": "Handbel kerstman",
+        "kasteel-ijs": "Glijden op het ijs",
+        "kasteel-kruiwagen": "Kruiwagen met blokken",
+        "kasteel-ladder": "Wiebelende ladder",
+        "kasteel-pakjes": "Pakjes vallen van de slee",
+        "kasteel-poort": "Poort",
+        "kasteel-schaatsen": "Schaatsen",
+        "kasteel-slee": "Slee crasht",
+        "kasteel-smid": "Smid",
+        "kasteel-trompet": "Herautstrompet",
+        "kasteel-vuurwerk": "Vuurwerk",
+        "kerstdiner-bel": "Tafelbel",
+        "kerstdiner-bestek": "Bestek",
+        "kerstdiner-boer": "Boertje",
+        "kerstdiner-glazen": "Proosten",
+        "kerstdiner-haard": "Open haard",
+        "kerstdiner-hond": "Hond bedelt",
+        "kerstdiner-kerstboom": "Belletje in de kerstboom",
+        "kerstdiner-klok": "Staande klok",
+        "kerstdiner-knalpatroon": "Knalbonbon",
+        "kerstdiner-kroonluchter": "Robot aan de kroonluchter",
+        "kerstdiner-kurk": "Kurk",
+        "kerstdiner-lachen": "Lachen",
+        "kerstdiner-papegaai": "Papegaai van Finn",
+        "kerstdiner-schaal": "Schaal valt",
+        "kerstdiner-soep": "Soep slurpen",
+        "plein-ballen": "Kerstballen",
+        "plein-ballonnen": "Ballon knapt",
+        "plein-bel": "Handbel",
+        "plein-chocolademelk": "Chocolademelk",
+        "plein-hond": "Robothond",
+        "plein-kampvuur": "Kampvuur",
+        "plein-kassa": "Kassa",
+        "plein-kastanjes": "Kastanjes",
+        "plein-klokkentoren": "Klokkentoren",
+        "plein-lichtjes": "Lichtjes aan",
+        "plein-poffertjes": "Poffertjes",
+        "plein-rendier": "Rendier met tuigbellen",
+        "plein-slee": "Volle slee",
+        "plein-sneeuwbal": "Sneeuwbal",
+        "plein-trompet": "Trompetje",
+        "rendierstal-bal": "Rendier schopt een bal",
+        "rendierstal-bezem": "Vegen",
+        "rendierstal-hoeven": "Hoeven",
+        "rendierstal-kat": "Robotkat",
+        "rendierstal-klok": "Stalklok",
+        "rendierstal-motor": "Sleemotor",
+        "rendierstal-muis": "Robotmuis",
+        "rendierstal-poetsen": "Poetsen",
+        "rendierstal-slee": "Sleebellen",
+        "rendierstal-sneeuw": "Sneeuw van het dak",
+        "rendierstal-snuiven": "Rendier snuift",
+        "rendierstal-staldeur": "Staldeur",
+        "rendierstal-trog": "Waterbak loopt over",
+        "rendierstal-uil": "Uil op de hooizolder",
+        "rendierstal-vonken": "Gewei maakt kortsluiting",
+        "werkplaats-band": "Lopende band",
+        "werkplaats-duveltje": "Duveltje-uit-een-doosje",
+        "werkplaats-fluitketel": "Fluitketel",
+        "werkplaats-inpak": "Inpakpapier",
+        "werkplaats-koekoek": "Koekoeksklok",
+        "werkplaats-lassen": "Lassen",
+        "werkplaats-opwind": "Opwindautootje",
+        "werkplaats-pop": "Lopende pop",
+        "werkplaats-rammelaar": "Rammelaar",
+        "werkplaats-toeter": "Toeter",
+        "werkplaats-tol": "Tol",
+        "werkplaats-trein": "Speelgoedtrein",
+        "werkplaats-verf": "Verfspuit",
+        "werkplaats-xylofoon": "Speelgoedxylofoon",
+        "werkplaats-zaag": "Zaag"
+      }
+    }
+  },
+  "version": 1
+}
