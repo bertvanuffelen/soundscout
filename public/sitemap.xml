@@ -45,4 +45,8 @@
     <loc>https://soundscout.nl/les/sinterklaas</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://soundscout.nl/les/kerst</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
