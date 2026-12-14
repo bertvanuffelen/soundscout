@@ -1,9 +1,9 @@
 # Bronnen — thema Kerst (gekozen door Bert)
 
-75 geluiden in de demo (15 per locatie, `gekozen/<locatie>/`) + 15 reserve (`gekozen/reserve/<locatie>/`).
+74 geluiden in de demo (14–15 per locatie, `gekozen/<locatie>/`) + 15 reserve (`gekozen/reserve/<locatie>/`).
 `Duur` is gemeten. CC BY-regels van de demo-geluiden moeten ook in `src/data/credits.ts`.
 
-## In het thema (75)
+## In het thema (74)
 
 | Sample | Duur | Geluid | Maker | Licentie | Bron | Bewerking |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,6 @@
 | `kasteel-schaatsen.mp3` | 6.49 | Skates on Ice.wav | Rehanjo | CC0 1.0 | https://freesound.org/people/Rehanjo/sounds/593623/ | stilte-trim, gain +10.7 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps |
 | `kasteel-slee.mp3` | 7.98 | Sledging (SoundAction 359) | alexarje | CC BY 4.0 | https://freesound.org/people/alexarje/sounds/863338/ | stilte-trim, gain -2.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps |
 | `kasteel-smid.mp3` | 2.00 | Metal hit_1(sword, hammer, blacksmith).wav | o_ciz | CC0 1.0 | https://freesound.org/people/o_ciz/sounds/475416/ | stilte-trim, gain +11.6 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps |
-| `kasteel-sterretje.mp3` | 7.50 | sparkler_loop2 | funkysandwich | CC0 1.0 | https://freesound.org/people/funkysandwich/sounds/870292/ | stilte-trim, ingekort tot 7,5 s, gain +18.2 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps |
 | `kasteel-trompet.mp3` | 2.97 | Fanfare short.wav | vitovsky1 | CC BY 3.0 | https://freesound.org/people/vitovsky1/sounds/400163/ | stilte-trim, gain -3.5 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps |
 | `kasteel-vuurwerk.mp3` | 7.50 | Firework Battery #1 | Kinoton | CC0 1.0 | https://freesound.org/people/Kinoton/sounds/455545/ | stilte-trim, ingekort tot 7,5 s, gain +4.1 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps |
 | `kerstdiner-bel.mp3` | 2.00 | hotel bell | iwanPlays | CC0 1.0 | https://freesound.org/people/iwanPlays/sounds/532751/ | stilte-trim, gain +3.0 dB, limiter −1,5 dB, fades, 44,1 kHz 128 kbps |

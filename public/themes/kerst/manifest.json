@@ -15,16 +15,16 @@
           "radius": 2.75,
           "sampleId": "kasteel-smid",
           "visualHint": "pulse",
-          "x": 11.3,
-          "y": 72.9
+          "x": 8.9,
+          "y": 75.8
         },
         {
           "id": "kasteel-blaasbalg",
           "radius": 2.75,
           "sampleId": "kasteel-blaasbalg",
           "visualHint": "pulse",
-          "x": 22.5,
-          "y": 80.6
+          "x": 19.3,
+          "y": 85.9
         },
         {
           "id": "kasteel-glas",
@@ -39,40 +39,40 @@
           "radius": 2.75,
           "sampleId": "kasteel-brug",
           "visualHint": "pulse",
-          "x": 47,
-          "y": 73
+          "x": 43.1,
+          "y": 78.3
         },
         {
           "id": "kasteel-poort",
           "radius": 2.75,
           "sampleId": "kasteel-poort",
           "visualHint": "pulse",
-          "x": 54.7,
-          "y": 47.1
+          "x": 54.3,
+          "y": 43.6
         },
         {
           "id": "kasteel-vuurwerk",
           "radius": 2.75,
           "sampleId": "kasteel-vuurwerk",
           "visualHint": "pulse",
-          "x": 38.4,
-          "y": 13.7
+          "x": 38.3,
+          "y": 12.0
         },
         {
           "id": "kasteel-ijs",
           "radius": 2.75,
           "sampleId": "kasteel-ijs",
           "visualHint": "pulse",
-          "x": 79,
-          "y": 86
+          "x": 87.2,
+          "y": 88.0
         },
         {
           "id": "kasteel-trompet",
           "radius": 2.75,
           "sampleId": "kasteel-trompet",
           "visualHint": "pulse",
-          "x": 66.8,
-          "y": 44.6
+          "x": 66.4,
+          "y": 45.5
         },
         {
           "id": "kasteel-handbel",
@@ -95,8 +95,8 @@
           "radius": 2.75,
           "sampleId": "kasteel-kruiwagen",
           "visualHint": "pulse",
-          "x": 59.7,
-          "y": 86
+          "x": 58.8,
+          "y": 88.0
         },
         {
           "id": "kasteel-ladder",
@@ -111,24 +111,16 @@
           "radius": 2.75,
           "sampleId": "kasteel-pakjes",
           "visualHint": "pulse",
-          "x": 10.6,
-          "y": 51
+          "x": 9.8,
+          "y": 54.6
         },
         {
           "id": "kasteel-schaatsen",
           "radius": 2.75,
           "sampleId": "kasteel-schaatsen",
           "visualHint": "pulse",
-          "x": 69.3,
-          "y": 72.1
-        },
-        {
-          "id": "kasteel-sterretje",
-          "radius": 2.75,
-          "sampleId": "kasteel-sterretje",
-          "visualHint": "pulse",
-          "x": 31.1,
-          "y": 30.9
+          "x": 70.0,
+          "y": 80.2
         }
       ],
       "id": "kasteel",
@@ -141,7 +133,7 @@
           "radius": 2.75,
           "sampleId": "plein-chocolademelk",
           "visualHint": "pulse",
-          "x": 89.8,
+          "x": 90.7,
           "y": 56.8
         },
         {
@@ -149,112 +141,112 @@
           "radius": 2.75,
           "sampleId": "plein-poffertjes",
           "visualHint": "pulse",
-          "x": 59.7,
-          "y": 79.5
+          "x": 60.5,
+          "y": 80.2
         },
         {
           "id": "plein-kastanjes",
           "radius": 2.75,
           "sampleId": "plein-kastanjes",
           "visualHint": "pulse",
-          "x": 34.0,
-          "y": 82.7
+          "x": 30.9,
+          "y": 75.6
         },
         {
           "id": "plein-lichtjes",
           "radius": 2.75,
           "sampleId": "plein-lichtjes",
           "visualHint": "pulse",
-          "x": 53.9,
-          "y": 15.8
+          "x": 55.8,
+          "y": 12.0
         },
         {
           "id": "plein-ballen",
           "radius": 2.75,
           "sampleId": "plein-ballen",
           "visualHint": "pulse",
-          "x": 45.3,
-          "y": 34
+          "x": 44.5,
+          "y": 30.4
         },
         {
           "id": "plein-sneeuwbal",
           "radius": 2.75,
           "sampleId": "plein-sneeuwbal",
           "visualHint": "pulse",
-          "x": 77.2,
-          "y": 56.0
+          "x": 78.8,
+          "y": 57.6
         },
         {
           "id": "plein-bel",
           "radius": 2.75,
           "sampleId": "plein-bel",
           "visualHint": "pulse",
-          "x": 65.6,
-          "y": 50.1
+          "x": 67.6,
+          "y": 49.9
         },
         {
           "id": "plein-kassa",
           "radius": 2.75,
           "sampleId": "plein-kassa",
           "visualHint": "pulse",
-          "x": 8.5,
-          "y": 78.2
+          "x": 7.2,
+          "y": 78.6
         },
         {
           "id": "plein-ballonnen",
           "radius": 2.75,
           "sampleId": "plein-ballonnen",
           "visualHint": "pulse",
-          "x": 7,
-          "y": 41.6
+          "x": 7.6,
+          "y": 41.1
         },
         {
           "id": "plein-hond",
           "radius": 2.75,
           "sampleId": "plein-hond",
           "visualHint": "pulse",
-          "x": 21.2,
-          "y": 75.1
+          "x": 18.9,
+          "y": 74.4
         },
         {
           "id": "plein-kampvuur",
           "radius": 2.75,
           "sampleId": "plein-kampvuur",
           "visualHint": "pulse",
-          "x": 46.1,
-          "y": 80.8
+          "x": 40.6,
+          "y": 88.0
         },
         {
           "id": "plein-klokkentoren",
           "radius": 2.75,
           "sampleId": "plein-klokkentoren",
           "visualHint": "pulse",
-          "x": 79.2,
-          "y": 14
+          "x": 78.7,
+          "y": 12.0
         },
         {
           "id": "plein-rendier",
           "radius": 2.75,
           "sampleId": "plein-rendier",
           "visualHint": "pulse",
-          "x": 71.8,
-          "y": 79.0
+          "x": 72.3,
+          "y": 77.1
         },
         {
           "id": "plein-slee",
           "radius": 2.75,
           "sampleId": "plein-slee",
           "visualHint": "pulse",
-          "x": 19.1,
-          "y": 54.0
+          "x": 20.0,
+          "y": 53.3
         },
         {
           "id": "plein-trompet",
           "radius": 2.75,
           "sampleId": "plein-trompet",
           "visualHint": "pulse",
-          "x": 52.2,
-          "y": 62.3
+          "x": 48.8,
+          "y": 72.6
         }
       ],
       "id": "plein",
@@ -267,16 +259,16 @@
           "radius": 2.75,
           "sampleId": "werkplaats-trein",
           "visualHint": "pulse",
-          "x": 21.9,
-          "y": 46.9
+          "x": 20.9,
+          "y": 48.1
         },
         {
           "id": "werkplaats-opwind",
           "radius": 2.75,
           "sampleId": "werkplaats-opwind",
           "visualHint": "pulse",
-          "x": 15.7,
-          "y": 86.9
+          "x": 15.0,
+          "y": 88.0
         },
         {
           "id": "werkplaats-zaag",
@@ -291,96 +283,96 @@
           "radius": 2.75,
           "sampleId": "werkplaats-verf",
           "visualHint": "pulse",
-          "x": 10.8,
-          "y": 65.4
+          "x": 8.7,
+          "y": 69.8
         },
         {
           "id": "werkplaats-xylofoon",
           "radius": 2.75,
           "sampleId": "werkplaats-xylofoon",
           "visualHint": "pulse",
-          "x": 33.9,
-          "y": 61.8
+          "x": 32.3,
+          "y": 64.5
         },
         {
           "id": "werkplaats-toeter",
           "radius": 2.75,
           "sampleId": "werkplaats-toeter",
           "visualHint": "pulse",
-          "x": 40.7,
-          "y": 44.0
+          "x": 41.8,
+          "y": 51.8
         },
         {
           "id": "werkplaats-rammelaar",
           "radius": 2.75,
           "sampleId": "werkplaats-rammelaar",
           "visualHint": "pulse",
-          "x": 22.7,
-          "y": 69.4
+          "x": 20.6,
+          "y": 69.3
         },
         {
           "id": "werkplaats-band",
           "radius": 2.75,
           "sampleId": "werkplaats-band",
           "visualHint": "pulse",
-          "x": 55.6,
-          "y": 80.3
+          "x": 42.1,
+          "y": 86.4
         },
         {
           "id": "werkplaats-pop",
           "radius": 2.75,
           "sampleId": "werkplaats-pop",
           "visualHint": "pulse",
-          "x": 45.4,
-          "y": 68.8
+          "x": 50.3,
+          "y": 71.0
         },
         {
           "id": "werkplaats-inpak",
           "radius": 2.75,
           "sampleId": "werkplaats-inpak",
           "visualHint": "pulse",
-          "x": 83.9,
-          "y": 70.3
+          "x": 84.9,
+          "y": 74.1
         },
         {
           "id": "werkplaats-lassen",
           "radius": 2.75,
           "sampleId": "werkplaats-lassen",
           "visualHint": "pulse",
-          "x": 52.1,
-          "y": 51.0
+          "x": 53.7,
+          "y": 50.5
         },
         {
           "id": "werkplaats-duveltje",
           "radius": 2.75,
           "sampleId": "werkplaats-duveltje",
           "visualHint": "pulse",
-          "x": 62.3,
-          "y": 62.5
+          "x": 62.2,
+          "y": 65.5
         },
         {
           "id": "werkplaats-koekoek",
           "radius": 2.75,
           "sampleId": "werkplaats-koekoek",
           "visualHint": "pulse",
-          "x": 60.7,
-          "y": 20.1
+          "x": 60.5,
+          "y": 22.4
         },
         {
           "id": "werkplaats-tol",
           "radius": 2.75,
           "sampleId": "werkplaats-tol",
           "visualHint": "pulse",
-          "x": 63.4,
-          "y": 41.0
+          "x": 64.7,
+          "y": 42.2
         },
         {
           "id": "werkplaats-fluitketel",
           "radius": 2.75,
           "sampleId": "werkplaats-fluitketel",
           "visualHint": "pulse",
-          "x": 95,
-          "y": 78.9
+          "x": 96.0,
+          "y": 82.3
         }
       ],
       "id": "werkplaats",
@@ -393,8 +385,8 @@
           "radius": 2.75,
           "sampleId": "rendierstal-hoeven",
           "visualHint": "pulse",
-          "x": 39.1,
-          "y": 82.5
+          "x": 38.9,
+          "y": 86.8
         },
         {
           "id": "rendierstal-snuiven",
@@ -402,23 +394,23 @@
           "sampleId": "rendierstal-snuiven",
           "visualHint": "pulse",
           "x": 26.6,
-          "y": 79.8
+          "y": 86.5
         },
         {
           "id": "rendierstal-slee",
           "radius": 2.75,
           "sampleId": "rendierstal-slee",
           "visualHint": "pulse",
-          "x": 42.1,
-          "y": 58.3
+          "x": 39.6,
+          "y": 60.6
         },
         {
           "id": "rendierstal-poetsen",
           "radius": 2.75,
           "sampleId": "rendierstal-poetsen",
           "visualHint": "pulse",
-          "x": 52.8,
-          "y": 68.9
+          "x": 51.1,
+          "y": 67.9
         },
         {
           "id": "rendierstal-motor",
@@ -426,31 +418,31 @@
           "sampleId": "rendierstal-motor",
           "visualHint": "pulse",
           "x": 55.3,
-          "y": 48.0
+          "y": 47.8
         },
         {
           "id": "rendierstal-sneeuw",
           "radius": 2.75,
           "sampleId": "rendierstal-sneeuw",
           "visualHint": "pulse",
-          "x": 46.7,
-          "y": 28.3
+          "x": 46.2,
+          "y": 29.5
         },
         {
           "id": "rendierstal-kat",
           "radius": 2.75,
           "sampleId": "rendierstal-kat",
           "visualHint": "pulse",
-          "x": 22.5,
-          "y": 12.5
+          "x": 21.9,
+          "y": 12.0
         },
         {
           "id": "rendierstal-uil",
           "radius": 2.75,
           "sampleId": "rendierstal-uil",
           "visualHint": "pulse",
-          "x": 70.0,
-          "y": 12.5
+          "x": 64.9,
+          "y": 12.0
         },
         {
           "id": "rendierstal-vonken",
@@ -465,8 +457,8 @@
           "radius": 2.75,
           "sampleId": "rendierstal-trog",
           "visualHint": "pulse",
-          "x": 84,
-          "y": 74
+          "x": 79.5,
+          "y": 73.5
         },
         {
           "id": "rendierstal-staldeur",
@@ -481,32 +473,32 @@
           "radius": 2.75,
           "sampleId": "rendierstal-muis",
           "visualHint": "pulse",
-          "x": 57.2,
-          "y": 12.5
+          "x": 52.9,
+          "y": 12.0
         },
         {
           "id": "rendierstal-bal",
           "radius": 2.75,
           "sampleId": "rendierstal-bal",
           "visualHint": "pulse",
-          "x": 67.4,
-          "y": 60
+          "x": 63.1,
+          "y": 68.1
         },
         {
           "id": "rendierstal-bezem",
           "radius": 2.75,
           "sampleId": "rendierstal-bezem",
           "visualHint": "pulse",
-          "x": 31.7,
-          "y": 26.5
+          "x": 30.1,
+          "y": 27.3
         },
         {
           "id": "rendierstal-klok",
           "radius": 2.75,
           "sampleId": "rendierstal-klok",
           "visualHint": "pulse",
-          "x": 64.0,
-          "y": 31.2
+          "x": 63.9,
+          "y": 33.1
         }
       ],
       "id": "rendierstal",
@@ -519,15 +511,15 @@
           "radius": 2.75,
           "sampleId": "kerstdiner-glazen",
           "visualHint": "pulse",
-          "x": 32.0,
-          "y": 36.0
+          "x": 32,
+          "y": 36
         },
         {
           "id": "kerstdiner-knalpatroon",
           "radius": 2.75,
           "sampleId": "kerstdiner-knalpatroon",
           "visualHint": "pulse",
-          "x": 55.4,
+          "x": 61.1,
           "y": 66.9
         },
         {
@@ -535,8 +527,8 @@
           "radius": 2.75,
           "sampleId": "kerstdiner-schaal",
           "visualHint": "pulse",
-          "x": 57.8,
-          "y": 24.3
+          "x": 57.5,
+          "y": 29.2
         },
         {
           "id": "kerstdiner-klok",
@@ -551,8 +543,8 @@
           "radius": 2.75,
           "sampleId": "kerstdiner-lachen",
           "visualHint": "pulse",
-          "x": 82.1,
-          "y": 49.2
+          "x": 82.5,
+          "y": 49.0
         },
         {
           "id": "kerstdiner-haard",
@@ -567,32 +559,32 @@
           "radius": 2.75,
           "sampleId": "kerstdiner-kurk",
           "visualHint": "pulse",
-          "x": 45.9,
-          "y": 37.3
+          "x": 45.0,
+          "y": 36.0
         },
         {
           "id": "kerstdiner-boer",
           "radius": 2.75,
           "sampleId": "kerstdiner-boer",
           "visualHint": "pulse",
-          "x": 70.6,
-          "y": 56.2
+          "x": 71.1,
+          "y": 55.4
         },
         {
           "id": "kerstdiner-bestek",
           "radius": 2.75,
           "sampleId": "kerstdiner-bestek",
           "visualHint": "pulse",
-          "x": 45.2,
-          "y": 81.4
+          "x": 42.8,
+          "y": 85.3
         },
         {
           "id": "kerstdiner-papegaai",
           "radius": 2.75,
           "sampleId": "kerstdiner-papegaai",
           "visualHint": "pulse",
-          "x": 57.7,
-          "y": 45.8
+          "x": 54.2,
+          "y": 49.6
         },
         {
           "id": "kerstdiner-bel",
@@ -607,8 +599,8 @@
           "radius": 2.75,
           "sampleId": "kerstdiner-hond",
           "visualHint": "pulse",
-          "x": 63.4,
-          "y": 83.0
+          "x": 60.0,
+          "y": 88.0
         },
         {
           "id": "kerstdiner-kerstboom",
@@ -623,16 +615,16 @@
           "radius": 2.75,
           "sampleId": "kerstdiner-kroonluchter",
           "visualHint": "pulse",
-          "x": 46.9,
-          "y": 15.4
+          "x": 50.5,
+          "y": 12.0
         },
         {
           "id": "kerstdiner-soep",
           "radius": 2.75,
           "sampleId": "kerstdiner-soep",
           "visualHint": "pulse",
-          "x": 24.6,
-          "y": 59.3
+          "x": 20.9,
+          "y": 53.1
         }
       ],
       "id": "kerstdiner",
@@ -796,15 +788,6 @@
       "file": "audio/themes/kerst/kasteel/kasteel-schaatsen.mp3",
       "icon": "Snowflake",
       "id": "kasteel-schaatsen",
-      "kind": "sfx",
-      "locationId": "kasteel"
-    },
-    {
-      "color": "#E0A526",
-      "duration": 7.5,
-      "file": "audio/themes/kerst/kasteel/kasteel-sterretje.mp3",
-      "icon": "Zap",
-      "id": "kasteel-sterretje",
       "kind": "sfx",
       "locationId": "kasteel"
     },
@@ -1395,7 +1378,6 @@
         "kasteel-schaatsen": "Ice skating",
         "kasteel-slee": "Toboggan crash",
         "kasteel-smid": "Blacksmith",
-        "kasteel-sterretje": "Rocket fizzes off",
         "kasteel-trompet": "Herald trumpet",
         "kasteel-vuurwerk": "Fireworks",
         "kerstdiner-bel": "Table bell",
@@ -1498,7 +1480,6 @@
         "kasteel-schaatsen": "Schaatsen",
         "kasteel-slee": "Slee crasht",
         "kasteel-smid": "Smid",
-        "kasteel-sterretje": "Vuurpijl sist te vroeg weg",
         "kasteel-trompet": "Herautstrompet",
         "kasteel-vuurwerk": "Vuurwerk",
         "kerstdiner-bel": "Tafelbel",

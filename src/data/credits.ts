@@ -138,7 +138,6 @@ const KERST_SOUNDS: SoundCredit[] = [
   { title: "boots on aluminum ladder 01", author: "Eelke", ...CC_BY_4, sourceUrl: 'https://freesound.org/people/Eelke/sounds/462598/' },
   { title: "falling shoe boxes 2.wav", author: "fresco", ...CC_BY_4, sourceUrl: 'https://freesound.org/people/fresco/sounds/33798/' },
   { title: "Skates on Ice.wav", author: "Rehanjo", ...CC0, sourceUrl: 'https://freesound.org/people/Rehanjo/sounds/593623/' },
-  { title: "sparkler_loop2", author: "funkysandwich", ...CC0, sourceUrl: 'https://freesound.org/people/funkysandwich/sounds/870292/' },
   { title: "Boiling Pot of Water", author: "monsterthing", ...CC0, sourceUrl: 'https://freesound.org/people/monsterthing/sounds/456382/' },
   { title: "crepe swoosh.wav", author: "tonikasan", ...CC0, sourceUrl: 'https://freesound.org/people/tonikasan/sounds/274499/' },
   { title: "Popcorn pop", author: "misjoc", ...CC0, sourceUrl: 'https://freesound.org/people/misjoc/sounds/399078/' },
