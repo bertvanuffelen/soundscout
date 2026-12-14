@@ -27,6 +27,8 @@ import { MIN_TRIM_DURATION_SECONDS } from '../../constants/config';
 import { SampleIcon } from '../../utils/iconMap';
 import { useModalBehavior } from '../../hooks/useModalBehavior';
 import { usePreviewPlayhead } from '../../hooks/usePreviewPlayhead';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { TrimModalPhone } from './TrimModalPhone';
 
 interface TrimModalProps {
   clip: Clip;
@@ -48,6 +50,8 @@ export const TrimModal = memo(function TrimModal({
 }: TrimModalProps) {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
+  // Telefoon: volledig scherm i.p.v. zwevend venster (mobiele indeling, voorstel 8)
+  const phone = usePhoneLayout();
 
   // Waveform data
   const [waveform, setWaveform] = useState<WaveformData | null>(null);
@@ -104,6 +108,22 @@ export const TrimModal = memo(function TrimModal({
     window.addEventListener('resize', updateWidth);
     return () => window.removeEventListener('resize', updateWidth);
   }, [isOpen]);
+
+  // Telefoon: het golfvak staat in een ander scherm — meet opnieuw bij wisselen
+  // van indeling en zodra de golfvorm er is
+  useEffect(() => {
+    if (!isOpen || !phone || !containerRef.current) return;
+
+    const updateWidth = () => {
+      if (containerRef.current) {
+        setContainerWidth(containerRef.current.clientWidth);
+      }
+    };
+
+    updateWidth();
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, [isOpen, phone, waveform]);
 
   // Handle trim value changes
   const handleTrimChange = useCallback(
@@ -212,6 +232,36 @@ export const TrimModal = memo(function TrimModal({
   const trimDuration = trimEnd - trimStart;
   const startPercent = waveform ? (trimStart / waveform.duration) * 100 : 0;
   const endPercent = waveform ? (trimEnd / waveform.duration) * 100 : 100;
+
+  // --- Telefoon: volledig scherm (indeling in TrimModalPhone) ---
+  if (phone) {
+    return (
+      <TrimModalPhone
+        layout={phone}
+        dialogRef={modalRef}
+        containerRef={containerRef}
+        playheadLineRef={playheadLineRef}
+        sample={sample}
+        waveform={waveform}
+        containerWidth={containerWidth}
+        trimStart={trimStart}
+        trimEnd={trimEnd}
+        trimDuration={trimDuration}
+        startPercent={startPercent}
+        endPercent={endPercent}
+        lengthFactor={lengthFactor}
+        reversed={reversed}
+        isPlaying={isPlaying}
+        onHandlePointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPreview={handlePreview}
+        onReset={handleReset}
+        onClose={handleClose}
+        onApply={handleApply}
+      />
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">

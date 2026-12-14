@@ -90,16 +90,17 @@ export function NewCompositionWizard({ onClose, onStartFree, onStartStoryboard, 
       ) : undefined}
     >
       {step === 'mode' ? (
-        <div className="flex flex-col gap-5">
-          <p className="text-text-muted -mt-1">{t('composeMode.subtitle')}</p>
+        // Liggende telefoon: voorbeeld links, keuzes rechts (voorstel 11)
+        <div className="flex flex-col gap-5 landscape-phone:grid landscape-phone:grid-cols-2 landscape-phone:gap-4 landscape-phone:items-start">
+          <p className="text-text-muted -mt-1 landscape-phone:col-span-2">{t('composeMode.subtitle')}</p>
 
           {/* Geanimeerd voorbeeld van de gekozen modus */}
-          <div className="max-w-md mx-auto w-full">
+          <div className="max-w-md mx-auto w-full landscape-phone:max-w-none">
             <ComposePreview variant={activeMode.variant} />
           </div>
 
           {/* Drie modus-kaarten — alleen de geselecteerde kleurt (warm) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 landscape-phone:grid-cols-1 landscape-phone:gap-2">
             {MODES.map(({ mode: m, Icon, active, icon }) => {
               const selected = m === mode;
               return (
@@ -110,11 +111,12 @@ export function NewCompositionWizard({ onClose, onStartFree, onStartStoryboard, 
                   onClick={() => setMode(m)}
                   className={cn(
                     'group flex flex-col items-center text-center p-4 sm:p-5 rounded-2xl border-2 bg-white',
+                    'landscape-phone:grid landscape-phone:grid-cols-[auto_1fr] landscape-phone:gap-x-3 landscape-phone:text-left landscape-phone:p-3',
                     'transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer',
                     selected ? cn(active, 'shadow-sm') : 'border-border-subtle hover:border-neutral-300',
                   )}
                 >
-                  <span className={cn('mb-2', selected ? icon : 'text-text-muted')}>
+                  <span className={cn('mb-2 landscape-phone:mb-0 landscape-phone:row-span-2', selected ? icon : 'text-text-muted')}>
                     <Icon size={26} />
                   </span>
                   <h3 className="text-base font-bold text-text-main mb-0.5">

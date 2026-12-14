@@ -28,6 +28,8 @@ import { beatsToSeconds, getEffectiveClipEndBeat } from '../../utils/audio';
 import { getActiveImageIndex } from '../../utils/storytelling';
 import { cn } from '../../utils/cn';
 import { useBeatFrame, useDerivedBeat } from '../../hooks/useBeatFrame';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { StagePhoneStoryboard } from './StagePhoneStoryboard';
 import type { Section } from '../../types';
 
 interface StageVisualProps {
@@ -64,6 +66,8 @@ export function StageVisual({ zoomed, onPlayed }: StageVisualProps) {
   const sequences = useTimelineStore((s) => s.sequences);
   const isPlaying = useAudioStore((s) => s.isPlaying);
   const { initAudio, loadSamples, scheduleTimeline, playTimeline, stopTimeline, setTransportLoop } = useAudioEngine();
+  // Telefoon (voorstel 9): storyboard met stipjes + vegen i.p.v. miniaturen
+  const phone = usePhoneLayout();
 
   const samples = useMemo(() => withSequenceSamples(librarySamples, sequences), [librarySamples, sequences]);
 
@@ -129,6 +133,17 @@ export function StageVisual({ zoomed, onPlayed }: StageVisualProps) {
     );
   } else if (storyboard) {
     visual = <StoryboardVisual playFrom={playFrom} />;
+    if (phone) {
+      const imageCount = storyboard.images.length;
+      visual = (
+        <StagePhoneStoryboard
+          phone={phone}
+          isPlaying={isPlaying}
+          onPlayStop={handlePlayStop}
+          onSelectImage={(i) => playFrom(imageStartBeat(i, totalBeats, imageCount, sections))}
+        />
+      );
+    }
   } else {
     visual = (
       <div className="h-full w-full overflow-hidden bg-bg-surface">
@@ -149,15 +164,20 @@ export function StageVisual({ zoomed, onPlayed }: StageVisualProps) {
 
   return (
     <section className="flex-1 min-h-0 min-w-0 flex flex-col bg-brand-900">
-      <div className="flex-1 min-h-[220px] min-w-0">{visual}</div>
+      {/* Staande telefoon + storyboard: het beeld bepaalt de hoogte (volle breedte, 16:9) */}
+      {phone === 'portrait' && storyboard ? (
+        <div className="min-w-0 shrink-0" data-phone-storyboard>{visual}</div>
+      ) : (
+      <div className="flex-1 min-h-[220px] min-w-0 landscape-phone:min-h-0">{visual}</div>
+      )}
 
       {/* Afspeelbalk */}
-      <div className="shrink-0 flex items-center gap-3 px-3 sm:px-5 py-3 bg-brand-800">
+      <div className="shrink-0 flex items-center gap-3 px-3 sm:px-5 py-3 landscape-phone:py-2 bg-brand-800">
         <button
           type="button"
           onClick={handlePlayStop}
           aria-label={isPlaying ? t('transport.stop') : t('transport.play')}
-          className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 flex items-center justify-center rounded-full bg-accent-500 hover:bg-accent-600 text-white shadow-lg transition-colors"
+          className="w-12 h-12 sm:w-14 sm:h-14 phone:w-[52px] phone:h-[52px] shrink-0 flex items-center justify-center rounded-full bg-accent-500 hover:bg-accent-600 text-white shadow-lg transition-colors"
         >
           {isPlaying ? <Square className="w-5 h-5 sm:w-6 sm:h-6" /> : <Play className="w-5 h-5 sm:w-6 sm:h-6 ml-0.5" />}
         </button>
@@ -166,7 +186,7 @@ export function StageVisual({ zoomed, onPlayed }: StageVisualProps) {
           onClick={() => playFrom(0)}
           aria-label={t('podium.controls.restart')}
           title={t('podium.controls.restart')}
-          className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+          className="w-10 h-10 phone:w-11 phone:h-11 shrink-0 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
         >
           <RotateCcw className="w-4 h-4" />
         </button>

@@ -11,6 +11,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, Crosshair, Maximize2, ZoomIn } from 'lucide-react';
+import { useContext } from 'react';
+import { ChevronUp } from 'lucide-react';
+import { StorytellingCollapseContext } from '../mobile/storytellingCollapse';
 import { useAppStore } from '../../../stores/appStore';
 import { useAudioStore } from '../../../stores/audioStore';
 import { useTimelineStore } from '../../../stores/timelineStore';
@@ -24,6 +27,8 @@ import { CrossfadeImage } from '../../ui/CrossfadeImage';
 
 export function StorytellingPanel({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
+  // Telefoon: pijl om het beeld in te klappen tot een strook (via context)
+  const onCollapse = useContext(StorytellingCollapseContext);
   const activeStoryboard = useAppStore((s) => s.activeStoryboard);
   const composeMode = useAppStore((s) => s.composeMode);
   const nextImage = useAppStore((s) => s.nextImage);
@@ -169,7 +174,7 @@ export function StorytellingPanel({ className = '' }: { className?: string }) {
   return (
     <div className={`flex flex-col min-h-0 ${className}`}>
       {/* Image container — fills all available space */}
-      <div className="flex-1 min-h-0 relative flex items-center justify-center bg-neutral-900/5 rounded overflow-hidden m-1 sm:m-1.5">
+      <div className="flex-1 min-h-0 relative flex items-center justify-center bg-neutral-900/5 rounded overflow-hidden m-1 sm:m-1.5 phone:m-0 phone:rounded-none phone:bg-brand-900">
         <CrossfadeImage
           src={currentImage.url}
           alt={t(currentImage.label)}
@@ -182,7 +187,7 @@ export function StorytellingPanel({ className = '' }: { className?: string }) {
         {hasPraatplaatZoom && (
           <button
             onClick={() => setIsZoomed((z) => !z)}
-            className="absolute top-1.5 right-10 sm:right-11 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60 backdrop-blur-sm transition-colors"
+            className="absolute top-1.5 right-10 sm:right-11 phone:top-2 phone:right-[3.75rem] phone:w-11 phone:h-11 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60 backdrop-blur-sm transition-colors"
             aria-label={t(isZoomed ? 'studio.praatplaatZoomOut' : 'studio.praatplaatZoomIn')}
           >
             {isZoomed
@@ -195,8 +200,9 @@ export function StorytellingPanel({ className = '' }: { className?: string }) {
         {/* Lightbox zoom button */}
         <button
           onClick={() => setLightboxOpen(true)}
-          className="absolute top-1.5 right-1.5 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60 backdrop-blur-sm transition-colors"
+          className="absolute top-1.5 right-1.5 phone:top-2 phone:right-2 phone:w-11 phone:h-11 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full bg-black/40 text-white/80 hover:text-white hover:bg-black/60 backdrop-blur-sm transition-colors"
           aria-label={t('common.zoom')}
+          data-testid="storytelling-enlarge"
         >
           <ZoomIn className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
@@ -207,7 +213,7 @@ export function StorytellingPanel({ className = '' }: { className?: string }) {
             <button
               onClick={handlePrev}
               disabled={isFirst}
-              className="absolute left-1.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-opacity hover:bg-black/60 disabled:opacity-20 disabled:cursor-not-allowed"
+              className="absolute left-1.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 phone:w-11 phone:h-11 flex items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-opacity hover:bg-black/60 disabled:opacity-20 disabled:cursor-not-allowed"
               aria-label={t('composeMode.prevImage')}
             >
               <ChevronLeft size={18} />
@@ -215,16 +221,29 @@ export function StorytellingPanel({ className = '' }: { className?: string }) {
             <button
               onClick={handleNext}
               disabled={isLast}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-opacity hover:bg-black/60 disabled:opacity-20 disabled:cursor-not-allowed"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 phone:w-11 phone:h-11 flex items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-opacity hover:bg-black/60 disabled:opacity-20 disabled:cursor-not-allowed"
               aria-label={t('composeMode.nextImage')}
             >
               <ChevronRight size={18} />
             </button>
             {/* Position indicator overlay */}
-            <span className="absolute bottom-1.5 right-1.5 text-xs text-white/70 bg-black/30 rounded-full px-2 py-0.5 backdrop-blur-sm">
+            <span className="absolute bottom-1.5 right-1.5 phone:right-auto phone:left-2 phone:bottom-2 phone:text-sm phone:px-2.5 phone:py-1 text-xs text-white/70 bg-black/30 rounded-full px-2 py-0.5 backdrop-blur-sm">
               {displayIndex + 1} / {imageCount}
             </span>
           </>
+        )}
+
+        {/* Telefoon: beeld inklappen tot een strook */}
+        {onCollapse && (
+          <button
+            onClick={onCollapse}
+            className="absolute bottom-2 right-2 w-11 h-11 flex items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 backdrop-blur-sm transition-colors"
+            aria-label={t('mobile.studio.collapseImage')}
+            title={t('mobile.studio.collapseImage')}
+            data-testid="storytelling-collapse"
+          >
+            <ChevronUp size={20} />
+          </button>
         )}
       </div>
 

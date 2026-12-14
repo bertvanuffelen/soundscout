@@ -17,6 +17,8 @@ import { useLocationAudio } from '../../hooks/useLocationAudio';
 import { useDarkPage } from '../../hooks/useDarkPage';
 import { Hotspot } from './Hotspot';
 import { RecorderBar } from './RecorderBar';
+import { LocationScenePhone } from './LocationScenePhone';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 import { RecorderFullModal } from './RecorderFullModal';
 import { ZoomableView } from './ZoomableView';
 import { Button } from '../ui';
@@ -26,6 +28,7 @@ export function LocationScene() {
   const { t } = useTranslation();
   // Scherm van precies schermhoogte: donkere pagina, niet verschuiven of doorveren (stagingtest 16-11)
   useDarkPage({ lockScroll: true });
+  const phone = usePhoneLayout();
 
   // Navigation
   const currentLocationId = useAppStore((s) => s.currentLocationId);
@@ -163,6 +166,34 @@ export function LocationScene() {
       <div className="min-h-dvh bg-success-50 flex items-center justify-center">
         <p className="text-lg text-text-muted">{t('location.notFound')}</p>
       </div>
+    );
+  }
+
+  // --- Telefoon (mobiel voorstel 1): eigen indeling, zelfde staat en handlers ---
+  if (phone) {
+    return (
+      <LocationScenePhone
+        layout={phone}
+        location={location}
+        bgImageFailed={bgImageFailed}
+        onBgImageError={() => setBgImageFailed(true)}
+        getSampleById={getSampleById}
+        isSampleHidden={isSampleHidden}
+        hotspotsDisabled={isSampleDisabled()}
+        isLibraryLocked={isLibraryLocked}
+        onCollect={handleCollect}
+        onHoverStart={handleHoverStart}
+        onHoverEnd={handleHoverEnd}
+        audio={{ isLoading, loadingProgress, hasError, failedCount, retry }}
+        recorderSlots={recorderSlots}
+        onEject={handleEject}
+        onPreview={handlePreview}
+        onBack={handleBack}
+        onStudio={handleGoToStudio}
+        showFullModal={showFullModal}
+        onModalGoToStudio={handleModalGoToStudio}
+        onModalStay={handleModalStay}
+      />
     );
   }
 

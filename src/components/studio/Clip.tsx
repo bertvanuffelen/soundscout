@@ -112,6 +112,8 @@ export const Clip = memo(function Clip({
 
     resizeStartRef.current = { startX: e.clientX, originalBeats: currentBeats };
     setIsResizing(true);
+    // Vinger blijft bij de greep, ook als hij buiten de clip schuift (telefoon)
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* niet overal */ }
 
     // Calculate beats-per-pixel from the clips area width
     const clipElement = e.currentTarget.parentElement;
@@ -156,10 +158,12 @@ export const Clip = memo(function Clip({
       resizeStartRef.current = null;
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
     };
 
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
   };
 
   // --- Loop repeat visualization (#65) ---
@@ -206,6 +210,7 @@ export const Clip = memo(function Clip({
         ${isMuted ? 'grayscale opacity-40' : ''}
         ${locked ? 'opacity-75' : ''}
         ${isSelected ? 'ring-2 ring-white ring-offset-1 ring-offset-black/20 shadow-lg z-20' : 'hover:shadow-md'}
+        ${isSelected ? (readOnly ? 'phone:ring-0 phone:shadow-none' : 'phone:ring-[3px] phone:ring-brand-900 phone:ring-offset-0') : ''}
         ${overlapping ? 'outline-2 outline-dashed outline-error-600 -outline-offset-2' : ''}
       `}
       data-overlapping={overlapping ? 'true' : undefined}
@@ -265,7 +270,11 @@ export const Clip = memo(function Clip({
       {isSelected && !readOnly && !locked && (
         <div
           onPointerDown={handleResizePointerDown}
-          className="absolute right-0 top-0 bottom-0 w-4 sm:w-2 cursor-ew-resize z-30
+          // dnd-kit's TouchSensor luistert naar touchstart op de clip en pakte
+          // anders na 150ms de hele clip i.p.v. de greep (telefoon, test 06-12)
+          onTouchStart={(e) => e.stopPropagation()}
+          onMouseDown={(e) => e.stopPropagation()}
+          className="absolute right-0 top-0 bottom-0 w-4 sm:w-2 phone:w-5 cursor-ew-resize z-30
                      hover:bg-white/30 active:bg-white/50 transition-colors
                      after:absolute after:content-[''] after:-inset-x-2 after:inset-y-0"
           style={{ touchAction: 'none' }}

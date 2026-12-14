@@ -13,6 +13,8 @@ import type { SequencerTrack, SequencerTrackMode } from '../../types/sequencer';
 import { effectiveDuration, stepSpanCells } from '../../utils/sequencer';
 import { cn } from '../../utils/cn';
 import TrackControls from './TrackControls';
+import SequencerTrackRowPhone from './mobile/SequencerTrackRowPhone';
+import type { PhoneLayout } from '../../hooks/usePhoneLayout';
 
 interface SequencerTrackRowProps {
   track: SequencerTrack;
@@ -29,6 +31,14 @@ interface SequencerTrackRowProps {
   onToggleMute: () => void;
   onSetVolume: (volume: number) => void;
   onRemove: () => void;
+  /**
+   * Mobiele indeling (voorstel 7): op een telefoon een naamknop i.p.v. de
+   * losse bediening; tik op de naam → spoorinstellingen. null = desktop.
+   */
+  layout?: PhoneLayout;
+  /** Telefoon: welke tellen zichtbaar zijn [van, tot) — staand per 8 */
+  stepRange?: readonly [number, number];
+  onOpenSettings?: () => void;
 }
 
 export default memo(function SequencerTrackRow({
@@ -45,6 +55,9 @@ export default memo(function SequencerTrackRow({
   onToggleMute,
   onSetVolume,
   onRemove,
+  layout = null,
+  stepRange,
+  onOpenSettings,
 }: SequencerTrackRowProps) {
   const { t } = useTranslation();
 
@@ -67,6 +80,25 @@ export default memo(function SequencerTrackRow({
   }, [sample, track.steps, track.trimStart, track.trimEnd, bpm, lengthSteps]);
 
   const color = sample?.color ?? 'var(--color-accent-400)';
+
+  // --- Telefoon: naamknop + vakjes (eigen indeling) ---
+  if (layout) {
+    return (
+      <SequencerTrackRowPhone
+        layout={layout}
+        track={track}
+        sample={sample}
+        color={color}
+        shadedCells={shadedCells}
+        currentStep={currentStep}
+        lengthSteps={lengthSteps}
+        stepRange={stepRange}
+        onToggleStep={onToggleStep}
+        onOpenPicker={onOpenPicker}
+        onOpenSettings={onOpenSettings}
+      />
+    );
+  }
 
   return (
     <div className="flex items-stretch gap-2">

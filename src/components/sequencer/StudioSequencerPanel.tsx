@@ -23,6 +23,9 @@ import { sequenceSampleId } from '../../utils/sequencer';
 import { SEQUENCE_COLOR } from '../../types/sequencer';
 import SequencerGrid from './SequencerGrid';
 import MelodyEditor from './MelodyEditor';
+import PhoneSequencerScreen from './mobile/PhoneSequencerScreen';
+import SequencerPanelModals from './mobile/SequencerPanelModals';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 import {
   SEQ_MAX_STEPS,
   SEQ_MIN_STEPS,
@@ -57,6 +60,8 @@ export default function StudioSequencerPanel({
   const [renameOpen, setRenameOpen] = useState(false);
   const [renameValue, setRenameValue] = useState('');
   const [deleteOpen, setDeleteOpen] = useState(false);
+  // Telefoon: de sequencer als eigen volledig scherm (mobiele indeling, voorstel 7)
+  const phone = usePhoneLayout();
 
   // Eenmalige uitleg bij de allereerste keer dat de sequencer opengaat —
   // dit is de enige uitleg die een leerling vanzelf krijgt.
@@ -144,6 +149,43 @@ export default function StudioSequencerPanel({
     setDeleteOpen(false);
     setOpenSequenceId(null);
   };
+
+  // --- Telefoon: eigen volledig scherm (PhoneSequencerScreen) ---
+  if (phone) {
+    return (
+      <PhoneSequencerScreen
+        layout={phone}
+        sequence={sequence}
+        samples={samples}
+        isEmpty={isMelody ? (sequence.melody?.notes.length ?? 0) === 0 : sequence.tracks.every((tr) => tr.steps.every((st) => !st))}
+        onDone={closeTab}
+        onRename={() => {
+          setRenameValue(sequence.name);
+          setRenameOpen(true);
+        }}
+        onDuplicate={handleDuplicate}
+        onDelete={() => setDeleteOpen(true)}
+      >
+        <SequencerPanelModals
+          sequenceName={sequence.name}
+          clipCount={clipCount}
+          showFirstRunHint={showFirstRunHint}
+          onDismissFirstRunHint={dismissFirstRunHint}
+          renameOpen={renameOpen}
+          renameValue={renameValue}
+          onRenameValueChange={setRenameValue}
+          onCloseRename={() => setRenameOpen(false)}
+          onSaveRename={() => {
+            renameSequence(sequence.id, renameValue);
+            setRenameOpen(false);
+          }}
+          deleteOpen={deleteOpen}
+          onCloseDelete={() => setDeleteOpen(false)}
+          onDeleteConfirm={handleDeleteConfirm}
+        />
+      </PhoneSequencerScreen>
+    );
+  }
 
   return (
     <div

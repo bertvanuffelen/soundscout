@@ -13,6 +13,7 @@ import { Clip } from './Clip';
 import { VolumePopover } from './VolumePopover';
 import { audioService } from '../../services/AudioService';
 import { findOverlappingClipIds } from '../../utils/clipEffectsUi';
+import { beatFromTap, placeArmedSound } from './mobile/placeArmedSound';
 
 interface TrackProps {
   track: TrackType;
@@ -36,6 +37,8 @@ export const Track = memo(function Track({
   const { t } = useTranslation();
   const themeGetSampleById = useThemeStore((s) => s.getSampleById);
   const clearSelection = useSelectionStore((s) => s.clearSelection);
+  // "Tik en zet neer" (telefoon): staat er een geluid klaar?
+  const hasArmedSound = useSelectionStore((s) => s.armedSound !== null) && !readOnly;
   const updateTrackVolume = useTimelineStore((s) => s.updateTrackVolume);
   const setTrackMute = useTimelineStore((s) => s.setTrackMute);
   const updateTrackColor = useTimelineStore((s) => s.updateTrackColor);
@@ -70,6 +73,20 @@ export const Track = memo(function Track({
       }
     },
     [clearSelection],
+  );
+
+  // Tik in het clipvlak met een klaargezet geluid (telefoon) → daar neerzetten
+  // (zelfde regels als loslaten na slepen). Loopt in de capture-fase en stopt
+  // het event, zodat het gewone klikgedrag (selectie wissen) niet ook loopt.
+  const handleArmedTap = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (e.target !== e.currentTarget) return;
+      if (readOnly || !samples || !useSelectionStore.getState().armedSound) return;
+      e.stopPropagation();
+      const beat = beatFromTap(e.clientX, e.currentTarget.getBoundingClientRect(), totalBeats);
+      placeArmedSound(trackIndex, beat, samples);
+    },
+    [readOnly, samples, totalBeats, trackIndex],
   );
 
   const handleVolumeIconClick = useCallback((e: React.MouseEvent) => {
@@ -132,16 +149,19 @@ export const Track = memo(function Track({
       role="list"
       aria-label={trackLabel}
       onClick={handleTrackClick}
+      data-tap-place={hasArmedSound ? 'true' : undefined}
       className={`
-        relative h-10 sm:h-12 border-b border-neutral-200 transition-colors duration-150 touch-none
+        relative h-10 sm:h-12 border-b border-neutral-200 transition-colors duration-150 touch-none phone:touch-pan-x phone:touch-pan-y
         ${isOver && !readOnly ? 'bg-accent-100/60' : 'bg-white/40'}
+        ${readOnly ? 'phone:h-10' : 'phone:h-12'}
+        ${hasArmedSound && !(isOver && !readOnly) ? 'phone:bg-accent-50/70' : ''}
         ${soloTrackIndex !== null && soloTrackIndex !== trackIndex ? 'opacity-40' : ''}
       `}
       style={track.color ? { backgroundColor: `${track.color}12` } : undefined}
     >
       {/* Track label with volume icon */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-4 sm:w-6 flex flex-col items-center justify-center border-r border-neutral-200 z-10 gap-0.5"
+        className="absolute left-0 top-0 bottom-0 w-4 sm:w-6 portrait-phone:w-6 flex flex-col items-center justify-center border-r border-neutral-200 z-10 gap-0.5"
         style={track.color ? { backgroundColor: `${track.color}25` } : { backgroundColor: 'var(--color-bg-surface)' }}
       >
         <span className="text-xs font-extrabold text-neutral-400" aria-hidden="true">
@@ -156,6 +176,7 @@ export const Track = memo(function Track({
             className={`
               w-full h-4 flex items-center justify-center rounded transition-colors cursor-pointer
               relative after:absolute after:content-[''] after:inset-x-0 after:-inset-y-2
+              phone:[&>svg]:w-3.5 phone:[&>svg]:h-3.5
               ${trackMuted
                 ? 'text-error-500 hover:text-error-600'
                 : 'text-neutral-400 hover:text-neutral-600'
@@ -197,8 +218,10 @@ export const Track = memo(function Track({
 
       {/* Clips area */}
       <div
-        className="absolute left-4 sm:left-6 right-0 top-0 bottom-0"
+        className="absolute left-4 sm:left-6 portrait-phone:left-6 right-0 top-0 bottom-0 phone:in-data-[tap-place=true]:cursor-copy"
         onClick={handleTrackClick}
+        onClickCapture={handleArmedTap}
+        data-testid="track-clips-area"
       >
         {/* Section background colors */}
         {sections.length > 0 && (() => {

@@ -19,6 +19,8 @@ interface TransportControlsProps {
   onLoopSection: () => void;
   onLoopOff: () => void;
   /** Extra bediening rechts in de balk (tempo-keuze, V2 Fase 4). */
+  // Liggende telefoon (landscape-phone:): geen eigen balk — de knoppen staan in de
+  // studiobalk bovenaan en de loop-keuze klapt omlaag (PhoneStudioLayout).
   trailing?: ReactNode;
 }
 
@@ -64,19 +66,19 @@ export const TransportControls = memo(function TransportControls({
     : t('transport.loop');
 
   return (
-    <div className="flex items-center gap-2 px-2 sm:px-4 py-2 sm:py-3 bg-brand-900 border-t border-brand-800 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div className="flex items-center gap-2 px-2 sm:px-4 py-2 sm:py-3 bg-brand-900 border-t border-brand-800 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] landscape-phone:gap-1.5 landscape-phone:p-0 landscape-phone:pb-0 landscape-phone:bg-transparent landscape-phone:border-t-0">
       {/* Drie zones: lege linkerkant · knoppen in het midden · extra rechts.
           De zijkanten delen de ruimte, zodat het midden gecentreerd blijft en
           extra bediening (tempo) nooit over de knoppen heen valt. */}
-      <div className="flex-1 min-w-0" aria-hidden="true" />
-      <div className="flex items-center justify-center gap-2 sm:gap-3 shrink-0">
+      <div className="flex-1 min-w-0 landscape-phone:hidden" aria-hidden="true" />
+      <div className="flex items-center justify-center gap-2 sm:gap-3 landscape-phone:gap-1.5 shrink-0">
       {/* Play / Pause */}
       <button
         onClick={isPlaying ? onPause : onPlay}
         disabled={!hasClips}
         aria-label={isPlaying ? t('transport.pause') : t('transport.play')}
         className={cn(
-          'w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full shadow-md transition-all cursor-pointer',
+          'w-11 h-11 sm:w-12 sm:h-12 landscape-phone:w-11 landscape-phone:h-11 flex items-center justify-center rounded-full shadow-md transition-all cursor-pointer',
           'bg-accent-400 hover:bg-accent-500 active:bg-accent-600 active:scale-95 text-accent-900',
           'disabled:bg-brand-700 disabled:text-brand-400 disabled:cursor-not-allowed disabled:active:scale-100'
         )}
@@ -131,7 +133,7 @@ export const TransportControls = memo(function TransportControls({
             <div
               ref={wrapRef}
               role="menu"
-              className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 z-50 w-56 bg-bg-surface border border-border-subtle rounded-xl shadow-lg p-1.5"
+              className="absolute bottom-full mb-2 landscape-phone:bottom-auto landscape-phone:mb-0 landscape-phone:top-full landscape-phone:mt-2 left-1/2 -translate-x-1/2 z-50 w-56 bg-bg-surface border border-border-subtle rounded-xl shadow-lg p-1.5"
             >
               <p className="text-xs text-text-muted px-2 py-1">{t('transport.loopChoose')}</p>
               <button
@@ -160,7 +162,7 @@ export const TransportControls = memo(function TransportControls({
         )}
       </div>
       </div>
-      <div className="flex-1 flex items-center justify-end">{trailing}</div>
+      <div className="flex-1 landscape-phone:flex-none flex items-center justify-end">{trailing}</div>
     </div>
   );
 });

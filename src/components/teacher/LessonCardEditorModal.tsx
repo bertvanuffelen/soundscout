@@ -29,6 +29,7 @@ import { SourceGrid } from './wizard/SourceGrid';
 import { StudentPreview } from './wizard/StudentPreview';
 import { useAssignmentSources, type SourceItem } from './wizard/useAssignmentSources';
 import { cn } from '../../utils/cn';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 
 interface LessonCardEditorModalProps {
   isOpen: boolean;
@@ -50,6 +51,7 @@ const assignableThemes = getTeacherThemes();
 
 export function LessonCardEditorModal({ isOpen, onClose, card, onSave, prefill = null }: LessonCardEditorModalProps) {
   const { t, i18n } = useTranslation();
+  const phone = usePhoneLayout();
   const { cards: assignmentCards, create: createOpdrachtkaart } = useAssignmentCards();
 
   const [assignmentType, setAssignmentType] = useState<AssignmentType>('praatplaat');
@@ -374,6 +376,23 @@ export function LessonCardEditorModal({ isOpen, onClose, card, onSave, prefill =
       onClose={onClose}
       title={card ? t('lessonCards.editor.editTitle') : t('lessonCards.editor.newTitle')}
       size="xl"
+      // Telefoon: Opslaan als vaste voet (voorstel 11); tablet/desktop: onderaan de inhoud
+      footer={phone ? (
+        <div className="flex gap-3">
+          <Button variant="secondary" onClick={onClose} className="flex-1" disabled={saving}>
+            {t('common.cancel')}
+          </Button>
+          <Button
+            variant="primary"
+            onClick={handleSave}
+            disabled={saving}
+            className="flex-1 inline-flex items-center justify-center gap-1"
+          >
+            {saving && <Loader2 className="w-4 h-4 animate-spin" />}
+            {t('common.save')}
+          </Button>
+        </div>
+      ) : undefined}
     >
       {error && (
         <div className="bg-error-50 border border-error-200 text-error-700 px-3 py-2 rounded-lg mb-4 text-sm">
@@ -381,7 +400,7 @@ export function LessonCardEditorModal({ isOpen, onClose, card, onSave, prefill =
         </div>
       )}
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_240px] gap-6 items-start">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_240px] landscape-phone:grid-cols-[minmax(0,1fr)_220px] gap-6 items-start">
       <div className="space-y-6 min-w-0">
         {/* 1. Vorm */}
         <section>
@@ -672,9 +691,11 @@ export function LessonCardEditorModal({ isOpen, onClose, card, onSave, prefill =
       </div>
 
       {/* Voorbeeld: rechts op brede schermen (schuift mee), onderaan op smalle */}
-      <aside className="lg:sticky lg:top-0">{previewEl}</aside>
+      <aside className="lg:sticky lg:top-0 landscape-phone:sticky landscape-phone:top-0">{previewEl}</aside>
       </div>
 
+      {!phone && (
+      <>
       {/* Footer */}
       <div className="flex gap-3 mt-6 pt-4 border-t border-border-subtle">
         <Button variant="secondary" onClick={onClose} className="flex-1" disabled={saving}>
@@ -690,6 +711,8 @@ export function LessonCardEditorModal({ isOpen, onClose, card, onSave, prefill =
           {t('common.save')}
         </Button>
       </div>
+      </>
+      )}
     </Modal>
   );
 }

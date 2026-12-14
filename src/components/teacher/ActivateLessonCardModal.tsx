@@ -18,6 +18,7 @@ import type { LessonCard } from '../../lib/lessonCards';
 import { localizeLessonCard } from '../../lib/lessonCards';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 import { logger } from '../../utils/logger';
 
 interface ActivateLessonCardModalProps {
@@ -41,6 +42,7 @@ export function ActivateLessonCardModal({
   onContinue,
 }: ActivateLessonCardModalProps) {
   const { t } = useTranslation();
+  const phone = usePhoneLayout();
   const [choice, setChoice] = useState<string>('');
   const [newName, setNewName] = useState('');
   const [saving, setSaving] = useState(false);
@@ -95,6 +97,28 @@ export function ActivateLessonCardModal({
       onClose={onClose}
       title={t('lessonCards.activateModal.chooseClassTitle')}
       size="sm"
+      // Telefoon: de hoofdknop als vaste voet (voorstel 11); tablet/desktop: in de inhoud
+      footer={phone ? (
+        <div className="flex flex-col gap-3">
+          <Button
+            variant="primary"
+            onClick={() => handleConfirm(true)}
+            disabled={saving}
+            className="w-full inline-flex items-center justify-center gap-1"
+          >
+            {t('lessonCards.activateModal.fast')}
+            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
+          </Button>
+          <div className="flex gap-3">
+            <Button variant="secondary" onClick={onClose} className="flex-1" disabled={saving}>
+              {t('common.cancel')}
+            </Button>
+            <Button variant="secondary" onClick={() => handleConfirm(false)} className="flex-1" disabled={saving}>
+              {t('lessonCards.activateModal.adjustFirst')}
+            </Button>
+          </div>
+        </div>
+      ) : undefined}
     >
         <>
           <p className="text-text-muted text-sm mb-4">
@@ -107,7 +131,7 @@ export function ActivateLessonCardModal({
             </div>
           )}
 
-          <div className="space-y-2 max-h-[40dvh] overflow-y-auto pr-1 -mr-1 mb-4">
+          <div className="space-y-2 max-h-[40dvh] overflow-y-auto pr-1 -mr-1 mb-4 phone:max-h-none phone:mb-0">
             {classes.map((c) => (
               <label
                 key={c.id}
@@ -160,6 +184,7 @@ export function ActivateLessonCardModal({
             )}
           </div>
 
+          {!phone && (
           <div className="flex flex-col gap-3">
             <Button
               variant="primary"
@@ -179,6 +204,7 @@ export function ActivateLessonCardModal({
               </Button>
             </div>
           </div>
+          )}
         </>
     </Modal>
   );

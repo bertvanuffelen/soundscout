@@ -7,6 +7,10 @@
  * - Focus trap (automatic Tab cycling)
  * - Auto-focus first focusable element
  * - Animations
+ *
+ * Op een telefoon (usePhoneLayout) toont <Modal> de telefoonweergave uit
+ * ModalPhone.tsx (paneel van onderen / volle hoogte, mobiel voorstel 11).
+ * Tablet en desktop gebruiken ongewijzigd ModalDesktop hieronder.
  */
 
 import { type ReactNode } from 'react';
@@ -14,6 +18,8 @@ import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { useModalBehavior } from '../../hooks/useModalBehavior';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { ModalPhone } from './ModalPhone';
 
 export interface ModalProps {
   isOpen: boolean;
@@ -33,6 +39,10 @@ export interface ModalProps {
   footer?: ReactNode;
   /** Sluitkruisje rechtsboven */
   showClose?: boolean;
+  /** Op een telefoon: paneel van onderen (standaard) of het hele scherm.
+   *  showClose niet opgegeven: op een telefoon een kruisje zodra de modal te
+   *  sluiten is (voorstel 11). */
+  phoneVariant?: 'sheet' | 'fullscreen';
 }
 
 const sizeStyles = {
@@ -42,7 +52,13 @@ const sizeStyles = {
   xl: 'max-w-[95vw] sm:max-w-3xl lg:max-w-5xl',
 };
 
-export function Modal({
+export function Modal(props: ModalProps) {
+  const phone = usePhoneLayout();
+  if (phone) return <ModalPhone {...props} layout={phone} />;
+  return <ModalDesktop {...props} />;
+}
+
+function ModalDesktop({
   isOpen,
   onClose,
   title,
