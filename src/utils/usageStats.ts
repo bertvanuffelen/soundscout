@@ -10,6 +10,7 @@
  * geladen worden.
  */
 
+import { publicKeyHeaders } from '../lib/supabaseKey';
 import { logger } from './logger';
 
 export type UsageEvent =
@@ -50,8 +51,7 @@ export function logUsageEvent(event: UsageEvent): void {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      apikey: anonKey,
-      Authorization: `Bearer ${anonKey}`,
+      ...publicKeyHeaders(anonKey),
     },
     body: JSON.stringify({ p_event: event }),
     // Laat de request afmaken ook als de pagina sluit

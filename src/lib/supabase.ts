@@ -7,6 +7,7 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { supabaseFetch } from './supabaseKey';
 
 let _supabase: SupabaseClient | null = null;
 let _initPromise: Promise<SupabaseClient> | null = null;
@@ -28,7 +29,7 @@ export function getSupabase(): Promise<SupabaseClient> {
         throw new Error('Missing Supabase environment variables. Check .env.local file.');
       }
 
-      _supabase = createClient(supabaseUrl, supabaseAnonKey);
+      _supabase = createClient(supabaseUrl, supabaseAnonKey, { global: { fetch: supabaseFetch } });
       return _supabase;
     })();
   }

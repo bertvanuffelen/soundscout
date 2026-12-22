@@ -13,6 +13,9 @@
  *    dist/robots.txt verbiedt alles en dist/.htaccess stuurt
  *    `X-Robots-Tag: noindex, nofollow` mee, en de sitemap wordt weggelaten.
  *
+ * 3. Bewaakt de Supabase-sleutel: een geheime sleutel komt nooit in een build,
+ *    want iedereen kan de bestanden van de site lezen.
+ *
  * Productie (`npm run build`, mode "production") met de productie-URL: er
  * verandert niets aan dist/.htaccess of dist/robots.txt.
  */
@@ -32,6 +35,22 @@ export function rewriteSupabaseHost(htaccess: string, from: string, to: string):
   return htaccess.split(from).join(to);
 }
 
+export type SupabaseKeyKind = 'new' | 'legacy' | 'secret' | 'unknown';
+
+/** Soort sleutel. 'secret' geeft volledige toegang tot de database. */
+export function supabaseKeyKind(key: string): SupabaseKeyKind {
+  if (key.startsWith('sb_secret_')) return 'secret';
+  if (key.startsWith('sb_publishable_')) return 'new';
+  if (!key.startsWith('eyJ')) return 'unknown';
+  try {
+    const payload = JSON.parse(Buffer.from(key.split('.')[1] ?? '', 'base64url').toString('utf8')) as { role?: string };
+    if (payload.role === 'anon') return 'legacy';
+    return payload.role === 'service_role' ? 'secret' : 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
 const STAGING_HEADERS = `
 
 # --- STAGING (toegevoegd door scripts/deployEnvPlugin.ts) ---
@@ -41,13 +60,22 @@ const STAGING_HEADERS = `
 </IfModule>
 `;
 
-export function deployEnvPlugin(options: { mode: string; supabaseUrl: string | undefined }): Plugin {
+export function deployEnvPlugin(options: { mode: string; supabaseUrl: string | undefined; supabaseKey?: string }): Plugin {
   let outDir = 'dist';
   return {
     name: 'soundscout-deploy-env',
     apply: 'build',
     configResolved(config) {
       outDir = join(config.root, config.build.outDir);
+    },
+    buildStart() {
+      const kind = supabaseKeyKind(options.supabaseKey ?? '');
+      if (kind === 'secret') {
+        this.error('VITE_SUPABASE_ANON_KEY bevat een GEHEIME sleutel. Gebruik de publieke (sb_publishable_...). De build is gestopt.');
+      }
+      if (kind === 'new') this.info('Supabase: nieuwe publieke sleutel (sb_publishable_).');
+      if (kind === 'legacy') this.warn('Supabase: oude anon-sleutel. Zie docs/SUPABASE-SLEUTEL-VERVANGEN.md.');
+      if (kind === 'unknown' && options.supabaseKey) this.warn('VITE_SUPABASE_ANON_KEY lijkt niet op een Supabase-sleutel.');
     },
     closeBundle() {
       const htaccessPath = join(outDir, '.htaccess');
