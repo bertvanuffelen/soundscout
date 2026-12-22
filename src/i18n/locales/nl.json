@@ -583,7 +583,9 @@
       "notFound": "Deze klascode bestaat niet, of de klas heeft nu geen opdracht. Kijk de cijfers na of vraag het je docent.",
       "praatplaat": "Deze klas werkt met een praatplaat. Ga naar het begin, kies 'Ik heb een code' en typ daar de klascode.",
       "error": "Dat lukte niet. Controleer je internet en probeer het opnieuw.",
-      "button": "Lever in"
+      "button": "Lever in",
+      "buttonAnyway": "Toch inleveren",
+      "assignment": "Opdracht: {{name}}"
     },
     "teacher": {
       "label": "Docent",

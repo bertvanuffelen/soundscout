@@ -583,7 +583,9 @@
       "notFound": "This class code doesn't exist, or the class has no assignment right now. Check the digits or ask your teacher.",
       "praatplaat": "This class is working with a sound map. Go back to the start, choose 'I have a code' and type the class code there.",
       "error": "That didn't work. Check your internet and try again.",
-      "button": "Hand in"
+      "button": "Hand in",
+      "buttonAnyway": "Hand in anyway",
+      "assignment": "Assignment: {{name}}"
     },
     "teacher": {
       "label": "Teacher",

@@ -113,7 +113,7 @@ export function StageView() {
     versionInfo,
     handIn,
     saveOnline,
-  } = useStageSave();
+  } = useStageSave(assignmentChanged);
 
   const {
     showNewModal,
@@ -411,6 +411,7 @@ export function StageView() {
         </div>
         <aside className="lg:w-[360px] shrink-0 bg-bg-app lg:overflow-y-auto px-4 py-4 landscape-phone:flex-1 landscape-phone:min-w-0 landscape-phone:overflow-y-auto landscape-phone:px-3 landscape-phone:py-3">
           <StageMission
+            oldAssignmentName={assignmentChanged ? classSession?.assignmentName || null : null}
             steps={steps}
             session={classSession}
             isPraatplaat={isPraatplaat}
@@ -546,7 +547,7 @@ export function StageView() {
         />
       )}
 
-      <JoinClassModal isOpen={showJoin} onClose={() => setShowJoin(false)} onJoin={handleJoin} />
+      <JoinClassModal storyboardId={activeStoryboard?.id ?? null} isOpen={showJoin} onClose={() => setShowJoin(false)} onJoin={handleJoin} />
 
       {showShareLinkModal && (
         <ShareLinkModal

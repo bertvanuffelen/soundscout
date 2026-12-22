@@ -96,6 +96,23 @@ function themeDisplayName(themeId: string | null | undefined): string {
   return theme ? i18n.t(theme.name) : themeId;
 }
 
+/**
+ * Leesbare naam van een opdracht. Storyboards en thema's staan in de app zelf;
+ * de naam van een template of praatplaat komt van de server.
+ */
+export function assignmentDisplayName(type: AssignmentType, ref: string, serverName?: string | null): string {
+  if (type === 'storyboard') return storyboardDisplayName(ref);
+  if (type === 'free') return themeDisplayName(ref);
+  return serverName ?? '';
+}
+
+/** Naam van de opdracht die nu voor de klas klaarstaat */
+export function activeAssignmentName(assignment: ActiveAssignment): string {
+  return assignment.storyboard
+    ? i18n.t(assignment.storyboard.nameKey)
+    : assignment.free?.themeName ?? assignment.template?.name ?? assignment.praatplaat?.name ?? '';
+}
+
 /** Class assignment row for teacher dashboard */
 export interface ClassAssignmentRow {
   id: string;
