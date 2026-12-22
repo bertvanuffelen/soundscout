@@ -116,3 +116,23 @@ test('een nieuw thema in de index verschijnt zonder code; buiten seizoen niet', 
   expect(shown).toContain('Testseizoen');
   expect(shown).not.toContain('Buiten seizoen');
 });
+
+test('titelbeeld: staat in de themakiezer; een thema zonder titelbeeld houdt de plattegrond', async ({ page }) => {
+  const index = JSON.parse(readFileSync('public/themes/index.json', 'utf8'));
+  const winter = index.themes.find((t: { id: string }) => t.id === 'winterspelen');
+  const basis = index.themes.find((t: { id: string }) => t.id === 'basis');
+  // Nog geen echt titelbeeld nodig: elk bestaand beeld volstaat als stand-in
+  winter.titleImage = 'images/themes/winterspelen/skipiste.jpg';
+  delete basis.titleImage;
+  await page.route('**/themes/index.json', (route) => route.fulfill({ json: index }));
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(async () => {
+    const { getThemeSummary } = await import('/src/data/themes/index.ts');
+    return getThemeSummary('winterspelen')?.titleImage;
+  })).toBe('/images/themes/winterspelen/skipiste.jpg');
+
+  await openThemePicker(page);
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('img', { name: 'Winterspelen' })).toHaveAttribute('src', '/images/themes/winterspelen/skipiste.jpg');
+  await expect(dialog.getByRole('img', { name: 'De Stad' })).toHaveAttribute('src', '/images/themes/basis/plattegrond.jpg');
+});

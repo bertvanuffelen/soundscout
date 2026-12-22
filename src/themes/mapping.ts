@@ -45,6 +45,8 @@ export interface ThemeSummary {
   activeUntil?: string;
   sort?: number;
   colors?: ThemeColors;
+  /** Titelbeeld voor themakiezers; lees het via `getThemeCoverImage()`. */
+  titleImage?: string;
   map: Pick<MapConfig, 'backgroundImage' | 'backgroundImageByLocale'>;
   locationCount: number;
   sampleCount: number;
@@ -200,6 +202,7 @@ export function manifestToIndexEntry(manifest: ThemeManifest, manifestPath: stri
     ...(manifest.sort !== undefined ? { sort: manifest.sort } : {}),
     ...(manifest.assetBase ? { assetBase: manifest.assetBase } : {}),
     ...(manifest.colors ? { colors: manifest.colors } : {}),
+    ...(manifest.titleImage ? { titleImage: manifest.titleImage } : {}),
     map: { image: manifest.map.image },
     locationCount: manifest.locations.length,
     sampleCount: manifest.samples.length,
@@ -221,6 +224,7 @@ export function indexEntryToSummary(entry: ThemeIndexEntry, indexUrl: string): T
     ...(entry.season ? { activeFrom: entry.season.from, activeUntil: entry.season.until } : {}),
     ...(entry.sort !== undefined ? { sort: entry.sort } : {}),
     ...(entry.colors ? { colors: entry.colors } : {}),
+    ...(entry.titleImage ? { titleImage: resolveAsset(base, entry.titleImage) } : {}),
     map: mapImages(entry.map.image, base),
     locationCount: entry.locationCount,
     sampleCount: entry.sampleCount,

@@ -211,6 +211,7 @@ Inbedden via `SoundScoutAnimation` (`src/components/common/OnboardingAnimation.t
 
 - **Loader**: `src/themes/repository.ts` (interface `ThemeRepository`, nu statisch; Supabase later via `setThemeRepository`) → `src/themes/registry.ts` (sync cache + i18n-registratie van de manifest-teksten onder de bestaande sleutels) → publieke API blijft `src/data/themes/index.ts`.
 - **Sync vs async**: `getThemeSummary(id)` / `getPublicThemes()` / `getTeacherThemes()` geven `ThemeSummary` (naam, kaart, seizoen, zichtbaarheid, locaties) en zijn altijd synchroon. `getTheme(id)` (volledig, met samples/hotspots) alleen als het geladen is — `basis` zit in de bundel; andere via `await loadTheme(id)` of `await useThemeStore.getState().setTheme(id)` (nu een Promise).
+- **Titelbeeld** (optioneel `titleImage` in het manifest, zonder letters): themakiezers en voorbeelden lezen `getThemeCoverImage(theme, taal)` = titelbeeld of anders de plattegrond. De kaart in het spel gebruikt altijd `getMapBackgroundImage`.
 - `?theme=x` blijft werken (default `basis`); AppShell wacht tot het thema geladen is.
 - Service worker: `/themes/**.json` network-first (`soundscout-themes-v1`); warm-up haalt index + actief manifest op.
 - Assets blijven op `/audio/themes/{themeId}/...` en `/images/themes/{themeId}/...` (`assetBase: "/"`).

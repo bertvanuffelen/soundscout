@@ -37,7 +37,7 @@ export const countWarnings = (issues: AdminIssue[]) => issues.filter((i) => i.se
 
 // --- Mediaverwijzingen in een manifest ---
 
-export type AssetRole = 'location-image' | 'map-image' | 'marker-icon' | 'ambient' | 'sample';
+export type AssetRole = 'title-image' | 'location-image' | 'map-image' | 'marker-icon' | 'ambient' | 'sample';
 
 export interface AssetRef {
   path: string;
@@ -50,6 +50,7 @@ export interface AssetRef {
 /** Elk mediabestand waar het manifest naar verwijst, in documentvolgorde. */
 export function manifestAssetRefs(manifest: ThemeManifest): AssetRef[] {
   const refs: AssetRef[] = [];
+  if (manifest.titleImage) refs.push({ path: manifest.titleImage, kind: 'image', role: 'title-image', ref: manifest.id });
   for (const [lang, path] of Object.entries(manifest.map.image)) refs.push({ path, kind: 'image', role: 'map-image', ref: lang });
   for (const p of manifest.map.positions) if (p.icon) refs.push({ path: p.icon, kind: 'image', role: 'marker-icon', ref: p.locationId });
   for (const l of manifest.locations) {

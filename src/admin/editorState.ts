@@ -58,7 +58,7 @@ export type EditorAction =
   | ({ type: 'setSampleName'; sampleId: string } & LangText)
   | ({ type: 'setThemeText'; field: 'name' | 'description' } & LangText)
   | ({ type: 'setLocationText'; locationId: string; field: 'name' | 'description' } & LangText)
-  | { type: 'replaceImage'; target: { kind: 'location'; locationId: string } | { kind: 'map'; lang: string }; path: string; asset: DraftAsset; credit?: CreditDraft }
+  | { type: 'replaceImage'; target: { kind: 'location'; locationId: string } | { kind: 'map'; lang: string } | { kind: 'title' }; path: string; asset: DraftAsset; credit?: CreditDraft }
   | { type: 'setCredit'; path: string; credit: CreditDraft }
   | { type: 'setMeta'; patch: Partial<Pick<ThemeManifest, 'isPublic' | 'sort' | 'season'>> }
   | { type: 'markSaved' };
@@ -187,7 +187,9 @@ function apply(draft: Draft, action: EditorAction): Draft {
     case 'replaceImage': {
       const manifest = action.target.kind === 'location'
         ? { ...m, locations: m.locations.map((l) => (l.id === (action.target as { locationId: string }).locationId ? { ...l, image: action.path } : l)) }
-        : { ...m, map: { ...m.map, image: { ...m.map.image, [(action.target as { lang: string }).lang]: action.path } } };
+        : action.target.kind === 'title'
+          ? { ...m, titleImage: action.path }
+          : { ...m, map: { ...m.map, image: { ...m.map.image, [(action.target as { lang: string }).lang]: action.path } } };
       return {
         ...draft,
         manifest: manifest as ThemeManifest,
@@ -266,6 +268,7 @@ export function prepareVersionManifest(draft: Draft, version: number): { manifes
     ...m,
     version,
     status: 'draft',
+    ...(m.titleImage ? { titleImage: rewrite(m.titleImage) } : {}),
     map: {
       ...m.map,
       image: Object.fromEntries(Object.entries(m.map.image).map(([k, p]) => [k, rewrite(p)])) as ThemeManifest['map']['image'],

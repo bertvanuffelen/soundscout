@@ -8,7 +8,7 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTemplates } from '../../../hooks/useTemplates';
 import type { AssignmentType } from '../../../lib/assignments';
-import { getAllMultiImageStoryboards, getTeacherThemes, getMapBackgroundImage } from '../../../data/themes';
+import { getAllMultiImageStoryboards, getTeacherThemes, getThemeCoverImage } from '../../../data/themes';
 import { getPraatplaatCatalog } from '../../../data/praatplaatCatalog';
 
 // App-content (registry/catalogus): voor elke docent hetzelfde
@@ -42,7 +42,7 @@ export function useAssignmentSources() {
         return templates.filter((tm) => tm.isActive).map((tm) => ({ id: tm.id, name: tm.name, imageUrl: null, sub: tm.description || undefined }));
       case 'free':
         return assignableThemes.map((th) => ({
-          id: th.id, name: t(th.name), imageUrl: getMapBackgroundImage(th.map, i18n.language), themeId: th.id,
+          id: th.id, name: t(th.name), imageUrl: getThemeCoverImage(th, i18n.language), themeId: th.id,
         }));
     }
   }, [t, i18n.language, templates]);

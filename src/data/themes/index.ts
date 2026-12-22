@@ -86,6 +86,15 @@ export function getMapBackgroundImage(
 }
 
 /**
+ * Beeld waarmee een thema zich voorstelt (themakiezers, voorbeeld van een vrije
+ * opdracht, docentenpagina): het titelbeeld, of de plattegrond als het thema
+ * geen titelbeeld heeft. De kaart in het spel zelf blijft de plattegrond.
+ */
+export function getThemeCoverImage(theme: Pick<ThemeSummary, 'titleImage' | 'map'>, language: string): string {
+  return theme.titleImage ?? getMapBackgroundImage(theme.map, language);
+}
+
+/**
  * Alle thema's die een docent aan een vrije-compositie-opdracht kan koppelen.
  * Alleen publieke thema's die in seizoen zijn (verborgen ?theme=-only
  * thema's tellen niet mee).
