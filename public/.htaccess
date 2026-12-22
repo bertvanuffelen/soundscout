@@ -103,7 +103,7 @@
     script-src 'self' blob: 'wasm-unsafe-eval'; \
     style-src 'self' 'unsafe-inline'; \
     font-src 'self'; \
-    connect-src 'self' blob: https://xpjutrzonnranyqyqfzj.supabase.co https://api.emailjs.com; \
+    connect-src 'self' blob: https://xpjutrzonnranyqyqfzj.supabase.co; \
     img-src 'self' data: blob: https://img.youtube.com https://xpjutrzonnranyqyqfzj.supabase.co; \
     media-src 'self' blob: https://xpjutrzonnranyqyqfzj.supabase.co; \
     worker-src 'self' blob:; \

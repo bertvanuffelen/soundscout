@@ -54,9 +54,6 @@ fouten in de console en maken de meting onbetrouwbaar.
 |-----------|------|----------------|
 | `VITE_SUPABASE_URL` | Supabase project URL | Supabase dashboard → Settings → API |
 | `VITE_SUPABASE_ANON_KEY` | Supabase anonieme sleutel | Supabase dashboard → Settings → API |
-| `VITE_EMAILJS_SERVICE_ID` | Feedback systeem | EmailJS dashboard |
-| `VITE_EMAILJS_TEMPLATE_ID` | Feedback template | EmailJS dashboard |
-| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS publieke sleutel | EmailJS dashboard |
 | `VITE_APP_URL` | Open Graph meta tags | Optioneel |
 
 Bestanden: `.env.local` (lokaal) of `.env.production` (build). Nooit committen. Template: `.env.example`.
@@ -210,7 +207,7 @@ Voor volledige AVG-wissing rouleren die backups vanzelf uit.
 
 **Vervolgstap (P2, staat in Notion):** de docent-waarschuwing gaat nu via een
 dashboardbanner. Een e-mailwaarschuwing (30 dagen vooraf) vergt een Supabase
-Edge Function + mailprovider (Resend/Postmark) — EmailJS werkt alleen client-side.
+Edge Function + mailprovider (Resend/Postmark).
 
 ---
 
@@ -294,13 +291,12 @@ staand project; tot die tijd is deze tabel het beheerpaneel.
 | Supabase usage | Maandelijks | Dashboard → Usage: check storage, bandwidth, row counts |
 | Verlopen bewaarcodes | Maandelijks | Zie query hierboven, handmatig opschonen |
 | Verlopen praatplaat-links | Maandelijks | Zie query hierboven, share-kolommen resetten |
-| EmailJS quota | Maandelijks | EmailJS dashboard → check resterende berichten |
 | SSL-certificaat | Automatisch bij Strato | Controleer op waarschuwingsmails van Strato |
 
 ### Monitoring
 
 Geen externe monitoring ingesteld. Belangrijkste signalen:
-- Gebruikers melden problemen via het feedback-formulier (EmailJS → je inbox)
+- Gebruikers melden problemen via het feedback-formulier (Edge Function `formulier` → je inbox, zie `docs/FORMULIER-ZONDER-EMAILJS.md`)
 - Supabase dashboard → Logs voor database-fouten
 - Browser console op productie voor JavaScript-fouten
 

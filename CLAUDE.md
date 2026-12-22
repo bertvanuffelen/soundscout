@@ -466,9 +466,6 @@ These are hard-won lessons — violating them causes subtle audio bugs:
 
 ```bash
 # .env.local
-VITE_EMAILJS_SERVICE_ID=service_xxx    # Feedback system
-VITE_EMAILJS_TEMPLATE_ID=template_xxx
-VITE_EMAILJS_PUBLIC_KEY=xxx
 VITE_SUPABASE_URL=xxx                  # Teacher dashboard
 VITE_SUPABASE_ANON_KEY=xxx
 VITE_ADMIN_EMAILS=xxx@example.com      # Comma-separated; these teacher accounts see the "Statistieken" button (UsageStatsPanel on usage_stats, migration 025) in the dashboard header

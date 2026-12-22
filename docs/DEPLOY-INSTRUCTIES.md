@@ -61,7 +61,7 @@ De `.htaccess` doet drie dingen:
 
 **2. Caching** — Audio, afbeeldingen en scripts worden door de browser opgeslagen zodat ze niet elke keer opnieuw geladen hoeven worden. HTML en `sw.js` worden bij elk bezoek bij de server nagevraagd, zodat updates direct doorkomen.
 
-**3. Beveiliging (CSP)** — Blokkeert ongeautoriseerde scripts en verbindingen. Alleen jouw domein, Supabase en EmailJS zijn toegestaan.
+**3. Beveiliging (CSP)** — Blokkeert ongeautoriseerde scripts en verbindingen. Alleen jouw domein en Supabase zijn toegestaan.
 
 ### Hoe te testen
 
@@ -77,7 +77,7 @@ De `.htaccess` vereist dat Apache twee modules heeft ingeschakeld: `mod_rewrite`
 
 ### Wat zijn dit?
 
-De `.env` bestanden bevatten configuratie zoals je Supabase-URL en EmailJS-keys. Ze worden **niet** mee geüpload naar de server — Vite bakt de waarden in tijdens het bouwen.
+De `.env` bestanden bevatten configuratie zoals je Supabase-URL en -sleutel. Ze worden **niet** mee geüpload naar de server — Vite bakt de waarden in tijdens het bouwen.
 
 ### Welk bestand wanneer?
 
@@ -89,13 +89,12 @@ De `.env` bestanden bevatten configuratie zoals je Supabase-URL en EmailJS-keys.
 
 ### Huidige situatie
 
-Je hebt nu één `.env.local` met je Supabase- en EmailJS-keys. Omdat er geen `.env.production` bestaat, gebruikt `npm run build` automatisch ook de waarden uit `.env.local`. Dit werkt prima zolang je dezelfde Supabase-database gebruikt voor development en productie.
+Je hebt nu één `.env.local` met je Supabase-gegevens. Omdat er geen `.env.production` bestaat, gebruikt `npm run build` automatisch ook de waarden uit `.env.local`. Dit werkt prima zolang je dezelfde Supabase-database gebruikt voor development en productie.
 
 ### Wanneer heb je een apart .env.production nodig?
 
 Alleen als je ooit:
 - Een apart Supabase-project wilt voor testdata vs echte data
-- Andere EmailJS-instellingen wilt voor productie
 - Een andere `VITE_APP_URL` wilt instellen
 
 **Nu hoef je hier niets mee te doen.** Je huidige opzet werkt gewoon.

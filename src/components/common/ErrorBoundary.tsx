@@ -10,7 +10,7 @@ import { Frown } from 'lucide-react';
 import i18n from '../../i18n';
 import { logger } from '../../utils/logger';
 
-// Lazy: FeedbackModal sleept @emailjs/browser mee — alleen nodig bij een crash.
+// Lazy: FeedbackModal alleen nodig bij een crash.
 const FeedbackModal = lazy(() =>
   import('../feedback').then((m) => ({ default: m.FeedbackModal }))
 );

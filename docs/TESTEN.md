@@ -510,7 +510,7 @@ Storyboard-composities exporteren als video met crossfade-transities.
 
 - [ ] "Hulp nodig of bug melden?" link zichtbaar op het startscherm
 - [ ] Klik opent feedback formulier
-- [ ] Formulier verstuurt succesvol (controleer of EmailJS werkt)
+- [ ] Formulier verstuurt succesvol (controleer of de mail aankomt)
 - [ ] Rate limiting: na 3 berichten in korte tijd wordt je geblokkeerd
 
 ### Beat ruler (#31)

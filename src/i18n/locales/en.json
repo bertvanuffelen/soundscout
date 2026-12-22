@@ -733,6 +733,7 @@
       "emailInvalid": "Invalid email address"
     },
     "error": {
+      "busy": "Too many messages have been sent just now. Please try again later.",
       "sendFailed": "Failed to send. Please try again later.",
       "networkError": "No internet connection",
       "notConfigured": "Feedback system is not configured"
