@@ -22,6 +22,18 @@ function readLastClass(): string | null {
   try { return localStorage.getItem(LAST_CLASS_KEY); } catch { return null; }
 }
 
+const OVERVIEW_COLUMNS = 'id, class_id, created_at, submitted_at, last_updated_at, save_code, teacher_seen_at, feedback_at, assignment_id, assignment_ref, praatplaat_id';
+
+/** Inzendingen van alle klassen, zonder de soundscape-data. */
+async function fetchOverviewSubmissions(ids: string[]) {
+  const supabase = await getSupabase();
+  const withLesson = await supabase
+    .from('submissions').select(`${OVERVIEW_COLUMNS}, class_assignment_id`).in('class_id', ids);
+  // 42703 = kolom bestaat niet: migratie 052 is nog niet gedraaid
+  if (withLesson.error?.code !== '42703') return withLesson;
+  return supabase.from('submissions').select(OVERVIEW_COLUMNS).in('class_id', ids);
+}
+
 export function useClassOverview(classes: TeacherClass[]) {
   const [activeByClass, setActiveByClass] = useState<Map<string, ClassAssignmentRow>>(new Map());
   const [submissions, setSubmissions] = useState<OverviewSubmission[]>([]);
@@ -37,13 +49,9 @@ export function useClassOverview(classes: TeacherClass[]) {
       return;
     }
     try {
-      const supabase = await getSupabase();
       const [active, { data, error }] = await Promise.all([
         fetchActiveAssignmentsForClasses(ids),
-        supabase
-          .from('submissions')
-          .select('id, class_id, created_at, submitted_at, last_updated_at, save_code, teacher_seen_at, feedback_at, assignment_id, assignment_ref, praatplaat_id')
-          .in('class_id', ids),
+        fetchOverviewSubmissions(ids),
       ]);
       if (error) logger.warn('useClassOverview: inzendingen laden mislukt', error);
       setActiveByClass(active);
