@@ -53,7 +53,7 @@ fouten in de console en maken de meting onbetrouwbaar.
 | Variabele | Doel | Waar te vinden |
 |-----------|------|----------------|
 | `VITE_SUPABASE_URL` | Supabase project URL | Supabase dashboard → Settings → API |
-| `VITE_SUPABASE_ANON_KEY` | Supabase anonieme sleutel | Supabase dashboard → Settings → API |
+| `VITE_SUPABASE_ANON_KEY` | Publieke Supabase-sleutel (`sb_publishable_...`), zie `docs/SUPABASE-SLEUTEL-VERVANGEN.md` | Supabase dashboard → Settings → API Keys |
 | `VITE_EMAILJS_SERVICE_ID` | Feedback systeem | EmailJS dashboard |
 | `VITE_EMAILJS_TEMPLATE_ID` | Feedback template | EmailJS dashboard |
 | `VITE_EMAILJS_PUBLIC_KEY` | EmailJS publieke sleutel | EmailJS dashboard |

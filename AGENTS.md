@@ -329,7 +329,7 @@ VITE_EMAILJS_SERVICE_ID=service_xxx    # Feedback system
 VITE_EMAILJS_TEMPLATE_ID=template_xxx
 VITE_EMAILJS_PUBLIC_KEY=xxx
 VITE_SUPABASE_URL=xxx                  # Teacher dashboard
-VITE_SUPABASE_ANON_KEY=xxx
+VITE_SUPABASE_ANON_KEY=xxx             # Publieke sleutel, oud (eyJ) of nieuw (sb_publishable_); headers via src/lib/supabaseKey.ts
 ```
 
 ## Documentation
