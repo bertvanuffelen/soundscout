@@ -124,6 +124,11 @@ export function useAudioEngine() {
     audioService.setLoop(loop, totalBeats, region);
   }, []);
 
+  /** Muziek korter dan het verhaal: overige beelden in stilte (na scheduleTimeline) */
+  const setStoryboardImages = useCallback((imageStarts: number[]) => {
+    audioService.setStoryboardImages(imageStarts);
+  }, []);
+
   const getCurrentBeat = useCallback((): number => {
     return audioService.getCurrentBeat();
   }, []);
@@ -181,6 +186,7 @@ export function useAudioEngine() {
     pauseTimeline,
     stopTimeline,
     setTransportLoop,
+    setStoryboardImages,
     getCurrentBeat,
     seekTo,
     rescheduleWhilePlaying,

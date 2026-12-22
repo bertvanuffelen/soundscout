@@ -237,6 +237,7 @@ export function PresentationSurface({
     }
   }, [goTo]);
 
+  const storyboardImageCount = storyboard?.images.length ?? 0;
   const {
     state: playbackState,
     getBeat,
@@ -246,12 +247,11 @@ export function PresentationSurface({
     pause: pauseComposition,
     stop: stopComposition,
     seek: seekComposition,
-  } = useCompositionPlayback(data ?? null, { respectLoop, onEnded: handleEnded });
+  } = useCompositionPlayback(data ?? null, { respectLoop, onEnded: handleEnded, storyboardImageCount });
 
   // V2 Fase 1: de afspeelpositie gaat niet meer door React-state. De tijdlijn
   // leest `getBeat` per frame; het storyboard rendert alleen opnieuw wanneer
   // het ACTIEVE BEELD wisselt (een paar keer per compositie).
-  const storyboardImageCount = storyboard?.images.length ?? 0;
   const storyboardSections = data?.sections;
   const activeImageIndex = useDerivedBeat(
     (beat) => getActiveImageIndex(beat, totalBeats, storyboardImageCount, storyboardSections ?? []),
