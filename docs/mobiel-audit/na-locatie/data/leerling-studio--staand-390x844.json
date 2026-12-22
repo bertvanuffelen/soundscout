@@ -1,0 +1,395 @@
+{
+ "flow": "Leerling · kaart, locatie en studio",
+ "viewport": {
+  "id": "staand-390x844",
+  "label": "Staand 390×844",
+  "width": 390,
+  "height": 844
+ },
+ "shots": [
+  {
+   "id": "l-10-kaart-stad",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Kaart (De Stad)",
+   "route": "/kaart",
+   "component": "MapView",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-10-kaart-stad.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/kaart",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 67,
+      "h": 36
+     },
+     {
+      "label": "StudioStudio <button>",
+      "w": 52,
+      "h": 36
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-11-locatie",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Locatie met hotspots",
+   "route": "/locatie/boerderij",
+   "component": "LocationScene · Hotspot · RecorderBar",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-11-locatie.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/locatie/boerderij",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 5,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-12-locatie-verzameld",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Locatie met 4 verzamelde geluiden in de recorder",
+   "route": "/locatie/boerderij",
+   "component": "RecorderBar",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-12-locatie-verzameld.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/locatie/boerderij",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 7,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-13-recorder-vol",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Recorder vol (7e geluid)",
+   "route": "/locatie/… → 7 geluiden",
+   "component": "RecorderFullModal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.waitFor: Timeout 4000ms exceeded."
+  },
+  {
+   "id": "l-14-studio-leeg",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Studio, lege tijdlijn",
+   "route": "/studio",
+   "component": "StudioView · SampleLibrary · Timeline",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.waitFor: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-15-studio-gevuld",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Studio, gevulde tijdlijn",
+   "route": "/studio",
+   "component": "Timeline · Track · Clip",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.waitFor: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-16-studio-clip-geselecteerd",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Clip geselecteerd (bewerkbalk)",
+   "route": "/studio",
+   "component": "EditToolbar",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-17-vervormen",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Vervormen (effecten)",
+   "route": "/studio → Vervormen",
+   "component": "EffectsModal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-18-inkorten",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Inkorten",
+   "route": "/studio → Inkorten",
+   "component": "TrimModal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-19-clipvolume",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Clipvolume",
+   "route": "/studio → Clip volume",
+   "component": "VolumePopover",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-20-spoorvolume",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Spoorvolume, solo en kleur",
+   "route": "/studio → Volume spoor 1",
+   "component": "VolumePopover",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-21-tempo",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Tempokeuze",
+   "route": "/studio → Tempo",
+   "component": "TempoPicker",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-22-herhalen",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Herhalen-keuze",
+   "route": "/studio → Herhalen",
+   "component": "TransportControls",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-23-geluidseffect",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Geluidseffect maken: kies een geluid",
+   "route": "/studio → + Geluidseffect",
+   "component": "SamplePickerModal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-24-sequence-keuze",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Sequence: ritme of melodie",
+   "route": "/studio → + Sequence",
+   "component": "SequenceKindChooser",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-25-sequencer-ritme",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Sequencer-paneel (ritme)",
+   "route": "/studio → Ritme",
+   "component": "StudioSequencerPanel · SequencerGrid",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-26-sequencer-geluid-kiezen",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Sequencer: geluid kiezen voor een spoor",
+   "route": "/studio → Kies een geluid",
+   "component": "SamplePickerModal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-27-sequencer-melodie",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Sequencer-paneel (melodie)",
+   "route": "/studio → + Sequence → Melodie",
+   "component": "MelodyEditor",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "l-28-studio-met-sequence",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Studio met sequences in de bibliotheek",
+   "route": "/studio",
+   "component": "SampleLibrary",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-28-studio-met-sequence.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 1,
+    "under44": [
+     {
+      "label": "Hide Error <button>",
+      "w": 54,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Hide Error",
+      "px": 9.6
+     },
+     {
+      "text": "Failed to fetch dynamically imported module: htt",
+      "px": 11.2
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

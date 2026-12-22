@@ -1,0 +1,576 @@
+{
+ "flow": "Docent · feedback",
+ "viewport": {
+  "id": "klein-360x740",
+  "label": "Kleine telefoon 360×740",
+  "width": 360,
+  "height": 740
+ },
+ "shots": [
+  {
+   "id": "d-65-feedback-werklijst",
+   "flow": "Docent · feedback",
+   "name": "Feedback geven — werklijst",
+   "route": "klas → Feedback geven",
+   "component": "FeedbackWorklist",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-65-feedback-werklijst.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 10,
+    "under44": [
+     {
+      "label": "Terug naar de klas <button>",
+      "w": 135,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Nog doen (3) <button>",
+      "w": 123,
+      "h": 40
+     },
+     {
+      "label": "Nieuw (2) <button>",
+      "w": 101,
+      "h": 40
+     },
+     {
+      "label": "Alles (5) <button>",
+      "w": 93,
+      "h": 40
+     },
+     {
+      "label": "VerspringenDe StadRobotfabriekAlle opdrachten <select>",
+      "w": 149,
+      "h": 40
+     },
+     {
+      "label": "Klaar? Terug naar de klas <button>",
+      "w": 227,
+      "h": 40
+     }
+    ],
+    "under44Count": 7,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Nieuw",
+      "px": 11
+     },
+     {
+      "text": "Beluisterd",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 3,
+    "truncated": [
+     "Opdracht"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-66-feedback-formulier",
+   "flow": "Docent · feedback",
+   "name": "Feedback geven — formulier ingevuld",
+   "route": "werklijst → compliment + niveau + tip",
+   "component": "FeedbackWorklist · QuickStickers",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-66-feedback-formulier.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/d-66-feedback-formulier--pagina.jpg",
+     "w": 360,
+     "h": 1960
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1220,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 31,
+    "under44": [
+     {
+      "label": "Terug naar de klas <button>",
+      "w": 135,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Nog doen (3) <button>",
+      "w": 123,
+      "h": 40
+     },
+     {
+      "label": "Nieuw (1) <button>",
+      "w": 101,
+      "h": 40
+     },
+     {
+      "label": "Alles (5) <button>",
+      "w": 93,
+      "h": 40
+     },
+     {
+      "label": "VerspringenDe StadRobotfabriekAlle opdrachten <select>",
+      "w": 149,
+      "h": 40
+     },
+     {
+      "label": "Klaar? Terug naar de klas <button>",
+      "w": 227,
+      "h": 40
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "op weg <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "goed <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "top <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Probeer eens een stil moment. <button>",
+      "w": 190,
+      "h": 30
+     }
+    ],
+    "under44Count": 19,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Beluisterd",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-67-feedback-alles",
+   "flow": "Docent · feedback",
+   "name": "Feedback geven — filter Alles",
+   "route": "werklijst → Alles (5)",
+   "component": "FeedbackWorklist",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-67-feedback-alles.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/d-67-feedback-alles--pagina.jpg",
+     "w": 360,
+     "h": 2151
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1411,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 33,
+    "under44": [
+     {
+      "label": "Terug naar de klas <button>",
+      "w": 135,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Nog doen (3) <button>",
+      "w": 123,
+      "h": 40
+     },
+     {
+      "label": "Nieuw (1) <button>",
+      "w": 101,
+      "h": 40
+     },
+     {
+      "label": "Alles (5) <button>",
+      "w": 93,
+      "h": 40
+     },
+     {
+      "label": "VerspringenDe StadRobotfabriekAlle opdrachten <select>",
+      "w": 149,
+      "h": 40
+     },
+     {
+      "label": "Klaar? Terug naar de klas <button>",
+      "w": 227,
+      "h": 40
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "op weg <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "goed <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "top <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Probeer eens een stil moment. <button>",
+      "w": 190,
+      "h": 30
+     }
+    ],
+    "under44Count": 19,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Feedback gegeven",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-68-feedback-tijdlijn-ingezoomd",
+   "flow": "Docent · feedback",
+   "name": "Feedback geven — tijdlijn ingezoomd",
+   "route": "werklijst → Inzoomen",
+   "component": "FeedbackWorklist · Timeline (readOnly)",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-68-feedback-tijdlijn-ingezoomd.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/d-68-feedback-tijdlijn-ingezoomd--pagina.jpg",
+     "w": 360,
+     "h": 2151
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1411,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 33,
+    "under44": [
+     {
+      "label": "Terug naar de klas <button>",
+      "w": 135,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Nog doen (3) <button>",
+      "w": 123,
+      "h": 40
+     },
+     {
+      "label": "Nieuw (1) <button>",
+      "w": 101,
+      "h": 40
+     },
+     {
+      "label": "Alles (5) <button>",
+      "w": 93,
+      "h": 40
+     },
+     {
+      "label": "VerspringenDe StadRobotfabriekAlle opdrachten <select>",
+      "w": 149,
+      "h": 40
+     },
+     {
+      "label": "Klaar? Terug naar de klas <button>",
+      "w": 227,
+      "h": 40
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "op weg <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "goed <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "top <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Probeer eens een stil moment. <button>",
+      "w": 190,
+      "h": 30
+     }
+    ],
+    "under44Count": 19,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Beluisterd",
+      "px": 11
+     },
+     {
+      "text": "Feedback gegeven",
+      "px": 11
+     },
+     {
+      "text": "Scène 1",
+      "px": 11
+     },
+     {
+      "text": "Scène 2",
+      "px": 11
+     },
+     {
+      "text": "Scène 3",
+      "px": 11
+     },
+     {
+      "text": "Feedback gegeven",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 7,
+    "truncated": [
+     "Zandbak-soundscape met een heel lange titel · 25"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-69-inzending-verwijderen",
+   "flow": "Docent · feedback",
+   "name": "Inzending verwijderen — bevestiging",
+   "route": "werklijst → Inzending verwijderen",
+   "component": "Modal",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-69-inzending-verwijderen.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1411,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 280,
+     "h": 174,
+     "top": 283,
+     "bottom": 457,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 119,
+      "h": 40
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

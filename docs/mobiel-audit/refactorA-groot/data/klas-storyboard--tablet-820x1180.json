@@ -1,0 +1,383 @@
+{
+ "flow": "Leerling · klascode: storyboard",
+ "viewport": {
+  "id": "tablet-820x1180",
+  "label": "Tablet staand 820×1180",
+  "width": 820,
+  "height": 1180
+ },
+ "shots": [
+  {
+   "id": "k-30-landing-storyboard",
+   "flow": "Leerling · klascode: storyboard",
+   "name": "Opdracht-landing: storyboard",
+   "route": "/opdracht",
+   "component": "AssignmentLandingScreen",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/k-30-landing-storyboard.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     },
+     {
+      "label": "Vorige <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volgende <button>",
+      "w": 36,
+      "h": 36
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-31-studio-storyboard-beeld",
+   "flow": "Leerling · klascode: storyboard",
+   "name": "Studio met storyboard (tab Beeld)",
+   "route": "/studio → Beeld",
+   "component": "StorytellingPanel · StorytellingFilmstrip",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/k-31-studio-storyboard-beeld.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 40,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Geluiden <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Geluiden & Beeld <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Beeld <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Scènes <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Vorige afbeelding <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volgende afbeelding <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 32,
+      "h": 32
+     }
+    ],
+    "under44Count": 30,
+    "under24Count": 9,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-32-studio-storyboard-geluiden",
+   "flow": "Leerling · klascode: storyboard",
+   "name": "Studio met storyboard (tab Geluiden)",
+   "route": "/studio → Geluiden",
+   "component": "StudioView",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/k-32-studio-storyboard-geluiden.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 40,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Geluiden <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Geluiden & Beeld <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Beeld <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Scènes <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Vorige afbeelding <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volgende afbeelding <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 32,
+      "h": 32
+     }
+    ],
+    "under44Count": 30,
+    "under24Count": 9,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-33-podium-storyboard",
+   "flow": "Leerling · klascode: storyboard",
+   "name": "Podium bij storyboard",
+   "route": "/podium",
+   "component": "StageView · StageVisual",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/k-33-podium-storyboard.jpg",
+     "w": 820,
+     "h": 1180
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/tablet-820x1180/k-33-podium-storyboard--gescrold.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 16,
+    "under44": [
+     {
+      "label": "Terug naar Studio <button>",
+      "w": 89,
+      "h": 40
+     },
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 513,
+      "h": 28
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Opnieuw vanaf het begin <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 579,
+      "h": 32
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Start1 / 30:00 / 0:10Jouw soundscapeOpdr",
+      "visible": 1119,
+      "total": 1222
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

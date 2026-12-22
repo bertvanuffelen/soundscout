@@ -1,0 +1,713 @@
+{
+ "flow": "Docent · opdracht-wizard",
+ "viewport": {
+  "id": "tablet-820x1180",
+  "label": "Tablet staand 820×1180",
+  "width": 820,
+  "height": 1180
+ },
+ "shots": [
+  {
+   "id": "d-20-wizard-stap1",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — zelf samenstellen",
+   "route": "/docent → Opdracht kiezen",
+   "component": "AssignmentWizard",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-20-wizard-stap1.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 10,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     },
+     {
+      "text": "Kies een opdracht om te zien wat de leerling kri",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-21-wizard-stap1-lessen",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — kant-en-klare les",
+   "route": "wizard → tab Kant-en-klare les",
+   "component": "AssignmentWizard",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-21-wizard-stap1-lessen.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     },
+     {
+      "text": "Kies een opdracht om te zien wat de leerling kri",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 7,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-22-wizard-bron-praatplaat",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — bron kiezen (praatplaat)",
+   "route": "wizard → Samen één plaat verklanken",
+   "component": "AssignmentWizard · SourceGrid",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-22-wizard-bron-praatplaat.jpg",
+     "w": 820,
+     "h": 1180
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/tablet-820x1180/d-22-wizard-bron-praatplaat--pagina.jpg",
+     "w": 820,
+     "h": 2480
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 1300,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 28,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     },
+     {
+      "text": "Kies een opdracht om te zien wat de leerling kri",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-23-wizard-bron-vrij",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — bron kiezen (vrij componeren)",
+   "route": "wizard → Vrij componeren",
+   "component": "AssignmentWizard · SourceGrid",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-23-wizard-bron-vrij.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 13,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     },
+     {
+      "text": "Kies een opdracht om te zien wat de leerling kri",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-24-wizard-bron-template",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — bron kiezen (template)",
+   "route": "wizard → Een begin afmaken",
+   "component": "AssignmentWizard · SourceGrid",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-24-wizard-bron-template.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     },
+     {
+      "text": "Kies een opdracht om te zien wat de leerling kri",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [
+     "Een beat staat klaar; de leerlingen maken er muz"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-25-wizard-bron-storyboard",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — bron gekozen (storyboard)",
+   "route": "wizard → Een verhaal op muziek zetten",
+   "component": "AssignmentWizard · SourceGrid",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-25-wizard-bron-storyboard.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     },
+     {
+      "text": "Opdracht",
+      "px": 11
+     },
+     {
+      "text": "Bekijk de scènes van het verhaal.",
+      "px": 11
+     },
+     {
+      "text": "Verzamel geluiden op de kaart.",
+      "px": 11
+     },
+     {
+      "text": "Maak een soundscape die bij elke scène past.",
+      "px": 11
+     },
+     {
+      "text": "Klaar? Lever je soundscape in.",
+      "px": 11
+     },
+     {
+      "text": "Starten",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 10,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-26-wizard-stap2",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 2 — instellingen + leerlingvoorbeeld",
+   "route": "wizard → Volgende",
+   "component": "AssignmentWizard · AssignmentSettingsFields · StudentPreview",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-26-wizard-stap2.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Wijzig <button>",
+      "w": 78,
+      "h": 40
+     },
+     {
+      "label": "StandaarduitlegMaak muziek bij de sprongHard en  <select>",
+      "w": 274,
+      "h": 41
+     },
+     {
+      "label": "bijv. 2 lessen <input>",
+      "w": 274,
+      "h": 40
+     },
+     {
+      "label": "Klasgenoten laten luisteren <button>",
+      "w": 44,
+      "h": 24
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Opdracht",
+      "px": 11
+     },
+     {
+      "text": "Bekijk de scènes van het verhaal.",
+      "px": 11
+     },
+     {
+      "text": "Verzamel geluiden op de kaart.",
+      "px": 11
+     },
+     {
+      "text": "Maak een soundscape die bij elke scène past.",
+      "px": 11
+     },
+     {
+      "text": "Klaar? Lever je soundscape in.",
+      "px": 11
+     },
+     {
+      "text": "Starten",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 7,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-27-wizard-stap3-codebord",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 3 — code op het bord",
+   "route": "wizard → Zet klaar",
+   "component": "ClassCodeBoard",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-27-wizard-stap3-codebord.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 4,
+    "under44": [
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-28-wizard-naar-klas",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Na de wizard — klaspagina (tijdens de les)",
+   "route": "wizard → Naar de klas",
+   "component": "ClassDetail · ClassLiveTab",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-28-wizard-naar-klas.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 124,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 1,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

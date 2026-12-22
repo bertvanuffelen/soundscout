@@ -1,0 +1,178 @@
+{
+ "flow": "Leerling · thema Sinterklaas",
+ "viewport": {
+  "id": "klein-360x740",
+  "label": "Kleine telefoon 360×740",
+  "width": 360,
+  "height": 740
+ },
+ "shots": [
+  {
+   "id": "l-50-kaart-sinterklaas",
+   "flow": "Leerling · thema Sinterklaas",
+   "name": "Kaart (Sinterklaas)",
+   "route": "/kaart?theme=sinterklaas",
+   "component": "MapView",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-50-kaart-sinterklaas.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/kaart",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 67,
+      "h": 36
+     },
+     {
+      "label": "StudioStudio <button>",
+      "w": 52,
+      "h": 36
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-51-locatie-sinterklaas",
+   "flow": "Leerling · thema Sinterklaas",
+   "name": "Locatie (Sinterklaas)",
+   "route": "/locatie/…",
+   "component": "LocationScene",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-51-locatie-sinterklaas.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/locatie/stoomboot",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 16,
+    "under44": [
+     {
+      "label": "TerugTerug <button>",
+      "w": 49,
+      "h": 36
+     },
+     {
+      "label": "Naar Studio <button>",
+      "w": 82,
+      "h": 36
+     },
+     {
+      "label": "Verkennen <button>",
+      "w": 114,
+      "h": 36
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [
+     "Naar Studio <button> × Ballonnen <button>",
+     "Fotocamera <button> × Verkennen <button>",
+     "Hond <button> × Verkennen <button>"
+    ],
+    "smallText": [
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "Leeg",
+      "px": 10
+     },
+     {
+      "text": "Leeg",
+      "px": 10
+     },
+     {
+      "text": "Leeg",
+      "px": 10
+     },
+     {
+      "text": "Leeg",
+      "px": 10
+     },
+     {
+      "text": "Leeg",
+      "px": 10
+     },
+     {
+      "text": "Leeg",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 7,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}
