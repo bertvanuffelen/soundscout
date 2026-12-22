@@ -1,6 +1,49 @@
 # SoundScout — Todo's
 
-**Laatst bijgewerkt**: 2026-11-16 (docentenportaal-ombouw samengevoegd in V2; zie § Docentenportaal-ombouw)
+**Laatst bijgewerkt**: 2026-12-22 (nagelopen tegen `main` op `77682c1`)
+
+Dit is de enige plek voor bouwwerk. Wat Bert zelf doet (testen, opnemen, besluiten)
+staat in zijn eigen takenlijst. Een Z-nummer verwijst naar een taak die daar stond
+of staat. Deze repo is openbaar: schrijf hier geen persoonsgegevens, en noem bij
+beveiligingspunten alleen dat er iets moet gebeuren, niet hoe je het zou misbruiken.
+
+---
+
+## Stand 22-12-2026: wat nu open staat
+
+> Live op soundscout.nl: V2 met het Kerstthema en de telefoonindeling. Dit blok is
+> de samenvatting; oudere punten met uitleg staan verderop onder hun eigen naam.
+
+**Fouten waar leerlingen of docenten last van hebben (gemeten op soundscout.nl)**
+- [ ] De app start soms in het Engels, terwijl Nederlands de eerste taal van de browser is. Zie AUD-24.
+- [ ] Het grootste programmabestand gaat onverkleind over de lijn (1,1 MB in plaats van ongeveer 0,35 MB). Zie AUD-14.
+- [ ] Afspelen en Verwijderen zijn onzichtbaar in Mijn soundscapes op een iPad (nagebootst gemeten). Zie ET-E17.
+- [ ] De greep om een clip te herhalen is op een iPad 8 pixels breed (nagebootst gemeten). Zie TOUCH-GRIP.
+- [ ] **PRAATPLAAT-SWIPE** (P3, Z-0280) — in de presentatie van een praatplaat schuift de tijdlijn op een staande telefoon niet mee met een veeg; de afspeellijn wel. De inhoud is daar breder dan het scherm. Gemeten met nagebootste aanraking.
+- [ ] **ICOON-BOUTEN** (klein) — het geluid "Bouten" toont een vraagteken. Het thema vraagt om het icoon `Wrench`, en dat ontbreekt in `src/utils/iconMap.tsx`.
+
+**Fouten gezien in de code, niet nagespeeld**
+- [ ] Oud werk komt bij de vorige opdracht terecht, terwijl de app zegt dat inleveren gelukt is. Zie ET-M4. Andersom kan vrij werk zonder waarschuwing bij een storyboardopdracht. Zie ET-E6.
+- [ ] Bij de elfde soundscape op één apparaat verdwijnt de oudste zonder melding. Zie AUD-08.
+- [ ] Is de muziek korter dan het storyboard, dan komen de laatste beelden niet langs op het podium. Zie ET-E8.
+
+**Uit het themaproject**
+- [ ] **DOCENTENPAGINA-SEIZOEN** — `LANDING_LESSON_KEYS` in `src/pages/TeacherLandingPage.tsx` is een vaste lijst. Laat de pagina het seizoen volgen: Sinterklaas staat er nog, en Kerst moet er na 06-01 af.
+- [ ] **LESKAART-ENGELS** — een Engelstalige docent ziet na het klaarzetten de Nederlandse tekst van een ingebouwde leskaart (`activate_lesson_card`).
+- [ ] **THEMA-TITELBEELD** — een plek in de app voor het titelbeeld van een thema. Waar is nog niet gekozen.
+
+**Kleine punten en onderhoud**
+- [ ] **ANIMATIE-SKILL-FONT** (P3, Z-0309) — de skill `soundscout-animatie` gebruikt nog Google Fonts; vervangen door `/fonts/nunito.css`.
+- [ ] **WOORDENLIJST-AF** (P3, Z-0226) — `docs/WOORDENLIJST.md` aanvullen en definitief maken.
+- [ ] **TERUGDRAAIEN-OEFENEN** — het terugdraaien van een versie is nooit geoefend (`docs/v2/sw-kill-switch.js`), en de testronde op de testserver is nooit vastgelegd.
+- [ ] **TESTPLAN-AFSLUITEN** — `docs/TESTPLAN-LANCERING.md` afsluiten met een verwijzing naar `docs/v2/STAGING-RUNBOOK.md`.
+- [ ] **TODO-OPSCHONEN** — de oude blokken hieronder inkorten. Op 22-12 zijn alleen de punten afgevinkt die in de code zijn nagekeken.
+
+**Ideeën, niet ingepland**
+- Samen één verhaal: klassikaal storyboard met scèneverdeling (Z-0229), `docs/ONTWERP-SAMEN-EEN-VERHAAL.md`.
+- Groepjes en samenwerken (Z-0230), `docs/ONTWERP-GROEPJES-SAMENWERKEN.md`.
+- Beheerwerkruimte uitbreiden (Z-0231). `/beheer` met statistieken bestaat al.
+- Partituurfunctie (Z-0228, zie #68), escaperoom (Z-0232) en volgorde van locaties (Z-0233, zie Inbox).
 
 ---
 
@@ -17,32 +60,32 @@
 
 ---
 
-## Lancering 27-10 op soundscout.nl — repo-werk (takencheck 06-10)
+## Restpunten van de lancering (blok van 06-10, V1)
 
 > Gecontroleerd op 06-10 tegen `main` (cac69b0) en de database. Bert's eigen
 > handelingen (testen, mails, demo aanmaken) staan in zijn `taken.md`, niet hier;
 > de korte testlijst staat in `docs/TESTPLAN-LANCERING.md` § Stand 07-10.
 > **Live (gecontroleerd 07-10):** soundscout.nl draait de build van 07-10 (= `main` 952da05) met actieve CSP.
 
-**Leerling-workflow / podium (21-10):** bouwplan in [`PLAN-PODIUM-LEERLING.md`](PLAN-PODIUM-LEERLING.md). Fase 0–5 zijn gebouwd (PR #5 fase 0, #6 fase 1–5, #7 wachtwoordeisen) en migraties 037–042 staan in Supabase. Nog vóór 27-10: PR's mergen, uitrollen, test met een echte klas. De restpunten uit de eindtest staan onder § *Leerlingflow na de eindtest*. Status per stap staat alleen in het bouwplan.
+**Leerling-workflow / podium (21-10):** bouwplan in [`PLAN-PODIUM-LEERLING.md`](PLAN-PODIUM-LEERLING.md). Fase 0–5 zijn gebouwd (PR #5 fase 0, #6 fase 1–5, #7 wachtwoordeisen) en migraties 037–042 staan in Supabase. Live sinds de V2-release van 02-12. De restpunten uit de eindtest staan onder § *Leerlingflow na de eindtest*. Status per stap staat alleen in het bouwplan.
 
 **Vóór 27-10 (klein, lanceer-polish):**
 - [x] **PRAATPLAAT-MOBIEL** — *opgelost 07-10:* nieuw `FittedImage` (contain-fit via ResizeObserver + `utils/fitContain.ts`) zodat spots en markers precies over het beeld liggen; zijpaneel start dicht onder 640 px, schuift er als overlay overheen en sluit na een keuze. Geverifieerd op 375×812, 812×375, 1280×800 (ook met montagelijn) en 3440×1440. Oorspronkelijke melding: gevonden 06-10 bij het testen van SSDEMO (`soundscout.nl/?pp-share=SSDEMO`) op 375 px: (1) het zijpaneel *Inzendingen* staat in de publieke weergave standaard open en knijpt de plaat samen tot een strookje; (2) óók met het paneel dicht staan de spots naast het plaatje — de `interactiveBoard`-weergave in `PresentationSurface` positioneert de spots over het hele (hoge) kader in plaats van over het plaatje zelf (wrapper niet shrink-wrapped op portret). Desktop is goed. Iedereen die de uitnodiging op de telefoon opent, ziet dit.
 - [x] **PIRATEN-VERBORGEN** — besluit Bert 06-10: `isPublic: false` + nieuwe helper `isThemeVisible()`; afbeeldingen-, storyboard- en praatplaatkiezers slaan verborgen thema's over (`themes/index.ts`, `praatplaatCatalog.ts`, test `themes/__tests__/visibility.test.ts`). Lopende opdrachten (1 actieve Schattenjacht), bewaarcodes en `?theme=piraten` blijven werken. **Live sinds 06-10** (upload Bert).
-- [ ] **WORKSHOPS-LINK** — `TeacherLandingPage.tsx:1045` `href` → `https://bertvanuffelen.nl/workshops` (staat sinds kort live, met leerlingenworkshop *Geluidenjagers*) en `teacherLanding.workshops.text` (NL+EN) aanvullen met leerlingen. ~10 min. *(Ook in Berts taken.md.)*
-- [ ] **AUTH-SIGNUP-REDIRECT** (P2) — `signUpTeacher` geeft geen `emailRedirectTo` mee (`src/lib/auth.ts:41-49`); de bevestigingslink valt terug op de Supabase Site URL. Op soundscout.nl klopt dat, maar voeg `emailRedirectTo: window.location.origin` toe zodat ss-dev en elk ander domein ook werken.
+- [ ] **WORKSHOPS-LINK** — `TeacherLandingPage.tsx:1045` `href` → `https://bertvanuffelen.nl/workshops` (staat sinds kort live, met leerlingenworkshop *Geluidenjagers*) en `teacherLanding.workshops.text` (NL+EN) aanvullen met leerlingen. ~10 min. *(Z-0200.)* *Nagekeken 22-12: de knop gaat nog naar de homepage, nu regel 1035.*
+- [ ] **AUTH-SIGNUP-REDIRECT** (P2) — `signUpTeacher` geeft geen `emailRedirectTo` mee (`src/lib/auth.ts:41-49`); de bevestigingslink valt terug op de Supabase Site URL. Op soundscout.nl klopt dat, maar voeg `emailRedirectTo: window.location.origin` toe zodat ss-dev en elk ander domein ook werken. *(Z-0289.)*
 
 **Na de lancering:**
-- [ ] **PIRATEN-AF** — 9 dummy-sfx (kroezen, lach, papegaai, kraan, kraaiennest, apen, slang, fluister, raaf) + 3 dummy-loops (accordeon, zeemanslied, jungletrommels) vervangen; daarna `isPublic: true`, `BRONNEN.md` + `src/data/credits.ts` bijwerken en de verouderde commentaarregels (`piraten/index.ts` kop, `samples.ts:3`, laatste regel `BRONNEN.md`) opschonen. Optioneel: de 11 extra kandidaten van de luisterpagina (vergt sample-entries, hotspots, NL/EN-teksten). Hotspots `schip-kraaiennest` (60,14) en `voodoohut-fluister` (14,44) nog even in de editor nalopen — ze hebben ronde startwaarden.
-- [ ] **TOUCH-GRIP** (P2, = UX-LOOP / testplan O5) — clip-resizegreep schakelt op schermbreedte (`Clip.tsx:258`, `w-4 sm:w-2`) i.p.v. op pointer-type; tablets en Chromebooks krijgen de smalle 8px-variant. Fix: `pointer: coarse`.
+- [ ] **PIRATEN-AF** — 9 dummy-sfx (kroezen, lach, papegaai, kraan, kraaiennest, apen, slang, fluister, raaf) + 3 dummy-loops (accordeon, zeemanslied, jungletrommels) vervangen; daarna `isPublic: true`, `BRONNEN.md` + `src/data/credits.ts` bijwerken en de verouderde commentaarregels (`piraten/index.ts` kop, `samples.ts:3`, laatste regel `BRONNEN.md`) opschonen. Optioneel: de 11 extra kandidaten van de luisterpagina (vergt sample-entries, hotspots, NL/EN-teksten). Hotspots `schip-kraaiennest` (60,14) en `voodoohut-fluister` (14,44) nog even in de editor nalopen — ze hebben ronde startwaarden. *(de geluiden zelf: Z-0089 en Z-0096, themaproject.)*
+- [ ] **TOUCH-GRIP** (P2, = UX-LOOP / testplan O5) — clip-resizegreep schakelt op schermbreedte (`Clip.tsx:258`, `w-4 sm:w-2`) i.p.v. op pointer-type; tablets en Chromebooks krijgen de smalle 8px-variant. Fix: `pointer: coarse`. *Nagekeken 22-12: de telefoon heeft nu 20 px, tablets nog 8 px.*
 - [ ] **CODE-6-TEKENS** (P3) — een 6-tekencode zoekt in `ShareCodeInput.tsx:82-105` alleen naar een bewaarcode. Terugvallen op `get_shared_praatplaat` maakt de handmatige demo-code SSDEMO ook typbaar (nu alleen via `?pp-share=SSDEMO`).
-- [ ] **EN-LANDING + HREFLANG** (P3) — geen `hreflang`, geen `/en`-route; `index.html`/`teacher.html`/`over.html` zijn `lang="nl"`, sitemap is NL-only. Engels bestaat alleen via browserdetectie. i18n is wél compleet (nl 1723 = en 1723 sleutels, 06-10). *(Ook in Berts taken.md.)*
-- [ ] **RETENTIE-MAIL** (P3) — e-mailwaarschuwing 30 d vóór verwijdering; nu alleen de banner op de klaspagina (`ClassDetail.tsx:331,871`). Vergt edge function + mailprovider. *(Ook in Berts taken.md.)*
-- [ ] **ONBOARDING-NATIVE** (P4) — onboarding-animatie (en inmiddels ook de sequencer-uitleg) draait als iframe (`OnboardingAnimation.tsx:76`); native React-versie is Berts lange-termijnvoorkeur. *(Ook in Berts taken.md.)*
-- [ ] **BRONVERMELDING-BASIS-WINTER** (P4) — alleen piraten heeft `BRONNEN.md` en `THEME_CREDITS` (`credits.ts:66-68`). *(Ook in Berts taken.md.)*
-- [ ] **LESKAART-PDF's** — alle vier ingebouwde leskaarten hebben `pdf: null` (`scripts/les-pages-data.json`); de kolom `pdf_url` bestaat. Bert maakt de PDF's; daarna hier koppelen.
+- [ ] **EN-LANDING + HREFLANG** (P3) — geen `hreflang`, geen `/en`-route; `index.html`/`teacher.html`/`over.html` zijn `lang="nl"`, sitemap is NL-only. Engels bestaat alleen via browserdetectie. i18n is wél compleet (nl 1723 = en 1723 sleutels, 06-10). *(Z-0094.)*
+- [ ] **RETENTIE-MAIL** (P3) — e-mailwaarschuwing 30 d vóór verwijdering; nu alleen de banner op de klaspagina (`ClassDetail.tsx:331,871`). Vergt edge function + mailprovider. *(Z-0202.)*
+- [ ] **ONBOARDING-NATIVE** (P4) — onboarding-animatie (en inmiddels ook de sequencer-uitleg) draait als iframe (`OnboardingAnimation.tsx:76`); native React-versie is Berts lange-termijnvoorkeur. *(Z-0203.)*
+- [ ] **BRONVERMELDING-BASIS-WINTER** (P4) — alleen piraten heeft `BRONNEN.md` en `THEME_CREDITS` (`credits.ts:66-68`). *(Z-0234.)* *Stand 22-12: piraten, sinterklaas en kerst hebben een bronvermelding; basis en winterspelen niet.*
+- [ ] **LESKAART-PDF's** — alle vier ingebouwde leskaarten hebben `pdf: null` (`scripts/les-pages-data.json`); de kolom `pdf_url` bestaat. Bert maakt de PDF's; daarna hier koppelen. *(de PDF's zelf: Z-0091, Z-0098 en Z-0101.)* *Stand 22-12: het zijn nu zes leskaarten, alle zes zonder PDF.*
 - [ ] **TEACHER-HERO-MOBIEL** (P3, gevonden bij Tier 1 #4, 08-10) — op 375 × 812 staat *Bekijk de demo* nét onder de vouw (top 817 px): de onboarding-animatie staat op mobiel bóven de hero-tekst (`src/pages/TeacherLandingPage.tsx`). Overweeg op mobiel tekst + knop eerst, animatie eronder. Geen fout; de knop werkt.
-- [ ] **TEACHER-STAPPEN-TEKST** (P3, gevonden bij Tier 1 #4, 08-10) — "Zo zet je een klas op", stap 2: *Activeer een praatplaat, storyboard of template* noemt vrij componeren niet, terwijl dat een van de vier opdrachttypes is (NL + EN in `teacherLanding.*`).
+- [ ] **TEACHER-STAPPEN-TEKST** (P3, gevonden bij Tier 1 #4, 08-10) — "Zo zet je een klas op", stap 2: *Activeer een praatplaat, storyboard of template* noemt vrij componeren niet, terwijl dat een van de vier opdrachttypes is (NL + EN in `teacherLanding.*`). *Nagekeken 22-12: staat er nog.*
 
 ---
 
@@ -55,7 +98,7 @@
 > Berts eigen handelingen (testen met echt account, besluiten) staan daar, niet hier.
 
 **Na Berts test en akkoord:**
-- [~] **PORTAAL-MERGE** — besluit 16-11: niet naar `main`, maar één keer in V2 (`claude/portaal-v2-integratie`, PR naar de V2-branch); gaat live met de V2-release in december. Daarna `npm run build`, `dist/` aanleveren (inclusief `dist/les/`) en een logboekregel in het dossier. Kopie van ervóór: tag `backup/voor-docentenportaal-ombouw-2026-10-14`.
+- [x] **PORTAAL-MERGE** — besluit 16-11: niet naar `main`, maar één keer in V2 (`claude/portaal-v2-integratie`, PR naar de V2-branch); gaat live met de V2-release in december. Daarna `npm run build`, `dist/` aanleveren (inclusief `dist/les/`) en een logboekregel in het dossier. Kopie van ervóór: tag `backup/voor-docentenportaal-ombouw-2026-10-14`. *Klaar, nagekeken in de code op 22-12: samengevoegd in V2 en live sinds 02-12.*
 - [ ] **PORTAAL-BEVINDINGEN** — wat Bert vindt bij de test met een echt account. Let vooral op deze punten:
   - de wizard per type (template, praatplaat, storyboard, vrij en leskaart), inclusief de vervangmelding;
   - *Opslaan & volgende*;
@@ -69,17 +112,17 @@
 - [ ] **WORKTREE-ENV** — in de worktree is `.env.local` een symlink naar die van de hoofdrepo (voor de dev-server). Na de merge de worktree opruimen.
 
 **Wacht op een besluit van Bert:**
-- [ ] **TEACHER-LANDING-TEKSTEN** (P3) — op `/teacher` (`teacherLanding.*`, NL+EN) staat nog "Activeer een praatplaat…" en "in één klik". De pagina is verder bevroren. Samen oppakken met TEACHER-STAPPEN-TEKST hierboven. *De tag "Verhaal in scènes" is op 15-10 met Berts akkoord vervangen door "Scène voor scène".*
+- [ ] **TEACHER-LANDING-TEKSTEN** (P3) — op `/teacher` (`teacherLanding.*`, NL+EN) staat nog "Activeer een praatplaat…" en "in één klik". De pagina is verder bevroren. Samen oppakken met TEACHER-STAPPEN-TEKST hierboven. *De tag "Verhaal in scènes" is op 15-10 met Berts akkoord vervangen door "Scène voor scène".* *(besluit: Z-0302.)*
 - ~~**STERREN-WOORDEN**~~ — *opgelost 15-10 (besluit Bert):* overal *op weg · goed · top* (EN *getting there · good · great*), via één gedeelde sleutel `common.starLevels.{1,2,3}`. Geldt voor het docentfeedbackscherm, de feedbackrij bij Presenteren, het klasgenotenscherm en de feedbackbanner van de leerling (Podium en startscherm, nu met het woord naast de sterren).
-- [ ] **EIGEN-TIPZINNEN** (P4, idee) — docenten eigen tipzinnen laten toevoegen. Nu staan er 5 vaste zinnen in `teacher.feedbackScreen.tips`.
+- [ ] **EIGEN-TIPZINNEN** (P4, idee) — docenten eigen tipzinnen laten toevoegen. Nu staan er 5 vaste zinnen in `teacher.feedbackScreen.tips`. *(besluit: Z-0303.)*
 - ~~**LIVE-NAMEN-CODESCHERM**~~ — *besluit Bert 15-10: niet bouwen.* Het codescherm toont alleen namen van opgeslagen werk: de naam die de leerling zelf invulde, of de verzonnen systeemnaam (`utils/randomNames.ts`, bijvoorbeeld "Vrolijke Papegaai"). Dat doet het al. Er komt geen "begonnen"-signaal.
 - ~~**KLAS-ROOSTER**~~ — *besluit Bert 15-10: nu niet nodig.* De kaart "Nu" blijft de laatst geopende klas tonen.
-- [ ] **PRESENTEREN-NAMEN** (P4, alleen als Bert erom vraagt) — een schakelaar *Namen tonen* in `PresentationSurface`. Presenteren bleef op Berts verzoek ongewijzigd.
-- [ ] **PORTAAL-OPTIONEEL** (P4) — uit het UX-onderzoek: een QR-code op het codescherm, een eigen accountpagina (naam en wachtwoord) en een rondleiding voor de eerste keer.
+- ~~**PRESENTEREN-NAMEN**~~ — een schakelaar *Namen tonen* in `PresentationSurface`. *Afgewezen op 16-10.*
+- [ ] **PORTAAL-OPTIONEEL** (P4) — uit het UX-onderzoek: een QR-code op het codescherm, een eigen accountpagina (naam en wachtwoord) en een rondleiding voor de eerste keer. *(besluit: Z-0303.)*
 
 ## Leerlingflow na de eindtest (21-10)
 
-> Bron: `eindtest-leerling.md` in het kennisdossier (tweede AI, testklas 3597), nagelopen in de code. De kritieke en hoge punten (E1–E5, E7, E11, H2, H3, K2 en M1–M3) zijn gebouwd in fase 5. Dit zijn de restpunten. Volgorde binnen een blok = voorkeur.
+> Bron: `eindtest-leerling.md` in het kennisdossier (tweede AI, testklas), nagelopen in de code. De kritieke en hoge punten (E1–E5, E7, E11, H2, H3, K2 en M1–M3) zijn gebouwd in fase 5. Dit zijn de restpunten. Volgorde binnen een blok = voorkeur.
 
 **Eerst na de lancering (gedrag dat een kind of docent raakt)**
 - [ ] **ET-E6 vrij werk bij een storyboard-opdracht** (middel-hoog) — `JoinClassModal.tsx` blokkeert alleen praatplaat. Bij een andere vorm dan de opdracht (vrij werk, storyboard-opdracht) een korte keuze: "Toch inleveren" / "Begin aan de opdracht", of de vorm meesturen zodat de docent het ziet.
@@ -99,18 +142,18 @@
 **Toegankelijkheid en telefoon**
 - [ ] **ET-A11Y-44 knopmaten onder 44 px** (middel) — studio-werkbalk 32×32 (28 op de telefoon), spoorvolume 23×16, "Sequencer sluiten" 11×11, "Verwijder" in de recorder, "Terug" in wizard en opdrachtscherm, voettekst-icoontjes, "Terug naar Studio" op het podium (telefoon) 34×36.
 - [ ] **ET-A11Y-NAAM knoppen zonder naam** (middel) — voorbeeldknoppen in de bibliotheek, sluitknoppen van het effect- en inkortvenster, schermvullend-knop in de presentatie, kaartpins op de telefoon; voettekst-iconen alleen `title`; taalknop "NL EN" zonder label of `aria-pressed`.
-- [ ] **ET-A11Y-CONTRAST** (middel) — witte tekst op gele clips (Skateboard) ver onder 3:1: donkere tekst op lichte clipkleuren. Klaspil "Klas-Test 3597" wit op grijs. De presentatiedialoog maakt de achtergrond niet inert (twee "Afspelen"-knoppen in de toegankelijkheidsboom).
+- [ ] **ET-A11Y-CONTRAST** (middel) — witte tekst op gele clips (Skateboard) ver onder 3:1: donkere tekst op lichte clipkleuren. Klaspil van de testklas wit op grijs. De presentatiedialoog maakt de achtergrond niet inert (twee "Afspelen"-knoppen in de toegankelijkheidsboom).
 - [ ] **ET-E12 locatienamen op de telefoon** (middel) — de pins op de kaart hebben alleen "0/6" en geen `aria-label`; de draai-melding bedekt de kop en heeft een sluitknop van 20×20 px (valt samen met AUD-25). `LocationMarker.tsx`: naam als `aria-label` en een korte naam onder de pin.
 - [ ] **ET-TOUCH slepen met een echte vinger** (test) — de eindtest gebruikte muisevents in een touch-emulatie; de TouchSensor (150 ms) van dnd-kit is niet echt getest. Eén korte controle op een iPad en een Chromebook met touchscherm.
 
 **Tekst en uitleg**
 - [ ] **ET-TEKST-WOORDEN** (laag) — "Studio-tip: Tip!" + "Tip: klik op een blok…" (kies één woord: blok / clip / geluid); kaartkop "geluiden op te nemen" tegenover de tip "verzamelen"; "je soundscape" en "jouw soundscape" door elkaar; "To a picture" naast "a single image" (EN); "last name" → "surname" (VK). Bewust zo gelaten: "Muziek · MP3" op de exporttegel (goedgekeurde mockup) en "kan je" (Berts formulering).
 - [ ] **ET-ONBOARDING-ÉÉN-VENSTER** (laag) — de klasroute toont twee vensters na elkaar (uitleg + kaarttip); voor jonge leerlingen kan dat één zijn. Op het startscherm na herladen in de klas staan vier grote knoppen: "Naar het podium" is een tweede "Ga verder" — alleen "Ga verder" laten, met studio of podium als keuze erna.
-- [ ] **ET-E17 Mijn soundscapes** (laag) — Afspelen en Verwijderen zijn onzichtbaar tot hover (op telefoon of tablet niet te vinden); de waarschuwing "worden opgeslagen in deze browser" botst met de code erboven. Knoppen altijd tonen.
+- [ ] **ET-E17 Mijn soundscapes** (laag) — Afspelen en Verwijderen zijn onzichtbaar tot hover (op telefoon of tablet niet te vinden); de waarschuwing "worden opgeslagen in deze browser" botst met de code erboven. Knoppen altijd tonen. *Nagekeken 22-12: speelt nog vanaf 640 px breed.*
 
 **Database en beveiliging**
-- [ ] **ET-DB-SEARCHPATH** (laag) — 37 oudere SECURITY DEFINER-functies zonder vast `search_path` (Supabase-advies 0011); één migratie in de stijl van 036/040.
-- [ ] **ET-L2 enumeratie leerlingcodes** (laag) — `inactive`/`expired` zijn te onderscheiden van "bestaat niet". Bewust gelaten (een kind moet "vraag je docent om een nieuwe" zien); de rem op foute pogingen telt ze al mee. Heroverwegen als scholen erom vragen.
+- [ ] **ET-DB-SEARCHPATH** (laag) — oudere databasefuncties gelijktrekken met de nieuwere (Supabase-advies); één migratie in de stijl van 036/040.
+- [ ] **ET-L2 meldingen bij leerlingcodes** (laag) — bewust zo gelaten, zodat een kind weet dat het de docent om een nieuwe code moet vragen. Heroverwegen als scholen erom vragen.
 - [ ] **ET-PW-LEAKED** (P3) — *leaked password protection* kan alleen op het Pro-abonnement. Nu: minimaal 8 tekens met letters en cijfers (PR #7). Overweeg Pro als er veel docenten komen (ook voor back-ups).
 - [x] **ET-BACKUPS** (P3) — de privacyverklaring noemt back-ups; controleer wat het huidige Supabase-abonnement daaraan biedt en pas de tekst aan als dat afwijkt. *Gedaan 24-10 (Z-0305):* organisatie op het gratis abonnement; Supabase maakt daar nu tot 7 dagelijkse back-ups (niet zichtbaar in het dashboard), Pro bewaart er 7. Tekst wordt "maximaal 7 dagen" (NL + EN). Bij PITR of het Team-plan (14/28 dagen) de tekst aanpassen.
 
@@ -138,51 +181,51 @@
 > ❓ = besluit van Bert nodig (taak Z-0307 in `taken.md`).
 
 ### B1 — Snelle winsten (±4 u; mogen eventueel nog vóór 27-10)
-- [ ] **AUD-14 gzip voor JavaScript** — `public/.htaccess`: `text/javascript` en `application/wasm` toevoegen aan `AddOutputFilterByType DEFLATE` (Apache stuurt `text/javascript`; nu 809 KB i.p.v. 247 KB, LCP mobiel 9 s). Na upload controleren met `curl -sI -H 'Accept-Encoding: gzip'`. 15 min
+- [ ] **AUD-14 gzip voor JavaScript** — `public/.htaccess`: `text/javascript` en `application/wasm` toevoegen aan `AddOutputFilterByType DEFLATE` (Apache stuurt `text/javascript`; nu 809 KB i.p.v. 247 KB, LCP mobiel 9 s). Na upload controleren met `curl -sI -H 'Accept-Encoding: gzip'`. 15 min *Nagekeken 22-12: speelt nog.*
 - [ ] **AUD-70 Zod-CSP-melding** — `z.config({ jitless: true })` bij het opstarten; nu één `script-src eval`-violation per paginalading (raakt Tier 1 #2). 15 min
-- [ ] 🔀 **AUD-15 label "Storyboard" bij praatplaat/afbeelding** — één helper `submissionShape()` voor `SubmissionCard.tsx:21` en `PresentationSurface.tsx:114-119`. 1 u
-- [ ] **AUD-24 taaldetectie** — `src/i18n/index.ts`: alleen de eerste voorkeurstaal; nu krijgt een NL-browser met EN als tweede taal een Engelse app. 30 min
+- [x] 🔀 **AUD-15 label "Storyboard" bij praatplaat/afbeelding** — één helper `submissionShape()` voor `SubmissionCard.tsx:21` en `PresentationSurface.tsx:114-119`. 1 u *Klaar, nagekeken in de code op 22-12: `getSubmissionShape()` in `submissionDisplay.ts` en `shapeIconFor()` in de presentatie.*
+- [ ] **AUD-24 taaldetectie** — `src/i18n/index.ts`: alleen de eerste voorkeurstaal; nu krijgt een NL-browser met EN als tweede taal een Engelse app. 30 min *Nagekeken 22-12: speelt nog.*
 - [x] **AUD-23 intro-knop onder de vouw** — *opgelost 21-10 (fase 5.7, ook de wizard): `Modal` heeft een vaste voetregel en ✕; gecontroleerd op 1280×800 en 375×812.* "Aan de slag" in de modal "Zo werkt SoundScout" sticky onderaan (1366×768, 1024×768). 30-60 min
 - [ ] **AUD-25 liggend-balk over de knoppen** — `LandscapeHint` niet `fixed` over de header; ✕ ≥44 px. 1 u
 - [ ] **AUD-44 security-headers** — `.htaccess`: HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'self'` in de CSP. 30 min
 - [~] **AUD-46 wachtwoorden docenten** — *deels 21-10: leaked-protection kan alleen op Pro (zie ET-PW-LEAKED); minimaal 8 tekens met letters en cijfers staat in Supabase en in de app (PR #7, `utils/password.ts`).* Supabase Auth: *leaked password protection* aan + minimaal 10 tekens; client gelijktrekken (`TeacherRegister.tsx:42`, `TeacherResetPassword.tsx:38`, `supabaseErrors.ts`). 15 min (dashboard = Bert)
 - [ ] **AUD-41 cache audio/beelden** — `/audio/` en `/images/` niet `immutable` voor een jaar (bestandsnamen hebben geen hash); vóór het vervangen van de piraten-dummytonen. 15 min
-- [ ] 🔀 **AUD-28 venster "Klas aanmaken" hangt** bij een fout (oorzaak BUG-MAXCLASSES-MODAL: `TeacherDashboard.tsx:100-108` gooit de fout niet door). 30 min
-- [ ] **AUD-64 ontbrekende kleurtokens** — `warning-200…800`, `error-300/700`, `success-700` in `@theme`; de status "beluisterd" in het presentatie-zijpaneel is nu onzichtbaar. 1,5 u
+- [x] 🔀 **AUD-28 venster "Klas aanmaken" hangt** bij een fout (oorzaak BUG-MAXCLASSES-MODAL: `TeacherDashboard.tsx:100-108` gooit de fout niet door). 30 min *Klaar, nagekeken in de code op 22-12: de fout gaat nu door naar het venster.*
+- [x] **AUD-64 ontbrekende kleurtokens** — `warning-200…800`, `error-300/700`, `success-700` in `@theme`; de status "beluisterd" in het presentatie-zijpaneel is nu onzichtbaar. 1,5 u *Klaar, nagekeken in de code op 22-12: alle genoemde tokens staan in `src/index.css`.*
 
 ### B2 — Werk en inleveren robuust (week 1-2)
-- [ ] **AUD-03 autosave** — tijdlijn + bibliotheek gedebounced naar localStorage, "Ga verder met je muziek?" op het startscherm (de waarschuwing bij verlaten zit al in blok A). 4-6 u
-- [ ] **AUD-17 bevestiging vóór werk vervangen** bij klascode → Starten, bewaarcode laden, compositie openen (guard op clips óf verzamelde geluiden). 2-3 u
+- [x] **AUD-03 autosave** — tijdlijn + bibliotheek gedebounced naar localStorage, "Ga verder met je muziek?" op het startscherm (de waarschuwing bij verlaten zit al in blok A). 4-6 u *Klaar, nagekeken in de code op 22-12: `src/services/workInProgress.ts`.*
+- [x] **AUD-17 bevestiging vóór werk vervangen** bij klascode → Starten, bewaarcode laden, compositie openen (guard op clips óf verzamelde geluiden). 2-3 u *Klaar, nagekeken in de code op 22-12: `useUnsavedWorkGuard` bij klascode, bewaarcode, templatecode en Mijn soundscapes.*
 - [ ] ❓ **AUD-29 Opslaan vs. Lever in in de klas** — nu is elke opslag formeel inleveren en blijft de tab "In bewerking" leeg. Besluit: echte tussenversie (`p_formal`) of de tab weghalen. 0,5-4 u
-- [ ] **AUD-31 context-reset** — `openSavedComposition` en `initializeFromTemplate` roepen `resetCompositionContext()` niet aan. 0,5 u
-- [ ] **AUD-32 resten van vorig werk** — `timelineStore.resetForNewComposition()` (ook sequences, secties, totalBeats) in elk startpad, ook de praatplaat-activatie. 1 u
+- [x] **AUD-31 context-reset** — `openSavedComposition` en `initializeFromTemplate` roepen `resetCompositionContext()` niet aan. 0,5 u *Klaar, nagekeken in de code op 22-12: beide genoemde paden wissen nu eerst de context.*
+- [x] **AUD-32 resten van vorig werk** — `timelineStore.resetForNewComposition()` (ook sequences, secties, totalBeats) in elk startpad, ook de praatplaat-activatie. 1 u *Klaar, nagekeken in de code op 22-12: `resetTimeline()` wist ook sequences, secties en lengte.*
 - [ ] **AUD-33 oud praatplaat-pad** maakt dubbele inzendingen zonder opdrachttype (`useStageSave` legacy-tak). 1 u
 - [ ] **AUD-34 mislukte lokale opslag blokkeert inleveren** — remote submit los van lokaal; terugvallen op `saveComposition`. 1 u
 - [ ] **AUD-30 inleveren opnieuw proberen** — automatische retry met backoff + eerlijke melding bij een rate limit (de limiet gaat in 036 al naar 240/min). 1 u
 - [ ] **AUD-38 album/deelcode** — één RPC per bezoek (nu 2 via ShareCodeInput + viewer) en een rate limit niet als "Code niet gevonden" tonen. 1-2 u
-- [ ] **AUD-37 / AUD-40 time-outs + chunk-fout** — `withTimeout` in docent-hooks en `getPeerCompliments`; `lazyWithRetry` + `vite:preloadError`. 2-3 u
+- [~] **AUD-37 / AUD-40 time-outs + chunk-fout** — `withTimeout` in docent-hooks en `getPeerCompliments`; `lazyWithRetry` + `vite:preloadError`. 2-3 u *Stand 22-12: de chunk-fout wordt opgevangen (`registerServiceWorker.ts`); time-outs ontbreken nog in onder meer `useClasses` en `useSubmissions`.*
 - [ ] **AUD-35 Play vóór de geluiden geladen zijn** — `bufferVersion` ophogen na `loadSamples`; laadfouten tonen in de studio. 1-2 u
-- [ ] **AUD-08 (rest) waarschuwing** vóór het wissen van de oudste compositie bij 10/10. 1-2 u
+- [ ] **AUD-08 (rest) waarschuwing** vóór het wissen van de oudste compositie bij 10/10. 1-2 u *Nagekeken 22-12: speelt nog.*
 - [ ] **AUD-93 tests** voor de opslaan- en inleverlaag (`useStageSave`, `compositionInit`, `ShareCodeInput`, `StorageService`). 1 dag
 
 ### B3 — Kind-UX en toegankelijkheid (week 2-3)
 - [ ] **AUD-19 / AUD-56 / AUD-62 woordkeus** — `docs/WOORDENLIJST.md` doorvoeren in `nl.json` (Samples/Clips/Tracks, Fade in, "geluiden opnemen" op de kaart, deel/sectie) + foutmeldingen in kindertaal + docentjargon. Let op het besluit 15-10: **storyboard heet overal "storyboard"**. 5-6 u
 - [ ] **AUD-20 / AUD-21 / AUD-66 contrast** — wit op amber (Play, Verstuur) → `text-accent-900`; cliplabels donker op lichte kleuren; `--color-text-muted` één stap donkerder; focusring. 3-4 u
-- [ ] 🔀 **AUD-16 / AUD-26 tijdlijn swipen + drag-autoscroll** — `touch-none` op de spoorrij (`Track.tsx:127`), `PointerSensor` → `MouseSensor` + `TouchSensor`, dnd-kit `autoScroll` temmen. Daarna testen op een echte iPad/Chromebook (taak Z-0308). 3-5 u
+- [~] 🔀 **AUD-16 / AUD-26 tijdlijn swipen + drag-autoscroll** — `touch-none` op de spoorrij (`Track.tsx:127`), `PointerSensor` → `MouseSensor` + `TouchSensor`, dnd-kit `autoScroll` temmen. Daarna testen op een echte iPad/Chromebook (taak Z-0308). 3-5 u *Stand 22-12: op de telefoon opgelost; op tablets staat `touch-none` er nog. Test op een echt apparaat: Z-0308.*
 - [ ] **AUD-36 / AUD-57 geluid starten op iPad** — ontgrendelen op `pointerup/touchend/click`, `Tone.start()` synchroon in Play; banner "Hoor je niets? Tik hier". 2-3 u
 - [ ] **AUD-18 touch-maten** — één `@media (pointer: coarse)`-variant (min. 44 px raakvlak); begin met de sequencer-✕ (11×11) en het spoor-volume (23×16). 1 dag
 - [ ] **AUD-55 labels onder de studio-iconen** bij touch; de QA-2-hint van de vlagknop werkt niet door `disabled:pointer-events-none`. 3-4 u
-- [ ] 🔀 **AUD-60 / AUD-61 klaspagina** — inzendingen bovenaan; leskaart niet met één klik vervangen. 1-4 u
+- [x] 🔀 **AUD-60 / AUD-61 klaspagina** — inzendingen bovenaan; leskaart niet met één klik vervangen. 1-4 u *Klaar, nagekeken in de code op 22-12: de klaspagina heeft eigen tabs voor inzendingen, en de wizard meldt eerst dat een opdracht vervangen wordt.*
 - [ ] 🔀 **AUD-63 digibord** — kopbalk-iconen met tekst, pills `text-sm`/44 px, namen groter. 2-3 u
 
 ### B4 — Privacy en security, tweede ronde (week 2-4)
-- [ ] **AUD-22 bewaarcode** — docentfeedback alleen met het geheim; globale limiet op mislukte lookups (migratie). 2-3 u
-- [ ] **Klascodes raadbaar** — na 036 nog 9.000 mogelijkheden zonder limiet per bezoeker: limiet per IP via `current_setting('request.headers')` in `get_class_by_code`/`get_active_assignment` (migratie). 2 u
+- [ ] **AUD-22 bewaarcode** — bescherming aanscherpen (migratie). 2-3 u. Uitwerking in het auditverslag in het kennisdossier.
+- [ ] **Klascodes: extra bescherming tegen misbruik** (migratie). 2 u.
 - [ ] ❓ **AUD-50 publieke albums** standaard zonder namen en klasnaam; docent kiest "namen tonen" (migratie + `ShareAlbumModal`, `SharePraatplaatModal`). 2-3 u
 - [ ] **AUD-51 / AUD-54 gedeeld apparaat** — knop "Klaar, volgende leerling"; feedbackmelding alleen dezelfde dag; docent-`select` met alleen de nodige kolommen (nu ook `save_secret`). 3 u
 - [ ] ❓ **AUD-52 feedbackformulier** — e-mailveld en querystring weg voor leerlingen; later via eigen SMTP i.p.v. EmailJS. 0,5 u / 3-4 u
-- [ ] **AUD-45 `@supabase/supabase-js` bijwerken** (kwetsbare `ws` in de productieboom). 1-2 u
-- [ ] **AUD-49 spamlimiet** bij online bewaren/delen niet meer op `md5(leerlingnaam)` (migratie). 1 u
+- [ ] **AUD-45 `@supabase/supabase-js` bijwerken**. 1-2 u.
+- [ ] **AUD-49 spamlimiet** bij online bewaren en delen verbeteren (migratie). 1 u. Uitwerking in het auditverslag in het kennisdossier.
 - [ ] **Audit-trail op `submissions`** (wie schreef het laatst), zodat misbruik voortaan zichtbaar is (migratie). 1-2 u
 - [ ] **Na mergen `claude/docentenportaal-ombouw`**: v1-terugval in `submissions.ts` en het e-mailveld mogen niet terugkomen (de versie van `fix/audit-blok-a` wint); daarna `npm run test:db` + de 🔀-punten hierboven nalopen.
 
@@ -327,8 +370,8 @@ Leerlingen bouwen een herhalend ritmepatroon met hun verzamelde geluiden (1 vakj
 - Architectuur + besluiten: `docs/PLAN-SEQUENCER-FASE2-STUDIO.md`, CLAUDE.md §Sequencer
 
 **Nog open (bewust uitgesteld tot ná een klasproef):**
-- [ ] Ingebouwde **leskaart** + `/les/`-pagina (route: compositie bouwen → opslaan als opdracht → promoveren via migratie, net als "Drum beat")
-- [ ] **Tutorial-video** voor leerlingen (7e video) + hoofdstuk in `docs/VIDEO-DRAAIBOEK.md`
+- [ ] Ingebouwde **leskaart** + `/les/`-pagina (route: compositie bouwen → opslaan als opdracht → promoveren via migratie, net als "Drum beat") *(Z-0204.)*
+- [ ] **Tutorial-video** voor leerlingen (7e video) + hoofdstuk in `docs/VIDEO-DRAAIBOEK.md` *(opname: Z-0182.)*
 - [x] Plek op de **publieke docentenpagina** `/teacher` — gebouwd 13-8 (`5c1ac71`: `SequencerSection` + FAQ-vraag)
 - [ ] **Undo/redo** binnen de sequencer-tab (togglen is nu zelf-herstellend)
 - [x] Besluit **dev-vlag weg** — uitgevoerd 9-8 bij de merge naar `main` (`docs/HANDLEIDING-BEHEER.md` §4b)
@@ -348,7 +391,7 @@ Geen blokker, maar duidelijk merkbare problemen op iOS/Android. Oppakken kort na
   - `src/components/ui/Modal.tsx:74` — `preventScroll: true` herzien
   - `src/components/feedback/FeedbackModal.tsx:238-264`
   - Fix: `preventScroll: true` weglaten of na focus `scrollIntoView({ block: 'center' })`
-- [ ] **Timeline mist `overscroll-behavior` + `touch-action`** — pull-to-refresh en bounce-scroll verstoren DnD.
+- [~] **Timeline mist `overscroll-behavior` + `touch-action`** — pull-to-refresh en bounce-scroll verstoren DnD. *Stand 22-12: `overscroll-contain` staat erop.*
   - `src/components/studio/Timeline.tsx:364`
   - Fix: `overscroll-behavior: contain; touch-action: pan-x pan-y;`
 - [ ] **TouchSensor delay 200 ms voelt traag op iPad.**
@@ -367,7 +410,7 @@ De rechterrand van een looping clip is op iPad moeilijk te pakken om de loopduur
 ---
 
 #### BUG-MAXCLASSES-MODAL — Modal "max klassen bereikt" is niet wegklikbaar
-**Complexiteit:** Laag · **Bron:** Inbox (handmatig toegevoegd) · **Status:** Open
+**Complexiteit:** Laag · **Bron:** Inbox (handmatig toegevoegd) · **Status:** ✅ Opgelost, nagekeken in de code op 22-12 (zie AUD-28)
 
 Wanneer een docent het maximum aantal klassen heeft bereikt en probeert een nieuwe aan te maken, verschijnt een melding-modal die niet weggeklikt kan worden — gebruiker moet de pagina opnieuw laden om verder te kunnen. Waarschijnlijk ontbrekende `onClose`-handler of een conditie die de modal forceert open te blijven.
 
@@ -486,13 +529,15 @@ Kleine nuisances en consistentie-items. Pak op wanneer in de buurt of bij klacht
 
 Na de pre-release fixes (commits 8a36097 t/m bdaed27) en de aansluitende categorie-1-poets staan er nog ~31 lint-errors.
 
+> **Gemeten 22-12 (Z-0205):** 23 errors + 2 warnings — refs 14, set-state-in-effect 8, preserve-manual-memoization 1, exhaustive-deps 2 (warnings).
+>
 > **Gemeten 06-10 (ESLint 9.39):** 25 errors + 5 warnings, allemaal react-hooks — refs 14, set-state-in-effect 9, immutability 1, preserve-manual-memoization 1, exhaustive-deps 5 (warnings). `StorytellingDisplay` staat er niet meer tussen; cluster A betreft nu alleen `StorytellingPanel.tsx:69`. Twee duidelijke clusters; per cluster afzonderlijk te plannen.
 
 **Achtergrond:** ESLint draait nu schoon op `dist`, `.claude/**`, `node_modules/**`, `supabase/**` (Fix 1 van audit). Alle nieuw zichtbare errors zitten in échte `src/`-bestanden. tsc is groen, 227/227 tests groen — geen runtime-bugs, alleen linter-waarschuwingen die fundamenteel architectuur-keuzes raken.
 
 ##### Cluster A — Recursieve `useCallback` TDZ (~1-2 uur)
 
-- [ ] **2× "Cannot access variable before it is declared"** — recursieve self-reference in `requestAnimationFrame(syncWithPlayback)` binnen de useCallback-body
+- [x] **2× "Cannot access variable before it is declared"** — recursieve self-reference in `requestAnimationFrame(syncWithPlayback)` binnen de useCallback-body *Klaar, nagekeken in de code op 22-12: ESLint meldt deze fout niet meer.*
   - `src/components/studio/storytelling/StorytellingPanel.tsx:69` (syncWithPlayback regels 48-70)
   - `src/components/stage/StorytellingDisplay.tsx:62` (zelfde patroon)
   - Runtime werkt prima — JS-hoisting maakt de const-binding beschikbaar zodra de functie-body wordt geëvalueerd. ESLint v7+ markeert de zelf-referentie als TDZ-risico.
@@ -534,7 +579,7 @@ Dit zijn defensieve waarschuwingen van `eslint-plugin-react-hooks` v7+ (de React
 
 Vier afzonderlijke audit-bevindingen die niet kritisch waren voor de pre-release ronde maar wel verbeteren wat we beloven aan docenten. Geen onderlinge afhankelijkheid — pak in willekeurige volgorde op.
 
-- [ ] **M2 — Clipboard-fallback unificeren** (~0,5 uur)
+- [x] **M2 — Clipboard-fallback unificeren** (~0,5 uur) *Klaar, nagekeken in de code op 22-12: `src/utils/copyToClipboard.ts`.*
   - Mét fallback: `ShareLinkModal.tsx:88-102`, `SaveOnlineModal.tsx:85-94`, `SharePraatplaatModal.tsx:101-127`
   - Zónder fallback (lege catch, geen UI-feedback): `SaveAsTemplateModal.tsx:65-72`, `TemplateCard.tsx:30-38`
   - Fix: nieuwe util `src/utils/copyToClipboard.ts` met execCommand-fallback; vervang de drie lege catches. Zorg dat `setCopied(true)` ook in het fallback-pad wordt aangeroepen.
@@ -545,7 +590,7 @@ Vier afzonderlijke audit-bevindingen die niet kritisch waren voor de pre-release
   - Fix: laat `parseSavedCompositions` `{ valid, invalidCount, invalidRaw? }` retourneren; toon in `CompositionsView` een dismissable banner met optie tot JSON-export van `invalidRaw` voor recovery.
   - **Gerelateerd:** TP5-6 (StorageService migratiestrategie) — daar is de structurele oplossing.
 
-- [ ] **M4a — OffscreenCanvas feature-detect ontbreekt in video-export** (~0,25 uur)
+- [x] **M4a — OffscreenCanvas feature-detect ontbreekt in video-export** (~0,25 uur) *Klaar, nagekeken in de code op 22-12: de controle staat in `videoExportEngines.ts`.*
   - `src/utils/videoExportEngines.ts:55-87` checkt `VideoEncoder` en `VideoFrame` maar niet `OffscreenCanvas`. Regel 175 gebruikt het rechtstreeks → ReferenceError op browsers met WebCodecs zonder OffscreenCanvas (oude iPads, iOS 16.0-16.3).
   - Fix: voeg `typeof OffscreenCanvas !== 'undefined'` toe aan de check. Bij ontbreken val terug op MediaRecorder.
 
