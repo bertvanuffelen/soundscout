@@ -41,6 +41,9 @@ eigen wereld, palet en muziek.
 
 - Werkmap per thema: `.thema-studio/{themeId}/` in de repo-root met `themaplan.md`,
   `manifest.json`, `prompts/`, `kandidaten/`, `stijlanker/`, `package/`.
+  Gebruik altijd de **hoofdmap** van de repo, nooit een worktree: een worktree verdwijnt en
+  deze map staat grotendeels niet in git. Bij Sinterklaas stond al het materiaal alleen in
+  een worktree. Kopieer ook wat Bert aanlevert (zoals Suno-stems in Downloads) hierheen.
 - **Hervatten**: check bij de start of er al een `.thema-studio/*/themaplan.md` bestaat. Zo
   ja: vraag of Bert daarmee verder wil en lees themaplan + manifest om te bepalen in welke
   fase je zit. Zo nee: start fase A.

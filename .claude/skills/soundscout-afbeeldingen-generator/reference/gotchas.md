@@ -18,7 +18,31 @@ mag — spel 'm dan letterlijk voor en verbied álle andere tekst:
 **Ook deze details krijgen vanzelf letters** (verbied ze met naam): windwijzers en
 kompasrozen (kompasletters), een uil ("HOOT"), een slaper ("ZZZ"), etiketten op flessen en
 zakken, de merknaam op een vleugel. En **gebruik geen (1), (2), (3) in een prompt**: de
-generator tekent de nummers als badges in beeld.
+generator tekent de nummers als badges in beeld. Schrijf "First sound source: …".
+
+**Alleen verbieden is niet genoeg.** Bij Sinterklaas kreeg de windwijzer twee keer
+kompasletters, de tweede keer mét een verbod in het negatief-blok. Beschrijf daarom hoe het
+er wél uitziet:
+- windwijzer: *"plain arrow arms, no compass letters"*
+- klok: *"a blank clock face, no digits"*; kalender en etiket: *"blank"*
+- antenne op een hoed (wordt een "1" of "i"): *"antenna sticking straight up out of the top"*
+
+## Een mijter krijgt vanzelf een kruis
+
+*"Plain mitre with one gold band"* gaf een gouden kruis of een "1" op de voorkant. Schrijf:
+*"front PLAIN RED, ONE horizontal gold band along the bottom edge, NO vertical stripe, NO
+cross, NO symbol, antenna sticking straight up out of the top"*. Zoom er bij elk beeld op
+in. Dit geldt voor elke hoed of vlag waar een symbool op verwacht wordt.
+
+Een witte **baard** wordt snel een plooikraag. Beschrijf hem als *"a long beard of curled
+white ribbons hanging down under the screen"*.
+
+## Kostuums: noem elk onderdeel, voor iedereen
+
+"In costume" geeft een deel van de robots alleen een baret, of niets. Noem alle onderdelen
+(baret met veer, kraag, pofpak) en zeg dat **elke** robot ze draagt, ook op de achtergrond.
+Vraag om veel verschillende kostuumkleuren. Groepen zoals een koor krijgen anders gewaden en
+grijze poppengezichten.
 
 ## "Elf" en andere mensachtige woorden geven mensengezichten
 
@@ -58,6 +82,11 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   plein, het plein in de werkplaats. Zonder scènebeeld was de kopie meteen weg.
 - **Voor een plattegrond ook geen locatiebeelden**: een personage dat in elke locatie staat,
   komt dan meerdere keren op de kaart (vijf kerstmannen).
+- **Ook geen vorige versie als referentie als je iets anders wilt.** Bij het
+  Sinterklaaspaleis gaf v4 als referentie bijna een kopie van v4, met dezelfde 14 kamers,
+  terwijl de prompt 23 kamers vroeg. Zonder referentie kwamen de 23 kamers er wel.
+- **Geen referentie met een personage dat niet in de nieuwe scène hoort.** De boot mét Sint
+  als referentie gaf een tweede Sint op de kaart.
 - **Geen referentie met de fout die je kwijt wilt.** De referentie wint van de prompt: de
   huidgezichten uit kasteel-v7 kwamen gewoon terug.
 - Gebruik **nooit een uitsnede uit een groepsbeeld** als referentie voor nieuw werk — daar
@@ -70,11 +99,23 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   betrouwbaar voor labels en accessoires — zo zijn de Engelse titelvariant en Ziggy's
   hoofddoek gemaakt.
 
+## Drukte komt uit een nieuw beeld, niet uit een edit
+
+- Is een plaat te leeg, **genereer dan opnieuw** met de vaste dichtheidszin bovenaan (zie
+  [prompt-recept.md](prompt-recept.md)). Zo werden de stoomboot en het dak wél druk.
+- Vraag om **kleine figuren**. "Medium-sized" gaf grote figuren en juist minder drukte.
+- In een **doorsnede met losse kamers** blijft het bij 1-4 robots per kamer, ook als je er
+  5-8 vraagt. Vraag dan om **meer kamers**: 23 in plaats van 14 werkte.
+
 ## Edits: uitsnede → edit → terugplakken
 
 - **Eén figuur toevoegen of herstellen op een drukke plaat**: maak een uitsnede, edit alleen
   die uitsnede en plak hem terug. Een edit van het hele plein zette Mossy erbij, maar liet
   Bolt, Pip, het rendier en de slee verdwijnen. Met een uitsnede blijft de rest bit-identiek.
+- **Bekijk de hele bewerkte uitsnede vóór het terugplakken.** Er kan elders iets bij komen:
+  één edit zette tekst op Pips borst. Plak dan alleen het goede deel terug.
+- **Stapel geen edits van het hele beeld.** Na twee edits op de kaart verschoof de kleur naar
+  paars en verdwenen de mondjes. Begin dan opnieuw.
 - **Een edit kan de kleur van het hele beeld verschuiven** (de Engelse kerstkaart werd rozig).
   Meet een vast vlak vóór en na, en corrigeer met een kanaalmixer (`colorchannelmixer` in
   ffmpeg). Noteer de waarden in het logboek.

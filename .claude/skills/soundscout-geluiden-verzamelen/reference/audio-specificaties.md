@@ -36,7 +36,8 @@ muzikale loops **onderling mixbaar** zijn. Lock daarom voor het hele thema:
 - Zo stapelt elke combinatie naadloos, en een **instrumentale praatplaat-mix** = gewoon
   alle stems samen.
 - **Suno**: zet toonsoort + akkoorden + 120 BPM in elke prompt; Suno gehoorzaamt niet
-  altijd exact en levert geen echte losse stems → hou het sparse, controleer achteraf op
+  altijd exact. Losse nummers per rol botsen snel; stems uit **één** nummer stapelen vanzelf
+  (zie [muziek-stems.md](muziek-stems.md)). Maak je toch losse nummers: hou het sparse, controleer achteraf op
   120 BPM (tempo/pitch corrigeren met ffmpeg indien nodig) en regenereer een botsende stem.
 
 ## Routes

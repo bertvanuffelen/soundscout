@@ -79,7 +79,29 @@ Minimale set voor een thema: **fundament** (bas + drums) · **akkoorden** (skank
 **melodie** · **sfeer** (pad/fluit) · **percussie** (toon-neutraal). Daarna per locatie een
 eigen kleur.
 
-## Aanleveren en verwerken
+## Snelste route: één nummer, losse stems (Sinterklaas)
+
+Maak **één instrumentaal nummer** in Suno en exporteer de stems. Ze delen tempo, toonsoort en
+akkoorden al, dus ze stapelen vanzelf. Zo kwamen zeven loops uit één nummer.
+
+1. Bert levert de stems als wav. Bewaar ze in `.thema-studio/{themeId}/geluiden/`, samen met
+   de originele zip: losse bestanden kunnen later afwijken van de zip.
+2. Kies **één knippunt** voor alle stems (bijvoorbeeld maat 1-4) en meet *T* één keer.
+3. Rek alle stems met **dezelfde factor** *T* / 8. Bij Sinterklaas: 7,806 s (123 BPM), dus
+   `atempo` 0,9758. Dat is iets meer dan 2 %; de loops zijn zo live gegaan.
+4. Dwing de lengte af in samples: 8 s × 44.100 = **352.800**. `atempo` is niet op de sample
+   nauwkeurig, dus pad en trim erna:
+   ```bash
+   ffmpeg -ss <start> -i stem.wav -af \
+   "atempo=0.975750,aresample=44100,apad=whole_len=352800,atrim=end_sample=352800" uit.wav
+   ```
+5. Vergelijk de stems onderling. "Snare" en "trommel" waren hetzelfde geluid.
+6. Zet drie kopieën achter elkaar en laat Bert de naad beoordelen.
+
+**Rechten**: noteer bij het maken de datum en het Suno-abonnement in `BRONNEN.md`. Alleen
+nummers die met een betaald plan (Pro of Premier) zijn gemaakt, mag je commercieel gebruiken.
+
+## Losse nummers aanleveren en verwerken
 
 1. Bert levert de Suno-downloads (mp3/wav).
 2. Zoek een schone lus van 4 maten. Meet die *T* seconden: werkelijk tempo = `960 / T`.

@@ -30,6 +30,11 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 - **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd en wereld
   van het thema (piraten = age-of-sail: hout, touw, canvas, katrollen, houten kraan/derrick,
   vaten — **géén moderne stalen machines**). Alleen de robots zelf zijn futuristisch.
+- **Vaste dichtheidszin** (Bert, 16-11-2026): zet deze zin letterlijk bovenaan elke prompt
+  voor een scène (locatie, praatplaat, storyboard-achtergrond, promo):
+  *"Extremely crowded wimmelbild, packed with activity in every corner, zero empty space.
+  Include many funny, clumsy robot mishaps, accidents, and chaotic situations fitting the
+  theme."*
 - Bij "extreem druk": zet in de prompt ook expliciet "extremely crowded, packed edge to
   edge, dozens of robots, fill every corner" zodat de generator de dichtheid echt haalt.
 
@@ -57,6 +62,7 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 Negative: no text, letters, numbers, words, speech bubbles, labels or captions on or near
 any element; no onomatopoeia or comic sound-effect words (no BOOM, POW, SPLASH, etc.);
 no logos or watermarks; no realistic humans or real animals — robots only;
+no tin-man faces, no noses, no light metal faces — every face is a dark screen;
 no letterbox, frame or borders; fill the entire 16:9 frame.
 ```
 
