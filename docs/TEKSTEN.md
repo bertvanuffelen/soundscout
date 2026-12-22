@@ -18,7 +18,14 @@
 - `\|` is een echte pipe in de tekst.
 - Een lege cel betekent: leeg laten in de app (zelden nodig).
 
-_Stand: 2633 teksten in 58 secties._
+_Stand: 2646 teksten in 59 secties._
+
+## brand
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `brand.tagline` | In SoundScout zijn kinderen de componist: zij bepalen hoe een wereld klinkt. | In SoundScout, children are the composers: they decide what a world sounds like. |
+| `brand.explainer` | Kinderen verzamelen geluiden op een getekende kaart, zetten ze op een tijdlijn en laten hun soundscape horen aan de klas. | Children collect sounds on an illustrated map, arrange them on a timeline and play their soundscape to the class. |
 
 ## app
 
@@ -599,6 +606,8 @@ _Stand: 2633 teksten in 58 secties._
 | `podium.join.praatplaat` | Deze klas werkt met een praatplaat. Ga naar het begin, kies 'Ik heb een code' en typ daar de klascode. | This class is working with a sound map. Go back to the start, choose 'I have a code' and type the class code there. |
 | `podium.join.error` | Dat lukte niet. Controleer je internet en probeer het opnieuw. | That didn't work. Check your internet and try again. |
 | `podium.join.button` | Lever in | Hand in |
+| `podium.join.buttonAnyway` | Toch inleveren | Hand in anyway |
+| `podium.join.assignment` | Opdracht: {{name}} | Assignment: {{name}} |
 | `podium.teacher.label` | Docent | Teacher |
 | `podium.teacher.present` | Presenteren op het digibord | Present on the whiteboard |
 | `podium.teacher.template` | Opslaan als opdracht | Save as assignment |
@@ -712,6 +721,8 @@ _Stand: 2633 teksten in 58 secties._
 | `feedback.descriptionLabel` | Beschrijf je probleem | Describe your problem |
 | `feedback.descriptionPlaceholder` | Vertel wat er mis gaat... | Tell us what's going wrong... |
 | `feedback.descriptionHint` | Minimaal 10 karakters | At least 10 characters |
+| `feedback.noNamesStudent` | Schrijf geen namen op. | Do not write any names. |
+| `feedback.noNamesTeacher` | Zet geen namen van leerlingen in je bericht. | Please don't include pupils' names in your message. |
 | `feedback.emailLabel` | Email (optioneel) | Email (optional) |
 | `feedback.emailPlaceholder` | Voor eventuele follow-up vragen | For follow-up questions |
 | `feedback.submitError` | Stuur foutmelding | Report error |
@@ -817,6 +828,13 @@ _Stand: 2633 teksten in 58 secties._
 | `assignments.reactivate` | Activeer | Activate |
 | `assignments.historyView` | Bekijk inzendingen ({{count}}) | View submissions ({{count}}) |
 | `assignments.historyViewEmpty` | Nog geen inzendingen bij deze opdracht | No submissions for this assignment yet |
+| `assignments.previousLesson.title` | Deze les is al eens gedaan | This lesson has been done before |
+| `assignments.previousLesson.body_one` | {{className}} deed deze les op {{date}}. Er is {{count}} soundscape ingeleverd. | {{className}} did this lesson on {{date}}. {{count}} soundscape was handed in. |
+| `assignments.previousLesson.body_other` | {{className}} deed deze les op {{date}}. Er zijn {{count}} soundscapes ingeleverd. | {{className}} did this lesson on {{date}}. {{count}} soundscapes were handed in. |
+| `assignments.previousLesson.new` | Nieuwe les | New lesson |
+| `assignments.previousLesson.newHint` | Begin schoon. Het eerdere werk blijft apart staan onder Terugkijken. | Start fresh. The earlier work stays separate in the class history. |
+| `assignments.previousLesson.resume` | Verder met de vorige | Continue the previous one |
+| `assignments.previousLesson.resumeHint` | Nieuw werk komt bij het eerdere werk te staan. | New work is added to the earlier work. |
 | `assignments.replaceConfirmTitle` | Opdracht vervangen? | Replace assignment? |
 | `assignments.replaceConfirmBody` | De klas werkt nu aan "{{name}}". Als je een nieuwe opdracht kiest, vervang je die — de leerlingen werken daarna aan de nieuwe opdracht. Eerdere inzendingen blijven bewaard. | The class is currently working on "{{name}}". Choosing a new assignment replaces it — students will then work on the new one. Earlier submissions are kept. |
 | `assignments.replaceConfirmButton` | Kies nieuwe opdracht | Choose new assignment |
@@ -2244,7 +2262,7 @@ _Stand: 2633 teksten in 58 secties._
 | `teacherLanding.tabs.why` | Waarom SoundScout | Why SoundScout |
 | `teacherLanding.hero.eyebrow` | Compositietool voor het basisonderwijs | A composition tool for primary education |
 | `teacherLanding.hero.title` | SoundScout | SoundScout |
-| `teacherLanding.hero.subtitle` | Een lesomgeving waarin leerlingen samen geluiden verzamelen en componeren. Kies per opdracht de vorm die past: vrij experimenteren, bij een praatplaat, bij een storyboard, of bij een opdracht die je zelf samenstelt. Jij deelt een klascode, zij beginnen meteen. | A classroom environment where pupils collect sounds and compose together. Pick the form that fits each assignment: free experimenting, with a sound map, with a storyboard, or with an assignment you build yourself. You share a class code, they start right away. |
+| `teacherLanding.hero.subtitle` | Jij deelt een klascode, zij beginnen meteen. | You share a class code, they start right away. |
 | `teacherLanding.hero.ctaDashboard` | Ga naar dashboard | Go to dashboard |
 | `teacherLanding.hero.ctaLogin` | Log in of maak een gratis account | Log in or create a free account |
 | `teacherLanding.hero.ctaDemo` | Bekijk de demo | Watch the demo |
@@ -2509,7 +2527,7 @@ _Stand: 2633 teksten in 58 secties._
 | Sleutel | NL | EN |
 |---|---|---|
 | `about.hero.title` | Over SoundScout | About SoundScout |
-| `about.hero.intro` | SoundScout is een gratis lesomgeving waarin leerlingen samen geluiden verzamelen en er muziek van maken. Deze pagina vertelt wie het maakt, waarom het bestaat en hoe je iemand bereikt als er iets misgaat. | SoundScout is a free classroom environment where pupils collect sounds together and turn them into music. This page tells you who makes it, why it exists, and how to reach someone when something goes wrong. |
+| `about.hero.intro` | Deze pagina vertelt wie het maakt, waarom het bestaat en hoe je iemand bereikt als er iets misgaat. | This page tells you who makes it, why it exists, and how to reach someone when something goes wrong. |
 | `about.maker.title` | Wie maakt SoundScout | Who makes SoundScout |
 | `about.maker.lead` | Ik train docenten in muziek, technologie en AI, en bouw de tools waarmee ze het in hun eigen klas kunnen doen. SoundScout is daarvan de grootste. | I train teachers in music, technology and AI, and I build the tools that let them do it in their own classroom. SoundScout is the biggest of those. |
 | `about.maker.body` | Ik ben Bert van Uffelen. Ik sta zelf voor de klas, ik leid docenten op, en ik onderzoek wat technologie en AI betekenen voor het muziekonderwijs. SoundScout bouw en onderhoud ik zelf — er zit geen bedrijf, geen redactie en geen investeerder tussen. Dat betekent ook dat je bij problemen bij één iemand terechtkomt, en dat ben ik. | I am Bert van Uffelen. I teach, I train teachers, and I research what technology and AI mean for music education. I build and maintain SoundScout myself — there is no company, no editorial team and no investor in between. It also means that when something breaks, you reach one person, and that person is me. |
