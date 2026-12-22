@@ -941,7 +941,16 @@
             "name": "Evalueren",
             "text": "samen nabespreken."
           }
-        ]
+        ],
+        "card": {
+          "title": "Zo werkt deze opdracht",
+          "bullets": [
+            "Je kiest straks een plek op de afbeelding.",
+            "Verzamel geluiden op de kaart.",
+            "Maak een soundscape die bij jouw plek past.",
+            "Klaar? Lever je soundscape in."
+          ]
+        }
       },
       "verspringen": {
         "title": "Verspringen",
@@ -964,7 +973,16 @@
             "name": "Evalueren",
             "text": "nabespreken: ondersteunt de muziek elke scène?"
           }
-        ]
+        ],
+        "card": {
+          "title": "Zo werkt deze opdracht",
+          "bullets": [
+            "Bekijk de scènes van het verhaal.",
+            "Verzamel geluiden op de kaart.",
+            "Maak een soundscape die bij elke scène past.",
+            "Klaar? Lever je soundscape in."
+          ]
+        }
       },
       "vrij-basis": {
         "title": "Vrij componeren",
@@ -987,7 +1005,16 @@
             "name": "Evalueren",
             "text": "samen bespreken welke muzikale keuzes je hoort."
           }
-        ]
+        ],
+        "card": {
+          "title": "Zo werkt deze opdracht",
+          "bullets": [
+            "Verzamel geluiden op de kaart.",
+            "Experimenteer met de klanken.",
+            "Maak je eigen soundscape.",
+            "Klaar? Lever je soundscape in."
+          ]
+        }
       },
       "drumbeat": {
         "title": "Drum beat",
@@ -1010,7 +1037,16 @@
             "name": "Evalueren",
             "text": "bespreek hoe elke variatie het ritme verandert."
           }
-        ]
+        ],
+        "card": {
+          "title": "Zo werkt deze opdracht",
+          "bullets": [
+            "Je docent heeft alvast een ritme klaargezet.",
+            "Luister goed en bouw erop verder.",
+            "Sleep geluiden op de tijdlijn.",
+            "Klaar? Lever je soundscape in."
+          ]
+        }
       },
       "sinterklaas": {
         "title": "Sinterklaas: hoe klinkt pakjesavond?",
@@ -1033,7 +1069,16 @@
             "name": "Evalueren",
             "text": "De klas raadt de plek. Waar hoorde je dat aan?"
           }
-        ]
+        ],
+        "card": {
+          "title": "Zo werkt deze opdracht",
+          "bullets": [
+            "Kies één plek op de plaat.",
+            "Verzamel zes geluiden.",
+            "Begin zacht en bouw op.",
+            "Lever in. De klas raadt jouw plek."
+          ]
+        }
       },
       "kerst": {
         "title": "Kerst: hoe klinkt het huis van de kerstman?",
@@ -1056,7 +1101,16 @@
             "name": "Evalueren",
             "text": "De klas raadt de kamer. Waar hoorde je dat aan?"
           }
-        ]
+        ],
+        "card": {
+          "title": "Zo werkt deze opdracht",
+          "bullets": [
+            "Kies één kamer op de plaat.",
+            "Verzamel zes geluiden.",
+            "Begin rustig en bouw op.",
+            "Lever in. De klas raadt jouw kamer."
+          ]
+        }
       }
     },
     "sectionSubtitle": "Kant-en-klare lessen: kies er een, kies een klas en controleer wat je leerlingen zien. Maak ook je eigen leskaarten.",
@@ -1153,7 +1207,8 @@
       "g56": "Groep 5-6",
       "g78": "Groep 7-8",
       "range": "Groep {{from}}-{{to}}"
-    }
+    },
+    "oneLesson": "1 les"
   },
   "templates": {
     "activeBanner": "Opdracht:",

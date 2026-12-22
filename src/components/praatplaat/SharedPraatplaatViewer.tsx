@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Loader2, Volume2 } from 'lucide-react';
 import * as Tone from 'tone';
 import { getSharedPraatplaat } from '../../lib/praatplaat';
+import { localizePraatplaatName } from '../../lib/builtinLessonText';
 import type { SharedPraatplaatData } from '../../lib/praatplaat';
 import type { Submission } from '../../hooks/useSubmissions';
 import { PresentationSurface } from '../presentation/PresentationSurface';
@@ -36,6 +37,7 @@ export function SharedPraatplaatViewer({ code, onBack }: SharedPraatplaatViewerP
   const [viewerState, setViewerState] = useState<ViewerState>('loading');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [data, setData] = useState<SharedPraatplaatData | null>(null);
+  const praatplaatName = data ? localizePraatplaatName(t, data.praatplaat.name) : '';
 
   // --- Data laden ---
   useEffect(() => {
@@ -176,7 +178,7 @@ export function SharedPraatplaatViewer({ code, onBack }: SharedPraatplaatViewerP
         <div className="text-center max-w-md px-6">
           {data && (
             <h1 className="text-text-main font-bold text-2xl mb-2">
-              {data.praatplaat.name}
+              {praatplaatName}
             </h1>
           )}
           <p className="text-text-muted text-sm mb-2">
@@ -218,7 +220,7 @@ export function SharedPraatplaatViewer({ code, onBack }: SharedPraatplaatViewerP
     return (
       <div className="fixed inset-0 z-50 bg-brand-900 flex flex-col">
         <div className="flex items-center justify-between px-4 py-2.5 shrink-0">
-          <span className="text-brand-200 text-sm font-semibold truncate">{data.praatplaat.name}</span>
+          <span className="text-brand-200 text-sm font-semibold truncate">{praatplaatName}</span>
           <button
             onClick={onBack}
             className="p-2 text-brand-300 hover:text-white rounded-lg hover:bg-brand-800 transition-colors flex items-center gap-1 text-sm"
@@ -230,7 +232,7 @@ export function SharedPraatplaatViewer({ code, onBack }: SharedPraatplaatViewerP
         <div className="flex-1 min-h-0 relative flex items-center justify-center p-3">
           <img
             src={data.praatplaat.image_url}
-            alt={data.praatplaat.name}
+            alt={praatplaatName}
             className="h-full w-auto max-w-full rounded-xl object-contain"
             draggable={false}
           />
@@ -254,7 +256,7 @@ export function SharedPraatplaatViewer({ code, onBack }: SharedPraatplaatViewerP
       playlist={playlist}
       mode="public"
       onClose={onBack}
-      interactiveBoard={{ imageUrl: data.praatplaat.image_url, name: data.praatplaat.name }}
+      interactiveBoard={{ imageUrl: data.praatplaat.image_url, name: praatplaatName }}
       respectLoop
       /* Raad-de-plek: publiek geen plekken en geen onthul-knop — de plaat met
          de lijst ernaast. De server stuurt de posities dan ook niet mee. */

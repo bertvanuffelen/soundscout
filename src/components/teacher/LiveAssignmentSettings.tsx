@@ -14,6 +14,7 @@ import { Check } from 'lucide-react';
 import type { ClassAssignmentRow } from '../../lib/assignments';
 import { updateAssignmentCard, updateAssignmentDuration, fetchStudentsTypeTitle, updateStudentsTypeTitle, fetchShowSpots, updateShowSpots } from '../../lib/assignments';
 import { cn } from '../../utils/cn';
+import { localizeDuration } from '../../lib/builtinLessonText';
 import { updatePraatplaatTheme } from '../../lib/praatplaat';
 import { useAssignmentCards } from '../../hooks/useAssignmentCards';
 import { getTeacherThemes } from '../../data/themes';
@@ -40,7 +41,7 @@ export function LiveAssignmentSettings({ assignment, onChanged, compact = false 
   const [saved, setSaved] = useState<Field | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Concept-waarde voor de duur; opslaan bij verlaten van het veld
-  const [durationDraft, setDurationDraft] = useState(assignment.durationLabel ?? '');
+  const [durationDraft, setDurationDraft] = useState(localizeDuration(t, assignment.durationLabel ?? ''));
   // Optimistisch getoonde waarden (de bron herlaadt via onChanged)
   const [cardId, setCardId] = useState(assignment.cardId ?? '');
   const [themeId, setThemeId] = useState(assignment.praatplaatThemeId ?? '');
@@ -156,7 +157,7 @@ export function LiveAssignmentSettings({ assignment, onChanged, compact = false 
             onChange={(e) => setDurationDraft(e.target.value)}
             onBlur={() => {
               const v = durationDraft.trim();
-              if (v === (assignment.durationLabel ?? '')) return;
+              if (v === localizeDuration(t, assignment.durationLabel ?? '')) return;
               void save('duration', () => updateAssignmentDuration(assignment.id, v || null));
             }}
             onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}

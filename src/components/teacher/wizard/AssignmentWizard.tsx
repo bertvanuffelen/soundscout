@@ -29,6 +29,7 @@ import {
 } from '../../../lib/assignments';
 import { activatePraatplaatFromCatalog, updatePraatplaatTheme } from '../../../lib/praatplaat';
 import { activateLessonCard, localizeLessonCard, getLessonCardThemeId, formatLevel, type LessonCard } from '../../../lib/lessonCards';
+import { localizeCard, localizeDuration } from '../../../lib/builtinLessonText';
 import { setAssignmentPeerReview } from '../../../lib/peerFeedback';
 import { activateFromWizard, choiceType, type WizardChoice, type WizardSettings } from '../../../lib/wizardActivation';
 import {
@@ -149,7 +150,7 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
     const own = settings.cardId ? ownCards.find((c) => c.id === settings.cardId) : null;
     if (own) return { title: own.title, bullets: own.bullets };
     if (choice?.kind === 'lesson' && selectedLesson?.cardInline) {
-      return { title: selectedLesson.cardInline.title, bullets: selectedLesson.cardInline.bullets };
+      return localizeCard(t, selectedLesson.cardInline);
     }
     const bullets = t(`assignmentCards.defaults.${type}.bullets`, { returnObjects: true }) as unknown;
     return {
@@ -180,7 +181,7 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
       cardTouched: false,
       praatplaatThemeId: card.assignmentType === 'praatplaat' ? (card.ppThemeId ?? DEFAULT_THEME_ID) : null,
       // De les geeft tijdsduur en plekken-stand mee (047); null = stand van de les
-      durationLabel: card.durationLabel ?? '',
+      durationLabel: localizeDuration(t, card.durationLabel ?? ''),
       showSpots: null,
     }));
   };
@@ -193,11 +194,11 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
       setSettings((s) => ({
         ...s,
         praatplaatThemeId: selectedLesson.ppThemeId ?? DEFAULT_THEME_ID,
-        durationLabel: s.durationLabel || (selectedLesson.durationLabel ?? ''),
+        durationLabel: s.durationLabel || localizeDuration(t, selectedLesson.durationLabel ?? ''),
       }));
     }, 0);
     return () => clearTimeout(timer);
-  }, [initialLessonCardId, selectedLesson, settings.praatplaatThemeId]);
+  }, [initialLessonCardId, selectedLesson, settings.praatplaatThemeId, t]);
 
   const handleActivate = async () => {
     if (!choice) return;
