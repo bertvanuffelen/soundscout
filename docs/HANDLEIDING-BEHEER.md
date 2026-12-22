@@ -193,7 +193,7 @@ privacy-belofte wordt echt uitgevoerd i.p.v. alleen de toegang te blokkeren.
 | Klas verwijderen | Harde delete. Alle inzendingen van die klas gaan cascade mee (migratie 009). Direct weg, geen prullenbak. |
 | Praatplaat verwijderen | Harde delete. De inzendingen van díe praatplaat gaan mee (migratie 009). |
 | Opdracht uit historie halen | Alleen de `class_assignments`-regel. Leerlingwerk blijft staan (tot de automatische termijn). |
-| **Docent-inzending, 1 schooljaar na laatste activiteit** | **Automatisch verwijderd** (migratie 035, dagelijks 03:00). Alléén de inzending — klas/opdracht/code blijven. Docent krijgt 30 dagen vooraf een waarschuwingsbanner in het dashboard. |
+| **Docent-inzending, 1 jaar (365 dagen) na laatste activiteit** | **Automatisch verwijderd** (migratie 035, dagelijks 03:00). Alléén de inzending — klas/opdracht/code blijven. Docent krijgt 30 dagen vooraf een waarschuwingsbanner in het dashboard. |
 | **Losse bewaarcode/deellink zonder klas, 60 dagen inactiviteit** | **Automatisch verwijderd** (migratie 035). |
 | Bewaarcode "verlopen" na 60 dagen (toegang) | De code werkt niet meer (RPC-filter). Vanaf migratie 035 wordt de rij daarna ook echt verwijderd. |
 | Deel-/albumcode "verlopen" na 30 dagen | De link werkt niet meer; migratie 035 wist de vervallen code (rij blijft als het een geldige inzending is). |
