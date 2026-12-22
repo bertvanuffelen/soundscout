@@ -392,12 +392,14 @@ export async function fetchBuiltinLessonCards(): Promise<PublicLessonCard[]> {
  * activatie-RPC (template/praatplaat/storyboard/vrij) + opdrachtkaart.
  * @returns het class_assignments-id van de geactiveerde opdracht.
  */
-export async function activateLessonCard(lessonCardId: string, classId: string): Promise<string> {
+export async function activateLessonCard(lessonCardId: string, classId: string, newLesson?: boolean): Promise<string> {
   const supabase = await getSupabase();
   const { data, error } = await withTimeout(
     supabase.rpc('activate_lesson_card', {
       p_lesson_card_id: lessonCardId,
       p_class_id: classId,
+      // Alleen als het nodig is: vóór migratie 052 bestaat de parameter niet
+      ...(newLesson ? { p_new_lesson: true } : {}),
     }),
     20_000,
     'errors.networkTimeout',

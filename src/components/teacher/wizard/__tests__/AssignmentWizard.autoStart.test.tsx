@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../../../../i18n';
 import type { TeacherClass } from '../../../../hooks/useClasses';
 
@@ -15,6 +15,7 @@ const lesson = {
 };
 const fetchClassAssignment = vi.fn();
 const activateFromWizard = vi.fn();
+const fetchPreviousLesson = vi.fn();
 
 vi.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({ invalidateQueries: vi.fn() }) }));
 vi.mock('../../../../query/cache', () => ({ useTeacherId: () => 'teacher-1' }));
@@ -22,7 +23,7 @@ vi.mock('../../../../hooks/useTemplates', () => ({ useTemplates: () => ({ templa
 vi.mock('../../../../hooks/useAssignmentCards', () => ({ useAssignmentCards: () => ({ cards: [] }) }));
 vi.mock('../../../../hooks/useLessonCards', () => ({ useLessonCards: () => ({ cards: [lesson], loading: false }) }));
 vi.mock('../useAssignmentSources', () => ({ useAssignmentSources: () => ({ sourcesFor: () => [], templatesLoading: false }) }));
-vi.mock('../../../../lib/assignments', async (orig) => ({ ...(await orig<object>()), fetchClassAssignment: (...a: unknown[]) => fetchClassAssignment(...a) }));
+vi.mock('../../../../lib/assignments', async (orig) => ({ ...(await orig<object>()), fetchClassAssignment: (...a: unknown[]) => fetchClassAssignment(...a), fetchPreviousLesson: (...a: unknown[]) => fetchPreviousLesson(...a) }));
 vi.mock('../../../../lib/wizardActivation', async (orig) => ({ ...(await orig<object>()), activateFromWizard: (...a: unknown[]) => activateFromWizard(...a) }));
 vi.mock('../../ClassCodeBoard', () => ({ ClassCodeBoard: () => <div data-testid="code-board" /> }));
 vi.mock('../StudentPreview', () => ({ StudentPreview: () => null }));
@@ -39,6 +40,7 @@ describe('AssignmentWizard — snelle weg', () => {
     await i18n.changeLanguage('nl');
     fetchClassAssignment.mockReset();
     activateFromWizard.mockReset();
+    fetchPreviousLesson.mockReset().mockResolvedValue(null);
   });
 
   it('geen lopende opdracht: zet meteen klaar en toont de code op het bord', async () => {
@@ -59,6 +61,28 @@ describe('AssignmentWizard — snelle weg', () => {
     expect(activateFromWizard).not.toHaveBeenCalled();
     expect(screen.queryByTestId('wizard-autostart')).not.toBeInTheDocument();
     expect(screen.queryByTestId('code-board')).not.toBeInTheDocument();
+  });
+
+  it.each([['Nieuwe les', true], ['Verder met de vorige', false]])('les al eens gedaan: eerst kiezen, "%s" geeft newLesson=%s', async (label, newLesson) => {
+    fetchClassAssignment.mockResolvedValue(null);
+    fetchPreviousLesson.mockResolvedValue({ activatedAt: '2026-11-26T08:00:00Z', submissionCount: 12 });
+    activateFromWizard.mockResolvedValue({ assignment: row, failedSettings: [] });
+    render(<AssignmentWizard {...props} autoStart />);
+    expect(await screen.findByText(/Er zijn 12 soundscapes ingeleverd/)).toBeInTheDocument();
+    expect(fetchPreviousLesson).toHaveBeenCalledWith('k1', { lessonCardId: 'les-1' });
+    expect(activateFromWizard).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(label) }));
+    expect(await screen.findByTestId('code-board')).toBeInTheDocument();
+    expect(activateFromWizard).toHaveBeenCalledTimes(1);
+    expect(activateFromWizard.mock.calls[0][4]).toBe(newLesson);
+  });
+
+  it('nakijken of de les al gedaan is mislukt: niet stil doorgaan', async () => {
+    fetchClassAssignment.mockResolvedValue(null);
+    fetchPreviousLesson.mockRejectedValue(new Error('offline'));
+    render(<AssignmentWizard {...props} autoStart />);
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(activateFromWizard).not.toHaveBeenCalled();
   });
 
   it('klaarzetten mislukt: de docent blijft op stap 2 met de foutmelding, geen tweede poging', async () => {

@@ -816,6 +816,15 @@
     "reactivate": "Activeer",
     "historyView": "Bekijk inzendingen ({{count}})",
     "historyViewEmpty": "Nog geen inzendingen bij deze opdracht",
+    "previousLesson": {
+      "title": "Deze les is al eens gedaan",
+      "body_one": "{{className}} deed deze les op {{date}}. Er is {{count}} soundscape ingeleverd.",
+      "body_other": "{{className}} deed deze les op {{date}}. Er zijn {{count}} soundscapes ingeleverd.",
+      "new": "Nieuwe les",
+      "newHint": "Begin schoon. Het eerdere werk blijft apart staan onder Terugkijken.",
+      "resume": "Verder met de vorige",
+      "resumeHint": "Nieuw werk komt bij het eerdere werk te staan."
+    },
     "replaceConfirmTitle": "Opdracht vervangen?",
     "replaceConfirmBody": "De klas werkt nu aan \"{{name}}\". Als je een nieuwe opdracht kiest, vervang je die — de leerlingen werken daarna aan de nieuwe opdracht. Eerdere inzendingen blijven bewaard.",
     "replaceConfirmButton": "Kies nieuwe opdracht",
