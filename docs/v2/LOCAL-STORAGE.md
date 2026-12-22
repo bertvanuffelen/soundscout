@@ -101,20 +101,43 @@ Opslag vol:
   niet; wie zekerheid wil kan `storageService.whenCompositionsPersisted()`
   afwachten en daarna `lastSaveError` lezen.
 
-## Het maximum van 10
+## Het maximum van 40
 
-`MAX_LOCAL_COMPOSITIONS` in `StorageService.ts` is de enige plek. Het gedrag is
-ongewijzigd: bij de elfde verdwijnt de oudste (die blijft wel in de back-up als
-hij daar al stond). Verhogen of schrappen vraagt:
+`MAX_LOCAL_COMPOSITIONS` in `StorageService.ts` is de enige plek (22-12-2026 van
+10 naar 40). Is de lijst vol, dan kiest `src/utils/localCompositionLimit.ts` wie
+plaatsmaakt voor een nieuwe soundscape:
 
-- de constante aanpassen (of de opruiming in `saveComposition` weghalen);
-- geen i18n-teksten: de app noemt het getal nergens;
-- documentatie: `docs/BEWAREN-VAN-COMPOSITIES.md` (2 plekken),
-  `docs/HANDLEIDING-BEHEER.md` §localStorage, `docs/USECASES-QA.md` L16,
-  `CLAUDE.md` (Services-tabel), en TODO `AUD-08` (waarschuwing bij 10/10)
-  vervalt of verandert;
-- productvraag: op gedeelde apparaten groeit "Mijn soundscapes" dan door met
-  werk van andere kinderen; de lijst in `CompositionsView` heeft geen paginering.
+1. eerst werk dat **ook online staat**, de oudste het eerst;
+2. is dat er niet, dan de oudste die alleen op dit apparaat staat.
+
+"Ook online" betekent: precies deze versie is ingeleverd of met een bewaarcode
+bewaard (vingerafdruk uit `handInVersions.ts`), en dat is korter geleden dan de
+bewaartermijn op de server (365 dagen voor een inzending, 60 voor een
+bewaarcode). Is het werk daarna nog veranderd, of weet de app het niet zeker,
+dan telt het als "alleen hier". `handInVersions` onthoudt 100 versies; dat getal
+moet ruim boven het maximum blijven. Het weggehaalde werk blijft wel in de
+back-up als het daar al stond.
+
+Er komt geen melding bij het opruimen. De app noemt het getal nergens.
+
+### Wat 40 soundscapes kosten (gemeten 22-12-2026)
+
+Chromium op een Mac, met de processor 6 keer vertraagd als nabootsing van een
+trage Chromebook. Niet op een echte Chromebook gemeten.
+
+| | Gewoon (32 clips, 18 geluiden) | Zwaar (300 clips, 60 geluiden, 8 patronen) |
+|---|---|---|
+| Per stuk | 14 kB | 139 kB |
+| 40 samen | 0,5 MB | 5,4 MB |
+| Lijst lezen, 6x vertraagd | 27 ms | ongeveer 230 ms |
+| "Mijn soundscapes" openen, 6x vertraagd | 1,0 s (met 10 stuks: 0,7 s) | 1,2 s (met 10 stuks: 0,7 s) |
+
+In de terugval zonder IndexedDB (alles in localStorage, ongeveer 5 MB) passen 40
+gewone soundscapes ruim, maar 40 zware niet. Past er één niet, dan krijgt het
+kind de bestaande melding dat de opslag vol is.
+
+Op gedeelde apparaten groeit "Mijn soundscapes" langer door met werk van andere
+kinderen; de lijst in `CompositionsView` heeft geen paginering.
 
 ## Met de hand bekijken en herstellen (DevTools)
 

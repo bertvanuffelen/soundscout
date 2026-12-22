@@ -50,6 +50,13 @@ leesbare tekst renderen:
 - Fallback bij herhaald falen: tekstloos genereren (bordjes leeg) en labels later als
   overlay toevoegen.
 
+## Referenties en resolutie
+
+- Stuur **alleen de cast-portretten** mee, geen locatiebeelden: een personage dat in elke
+  locatie staat, komt anders meerdere keren op de kaart. Beschrijf de zones in woorden.
+- Genereer op **4k** en edit hoogstens één keer. De Engelse kaart is één edit van alleen de
+  labels; controleer daarna de labels letter voor letter én de kleur (zie gotchas.md).
+
 ## Promptstructuur
 
 1. "Wide horizontal illustration" + kaartstijl (landschapskaart óf isometrische stad) +

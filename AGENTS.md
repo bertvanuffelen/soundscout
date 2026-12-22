@@ -79,7 +79,7 @@ Seven independent stores in `src/stores/`:
 | Service | Responsibility |
 |---|---|
 | `AudioService.ts` | Tone.js audio engine — sample loading (parallel with retry), playback scheduling, seek, ambient audio, waveform cache |
-| `StorageService.ts` | localStorage wrapper for compositions (max 10), library, preferences. Detects `QuotaExceededError` via `isQuotaExceeded()` helper; exposes `lastSaveError` for UI feedback |
+| `StorageService.ts` | localStorage wrapper for compositions (max 40), library, preferences. Detects `QuotaExceededError` via `isQuotaExceeded()` helper; exposes `lastSaveError` for UI feedback |
 
 ### Audio Engine — Key Architecture
 

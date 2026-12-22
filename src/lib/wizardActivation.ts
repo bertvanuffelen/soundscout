@@ -10,7 +10,7 @@
  * foutafhandeling zonder netwerk te testen zijn.
  */
 
-import type { AssignmentType, ClassAssignmentRow } from './assignments';
+import type { AssignmentType, ClassAssignmentRow, LessonSource } from './assignments';
 
 export interface PraatplaatEntry {
   name: string;
@@ -45,10 +45,10 @@ export interface WizardSettings {
 export interface ActivationDeps {
   activateAssignment: (
     classId: string,
-    ref: { templateId?: string; storyboardRef?: string; freeThemeId?: string; cardId?: string | null },
+    ref: { templateId?: string; storyboardRef?: string; freeThemeId?: string; cardId?: string | null; newLesson?: boolean },
   ) => Promise<unknown>;
-  activatePraatplaatFromCatalog: (classId: string, entry: PraatplaatEntry, cardId?: string | null) => Promise<unknown>;
-  activateLessonCard: (lessonCardId: string, classId: string) => Promise<unknown>;
+  activatePraatplaatFromCatalog: (classId: string, entry: PraatplaatEntry, cardId?: string | null, newLesson?: boolean) => Promise<unknown>;
+  activateLessonCard: (lessonCardId: string, classId: string, newLesson?: boolean) => Promise<unknown>;
   fetchClassAssignment: (classId: string) => Promise<ClassAssignmentRow | null>;
   updateAssignmentDuration: (assignmentId: string, label: string | null) => Promise<void>;
   updateAssignmentCard: (assignmentId: string, cardId: string | null) => Promise<void>;
@@ -76,35 +76,52 @@ export function choiceType(choice: WizardChoice): AssignmentType {
   }
 }
 
+/** De bron van een keuze, om een eerdere les mee op te zoeken (migratie 052). */
+export function choiceSource(choice: WizardChoice): LessonSource {
+  switch (choice.kind) {
+    case 'lesson': return { lessonCardId: choice.lessonCardId };
+    case 'template': return { templateId: choice.templateId };
+    case 'praatplaat': return { imageUrl: choice.entry.imageUrl };
+    case 'storyboard': return { storyboardRef: choice.storyboardRef };
+    case 'free': return { freeThemeId: choice.themeId };
+  }
+}
+
 export async function activateFromWizard(
   classId: string,
   choice: WizardChoice,
   settings: WizardSettings,
   deps: ActivationDeps,
+  /** Nieuwe les beginnen in plaats van verder met de vorige (migratie 052) */
+  newLesson = false,
 ): Promise<ActivationResult> {
   // Bij een leskaart levert de les zelf de uitleg; anders gaat de kaartkeuze
   // direct mee met de activatie.
   const cardId = settings.cardId;
+  // Leeg als het niet hoeft: vóór migratie 052 kent de database dit niet
+  const lessonArg: [] | [true] = newLesson ? [true] : [];
+  const lessonOpt = newLesson ? { newLesson } : {};
 
   // 1. Activeren (fouten hier zijn echte fouten: er staat dan niets klaar)
   switch (choice.kind) {
     case 'lesson':
-      await deps.activateLessonCard(choice.lessonCardId, classId);
+      await deps.activateLessonCard(choice.lessonCardId, classId, ...lessonArg);
       break;
     case 'template':
-      await deps.activateAssignment(classId, { templateId: choice.templateId, cardId });
+      await deps.activateAssignment(classId, { templateId: choice.templateId, cardId, ...lessonOpt });
       break;
     case 'storyboard':
-      await deps.activateAssignment(classId, { storyboardRef: choice.storyboardRef, cardId });
+      await deps.activateAssignment(classId, { storyboardRef: choice.storyboardRef, cardId, ...lessonOpt });
       break;
     case 'free':
-      await deps.activateAssignment(classId, { freeThemeId: choice.themeId, cardId });
+      await deps.activateAssignment(classId, { freeThemeId: choice.themeId, cardId, ...lessonOpt });
       break;
     case 'praatplaat':
       await deps.activatePraatplaatFromCatalog(
         classId,
         { ...choice.entry, themeId: settings.praatplaatThemeId ?? choice.entry.themeId },
         cardId,
+        ...lessonArg,
       );
       break;
   }

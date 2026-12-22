@@ -41,6 +41,9 @@ eigen wereld, palet en muziek.
 
 - Werkmap per thema: `.thema-studio/{themeId}/` in de repo-root met `themaplan.md`,
   `manifest.json`, `prompts/`, `kandidaten/`, `stijlanker/`, `package/`.
+  Gebruik altijd de **hoofdmap** van de repo, nooit een worktree: een worktree verdwijnt en
+  deze map staat grotendeels niet in git. Bij Sinterklaas stond al het materiaal alleen in
+  een worktree. Kopieer ook wat Bert aanlevert (zoals Suno-stems in Downloads) hierheen.
 - **Hervatten**: check bij de start of er al een `.thema-studio/*/themaplan.md` bestaat. Zo
   ja: vraag of Bert daarmee verder wil en lees themaplan + manifest om te bepalen in welke
   fase je zit. Zo nee: start fase A.
@@ -125,10 +128,12 @@ themaplan, het palet en het stijlanker. Die skill doet de mini-wizard, de elemen
 de generatie, de checklist en de Bert-gate.
 
 Wat jij hier bewaakt:
-- **Ankerbeeld eerst**: één beeld goedgekeurd → dat wordt `stijlanker/anker-01.jpg` en gaat
-  verplicht mee in alle volgende generaties van dit thema.
+- **Ankerbeeld eerst**: één beeld goedgekeurd → dat wordt `stijlanker/anker-01.jpg`,
+  de maatstaf voor alle volgende beelden. Het gaat **niet** mee als referentie: de generator
+  kopieert er hele groepen uit. Alleen de cast-portretten gaan mee.
 - **De vaste cast** komt terug in praatplaten en storyboards, met thema-flavor.
-- **Kostenbegroting**: ~2,5× het aantal finale beelden aan generaties; 2 credits per stuk.
+- **Kostenbegroting**: ~2,5× het aantal finale beelden aan generaties; 2 credits per stuk,
+  4 credits voor een 4k-beeld (plattegrond, praatplaat).
   Meld Bert bij 2× de begroting of saldo < ~30.
 - Elk goedgekeurd beeld → juiste `package/`-pad + prompt/job-id/akkoord in `LOGBOEK.md`.
 - **Locatiebeelden**: laat de x/y-schatting per geluidsbron vastleggen — dat wordt het
@@ -136,7 +141,7 @@ Wat jij hier bewaakt:
 - **Volgorde die werkt**: ankerbeeld → locaties → plattegrond NL → plattegrond EN
   (gerichte edit: alleen de labels) → praatplaat → storyboards → **titelbeeld NL → EN**
   (gerichte edit: alleen het woord) → **groepsposter** (alle 6 cast-portretten als
-  referentie + het stijlanker; recept in `stijl-cast.md`). Promo-beelden als laatste,
+  referentie, geen scènebeeld; recept in `stijl-cast.md`). Promo-beelden als laatste,
   zodat ze de gevestigde stijl van het thema erven.
 
 ## Fase D — Geluidsproductie → soundscout-geluiden-verzamelen
@@ -162,6 +167,11 @@ mee terug naar fase E.
    Lucide-iconen toevoegen aan `src/utils/iconMap.tsx`, `npm run build` als rooktest.
    Hotspots plaatst Bert daarna zelf in `/editor` en levert de JSON-export aan; jij merget
    alleen de x/y-waarden terug in `locations.ts`.
+
+**Hotspot-regels.** `checkManifest` (`src/themes/rules.ts`) eist verticaal 12-88 % en minstens
+44 px afstand tussen hotspots op de kleinste scène (373×210 px). Berts eerste plaatsing bij
+Kerst gaf 35 meldingen: 12 buiten de veilige zone en 23 paren te dicht op elkaar. Draai de
+regels dus direct na zijn plaatsing, verschuif zo weinig mogelijk en meld wat je verschoof.
 
 **Hotspot-merge — hoe en waarom alleen x/y.** Bert opent per locatie
 `/editor?location={locationId}` (het thema wordt er automatisch bij gevonden), sleept,

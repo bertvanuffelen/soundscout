@@ -16,6 +16,7 @@ import {
   deactivateAssignment,
   deleteAssignmentFromHistory,
   updateAssignmentCard,
+  reuseAssignment,
 } from '../lib/assignments';
 import type { ClassAssignmentRow } from '../lib/assignments';
 import { activatePraatplaatFromCatalog } from '../lib/praatplaat';
@@ -43,6 +44,9 @@ interface UseClassAssignmentReturn {
   activateStoryboard: (storyboardRef: string, cardId?: string | null) => Promise<void>;
   /** Activeer een vrije-compositie-opdracht (thema-gebonden) voor deze klas */
   activateFree: (themeId: string, cardId?: string | null) => Promise<void>;
+  /** Eerdere opdracht hervatten, of er een nieuwe les mee beginnen (migratie 052).
+   *  false = de database kent dit nog niet */
+  reuse: (assignmentId: string, newLesson: boolean) => Promise<boolean>;
   /** Deactiveer de huidige opdracht */
   deactivate: () => Promise<void>;
   /** Haal een afgeronde opdracht uit de historie (leerlingwerk blijft staan) */
@@ -133,6 +137,20 @@ export function useClassAssignment(classId: string): UseClassAssignmentReturn {
     await refetch();
   }, [activateAsync, refetch]);
 
+  const reuseMutation = useMutation({
+    mutationFn: ({ assignmentId, newLesson }: { assignmentId: string; newLesson: boolean }) =>
+      reuseAssignment(assignmentId, newLesson),
+    onMutate: () => setOperationError(null),
+    onError: (err) => setOperationError(errorMessage(err, i18n.t('errors.assignments.activate'))),
+  });
+  const { mutateAsync: reuseAsync } = reuseMutation;
+
+  const reuse = useCallback(async (assignmentId: string, newLesson: boolean) => {
+    const done = await reuseAsync({ assignmentId, newLesson });
+    if (done) await refetch();
+    return done;
+  }, [reuseAsync, refetch]);
+
   // --- Deactiveren: de actieve opdracht verdwijnt ná een geslaagde aanroep ---
 
   const deactivateMutation = useMutation({
@@ -192,6 +210,7 @@ export function useClassAssignment(classId: string): UseClassAssignmentReturn {
     activatePraatplaatFromCatalog: activatePraatplaatCatalog,
     activateStoryboard,
     activateFree,
+    reuse,
     deactivate,
     refetch,
   };

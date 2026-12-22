@@ -175,7 +175,8 @@ export function useStageSave() {
       const s = useAppStore.getState();
       return s.currentCompositionId === compositionId
         && s.classSession?.classCode === session.classCode
-        && s.classSession?.assignmentId === session.assignmentId;
+        && s.classSession?.assignmentId === session.assignmentId
+        && (s.classSession?.lessonId ?? null) === (session.lessonId ?? null);
     };
 
     const { submissionId: existingId } = useAppStore.getState();
@@ -195,6 +196,7 @@ export function useStageSave() {
       saveSecret: storageService.getSubmissionSecret(clientId) ?? proposeSubmissionSecret(clientId),
       assignmentId: session.assignmentId,
       assignmentType: session.assignmentType,
+      lessonId: session.lessonId,
       praatplaatPositionX: session.assignmentType === 'praatplaat' ? position?.x : undefined,
       praatplaatPositionY: session.assignmentType === 'praatplaat' ? position?.y : undefined,
     });
