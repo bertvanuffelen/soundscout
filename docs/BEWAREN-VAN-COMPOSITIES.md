@@ -14,7 +14,7 @@
 
 | Manier van bewaren | Waar | Nodig om terug te vinden | Termijn |
 |---|---|---|---|
-| **Lokaal** ("Mijn composities") | In de browser (IndexedDB; zie `docs/v2/LOCAL-STORAGE.md`) van dát apparaat | Automatisch, op hetzelfde apparaat | Blijft, maar **max. 10** — de oudste verdwijnt; weg bij browser-opschoning. Opslaan werkt dezelfde compositie bij (sinds 14-10 geen kopie per klik) |
+| **Lokaal** ("Mijn composities") | In de browser (IndexedDB; zie `docs/v2/LOCAL-STORAGE.md`) van dát apparaat | Automatisch, op hetzelfde apparaat | Blijft, maar **max. 40**: daarboven verdwijnt eerst werk dat ook online staat, anders de oudste; weg bij browser-opschoning. Opslaan werkt dezelfde compositie bij (sinds 14-10 geen kopie per klik) |
 | **Online bewaarcode** | Onze database (Supabase) | De **6-tekens bewaarcode** | Werkt tot **60 dagen** ná de laatste wijziging |
 | **Klas-inzending** (klascode) | Onze database | De **klascode** (docent) · de bewaarcode (leerling) | **1 schooljaar** na de laatste activiteit, dan automatisch verwijderd (docent 30 d vooraf gewaarschuwd) |
 | **Praatplaat-inzending** | Onze database | Via de klas/praatplaat (docent) | Zoals klas-inzending |
@@ -39,8 +39,9 @@
   database, niet zichtbaar voor de docent.
 - **Hoe terug:** op **hetzelfde apparaat/dezelfde browser** via "Mijn
   composities".
-- **Hoe lang:** blijft staan, maar met een **maximum van 10**: sla je een 11e op,
-  dan verdwijnt de oudste. Alles is weg als de browsergegevens gewist worden
+- **Hoe lang:** blijft staan, maar met een **maximum van 40**: sla je een 41e op,
+  dan verdwijnt eerst het oudste werk dat ook online staat (ingeleverd of met een
+  bewaarcode). Is dat er niet, dan de oudste. Alles is weg als de browsergegevens gewist worden
   (of op een ander apparaat — het staat er niet).
 
 > **Sequences horen bij de compositie.** Heeft een leerling met de sequencer een

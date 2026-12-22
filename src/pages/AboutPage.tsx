@@ -77,7 +77,7 @@ export default function AboutPage() {
 
       <PrivacyModal isOpen={showPrivacy} onClose={() => setShowPrivacy(false)} />
       {showContact && (
-        <FeedbackModal isOpen={showContact} onClose={() => setShowContact(false)} mode="feedback" />
+        <FeedbackModal isOpen={showContact} onClose={() => setShowContact(false)} mode="feedback" audience="teacher" />
       )}
     </div>
   );

@@ -33,7 +33,9 @@ export function mergeLiveAssignment(
   fresh: ActiveAssignment | null,
   freshAssignmentId: string | null,
 ): LiveMergeResult {
-  if (!fresh || !freshAssignmentId || fresh.type !== current.assignmentType || freshAssignmentId !== current.assignmentId) {
+  // Zelfde bron, maar een nieuwe les (migratie 052)? Dan is het een andere opdracht.
+  const otherLesson = !!fresh?.lessonId && !!current.lessonId && fresh.lessonId !== current.lessonId;
+  if (!fresh || otherLesson || !freshAssignmentId || fresh.type !== current.assignmentType || freshAssignmentId !== current.assignmentId) {
     return { session: current, updated: false, assignmentChanged: true };
   }
   const next: ClassSession = {
