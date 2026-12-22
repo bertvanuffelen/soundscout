@@ -20,6 +20,7 @@ DROP FUNCTION IF EXISTS public.activate_assignment(UUID, UUID, UUID, TEXT, UUID,
 DROP FUNCTION IF EXISTS public.activate_praatplaat_from_catalog(UUID, TEXT, TEXT, TEXT, TEXT, UUID, BOOLEAN, TEXT);
 DROP FUNCTION IF EXISTS public.activate_lesson_card(UUID, UUID, BOOLEAN);
 DROP FUNCTION IF EXISTS public.find_lesson_row(UUID, TEXT, TEXT, TEXT, UUID);
+DROP FUNCTION IF EXISTS public.next_lesson_time(UUID);
 
 DO $park$
 BEGIN
