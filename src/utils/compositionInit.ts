@@ -14,7 +14,7 @@ import { useLibraryStore } from '../stores/libraryStore';
 import { useAppStore, type PendingAssignment } from '../stores/appStore';
 import { audioService } from '../services/AudioService';
 import { getThemeStoryboards, findStoryboardById, getThemeSummary, DEFAULT_THEME_ID } from '../data/themes';
-import { getActiveAssignment, AssignmentLookupError, type ActiveAssignment } from '../lib/assignments';
+import { getActiveAssignment, assignmentDisplayName, AssignmentLookupError, type ActiveAssignment } from '../lib/assignments';
 import { MAX_SECTIONS } from '../constants/config';
 import { logger } from './logger';
 import { praatplaatToStoryboard } from './praatplaatStoryboard';
@@ -385,6 +385,33 @@ export function classSessionFromAssignment(
 }
 
 /**
+ * Klas-sessie voor werk dat met een bewaarcode opengaat. Hoort het werk bij
+ * een andere opdracht dan die nu klaarstaat, dan blijft het bij die oude
+ * opdracht (de server verplaatst een inzending nooit). Kaart, tijdsduur en
+ * peer-feedback horen bij de nieuwe opdracht en gaan dan niet mee.
+ * Zonder migratie 051 is de oude opdracht onbekend en geldt de opdracht van nu.
+ */
+export function classSessionForSavedWork(
+  classCode: string,
+  active: ActiveAssignment,
+  saved: Pick<SavedOnlineComposition, 'assignment_type' | 'assignment_id' | 'assignment_ref' | 'assignment_name'>,
+): ClassSession | null {
+  const session = classSessionFromAssignment(classCode, active);
+  const type = saved.assignment_type;
+  const ref = type === 'storyboard' || type === 'free' ? saved.assignment_ref : saved.assignment_id;
+  if (!type || !ref) return session;
+  if (session && session.assignmentType === type && session.assignmentId === ref) return session;
+  return {
+    classCode,
+    classId: active.classId,
+    className: active.className,
+    assignmentType: type,
+    assignmentId: ref,
+    assignmentName: assignmentDisplayName(type, ref, saved.assignment_name),
+  };
+}
+
+/**
  * Activeer de `pendingAssignment` uit de appStore (#78).
  *
  * Wordt aangeroepen vanuit `AssignmentLandingScreen` op "Starten". Zet de
@@ -717,7 +744,7 @@ export async function openSavedComposition(
   if (saved.class_code) {
     try {
       const assignment = await getActiveAssignment(saved.class_code);
-      const session = assignment ? classSessionFromAssignment(saved.class_code, assignment) : null;
+      const session = assignment ? classSessionForSavedWork(saved.class_code, assignment, saved) : null;
       if (session) {
         // Volgorde: setClassSession reset submissionId/synced, dus die erná.
         useAppStore.getState().setClassSession(session);

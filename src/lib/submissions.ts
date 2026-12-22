@@ -16,6 +16,7 @@ import { parseCompositionData, CompositionDataSchema } from '../utils/schemas';
 import { logger } from '../utils/logger';
 import i18n from '../i18n';
 import type { CompositionData } from '../types';
+import type { AssignmentType } from './assignments';
 import { logUsageEvent } from '../utils/usageStats';
 
 interface SubmitCompositionParams {
@@ -414,6 +415,15 @@ export interface SavedOnlineComposition {
   /** Klascode van de klas waarbij deze inzending hoort (migratie 028) —
    *  hiermee kan de bewaarcode de klas-sessie herstellen */
   class_code?: string | null;
+  /** Opdracht waarbij dit werk is ingeleverd (migratie 051) — undefined zolang
+   *  die migratie niet gedraaid is, null als het werk geen opdracht heeft */
+  assignment_type?: AssignmentType | null;
+  /** template-/praatplaat-id */
+  assignment_id?: string | null;
+  /** storyboard-registry-id of thema-id */
+  assignment_ref?: string | null;
+  /** Naam van de template of praatplaat; null als die is verwijderd */
+  assignment_name?: string | null;
 }
 
 /**

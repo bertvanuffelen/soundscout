@@ -29,6 +29,8 @@ export interface StageMissionProps {
   steps: StageStep[];
   session: ClassSession | null;
   isPraatplaat: boolean;
+  /** Dit werk hoort bij een opdracht die niet meer klaarstaat: noem die */
+  oldAssignmentName: string | null;
   toasts: { type: 'success' | 'error' | 'info'; message: string }[];
   // Luisteren
   onListen: () => void;
@@ -112,7 +114,7 @@ export function StageMission(props: StageMissionProps) {
       case 'title': return t('podium.titleStep.title');
       case 'spot': return t('podium.spot.title');
       case 'mirror': return t('luisterspiegel.title');
-      case 'hand': return isPraatplaat ? t('podium.hand.titlePraatplaat') : t('podium.hand.title', { className: session?.className ?? '' });
+      case 'hand': return props.oldAssignmentName ? t('podium.hand.title', { className: props.oldAssignmentName }) : isPraatplaat ? t('podium.hand.titlePraatplaat') : t('podium.hand.title', { className: session?.className ?? '' });
       case 'save': return t('podium.save.title');
       case 'post': return t('podium.post.title');
       case 'peer': return t('podium.peer.title');
@@ -253,6 +255,8 @@ export function StageMission(props: StageMissionProps) {
       case 'hand': {
         const label = props.isSubmitting
           ? t('podium.hand.sending')
+          : props.oldAssignmentName
+          ? t('podium.hand.title', { className: props.oldAssignmentName })
           : props.versionInfo
             ? t('podium.hand.version', { n: version + 1 })
             : isPraatplaat ? t('podium.hand.buttonPraatplaat') : t('podium.hand.button');
