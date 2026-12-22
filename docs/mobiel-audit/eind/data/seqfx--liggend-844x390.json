@@ -1,0 +1,641 @@
+{
+ "flow": "Sequencer op de telefoon",
+ "viewport": {
+  "id": "liggend-844x390",
+  "label": "Liggend 844×390",
+  "width": 844,
+  "height": 390
+ },
+ "shots": [
+  {
+   "id": "s-01-ritme",
+   "flow": "Sequencer op de telefoon",
+   "name": "Sequencer ritme (volledig scherm)",
+   "route": "/studio → sequence",
+   "component": "PhoneSequencerScreen",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/s-01-ritme.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 97,
+    "under44": [
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Patroon bewerken <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister: Ritme 1 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Geluiden inklappen <button>",
+      "w": 24,
+      "h": 342
+     },
+     {
+      "label": "Stap 1 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 2 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 3 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 4 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 5 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 6 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 7 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 8 <button>",
+      "w": 39,
+      "h": 44
+     }
+    ],
+    "under44Count": 70,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [
+     "Terug naar plattegrond <button> × Klaar <button>",
+     "Afspelen <button> × Klaar <button>",
+     "Terug <button> × Naam wijzigen: Ritme 1 <button>",
+     "Herhalen <button> × Naam wijzigen: Ritme 1 <button>",
+     "Ongedaan maken <button> × −4 tellen <button>",
+     "Naar Podium <button> × +4 tellen <button>",
+     "Naar Podium <button> × Meer <button>",
+     "Verzamel meer geluiden <button> × Instellingen voor Lach <button>",
+     "+ Sequence <button> × Instellingen voor Lach <button>",
+     "+ Geluidseffect <button> × Stap 1 <button>",
+     "Sleep naar tijdlijn <div> × Instellingen voor Geit <button>",
+     "Sleep naar tijdlijn <div> × Stap 1 <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Studio",
+     "Geluiden",
+     "Ritme 1"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "s-02-spoorinstellingen",
+   "flow": "Sequencer op de telefoon",
+   "name": "Spoorinstellingen achter de naam",
+   "route": "→ tik op naam",
+   "component": "TrackSettingsPanel",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/s-02-spoorinstellingen.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 448,
+     "h": 370,
+     "top": 10,
+     "bottom": 380,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 9,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "s-03-inkorten",
+   "flow": "Sequencer op de telefoon",
+   "name": "Sequencer inkorten (volledig scherm)",
+   "route": "→ Geluid knippen",
+   "component": "SequencerTrimModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/s-03-inkorten.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 812,
+     "h": 166,
+     "top": 92,
+     "bottom": 258,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "Luister <button>",
+      "w": 91,
+      "h": 40
+     },
+     {
+      "label": "Annuleren <button>",
+      "w": 93,
+      "h": 40
+     },
+     {
+      "label": "Toepassen <button>",
+      "w": 93,
+      "h": 40
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "s-04-tellen-9-16",
+   "flow": "Sequencer op de telefoon",
+   "name": "Tel 9–16 (staand)",
+   "route": "→ Tel 9–16",
+   "component": "StepPager",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/s-04-tellen-9-16.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 97,
+    "under44": [
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Patroon bewerken <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister: Ritme 1 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Geluiden inklappen <button>",
+      "w": 24,
+      "h": 342
+     },
+     {
+      "label": "Stap 1 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 2 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 3 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 4 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 5 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 6 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 7 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 8 <button>",
+      "w": 39,
+      "h": 44
+     }
+    ],
+    "under44Count": 70,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [
+     "Terug naar plattegrond <button> × Klaar <button>",
+     "Afspelen <button> × Klaar <button>",
+     "Terug <button> × Naam wijzigen: Ritme 1 <button>",
+     "Herhalen <button> × Naam wijzigen: Ritme 1 <button>",
+     "Ongedaan maken <button> × −4 tellen <button>",
+     "Naar Podium <button> × +4 tellen <button>",
+     "Naar Podium <button> × Meer <button>",
+     "Verzamel meer geluiden <button> × Instellingen voor Lach <button>",
+     "+ Sequence <button> × Instellingen voor Lach <button>",
+     "+ Geluidseffect <button> × Stap 1 <button>",
+     "Sleep naar tijdlijn <div> × Instellingen voor Geit <button>",
+     "Sleep naar tijdlijn <div> × Stap 1 <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Studio",
+     "Geluiden",
+     "Ritme 1"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "s-05-menu",
+   "flow": "Sequencer op de telefoon",
+   "name": "Meer-menu",
+   "route": "→ ⋯",
+   "component": "PhoneSequencerScreen",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/s-05-menu.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 100,
+    "under44": [
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Patroon bewerken <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister: Ritme 1 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Geluiden inklappen <button>",
+      "w": 24,
+      "h": 342
+     },
+     {
+      "label": "Stap 1 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 2 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 3 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 4 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 5 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 6 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 7 <button>",
+      "w": 39,
+      "h": 44
+     },
+     {
+      "label": "Stap 8 <button>",
+      "w": 39,
+      "h": 44
+     }
+    ],
+    "under44Count": 70,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [
+     "Terug naar plattegrond <button> × Klaar <button>",
+     "Afspelen <button> × Klaar <button>",
+     "Terug <button> × Naam wijzigen: Ritme 1 <button>",
+     "Herhalen <button> × Naam wijzigen: Ritme 1 <button>",
+     "Ongedaan maken <button> × −4 tellen <button>",
+     "Naar Podium <button> × +4 tellen <button>",
+     "Naar Podium <button> × Meer <button>",
+     "Verzamel meer geluiden <button> × Instellingen voor Lach <button>",
+     "+ Sequence <button> × Instellingen voor Lach <button>",
+     "+ Geluidseffect <button> × Stap 1 <button>",
+     "Sleep naar tijdlijn <div> × Instellingen voor Geit <button>",
+     "Sleep naar tijdlijn <div> × Stap 1 <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Studio",
+     "Geluiden",
+     "Ritme 1"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "s-06-melodie",
+   "flow": "Sequencer op de telefoon",
+   "name": "Sequencer melodie (volledig scherm)",
+   "route": "/studio → melodie",
+   "component": "MelodyEditor",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/s-06-melodie.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/s-06-melodie--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 134,
+    "under44": [
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Patroon bewerken <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister: Ritme 1 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Patroon bewerken <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister: Melodie 1 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Geluiden inklappen <button>",
+      "w": 24,
+      "h": 342
+     },
+     {
+      "label": "<input.w-24.sm:w-32>",
+      "w": 128,
+      "h": 16
+     }
+    ],
+    "under44Count": 9,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "Terug naar plattegrond <button> × Klaar <button>",
+     "Afspelen <button> × Klaar <button>",
+     "Terug <button> × Naam wijzigen: Melodie 1 <button>",
+     "Herhalen <button> × Naam wijzigen: Melodie 1 <button>",
+     "Ongedaan maken <button> × −4 tellen <button>",
+     "Naar Podium <button> × +4 tellen <button>",
+     "Naar Podium <button> × Meer <button>",
+     "Verzamel meer geluiden <button> × Klank: Warm <button>",
+     "+ Sequence <button> × Klank: Warm <button>",
+     "+ Sequence <button> × Octaaf eraf <button>",
+     "+ Geluidseffect <button> × Octaaf eraf <button>",
+     "Sleep naar tijdlijn <div> × B5, tel 1 <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Studio",
+     "Geluiden",
+     "Ritme 1",
+     "Melodie 1"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Warm2 octavenSwingSterkteB5A5G5F5E5D5C5B",
+      "visible": 342,
+      "total": 734
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

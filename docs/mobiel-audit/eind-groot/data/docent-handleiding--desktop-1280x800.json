@@ -1,0 +1,191 @@
+{
+ "flow": "Docent · handleiding",
+ "viewport": {
+  "id": "desktop-1280x800",
+  "label": "Desktop 1280×800",
+  "width": 1280,
+  "height": 800
+ },
+ "shots": [
+  {
+   "id": "d-80-handleiding",
+   "flow": "Docent · handleiding",
+   "name": "Handleiding — overzicht",
+   "route": "/handleiding",
+   "component": "TeacherGuideScreen",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-80-handleiding.jpg",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/desktop-1280x800/d-80-handleiding--pagina.jpg",
+     "w": 1280,
+     "h": 1851
+    }
+   ],
+   "metrics": {
+    "url": "/handleiding",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 1051,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 17,
+    "under44": [
+     {
+      "label": "Terug naar dashboard <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-81-handleiding-sectie",
+   "flow": "Docent · handleiding",
+   "name": "Handleiding — tweede sectie open",
+   "route": "/handleiding → tweede sectie",
+   "component": "TeacherGuideScreen",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-81-handleiding-sectie.jpg",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/desktop-1280x800/d-81-handleiding-sectie--pagina.jpg",
+     "w": 1280,
+     "h": 1919
+    }
+   ],
+   "metrics": {
+    "url": "/handleiding",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 1119,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 17,
+    "under44": [
+     {
+      "label": "Terug naar dashboard <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-82-handleiding-sequencer",
+   "flow": "Docent · handleiding",
+   "name": "Handleiding — sectie met animatie (De sequencer)",
+   "route": "/handleiding?section=sequencer",
+   "component": "TeacherGuideScreen · SoundScoutAnimation",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-82-handleiding-sequencer.jpg",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/desktop-1280x800/d-82-handleiding-sequencer--pagina.jpg",
+     "w": 1280,
+     "h": 2752
+    }
+   ],
+   "metrics": {
+    "url": "/handleiding",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 1952,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 17,
+    "under44": [
+     {
+      "label": "Terug naar dashboard <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

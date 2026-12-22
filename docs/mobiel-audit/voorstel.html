@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobiel indelingsvoorstel SoundScout</title>
+<link rel="stylesheet" href="assets/review.css">
+<link rel="stylesheet" href="assets/voorstel.css">
+</head>
+<body>
+<header class="top" style="position:static">
+  <div class="top-inner">
+    <div class="brand">
+      <p class="eyebrow">SoundScout · mobiel</p>
+      <h1>Indelingsvoorstel telefoon</h1>
+      <p class="meta">11 voorstellen · staand en liggend · schetsen op ware grootte naast de huidige schermen</p>
+    </div>
+    <div class="actions">
+      <span class="saved" id="saved" aria-live="polite"></span>
+      <button class="btn btn-primary" id="copy">Kopieer mijn reactie</button>
+      <button class="btn" id="download">Download als tekst</button>
+      <a class="btn" href="index.html">Naar de audit</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card vintro">
+    <h2>Zo lees je dit</h2>
+    <p>Per scherm staat links wat er nu misgaat en wat ik voorstel; rechts de schets van het voorstel (gele rand) en daaronder de huidige foto. De rode cijfers in de schetsen horen bij de genummerde punten. Tik op een schets of foto om hem groot te zien.</p>
+    <p>Dit zijn schetsen van de indeling, geen eindontwerp: kleuren en iconen volgen de huidige huisstijl. Kies per voorstel akkoord, akkoord met aanpassing of niet doen, en schrijf erbij wat anders moet. Alles wordt in deze browser bewaard; met "Kopieer mijn reactie" plak je het terug in het gesprek.</p>
+    <h3 style="font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:16px 0 0">Zes regels voor alle schermen</h3>
+    <div class="rules" id="rules"></div>
+    <div class="vtoc" id="toc"></div>
+    <label style="display:grid;gap:6px;margin-top:16px;font-weight:800">Algemene reactie
+      <textarea id="general" style="width:100%;min-height:70px;border-radius:12px;border:2px solid var(--border-subtle);padding:10px 12px;font:inherit" placeholder="Wat vind je van de richting als geheel?"></textarea>
+    </label>
+  </section>
+  <div id="props" style="display:grid;gap:18px"></div>
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close btn" id="lb-close" aria-label="Sluiten">Sluiten</button>
+  <button class="lb-nav lb-prev btn" id="lb-prev" aria-label="Vorige">Vorige</button>
+  <figure><div id="lb-host" class="mockhost"></div><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next btn" id="lb-next" aria-label="Volgende">Volgende</button>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="assets/voorstel-mocks.js"></script>
+<script src="assets/voorstel.js"></script>
+</body>
+</html>

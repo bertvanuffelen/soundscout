@@ -1,0 +1,450 @@
+{
+ "flow": "Docent · klaspagina",
+ "viewport": {
+  "id": "staand-390x844",
+  "label": "Staand 390×844",
+  "width": 390,
+  "height": 844
+ },
+ "shots": [
+  {
+   "id": "d-30-klas-live",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — 2 · Tijdens de les (ingeleverd)",
+   "route": "/docent → Open klas",
+   "component": "ClassDetail · ClassLiveTab",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-30-klas-live.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-30-klas-live--pagina.jpg",
+     "w": 390,
+     "h": 1170
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 326,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 16,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Les afronden <button>",
+      "w": 131,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     },
+     {
+      "text": "12 min",
+      "px": 11
+     },
+     {
+      "text": "Beluisterd",
+      "px": 11
+     },
+     {
+      "text": "18 min",
+      "px": 11
+     },
+     {
+      "text": "Feedback gegeven",
+      "px": 11
+     },
+     {
+      "text": "25 min",
+      "px": 11
+     },
+     {
+      "text": "Feedback gegeven",
+      "px": 11
+     },
+     {
+      "text": "31 min",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     },
+     {
+      "text": "40 min",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 11,
+    "truncated": [
+     "Zandbak-soundscape met een heel lange titel"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-31-klas-live-bezig",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — Tijdens de les (nog bezig)",
+   "route": "klas → tab nog bezig",
+   "component": "ClassLiveTab",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-31-klas-live-bezig.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-31-klas-live-bezig--pagina.jpg",
+     "w": 390,
+     "h": 965
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 121,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 13,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Les afronden <button>",
+      "w": 131,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Bezig",
+      "px": 11
+     },
+     {
+      "text": "laatst opgeslagen 3 min",
+      "px": 11
+     },
+     {
+      "text": "Bezig",
+      "px": 11
+     },
+     {
+      "text": "laatst opgeslagen 5 min",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-32-inzending-speler",
+   "flow": "Docent · klaspagina",
+   "name": "Inzending bekijken (in bewerking) — teacher-review",
+   "route": "klas → nog bezig → Yara",
+   "component": "SubmissionPlayer · PresentationSurface (teacher-review)",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.waitFor: Timeout 10000ms exceeded."
+  },
+  {
+   "id": "d-33-les-afronden",
+   "flow": "Docent · klaspagina",
+   "name": "Les afronden — bevestiging",
+   "route": "klas → Les afronden",
+   "component": "ClassLiveTab · Modal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-34-klas-klaarzetten",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — 1 · Klaarzetten (opdracht + leerlingcodes)",
+   "route": "klas → tab 1 · Klaarzetten",
+   "component": "ClassPrepareTab · ClassMembersPanel",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-35-klas-meer-opties",
+   "flow": "Docent · klaspagina",
+   "name": "Klaarzetten — Meer opties open (instellingen + peer review)",
+   "route": "klas → Klaarzetten → Meer opties",
+   "component": "LiveAssignmentSettings · PeerReviewSettings",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-36-klas-verwijderen",
+   "flow": "Docent · klaspagina",
+   "name": "Klas verwijderen — bevestiging",
+   "route": "klas → Meer opties → Klas verwijderen…",
+   "component": "Modal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-37-zoals-leerlingen",
+   "flow": "Docent · klaspagina",
+   "name": "Zoals leerlingen het zien (modal)",
+   "route": "klas → Klaarzetten → Zoals leerlingen het zien",
+   "component": "StudentViewModal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-38-opdracht-stoppen",
+   "flow": "Docent · klaspagina",
+   "name": "Opdracht stoppen — bevestiging",
+   "route": "klas → Klaarzetten → Opdracht stoppen…",
+   "component": "Modal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-39-codebord-klas",
+   "flow": "Docent · klaspagina",
+   "name": "Op het bord (vanaf klaspagina)",
+   "route": "klas → Op het bord",
+   "component": "ClassCodeBoard",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-40-klas-terugkijken",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — 3 · Terugkijken (eerdere opdrachten)",
+   "route": "klas → tab 3 · Terugkijken",
+   "component": "ClassReviewTab · PeerFeedbackOverview",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-41-meer-acties-menu",
+   "flow": "Docent · klaspagina",
+   "name": "Terugkijken — Meer acties (menu)",
+   "route": "klas → Terugkijken → Meer acties",
+   "component": "ClassReviewTab",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-42-album-delen",
+   "flow": "Docent · klaspagina",
+   "name": "Klas-album delen (modal)",
+   "route": "klas → Meer acties → Delen met ouders",
+   "component": "ShareAlbumModal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-43-album-delen-qr",
+   "flow": "Docent · klaspagina",
+   "name": "Klas-album delen — met QR-code",
+   "route": "album delen → Toon QR-code",
+   "component": "ShareAlbumModal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-44-praatplaat-delen-keuze",
+   "flow": "Docent · klaspagina",
+   "name": "Praatplaat delen — wat wil je delen? (modal)",
+   "route": "klas → Meer acties (praatplaat) → Delen",
+   "component": "ClassDetail · Modal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-45-praatplaat-delen",
+   "flow": "Docent · klaspagina",
+   "name": "Praatplaat delen — het bord (modal)",
+   "route": "Wat wil je delen? → Het bord",
+   "component": "SharePraatplaatModal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-46-opdracht-uit-lijst",
+   "flow": "Docent · klaspagina",
+   "name": "Opdracht uit de lijst halen — bevestiging",
+   "route": "klas → Meer acties → Uit de lijst halen",
+   "component": "Modal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-47-peer-overzicht",
+   "flow": "Docent · klaspagina",
+   "name": "Wat klasgenoten ervan vonden (modal)",
+   "route": "klas → Terugkijken → Bekijk alles",
+   "component": "PeerFeedbackOverview",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-48-peer-overzicht-gegeven",
+   "flow": "Docent · klaspagina",
+   "name": "Wat klasgenoten ervan vonden — Gegeven",
+   "route": "peer-overzicht → Gegeven",
+   "component": "PeerFeedbackOverview",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-49-presenteren-keuze",
+   "flow": "Docent · klaspagina",
+   "name": "Presenteren — wat wil je presenteren? (modal)",
+   "route": "klas → Presenteren",
+   "component": "ClassDetail · Modal",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-50-presenteren",
+   "flow": "Docent · klaspagina",
+   "name": "Presenteren — teacher-present (storyboard, zijpaneel standaard)",
+   "route": "Presenteren → Actieve opdracht",
+   "component": "ClassPresentationView · PresentationSurface (teacher-present)",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-51-presenteren-feedback",
+   "flow": "Docent · klaspagina",
+   "name": "Presenteren — feedbackrij open",
+   "route": "presenteren → Feedback geven",
+   "component": "PresentationSurface · FeedbackPanel",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  {
+   "id": "d-52-presenteren-montage",
+   "flow": "Docent · klaspagina",
+   "name": "Presenteren — montagelijn open",
+   "route": "presenteren → Open montage",
+   "component": "PresentationSurface",
+   "viewport": "staand-390x844",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 6000ms exceeded."
+  }
+ ]
+}

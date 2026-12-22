@@ -1,0 +1,1126 @@
+{
+ "flow": "Docent · leskaarten",
+ "viewport": {
+  "id": "klein-360x740",
+  "label": "Kleine telefoon 360×740",
+  "width": 360,
+  "height": 740
+ },
+ "shots": [
+  {
+   "id": "d-70-leskaarten",
+   "flow": "Docent · leskaarten",
+   "name": "Lesideeën — lijst + detail (Robotfabriek)",
+   "route": "/docent → tab Lesideeën",
+   "component": "LessonCardsTab",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-70-leskaarten.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/d-70-leskaarten--pagina.jpg",
+     "w": 360,
+     "h": 2460
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1720,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 24,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Handleiding <button>",
+      "w": 97,
+      "h": 20
+     },
+     {
+      "label": "Uitloggen <button>",
+      "w": 82,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zo werk je met lesideeën <button>",
+      "w": 286,
+      "h": 28
+     },
+     {
+      "label": "Bekijk de volledige handleiding <button>",
+      "w": 219,
+      "h": 20
+     },
+     {
+      "label": "Nieuwe leskaart <button>",
+      "w": 127,
+      "h": 36
+     },
+     {
+      "label": "Alle <button>",
+      "w": 49,
+      "h": 26
+     },
+     {
+      "label": "De Stad <button>",
+      "w": 70,
+      "h": 26
+     },
+     {
+      "label": "Algemeen <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 3-4 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 5-6 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 7-8 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Zet klaar voor een klas <button>",
+      "w": 194,
+      "h": 40
+     }
+    ],
+    "under44Count": 14,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 10
+     },
+     {
+      "text": "Storyboard",
+      "px": 10
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 10
+     },
+     {
+      "text": "Template",
+      "px": 10
+     },
+     {
+      "text": "Template",
+      "px": 10
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 10
+     },
+     {
+      "text": "Ingebouwd",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 7,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-71-leskaarten-uitleg-dicht",
+   "flow": "Docent · leskaarten",
+   "name": "Lesideeën — uitlegblok ingeklapt",
+   "route": "Lesideeën → Zo werk je met lesideeën",
+   "component": "HowItWorksSteps",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-71-leskaarten-uitleg-dicht.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/d-71-leskaarten-uitleg-dicht--pagina.jpg",
+     "w": 360,
+     "h": 1855
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1115,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 23,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Handleiding <button>",
+      "w": 97,
+      "h": 20
+     },
+     {
+      "label": "Uitloggen <button>",
+      "w": 82,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zo werk je met lesideeën <button>",
+      "w": 286,
+      "h": 28
+     },
+     {
+      "label": "Nieuwe leskaart <button>",
+      "w": 127,
+      "h": 36
+     },
+     {
+      "label": "Alle <button>",
+      "w": 49,
+      "h": 26
+     },
+     {
+      "label": "De Stad <button>",
+      "w": 70,
+      "h": 26
+     },
+     {
+      "label": "Algemeen <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 3-4 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 5-6 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 7-8 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Zet klaar voor een klas <button>",
+      "w": 194,
+      "h": 40
+     }
+    ],
+    "under44Count": 13,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 10
+     },
+     {
+      "text": "Storyboard",
+      "px": 10
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 10
+     },
+     {
+      "text": "Template",
+      "px": 10
+     },
+     {
+      "text": "Template",
+      "px": 10
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 10
+     },
+     {
+      "text": "Ingebouwd",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 7,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-72-leskaart-detail-eigen",
+   "flow": "Docent · leskaarten",
+   "name": "Lesideeën — eigen leskaart gekozen (met fasen)",
+   "route": "Lesideeën → Hard en zacht in de stad",
+   "component": "LessonCardsTab",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-72-leskaart-detail-eigen.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/d-72-leskaart-detail-eigen--pagina.jpg",
+     "w": 360,
+     "h": 1657
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 917,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 25,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Handleiding <button>",
+      "w": 97,
+      "h": 20
+     },
+     {
+      "label": "Uitloggen <button>",
+      "w": 82,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zo werk je met lesideeën <button>",
+      "w": 286,
+      "h": 28
+     },
+     {
+      "label": "Nieuwe leskaart <button>",
+      "w": 127,
+      "h": 36
+     },
+     {
+      "label": "Alle <button>",
+      "w": 49,
+      "h": 26
+     },
+     {
+      "label": "De Stad <button>",
+      "w": 70,
+      "h": 26
+     },
+     {
+      "label": "Algemeen <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 3-4 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 5-6 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 7-8 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Zet klaar voor een klas <button>",
+      "w": 194,
+      "h": 40
+     },
+     {
+      "label": "Bewerken <button>",
+      "w": 118,
+      "h": 40
+     }
+    ],
+    "under44Count": 15,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 10
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 10
+     },
+     {
+      "text": "Template",
+      "px": 10
+     },
+     {
+      "text": "Template",
+      "px": 10
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-73-leskaart-filter",
+   "flow": "Docent · leskaarten",
+   "name": "Lesideeën — filter Groep 7-8",
+   "route": "Lesideeën → Groep 7-8",
+   "component": "LessonCardsTab",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-73-leskaart-filter.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/d-73-leskaart-filter--pagina.jpg",
+     "w": 360,
+     "h": 1573
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 833,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 24,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Handleiding <button>",
+      "w": 97,
+      "h": 20
+     },
+     {
+      "label": "Uitloggen <button>",
+      "w": 82,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zo werk je met lesideeën <button>",
+      "w": 286,
+      "h": 28
+     },
+     {
+      "label": "Nieuwe leskaart <button>",
+      "w": 127,
+      "h": 36
+     },
+     {
+      "label": "Alle <button>",
+      "w": 49,
+      "h": 26
+     },
+     {
+      "label": "De Stad <button>",
+      "w": 70,
+      "h": 26
+     },
+     {
+      "label": "Algemeen <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 3-4 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 5-6 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Groep 7-8 <button>",
+      "w": 82,
+      "h": 26
+     },
+     {
+      "label": "Zet klaar voor een klas <button>",
+      "w": 194,
+      "h": 40
+     },
+     {
+      "label": "Bewerken <button>",
+      "w": 118,
+      "h": 40
+     }
+    ],
+    "under44Count": 15,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 10
+     },
+     {
+      "text": "Storyboard",
+      "px": 10
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 10
+     },
+     {
+      "text": "Template",
+      "px": 10
+     },
+     {
+      "text": "Template",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-74-leskaart-activeren",
+   "flow": "Docent · leskaarten",
+   "name": "Leskaart klaarzetten — voor welke klas? (modal)",
+   "route": "Lesideeën → Zet klaar voor een klas",
+   "component": "ActivateLessonCardModal",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-74-leskaart-activeren.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1048,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 280,
+     "h": 434,
+     "top": 153,
+     "bottom": 587,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "<input.accent-accent-500>",
+      "w": 13,
+      "h": 13
+     },
+     {
+      "label": "<input.accent-accent-500>",
+      "w": 13,
+      "h": 13
+     },
+     {
+      "label": "<input.accent-accent-500>",
+      "w": 13,
+      "h": 13
+     },
+     {
+      "label": "<input.accent-accent-500>",
+      "w": 13,
+      "h": 13
+     },
+     {
+      "label": "Zet de code op het bord <button>",
+      "w": 248,
+      "h": 40
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Groep 7B — muziekles donderdag"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-75-leskaart-editor",
+   "flow": "Docent · leskaarten",
+   "name": "Nieuwe leskaart (modal) — bovenkant",
+   "route": "Lesideeën → Nieuwe leskaart",
+   "component": "LessonCardEditorModal",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-75-leskaart-editor.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/d-75-leskaart-editor--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1048,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 708,
+     "top": 16,
+     "bottom": 724,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "Standaardtekst <button>",
+      "w": 296,
+      "h": 38
+     },
+     {
+      "label": "Kies bestaande <button>",
+      "w": 296,
+      "h": 38
+     },
+     {
+      "label": "Zelf maken <button>",
+      "w": 296,
+      "h": 38
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 10
+     },
+     {
+      "text": "Storyboard",
+      "px": 10
+     },
+     {
+      "text": "Template",
+      "px": 10
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 4,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Wat gaan je leerlingen doen?Samen één pl",
+      "visible": 660,
+      "total": 1481
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-76-leskaart-editor-bron",
+   "flow": "Docent · leskaarten",
+   "name": "Nieuwe leskaart — bron kiezen (platen met afbeelding)",
+   "route": "Nieuwe leskaart → Kies een bron",
+   "component": "LessonCardEditorModal · SourceGrid",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-76-leskaart-editor-bron.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/d-76-leskaart-editor-bron--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1048,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 708,
+     "top": 16,
+     "bottom": 724,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Terug naar de leskaart <button>",
+      "w": 168,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Het Sinterklaaspaleis",
+     "De Kinderboerderij"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Terug naar de leskaartKoningsdagRobotfab",
+      "visible": 660,
+      "total": 1213
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-77-leskaart-editor-ingevuld",
+   "flow": "Docent · leskaarten",
+   "name": "Nieuwe leskaart — ingevuld (storyboard, eigen uitleg, fase)",
+   "route": "Nieuwe leskaart → invullen",
+   "component": "LessonCardEditorModal",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-77-leskaart-editor-ingevuld.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/d-77-leskaart-editor-ingevuld--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1048,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 708,
+     "top": 16,
+     "bottom": 724,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Standaardtekst <button>",
+      "w": 296,
+      "h": 38
+     },
+     {
+      "label": "Kies bestaande <button>",
+      "w": 296,
+      "h": 38
+     },
+     {
+      "label": "Zelf maken <button>",
+      "w": 296,
+      "h": 38
+     },
+     {
+      "label": "Bijv. Zo werkt deze opdracht <input>",
+      "w": 270,
+      "h": 38
+     },
+     {
+      "label": "Bijv. Verzamel geluiden op de kaart. <input>",
+      "w": 210,
+      "h": 38
+     },
+     {
+      "label": "Punt verwijderen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Punt toevoegen <button>",
+      "w": 120,
+      "h": 20
+     },
+     {
+      "label": "<input.mt-0.5.w-4>",
+      "w": 13,
+      "h": 16
+     }
+    ],
+    "under44Count": 8,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Template",
+      "px": 10
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Wat gaan je leerlingen doen?Samen één pl",
+      "visible": 660,
+      "total": 1902
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-78-leskaart-editor-leerling",
+   "flow": "Docent · leskaarten",
+   "name": "Nieuwe leskaart — voorbeeld Leerling",
+   "route": "Nieuwe leskaart → tab Leerling",
+   "component": "LessonCardEditorModal · StudentPreview",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-78-leskaart-editor-leerling.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/d-78-leskaart-editor-leerling--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1048,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 708,
+     "top": 16,
+     "bottom": 724,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "Alle groepenGroep 1-2Groep 3-4Groep 5-6Groep 7-8 <select>",
+      "w": 296,
+      "h": 39
+     },
+     {
+      "label": "https://… <input>",
+      "w": 296,
+      "h": 38
+     },
+     {
+      "label": "Fase toevoegen <button>",
+      "w": 103,
+      "h": 16
+     },
+     {
+      "label": "Naam <input>",
+      "w": 296,
+      "h": 38
+     },
+     {
+      "label": "Omschrijving <input>",
+      "w": 26,
+      "h": 38
+     },
+     {
+      "label": "Leskaart <button>",
+      "w": 72,
+      "h": 24
+     },
+     {
+      "label": "Leerling <button>",
+      "w": 70,
+      "h": 24
+     }
+    ],
+    "under44Count": 7,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Opdracht",
+      "px": 11
+     },
+     {
+      "text": "Bekijk de scènes van het verhaal.",
+      "px": 11
+     },
+     {
+      "text": "Verzamel geluiden op de kaart.",
+      "px": 11
+     },
+     {
+      "text": "Maak een soundscape die bij elke scène past.",
+      "px": 11
+     },
+     {
+      "text": "Klaar? Lever je soundscape in.",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Wat gaan je leerlingen doen?Samen één pl",
+      "visible": 660,
+      "total": 1902
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-79-leskaarten-uitleg-handleiding",
+   "flow": "Docent · leskaarten",
+   "name": "Lesideeën — Uitleg openen (handleiding over de dashboardtab)",
+   "route": "Lesideeën → Uitleg openen",
+   "component": "TeacherGuideScreen (vanuit dashboard)",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/d-79-leskaarten-uitleg-handleiding.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/d-79-leskaarten-uitleg-handleiding--pagina.jpg",
+     "w": 360,
+     "h": 2302
+    }
+   ],
+   "metrics": {
+    "url": "/handleiding",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 1562,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 17,
+    "under44": [
+     {
+      "label": "Terug naar dashboard <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

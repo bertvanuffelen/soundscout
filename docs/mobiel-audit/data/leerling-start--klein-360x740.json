@@ -1,0 +1,536 @@
+{
+ "flow": "Leerling · start",
+ "viewport": {
+  "id": "klein-360x740",
+  "label": "Kleine telefoon 360×740",
+  "width": 360,
+  "height": 740
+ },
+ "shots": [
+  {
+   "id": "l-01-wizard-vorm",
+   "flow": "Leerling · start",
+   "name": "Nieuwe soundscape · stap 1: hoe wil je componeren?",
+   "route": "/ → Nieuwe soundscape",
+   "component": "NewCompositionWizard · ComposeModeScreen",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-01-wizard-vorm.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/l-01-wizard-vorm--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 708,
+     "top": 16,
+     "bottom": 724,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 5,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [
+     "Bij een storyboardMaak een soundscape bij een re <button> × Volgende <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Kies hoe je je soundscape maaktVrij comp",
+      "visible": 584,
+      "total": 643
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-02-wizard-wereld",
+   "flow": "Leerling · start",
+   "name": "Nieuwe soundscape · stap 2: kies je wereld (vrij)",
+   "route": "/ → Volgende",
+   "component": "ThemePicker",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-02-wizard-wereld.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/l-02-wizard-wereld--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 708,
+     "top": 16,
+     "bottom": 724,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 59,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "TerugDe StadBoerderij, speeltuin, gymzaa",
+      "visible": 660,
+      "total": 852
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-03-wizard-afbeelding",
+   "flow": "Leerling · start",
+   "name": "Nieuwe soundscape · bij een afbeelding",
+   "route": "/ → Bij een afbeelding → Volgende",
+   "component": "NewCompositionWizard",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-03-wizard-afbeelding.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/l-03-wizard-afbeelding--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 708,
+     "top": 16,
+     "bottom": 724,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 59,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "TerugKoningsdagDe StadKiezenRobotfabriek",
+      "visible": 660,
+      "total": 778
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-04-wizard-storyboard",
+   "flow": "Leerling · start",
+   "name": "Nieuwe soundscape · bij een storyboard",
+   "route": "/ → Bij een storyboard → Volgende",
+   "component": "StoryboardPicker",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-04-wizard-storyboard.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 329,
+     "top": 206,
+     "bottom": 534,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 4,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 59,
+      "h": 20
+     },
+     {
+      "label": "Bekijk afbeeldingen <button>",
+      "w": 113,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "VerspringenDe StadKiezen <button> × Bekijk afbeeldingen <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-05-storyboard-lightbox",
+   "flow": "Leerling · start",
+   "name": "Storyboard-afbeeldingen bekijken",
+   "route": "/ → Bekijk afbeeldingen",
+   "component": "StoryboardLightbox",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-05-storyboard-lightbox.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 183,
+     "top": 262,
+     "bottom": 446,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "Vorige afbeelding <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volgende afbeelding <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Ga naar afbeelding 1 <button>",
+      "w": 24,
+      "h": 8
+     },
+     {
+      "label": "Ga naar afbeelding 2 <button>",
+      "w": 8,
+      "h": 8
+     },
+     {
+      "label": "Ga naar afbeelding 3 <button>",
+      "w": 8,
+      "h": 8
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-06-code-modal",
+   "flow": "Leerling · start",
+   "name": "\"Ik heb een code\"",
+   "route": "/ → Ik heb een code",
+   "component": "ShareCodeModal · ShareCodeInput",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-06-code-modal.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 225,
+     "top": 258,
+     "bottom": 483,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Voer code in"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-07-code-onbekend",
+   "flow": "Leerling · start",
+   "name": "Code niet gevonden (foutmelding)",
+   "route": "/ → code 123456",
+   "component": "ShareCodeInput",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-07-code-onbekend.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 261,
+     "top": 240,
+     "bottom": 501,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Voer code in"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-08-wereldkiezer",
+   "flow": "Leerling · start",
+   "name": "\"Kies een wereld\"",
+   "route": "/ → Kies een wereld",
+   "component": "ThemePicker",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/l-08-wereldkiezer.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/l-08-wereldkiezer--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 328,
+     "h": 708,
+     "top": 16,
+     "bottom": 724,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 4,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "De StadBoerderij, speeltuin, gymzaal en ",
+      "visible": 660,
+      "total": 820
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

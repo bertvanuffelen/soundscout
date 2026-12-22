@@ -1,0 +1,894 @@
+{
+ "flow": "Leerling · klascode: vrije opdracht en podium",
+ "viewport": {
+  "id": "liggend-844x390",
+  "label": "Liggend 844×390",
+  "width": 844,
+  "height": 390
+ },
+ "shots": [
+  {
+   "id": "k-01-landing-vrij",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Opdracht-landing: vrije opdracht",
+   "route": "/opdracht (klascode)",
+   "component": "AssignmentLandingScreen · OpdrachtkaartCard",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-01-landing-vrij.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/liggend-844x390/k-01-landing-vrij--pagina.jpg",
+     "w": 844,
+     "h": 888
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 498,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-02-kaart-in-klas",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Kaart in de klas (klasbadge)",
+   "route": "/kaart",
+   "component": "MapView · ClassSessionBadge",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-02-kaart-in-klas.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/kaart",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 12,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-03-studio-in-klas",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Studio in de klas",
+   "route": "/studio",
+   "component": "StudioView",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-03-studio-in-klas.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/k-03-studio-in-klas--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 27,
+    "under44": [
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Geluiden inklappen <button>",
+      "w": 24,
+      "h": 342
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 1 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 2 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 3 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 4 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 5 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 6 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 7 <button>",
+      "w": 23,
+      "h": 16
+     }
+    ],
+    "under44Count": 12,
+    "under24Count": 8,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Studio",
+     "Geluiden",
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 342,
+      "total": 424
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-04-podium-in-klas",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Podium in de klas (opdrachtkaart + stappen)",
+   "route": "/podium",
+   "component": "StageMission · OpdrachtCard",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-04-podium-in-klas.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/k-04-podium-in-klas--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 14,
+    "under44": [
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 244,
+      "h": 24
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 229,
+      "h": 32
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Lach",
+     "Hond"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 400
+     },
+     {
+      "label": "Jouw soundscapeOpdrachtMaak een ochtend ",
+      "visible": 390,
+      "total": 713
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-05-podium-inleveren",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Podium: inleveren-stap",
+   "route": "/podium → Lever in",
+   "component": "StageMission",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-05-podium-inleveren.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/k-05-podium-inleveren--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 14,
+    "under44": [
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 244,
+      "h": 24
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 229,
+      "h": 32
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Lach",
+     "Hond"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 400
+     },
+     {
+      "label": "Jouw soundscapeOpdrachtMaak een ochtend ",
+      "visible": 390,
+      "total": 705
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-06-ingeleverd",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Ingeleverd (felicitatie)",
+   "route": "/podium → Lever in",
+   "component": "HandInCelebration",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-06-ingeleverd.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/k-06-ingeleverd--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 14,
+    "under44": [
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 244,
+      "h": 24
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 229,
+      "h": 32
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Lach",
+     "Hond"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 400
+     },
+     {
+      "label": "Jouw soundscapeOpdrachtMaak een ochtend ",
+      "visible": 390,
+      "total": 839
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-07-podium-na-inleveren",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Podium na inleveren (peer-stap open)",
+   "route": "/podium",
+   "component": "StageMission",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-07-podium-na-inleveren.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/k-07-podium-na-inleveren--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 15,
+    "under44": [
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 244,
+      "h": 24
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 229,
+      "h": 32
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Lach",
+     "Hond"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 400
+     },
+     {
+      "label": "Jouw soundscapeOpdrachtMaak een ochtend ",
+      "visible": 390,
+      "total": 791
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-08-peer-review",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Peer review: luisteren en sterren geven",
+   "route": "/podium → Start feedback",
+   "component": "PeerReviewModal · PresentationSurface (peer)",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-08-peer-review.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 468,
+     "h": 258,
+     "top": 60,
+     "bottom": 318,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 18,
+    "under44": [
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "1 van 3 sterren: op weg <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "2 van 3 sterren: goed <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "3 van 3 sterren: top <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "1 van 3 sterren: op weg <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "2 van 3 sterren: goed <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "3 van 3 sterren: top <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "1 van 3 sterren: op weg <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "2 van 3 sterren: goed <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "3 van 3 sterren: top <button>",
+      "w": 32,
+      "h": 32
+     }
+    ],
+    "under44Count": 13,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Hond"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-09-peer-review-sterren",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Peer review: onderdeel na scrollen/sterren",
+   "route": "/podium → peer",
+   "component": "PeerReviewModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-09-peer-review-sterren.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 468,
+     "h": 258,
+     "top": 60,
+     "bottom": 318,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 18,
+    "under44": [
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "1 van 3 sterren: op weg <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "2 van 3 sterren: goed <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "3 van 3 sterren: top <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "1 van 3 sterren: op weg <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "2 van 3 sterren: goed <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "3 van 3 sterren: top <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "1 van 3 sterren: op weg <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "2 van 3 sterren: goed <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "3 van 3 sterren: top <button>",
+      "w": 32,
+      "h": 32
+     }
+    ],
+    "under44Count": 13,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Hond"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-10-klaar-stoppen",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "\"Klaar, ik stop\"-bevestiging",
+   "route": "/podium → Klaar, ik stop",
+   "component": "StageView (finish-modal)",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-10-klaar-stoppen.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 448,
+     "h": 183,
+     "top": 104,
+     "bottom": 286,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

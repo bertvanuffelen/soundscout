@@ -1,0 +1,794 @@
+{
+ "flow": "Docent · klaspagina",
+ "viewport": {
+  "id": "staand-390x844",
+  "label": "Staand 390×844",
+  "width": 390,
+  "height": 844
+ },
+ "shots": [
+  {
+   "id": "d-55-klas-leeg",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — nog niets klaargezet",
+   "route": "/docent → Open klas (Groep 5)",
+   "component": "ClassDetail · ClassPrepareTab",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-55-klas-leeg.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-55-klas-leeg--pagina.jpg",
+     "w": 390,
+     "h": 1032
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 188,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 10,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Klas verwijderen… <button>",
+      "w": 156,
+      "h": 40
+     },
+     {
+      "label": "<input.w-20.px-3>",
+      "w": 80,
+      "h": 36
+     },
+     {
+      "label": "Maak codes <button>",
+      "w": 81,
+      "h": 36
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-56-klascode-overlay",
+   "flow": "Docent · klaspagina",
+   "name": "Klascode groot (overlay, zonder opdracht)",
+   "route": "lege klas → Op het bord",
+   "component": "ClassCodeOverlay",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-56-klascode-overlay.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-56-klascode-overlay--pagina.jpg",
+     "w": 390,
+     "h": 1032
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 188,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Klas verwijderen… <button>",
+      "w": 156,
+      "h": 40
+     },
+     {
+      "label": "<input.w-20.px-3>",
+      "w": 80,
+      "h": 36
+     },
+     {
+      "label": "Maak codes <button>",
+      "w": 81,
+      "h": 36
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "Switch to English <button> × Sluiten <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-57-leerlingcodes-maken",
+   "flow": "Docent · klaspagina",
+   "name": "Leerlingcodes — net aangemaakt",
+   "route": "lege klas → Maak codes",
+   "component": "ClassMembersPanel",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-57-leerlingcodes-maken.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-57-leerlingcodes-maken--pagina.jpg",
+     "w": 390,
+     "h": 2539
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 1695,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 37,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Klas verwijderen… <button>",
+      "w": 156,
+      "h": 40
+     },
+     {
+      "label": "Print kaartjes <button>",
+      "w": 113,
+      "h": 36
+     },
+     {
+      "label": "Bewaar voor volgend jaar <button>",
+      "w": 180,
+      "h": 36
+     },
+     {
+      "label": "<input.w-20.px-3>",
+      "w": 80,
+      "h": 36
+     },
+     {
+      "label": "Maak codes <button>",
+      "w": 81,
+      "h": 36
+     },
+     {
+      "label": "Nieuwe code <button>",
+      "w": 105,
+      "h": 24
+     },
+     {
+      "label": "Nieuwe code <button>",
+      "w": 105,
+      "h": 24
+     },
+     {
+      "label": "Nieuwe code <button>",
+      "w": 105,
+      "h": 24
+     },
+     {
+      "label": "Nieuwe code <button>",
+      "w": 105,
+      "h": 24
+     },
+     {
+      "label": "Nieuwe code <button>",
+      "w": 105,
+      "h": 24
+     },
+     {
+      "label": "Nieuwe code <button>",
+      "w": 105,
+      "h": 24
+     }
+    ],
+    "under44Count": 33,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-58-klas-praatplaat-live",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — praatplaat-opdracht (tijdens de les, lange klasnaam)",
+   "route": "/docent → Open klas (Groep 7B)",
+   "component": "ClassDetail · ClassLiveTab",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-58-klas-praatplaat-live.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-58-klas-praatplaat-live--pagina.jpg",
+     "w": 390,
+     "h": 1045
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 201,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 15,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Les afronden <button>",
+      "w": 131,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     },
+     {
+      "text": "20 min",
+      "px": 11
+     },
+     {
+      "text": "Beluisterd",
+      "px": 11
+     },
+     {
+      "text": "38 min",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     },
+     {
+      "text": "45 min",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     },
+     {
+      "text": "50 min",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 9,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-59-klas-praatplaat-klaarzetten",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — praatplaat klaarzetten (thema + plekken tonen)",
+   "route": "klas (praatplaat) → tab 1 · Klaarzetten → Meer opties",
+   "component": "ClassPrepareTab · LiveAssignmentSettings",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-59-klas-praatplaat-klaarzetten.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-59-klas-praatplaat-klaarzetten--pagina.jpg",
+     "w": 390,
+     "h": 1956
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 1112,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 21,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Opdracht stoppen… <button>",
+      "w": 184,
+      "h": 40
+     },
+     {
+      "label": "StandaarduitlegMaak muziek bij de sprongHard en  <select>",
+      "w": 290,
+      "h": 41
+     },
+     {
+      "label": "De StadSinterklaasWinterspelen <select>",
+      "w": 290,
+      "h": 41
+     },
+     {
+      "label": "bijv. 2 lessen <input>",
+      "w": 290,
+      "h": 40
+     },
+     {
+      "label": "Klasgenoten laten luisteren <button>",
+      "w": 44,
+      "h": 24
+     },
+     {
+      "label": "Klas verwijderen… <button>",
+      "w": 156,
+      "h": 40
+     },
+     {
+      "label": "<input.w-20.px-3>",
+      "w": 80,
+      "h": 36
+     },
+     {
+      "label": "Maak codes <button>",
+      "w": 81,
+      "h": 36
+     }
+    ],
+    "under44Count": 11,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 1,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-60-praatplaat-bord",
+   "flow": "Docent · klaspagina",
+   "name": "Praatplaat presenteren — het bord (teacher-present)",
+   "route": "klas (praatplaat) → Presenteren",
+   "component": "PraatplaatViewer · PresentationSurface (interactiveBoard)",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-60-praatplaat-bord.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/d-60-praatplaat-bord--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 1112,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 390,
+     "h": 156,
+     "top": 615,
+     "bottom": 771,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 21,
+    "under44": [
+     {
+      "label": "Mila <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "2 <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Robin <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 390,
+      "h": 24
+     },
+     {
+      "label": "Toon per inzending of je al feedback hebt gegeve <button>",
+      "w": 128,
+      "h": 16
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "TandwielenNoor <button> × Vorige soundscape <button>",
+     "TandwielenNoor <button> × Terug <button>",
+     "TandwielenNoor <button> × Afspelen <button>",
+     "TandwielenNoor <button> × Doorspelen <button>",
+     "TandwielenNoor <button> × Volgende soundscape <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "RobotarmMilaTandwielenNoorStoomfluitSamL",
+      "visible": 95,
+      "total": 252
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-61-praatplaat-terugkijken",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — praatplaat terugkijken",
+   "route": "klas (praatplaat) → tab 3 · Terugkijken",
+   "component": "ClassReviewTab",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-61-praatplaat-terugkijken.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-61-praatplaat-terugkijken--pagina.jpg",
+     "w": 390,
+     "h": 952
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 108,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Alle composities presenteren <button>",
+      "w": 248,
+      "h": 40
+     },
+     {
+      "label": "Bekijk <button>",
+      "w": 75,
+      "h": 40
+     },
+     {
+      "label": "Meer acties <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Bekijk alles <button>",
+      "w": 110,
+      "h": 40
+     }
+    ],
+    "under44Count": 7,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "nu actief",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-62-praatplaat-bekijken",
+   "flow": "Docent · klaspagina",
+   "name": "Praatplaat bekijken vanuit terugkijken",
+   "route": "klas (praatplaat) → Terugkijken → Bekijk",
+   "component": "PraatplaatViewer",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-62-praatplaat-bekijken.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/d-62-praatplaat-bekijken--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 108,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 390,
+     "h": 156,
+     "top": 615,
+     "bottom": 771,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 16,
+    "under44": [
+     {
+      "label": "Robin <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "2 <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Mila <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 390,
+      "h": 24
+     },
+     {
+      "label": "Toon per inzending of je al feedback hebt gegeve <button>",
+      "w": 128,
+      "h": 16
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "StoomfluitSam <button> × Vorige soundscape <button>",
+     "StoomfluitSam <button> × Terug <button>",
+     "StoomfluitSam <button> × Afspelen <button>",
+     "StoomfluitSam <button> × Doorspelen <button>",
+     "StoomfluitSam <button> × Volgende soundscape <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Lopende bandRobinStoomfluitSamTandwielen",
+      "visible": 95,
+      "total": 252
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

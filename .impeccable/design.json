@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T13:00:00Z",
+  "title": "Design System: SoundScout",
+  "extensions": {
+    "colorMeta": {
+      "workbench-amber": {
+        "role": "primary",
+        "displayName": "Workbench Amber",
+        "canonical": "#FBBF24",
+        "tonalRamp": [
+          "#78350F",
+          "#92400E",
+          "#B45309",
+          "#D97706",
+          "#F59E0B",
+          "#FBBF24",
+          "#FDE68A",
+          "#FFFBEB"
+        ]
+      },
+      "workbench-amber-pressed": {
+        "role": "primary",
+        "displayName": "Workbench Amber, pressed",
+        "canonical": "#F59E0B"
+      },
+      "amber-ink": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "canonical": "#78350F"
+      },
+      "amber-wash": {
+        "role": "primary",
+        "displayName": "Amber Wash",
+        "canonical": "#FFFBEB"
+      },
+      "workshop-night": {
+        "role": "secondary",
+        "displayName": "Workshop Night",
+        "canonical": "#0F172A",
+        "tonalRamp": [
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#94A3B8",
+          "#CBD5E1",
+          "#F1F5F9"
+        ]
+      },
+      "night-slate": {
+        "role": "secondary",
+        "displayName": "Night Slate",
+        "canonical": "#1E293B"
+      },
+      "slate-mist": {
+        "role": "secondary",
+        "displayName": "Slate Mist",
+        "canonical": "#94A3B8"
+      },
+      "app-fog": {
+        "role": "neutral",
+        "displayName": "App Fog",
+        "canonical": "#F4F6F8"
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#FFFFFF"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E2E8F0"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1E293B"
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#64748B"
+      },
+      "success-green": {
+        "role": "feedback",
+        "displayName": "Success Green",
+        "canonical": "#16A34A",
+        "tonalRamp": [
+          "#15803D",
+          "#16A34A",
+          "#22C55E",
+          "#4ADE80",
+          "#BBF7D0",
+          "#DCFCE7",
+          "#F0FDF4",
+          "#F0FDF4"
+        ]
+      },
+      "warning-amber": {
+        "role": "feedback",
+        "displayName": "Warning Amber",
+        "canonical": "#D97706"
+      },
+      "error-red": {
+        "role": "feedback",
+        "displayName": "Error Red",
+        "canonical": "#EF4444",
+        "tonalRamp": [
+          "#B91C1C",
+          "#DC2626",
+          "#EF4444",
+          "#F87171",
+          "#FCA5A5",
+          "#FECACA",
+          "#FEE2E2",
+          "#FEF2F2"
+        ]
+      },
+      "error-red-deep": {
+        "role": "feedback",
+        "displayName": "Error Red, deep",
+        "canonical": "#DC2626"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Screen titles and the landing hero."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Modal titles and section heads."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, lesson names, large button text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Working interface text and teacher copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chip names, timeline labels, metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "surface",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Default cards."
+      },
+      {
+        "name": "raised",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Modals and elevated cards."
+      },
+      {
+        "name": "key-edge-amber",
+        "value": "0 4px 0 0 rgba(180,83,9,0.5)",
+        "purpose": "Solid edge under primary buttons; 1px when pressed."
+      },
+      {
+        "name": "key-edge-slate",
+        "value": "0 3px 0 0 rgba(148,163,184,0.5)",
+        "purpose": "Solid edge under secondary buttons."
+      },
+      {
+        "name": "key-edge-red",
+        "value": "0 4px 0 0 rgba(153,27,27,0.5)",
+        "purpose": "Solid edge under danger buttons."
+      },
+      {
+        "name": "stage-glow",
+        "value": "0 0 20px 4px rgba(251,191,36,0.15)",
+        "purpose": "Amber glow on the stage."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast",
+        "value": "150ms",
+        "purpose": "Hover and colour changes."
+      },
+      {
+        "name": "normal",
+        "value": "200ms",
+        "purpose": "Modal entry, state transitions."
+      },
+      {
+        "name": "slow",
+        "value": "300ms",
+        "purpose": "Larger panel movement."
+      },
+      {
+        "name": "hotspot-pulse",
+        "value": "2s ease-in-out infinite",
+        "purpose": "Gentle pulse on collectable hotspots."
+      },
+      {
+        "name": "hotspot-collect",
+        "value": "500ms ease-out",
+        "purpose": "Swell and fade when a sound is collected."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one next action on a screen; tactile key with an amber edge.",
+      "html": "<button class=\"ds-btn-primary\">Naar Studio</button>",
+      "css": ".ds-btn-primary { background: #FBBF24; color: #78350F; font-family: Nunito, system-ui, sans-serif; font-weight: 700; font-size: 1rem; padding: 8px 16px; min-height: 44px; border: none; border-radius: 12px; box-shadow: 0 4px 0 0 rgba(180,83,9,0.5); cursor: pointer; transition: background 150ms, box-shadow 150ms, transform 150ms; } .ds-btn-primary:hover { background: #F59E0B; box-shadow: 0 4px 0 0 rgba(146,64,14,0.5); } .ds-btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 0 rgba(180,83,9,0.5); } .ds-btn-primary:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Back and alternative actions on light surfaces.",
+      "html": "<button class=\"ds-btn-secondary\">Terug</button>",
+      "css": ".ds-btn-secondary { background: #FFFFFF; color: #1E293B; font-family: Nunito, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 8px 16px; min-height: 44px; border: 1px solid #E2E8F0; border-radius: 12px; box-shadow: 0 3px 0 0 rgba(148,163,184,0.5); cursor: pointer; transition: background 150ms, box-shadow 150ms, transform 150ms; } .ds-btn-secondary:hover { background: #F9FAFB; box-shadow: 0 3px 0 0 rgba(100,116,139,0.5); } .ds-btn-secondary:active { transform: translateY(2px); box-shadow: 0 1px 0 0 rgba(148,163,184,0.5); } .ds-btn-secondary:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet actions in the dark room (stage, scenes).",
+      "html": "<div class=\"ds-night\"><button class=\"ds-btn-ghost\">Opnieuw</button></div>",
+      "css": ".ds-night { background: #0F172A; padding: 16px; border-radius: 16px; } .ds-btn-ghost { background: transparent; color: #FFFFFF; font-family: Nunito, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 8px 16px; min-height: 44px; border: none; border-radius: 12px; cursor: pointer; transition: background 150ms; } .ds-btn-ghost:hover { background: rgba(255,255,255,0.1); } .ds-btn-ghost:active { background: rgba(255,255,255,0.2); transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive confirmation inside a modal, next to Cancel.",
+      "html": "<button class=\"ds-btn-danger\">Verwijderen</button>",
+      "css": ".ds-btn-danger { background: #EF4444; color: #FFFFFF; font-family: Nunito, system-ui, sans-serif; font-weight: 700; font-size: 1rem; padding: 8px 16px; min-height: 44px; border: none; border-radius: 12px; box-shadow: 0 4px 0 0 rgba(153,27,27,0.5); cursor: pointer; transition: background 150ms, box-shadow 150ms, transform 150ms; } .ds-btn-danger:hover { background: #DC2626; box-shadow: 0 4px 0 0 rgba(127,29,29,0.5); } .ds-btn-danger:active { transform: translateY(3px); box-shadow: 0 1px 0 0 rgba(153,27,27,0.5); } .ds-btn-danger:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }"
+    },
+    {
+      "name": "Sound Chip",
+      "kind": "chip",
+      "refersTo": "chip-sound",
+      "description": "A collected sound: the same coloured block in bag, library and timeline.",
+      "html": "<button class=\"ds-chip\" style=\"--chip:#3498DB\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>Vogels</button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--chip); color: #FFFFFF; font-family: Nunito, system-ui, sans-serif; font-weight: 600; font-size: 0.75rem; padding: 4px 12px; min-height: 44px; border: none; border-radius: 12px; cursor: grab; transition: transform 150ms, box-shadow 150ms; } .ds-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); } .ds-chip:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White surface on App Fog for lessons, classes and panels.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Robotfabriek</h3><p class=\"ds-card-body\">Groep 5–6 · twee lessen</p></div>",
+      "css": ".ds-card { background: #FFFFFF; border-radius: 24px; padding: 24px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); font-family: Nunito, system-ui, sans-serif; max-width: 320px; } .ds-card-title { margin: 0 0 4px; font-size: 1.125rem; font-weight: 700; color: #1E293B; } .ds-card-body { margin: 0; font-size: 0.875rem; color: #64748B; }"
+    },
+    {
+      "name": "Class Code Input",
+      "kind": "input",
+      "description": "The 'Ik heb een code' field: large, centred digits.",
+      "html": "<input class=\"ds-input-code\" inputmode=\"numeric\" placeholder=\"1234\" aria-label=\"Klascode\">",
+      "css": ".ds-input-code { font-family: Nunito, system-ui, sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: 0.2em; text-align: center; color: #1E293B; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 8px 16px; min-height: 56px; width: 200px; transition: border-color 150ms; } .ds-input-code:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; border-color: #FBBF24; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sound Workshop",
+    "overview": "SoundScout looks like a tidy workbench for young composers. Everything a child needs is within reach and feels physical: buttons press down like real keys, sounds are chunky coloured blocks you can pick up, and the timeline is a tray you lay them in. The mood is warm, tactile and calm. The fun comes from the sounds, the illustrated robot world and the children's own work, not from decoration on the interface. The workshop has two rooms. The bright room (fog-grey and white, with ink text) is for working: the studio, dialogs and the teacher dashboard. The dark room (Workshop Night navy) is for listening and showing: immersive scenes, the stage and the classroom-board presentation, where colour and light belong to the work. A single warm amber marks what to do next in both rooms. It must never look like a toy-like baby app: no cartoon buttons, no rainbow interface, no sugary gloss. Children aged 8–12 are treated as real composers in a friendly place.",
+    "keyCharacteristics": [
+      "Two rooms: a bright work surface and a Workshop Night stage.",
+      "One warm accent, Workbench Amber, for the next action.",
+      "Tactile controls with a solid bottom edge that sinks on press.",
+      "Rounded, soft-cornered forms throughout; pills for small controls.",
+      "Colour belongs to the sounds and the illustrations, not to the interface chrome.",
+      "Generous touch targets (44px) for small hands and classroom boards."
+    ],
+    "rules": [
+      {
+        "name": "The One Lamp Rule",
+        "body": "Workbench Amber is the only accent colour in the interface. It marks the next action. When two things on a screen are amber, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sounds Own the Colour Rule",
+        "body": "Bright hues belong to sound chips, clips, sequence blocks, scene illustrations and stage lights. Interface chrome stays slate, white and amber.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token Rule",
+        "body": "Use the design tokens (accent-*, brand-*, neutral-*, success-*, warning-*, error-*, text-*, bg-*, border-*). Raw palette colours (red-*, gray-*, amber-* …) are not allowed in components.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Typeface Rule",
+        "body": "Nunito only. Never load a font from Google or any third party; it is self-hosted for privacy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Few Words Rule",
+        "body": "Children's screens use as little text as possible. If an icon with a short label says it, there is no explanatory line.",
+        "section": "typography"
+      },
+      {
+        "name": "The Small Hands Rule",
+        "body": "Every target is at least 44px, on phones and on the classroom board.",
+        "section": "layout"
+      },
+      {
+        "name": "The Key Press Rule",
+        "body": "A primary control has a solid edge and sinks on press. Flat, edgeless amber buttons are not SoundScout.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Workbench Amber (#FBBF24) for exactly one next action per screen, with Amber Ink (#78350F) text.",
+      "Do give primary controls the key edge and the press-down movement.",
+      "Do keep every touch target at least 44px.",
+      "Do put listening, presenting and immersive scenes on Workshop Night (#0F172A), and working screens on App Fog and Paper White.",
+      "Do let sounds, clips and illustrations carry the bright colour.",
+      "Do respect reduced motion: animations collapse to their end state."
+    ],
+    "donts": [
+      "Don't drift towards a toy-like baby app: no cartoon buttons, rainbow interfaces, gloss or bouncing decoration.",
+      "Don't use raw palette colours instead of the tokens, or white text on amber.",
+      "Don't load fonts or images from third-party servers.",
+      "Don't put text inside illustrations, or draw characters that are not robots.",
+      "Don't add explanatory text to children's screens where an icon and a short label work.",
+      "Don't use window.confirm(); destructive actions use the modal pattern with a red confirm button."
+    ]
+  }
+}

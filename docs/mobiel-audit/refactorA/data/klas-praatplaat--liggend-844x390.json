@@ -1,0 +1,44 @@
+{
+ "flow": "Leerling · klascode: praatplaat",
+ "viewport": {
+  "id": "liggend-844x390",
+  "label": "Liggend 844×390",
+  "width": 844,
+  "height": 390
+ },
+ "shots": [
+  {
+   "id": "k-20-landing-praatplaat",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Opdracht-landing: praatplaat",
+   "route": "/opdracht",
+   "component": "AssignmentLandingScreen",
+   "viewport": "liggend-844x390",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "k-21-praatplaat-plek",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Praatplaat: kies je plek",
+   "route": "/praatplaat/plek",
+   "component": "PraatplaatSelectScreen",
+   "viewport": "liggend-844x390",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "k-22-praatplaat-plek-gekozen",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Praatplaat: plek gekozen",
+   "route": "/praatplaat/plek",
+   "component": "PraatplaatSelectScreen",
+   "viewport": "liggend-844x390",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.waitFor: Timeout 12000ms exceeded."
+  }
+ ]
+}
