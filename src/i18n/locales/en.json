@@ -1,4 +1,8 @@
 {
+  "brand": {
+    "tagline": "In SoundScout, children are the composers: they decide what a world sounds like.",
+    "explainer": "Children collect sounds on an illustrated map, arrange them on a timeline and play their soundscape to the class."
+  },
   "app": {
     "title": "SoundScout"
   },
@@ -2656,7 +2660,7 @@
     "hero": {
       "eyebrow": "A composition tool for primary education",
       "title": "SoundScout",
-      "subtitle": "A classroom environment where pupils collect sounds and compose together. Pick the form that fits each assignment: free experimenting, with a sound map, with a storyboard, or with an assignment you build yourself. You share a class code, they start right away.",
+      "subtitle": "You share a class code, they start right away.",
       "ctaDashboard": "Go to dashboard",
       "ctaLogin": "Log in or create a free account",
       "ctaDemo": "Watch the demo",
@@ -3016,7 +3020,7 @@
   "about": {
     "hero": {
       "title": "About SoundScout",
-      "intro": "SoundScout is a free classroom environment where pupils collect sounds together and turn them into music. This page tells you who makes it, why it exists, and how to reach someone when something goes wrong."
+      "intro": "This page tells you who makes it, why it exists, and how to reach someone when something goes wrong."
     },
     "maker": {
       "title": "Who makes SoundScout",

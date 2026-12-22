@@ -1,4 +1,8 @@
 {
+  "brand": {
+    "tagline": "In SoundScout zijn kinderen de componist: zij bepalen hoe een wereld klinkt.",
+    "explainer": "Kinderen verzamelen geluiden op een getekende kaart, zetten ze op een tijdlijn en laten hun soundscape horen aan de klas."
+  },
   "app": {
     "title": "SoundScout"
   },
@@ -2655,7 +2659,7 @@
     "hero": {
       "eyebrow": "Compositietool voor het basisonderwijs",
       "title": "SoundScout",
-      "subtitle": "Een lesomgeving waarin leerlingen samen geluiden verzamelen en componeren. Kies per opdracht de vorm die past: vrij experimenteren, bij een praatplaat, bij een storyboard, of bij een opdracht die je zelf samenstelt. Jij deelt een klascode, zij beginnen meteen.",
+      "subtitle": "Jij deelt een klascode, zij beginnen meteen.",
       "ctaDashboard": "Ga naar dashboard",
       "ctaLogin": "Log in of maak een gratis account",
       "ctaDemo": "Bekijk de demo",
@@ -3015,7 +3019,7 @@
   "about": {
     "hero": {
       "title": "Over SoundScout",
-      "intro": "SoundScout is een gratis lesomgeving waarin leerlingen samen geluiden verzamelen en er muziek van maken. Deze pagina vertelt wie het maakt, waarom het bestaat en hoe je iemand bereikt als er iets misgaat."
+      "intro": "Deze pagina vertelt wie het maakt, waarom het bestaat en hoe je iemand bereikt als er iets misgaat."
     },
     "maker": {
       "title": "Wie maakt SoundScout",

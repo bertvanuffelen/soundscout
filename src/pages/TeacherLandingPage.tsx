@@ -268,8 +268,11 @@ function HeroSection({ onShowDemo, isLoggedIn }: { onShowDemo: () => void; isLog
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
           {t('teacherLanding.hero.title')}
         </h1>
+        <p className="text-xl sm:text-2xl font-bold leading-snug text-text-main">
+          {t('brand.tagline')}
+        </p>
         <p className="text-base sm:text-lg text-text-muted leading-relaxed">
-          {t('teacherLanding.hero.subtitle')}
+          {t('brand.explainer')} {t('teacherLanding.hero.subtitle')}
         </p>
         {/* CTA-hiërarchie: het doel van de lancering is dat een docent SoundScout
             hóórt werken, niet dat hij een account maakt. Uitgelogd is de demo
