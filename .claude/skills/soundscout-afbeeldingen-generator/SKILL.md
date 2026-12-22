@@ -52,20 +52,24 @@ wintermuts) komt er los overheen.
 
 Bij praatplaten/storyboards: kies 3-6 relevante leden, neem hun **letterlijke prompt-zin**
 uit [stijl-cast.md](reference/stijl-cast.md) over, en geef hun portretten mee als
-`--image-reference` naast het stijlanker. Wil Bert een lid toevoegen of wijzigen: stylen als
+`--image-reference`. Wil Bert een lid toevoegen of wijzigen: stylen als
 los portret (`--aspect-ratio 1:1`) → zijn akkoord → opslaan in `reference/cast/` → **spec in
 stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
 
 ## Ankersysteem (stijlconsistentie binnen een reeks)
 
-- Beeld in de bestaande basis-stijl → gebruik de 3 bestaande praatplaten
-  (`public/images/praatplaten/*.jpg`) als referenties.
+- **Stuur nooit een scènebeeld mee als stijlreferentie**, ook niet met "style only" en ook
+  niet het ankerbeeld. Nano Banana kopieert dan hele figuren en groepen (bij Kerst drie keer
+  misgegaan). Alleen de cast-portretten gaan mee; die dragen de stijl. Zie
+  [gotchas.md](reference/gotchas.md).
 - Nieuwe reeks/thema → genereer eerst één **ankerbeeld** (het beeld dat de sfeer het best
-  draagt) zónder anker, puur op het stijlcontract. Na Berts goedkeuring wordt dat het
-  stijlanker en gaat het **verplicht** mee als `--image-reference` in elke volgende
-  generatie. Werk je in een thema, bewaar het dan als
+  draagt), met alleen de cast-portretten als referentie. Na Berts goedkeuring wordt dat het
+  stijlanker: de **maatstaf** waar je elk volgend beeld naast legt (checklist A3). Het gaat
+  **niet** mee als `--image-reference`. Werk je in een thema, bewaar het dan als
   `.thema-studio/{themeId}/stijlanker/anker-01.jpg`.
-- Storyboards: frame 1 goedgekeurd → frames 2-5 met frame 1 als extra referentie.
+- Storyboards zijn de enige uitzondering: daar moeten held en decor juist gelijk blijven,
+  dus frame 1 goedgekeurd → frames 2-5 met frame 1 als extra referentie. Een **locatiebeeld**
+  gaat ook bij een storyboard niet mee.
 - **Eén model per reeks** voor finale beelden (`nano_banana_pro`); lichtere modellen mogen
   voor drafts, nooit mixen in het eindresultaat.
 
@@ -81,9 +85,10 @@ stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
    (audit trail — je moet later kunnen zien waaróm een beeld werd zoals het werd).
 2. ```bash
    python3 scripts/genereer-afbeelding-higgsfield.py --prompt-file … --out … \
-     --image-reference <stijlanker> [--image-reference <cast/…>] --aspect-ratio 16:9 \
+     --image-reference <cast/…> [--image-reference <cast/…>] --aspect-ratio 16:9 \
      --resolution 2k --manifest <manifest.json>
    ```
+   Plattegrond en praatplaat: `--resolution 4k`.
    Gerichte aanpassing van een bestaand beeld: `--edit-van <bestaand.jpg>` + een prompt die
    letterlijk zegt dat de rest identiek blijft.
    Gemini-fallback: `scripts/genereer-afbeelding.py … --style-ref …` (alleen als
@@ -93,14 +98,15 @@ stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
    `--formaat vierkant`).
 4. **Read** het jpg en loop de checklist af: per criterium ✓/✗ met één regel toelichting.
 5. Alles ✓ → toon aan Bert (pad + samenvatting). Hij keurt goed of stuurt bij.
-6. Bij ✗: lokale fout → gerichte edit · structurele fout (compositie/stijl/drukte) →
+6. Bij ✗: lokale fout → uitsnede maken, uitsnede editen, terugplakken (een edit van het
+   hele beeld herschikt het) · structurele fout (compositie/stijl/drukte) →
    regenereer met aangescherpte prompt. **Verander per iteratie één ding.**
 7. **Max 3 iteraties** per beeld. Daarna stoppen en de beste 2-3 kandidaten mét analyse aan
    Bert voorleggen.
 8. Goedgekeurd → op zijn definitieve plek zetten; overweeg promotie tot stijlanker; noteer
    prompt + job-id + akkoord in het logboek (in een thema: `LOGBOEK.md`).
 
-**Kostenbewaking**: 2 credits per beeld. Check `higgsfield account status`. Meld Bert zodra
+**Kostenbewaking**: 2 credits per beeld op 2k, 4 credits op 4k. Check `higgsfield account status`. Meld Bert zodra
 je op 2× de begroting zit of het saldo onder ~30 credits zakt. Een onderbroken download is
 géén reden om opnieuw te genereren — zie [gotchas.md](reference/gotchas.md).
 

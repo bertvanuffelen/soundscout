@@ -5,8 +5,8 @@
 > De thema-flavor zit in hóe de robots eruitzien (roest, houten-been-bouten, zeewier),
 > niet in óf ze robot zijn. Nooit fotorealistische mensen of echte dieren.
 
-Referentiebeelden (bekijk ze met Read vóór je de eerste prompt schrijft; gebruik ze als
-`--style-ref` bij thema's in de basis-stijl):
+Referentiebeelden (bekijk ze met Read vóór je de eerste prompt schrijft; stuur ze **niet** mee
+als referentie, want dan worden er figuren uit gekopieerd):
 - `public/images/praatplaten/koningsdag.jpg` — straatscène, hoog standpunt, oranje domineert
 - `public/images/praatplaten/robotfabriek.jpg` — dwarsdoorsnede met 4 verdiepingen
 - `public/images/praatplaten/sportveld.jpg` — arena-overzicht
@@ -31,7 +31,7 @@ variëren in shot: straatscène / dwarsdoorsnede / overzicht — kies per plaat 
    thema met veel samples hoeft niet elke sample afgebeeld te worden.
 5. **Vaste cast**: laat 3-6 leden van de [vaste cast](stijl-cast.md) als hoofdrolspelers
    opduiken (bij naam + kenmerk + thema-flavor), met hun `reference/cast/*.jpg` als
-   `--image-reference` naast het stijlanker. Vul de rest aan met random familie-robots.
+   `--image-reference` (zonder scènebeeld of stijlanker). Vul de rest aan met random familie-robots.
 6. **Diversiteit**: neem het robot-standaardblok uit
    [stijl-robots.md](stijl-robots.md) op — brede kleurmix (geen kleur > ~20%), variatie
    in vorm (blik/android/chibi) en grootte.

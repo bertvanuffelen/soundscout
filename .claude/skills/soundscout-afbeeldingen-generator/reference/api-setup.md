@@ -9,7 +9,7 @@ meteen bruikbaar — geen API-key, geen login. Alias: `higgs`.
 - Model: **`nano_banana_pro`** (Nano Banana Pro) — aspect ratios incl. **16:9** en **1:1**,
   resolutie **1k/2k/4k**, tot **14 image-references** (stijl- én karakterconsistentie).
   Dit is de consistentie-engine waar alles op leunt.
-- **Kosten: 2 credits per beeld.** Account: basic plan met gedeelde credits.
+- **Kosten: 2 credits per beeld op 2k, 4 credits op 4k.** Account: basic plan met gedeelde credits.
   Check saldo: `higgsfield account status`. **150 credits ≈ 75 generaties ≈ ruwweg
   één compleet thema** (begroot ~50 generaties = 100 credits). Meld Bert bij ~2× budget
   of als het saldo onder ~30 zakt.

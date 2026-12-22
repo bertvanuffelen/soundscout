@@ -115,7 +115,7 @@ Bestaand (gegenereerd met Nano Banana Pro):
 - `reference/cast/groep-stad-nl.jpg` — groepsposter thema "De Stad", met titel.
 
 De groepsposters worden gemaakt volgens het recept hieronder, met de 6 losse portretten
-samen als `--image-reference` (plus het thema-stijlanker).
+samen als `--image-reference`.
 
 **Wijzigt een cast-lid?** Vervang het portret in `reference/cast/`, werk de spec hieronder
 bij, en **regenereer elke groepsposter waarin dat lid staat** — anders lopen canon en
@@ -132,7 +132,7 @@ Elk thema kan een eigen groepsposter krijgen (zoals `groep-piraten.jpg`). Werkwi
    de rol eráchter ("… — the FISHERMAN: holding a fishing rod at the canal edge"). Zet erbij:
    *"must match their attached reference portraits EXACTLY in body build, proportions and
    colors; only their role props are added."*
-3. **Referenties** — alle 6 portretten mee als `--image-reference` (+ het thema-stijlanker).
+3. **Referenties** — alle 6 portretten mee als `--image-reference`, zonder scènebeeld.
 4. **Achtergrond** — expliciet **rustig** houden ("keep the background simple and uncluttered
    so the six characters stand out"), anders verdrinkt de cast.
 5. **Titel** (optioneel) — één groot hand-drawn cartoon-logo met de themanaam; spel 'm
@@ -152,8 +152,8 @@ nog een keer (elke run kadreert anders).
 ## Gebruik in de pipeline
 
 - **Praatplaat / storyboard**: kies 3-6 relevante cast-leden als hoofdrolspelers, geef hun
-  `reference/cast/*.jpg` mee als `--image-reference` (samen met het stijlanker; Nano Banana
-  Pro accepteert ≤14 refs), **benoem ze bij naam + hun kenmerk** in de prompt, en geef ze
+  `reference/cast/*.jpg` mee als `--image-reference` (zonder scènebeeld of stijlanker, want
+  daar worden figuren uit gekopieerd), **benoem ze bij naam + hun kenmerk** in de prompt, en geef ze
   de thema-flavor. Vul de rest aan met random familie-robots.
 - **Storyboards**: laat één of twee cast-leden de hoofdrol spelen (het meest gezicht-getrouw).
 - Bij een nieuw thema hoeft de cast niet opnieuw gestyled te worden — alleen de flavor
