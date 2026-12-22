@@ -169,6 +169,24 @@ AS $$
 $$;
 REVOKE ALL ON FUNCTION public.find_lesson_row(UUID, TEXT, TEXT, TEXT, UUID) FROM PUBLIC, anon, authenticated;
 
+-- Tijdstip voor een les die nu klaargezet wordt: altijd later dan elke andere
+-- les van de klas. "De laatste les" mag nooit van toeval afhangen. NOW() is
+-- daar te zwak voor: dat is het begin van de transactie, dus wie op het slot
+-- van de klas wachtte, kreeg een eerder tijdstip dan de les die net voorging.
+-- Alleen aanroepen terwijl de klas-rij op slot staat.
+CREATE OR REPLACE FUNCTION public.next_lesson_time(p_class_id UUID)
+RETURNS TIMESTAMPTZ
+LANGUAGE sql
+VOLATILE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT GREATEST(clock_timestamp(), MAX(ca.activated_at) + INTERVAL '1 microsecond')
+    FROM public.class_assignments ca
+   WHERE ca.class_id = p_class_id;
+$$;
+REVOKE ALL ON FUNCTION public.next_lesson_time(UUID) FROM PUBLIC, anon, authenticated;
+
 -- --- 4. Klaarzetten ------------------------------------------------------------
 -- Nieuwe parameters met een standaardwaarde: aanroepen van de vorige app
 -- blijven werken. DROP is nodig omdat de signatuur verandert.
@@ -258,15 +276,15 @@ BEGIN
 
   IF v_assignment_id IS NOT NULL THEN
     UPDATE public.class_assignments
-    SET is_active = TRUE, activated_at = NOW(), card_id = p_card_id,
+    SET is_active = TRUE, activated_at = next_lesson_time(p_class_id), card_id = p_card_id,
         lesson_key = COALESCE(p_lesson_key, lesson_key)
     WHERE id = v_assignment_id;
   ELSE
     INSERT INTO public.class_assignments (
-      class_id, teacher_id, assignment_type, template_id, praatplaat_id, storyboard_ref, free_theme_id, card_id, is_active, lesson_key
+      class_id, teacher_id, assignment_type, template_id, praatplaat_id, storyboard_ref, free_theme_id, card_id, is_active, lesson_key, activated_at
     )
     VALUES (
-      p_class_id, auth.uid(), v_type, p_template_id, p_praatplaat_id, p_storyboard_ref, p_free_theme_id, p_card_id, TRUE, p_lesson_key
+      p_class_id, auth.uid(), v_type, p_template_id, p_praatplaat_id, p_storyboard_ref, p_free_theme_id, p_card_id, TRUE, p_lesson_key, next_lesson_time(p_class_id)
     )
     RETURNING id INTO v_assignment_id;
   END IF;
@@ -553,7 +571,7 @@ BEGIN
   PERFORM 1 FROM public.classes WHERE id = v_ca.class_id FOR UPDATE;
 
   IF NOT COALESCE(p_new_lesson, FALSE) THEN
-    UPDATE public.class_assignments SET is_active = TRUE, activated_at = NOW() WHERE id = v_ca.id;
+    UPDATE public.class_assignments SET is_active = TRUE, activated_at = next_lesson_time(v_ca.class_id) WHERE id = v_ca.id;
     RETURN v_ca.id;
   END IF;
 
@@ -566,11 +584,11 @@ BEGIN
 
   INSERT INTO public.class_assignments (
     class_id, teacher_id, assignment_type, template_id, praatplaat_id, storyboard_ref, free_theme_id,
-    card_id, duration_label, students_type_title, show_spots, lesson_key, is_active
+    card_id, duration_label, students_type_title, show_spots, lesson_key, is_active, activated_at
   )
   VALUES (
     v_ca.class_id, v_teacher, v_ca.assignment_type, v_ca.template_id, v_pp, v_ca.storyboard_ref, v_ca.free_theme_id,
-    v_ca.card_id, v_ca.duration_label, v_ca.students_type_title, v_ca.show_spots, v_ca.lesson_key, TRUE
+    v_ca.card_id, v_ca.duration_label, v_ca.students_type_title, v_ca.show_spots, v_ca.lesson_key, TRUE, next_lesson_time(v_ca.class_id)
   )
   RETURNING id INTO v_id;
   RETURN v_id;

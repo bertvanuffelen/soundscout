@@ -168,11 +168,12 @@ test('S3', 'rechten: alleen de eigenaar; interne functies zijn dicht', async () 
   for (const who of ['anon', OTHER]) {
     for (const q of [`get_previous_lesson('${CLASS}', p_free_theme_id=>'basis')`, `reuse_assignment('${l1}')`, `reuse_assignment('${l1}', true)`,
       `activate_assignment('${CLASS}', p_free_theme_id=>'basis', p_new_lesson=>true)`, `activate_lesson_card('${cardId('free', 1)}','${CLASS}', true)`,
-      `find_lesson_row('${CLASS}','free','basis',null,null)`]) {
+      `find_lesson_row('${CLASS}','free','basis',null,null)`, `next_lesson_time('${CLASS}')`]) {
       check(await refused(as(db, who, `select ${q}`)), `${who === 'anon' ? 'anon' : 'ander'} mag ${q}`);
     }
   }
   check(await refused(as(db, OWNER, `select find_lesson_row('${CLASS}','free','basis',null,null)`)), 'intern bereikbaar');
+  check(await refused(as(db, OWNER, `select next_lesson_time('${CLASS}')`)), 'intern tijdstip bereikbaar');
 });
 test('S4', 'uit de lijst gehaald: werk blijft, maar duikt niet op in een nieuwe les', async () => {
   const db = await freshDb();
@@ -184,6 +185,30 @@ test('S4', 'uit de lijst gehaald: werk blijft, maar duikt niet op in een nieuwe 
     check(await names(db, o2) === '', `${type}: oud werk in nieuwe les`);
     check((await db.query(`select 1 from submissions where student_name='Weg-${type}'`)).rows.length === 1, 'werk weg');
     if (type === 'praatplaat') check((await db.query(`select 1 from submissions s join class_assignments ca on ca.praatplaat_id=s.praatplaat_id where ca.id='${o2}'`)).rows.length === 0, 'oud werk op het nieuwe bord');
+  }
+});
+test('S5', 'de laatst klaargezette les is altijd de laatste, ook bij gelijke of vooruitlopende tijdstippen', async () => {
+  const db = await freshDb();
+  const last = async () => (await db.query(`select id from class_assignments order by activated_at desc limit 1`)).rows[0].id;
+  const unique = async () => (await db.query(`select count(*) = count(distinct activated_at) u from class_assignments`)).rows[0].u;
+  for (const type of TYPES) {
+    // Alles in één transactie: NOW() staat dan stil
+    const own = SOURCES[type].own;
+    const [ids] = await as(db, OWNER, `select ${own}) a, ${own}, p_new_lesson=>true) b, ${own}, p_new_lesson=>true) c`);
+    check(await last() === ids.c && await unique(), `${type}: gelijk tijdstip`);
+    // Een andere les met een later tijdstip, zoals na wachten op het slot
+    await db.exec(`update class_assignments set activated_at = now() + interval '5 seconds' where id = '${ids.a}'`);
+    const steps = {
+      nieuw: () => compose(db, type, true),
+      leskaart: () => activate(db, type, 1),
+      hervat: () => activate(db, type, 1),
+      opnieuw: async () => (await as(db, OWNER, `select reuse_assignment('${ids.b}') v`))[0].v,
+      'opnieuw als nieuwe les': async () => (await as(db, OWNER, `select reuse_assignment('${ids.b}', true) v`))[0].v,
+    };
+    for (const [name, step] of Object.entries(steps)) {
+      const id = await step();
+      check(await last() === id && await unique(), `${type}: ${name} is niet de laatste`);
+    }
   }
 });
 test('R1', 'rollback: oude functies werken weer, koppelingen bewaard, 052 kan opnieuw', async () => {
