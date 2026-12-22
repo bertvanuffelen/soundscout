@@ -75,6 +75,9 @@ eigen wereld, palet en muziek.
 
 - Werkmap per thema: `.thema-studio/{themeId}/` in de repo-root met `themaplan.md`,
   `manifest.json`, `prompts/`, `kandidaten/`, `stijlanker/`, `package/`.
+  Gebruik altijd de **hoofdmap** van de repo, nooit een worktree: een worktree verdwijnt en
+  deze map staat grotendeels niet in git. Bij Sinterklaas stond al het materiaal alleen in
+  een worktree. Kopieer ook wat Bert aanlevert (zoals Suno-stems in Downloads) hierheen.
 - **Hervatten**: check bij de start of er al een `.thema-studio/*/themaplan.md` bestaat. Zo
   ja: vraag of Bert daarmee verder wil en lees themaplan + manifest om te bepalen in welke
   fase je zit. Zo nee: start fase A.
@@ -588,7 +591,31 @@ mag — spel 'm dan letterlijk voor en verbied álle andere tekst:
 **Ook deze details krijgen vanzelf letters** (verbied ze met naam): windwijzers en
 kompasrozen (kompasletters), een uil ("HOOT"), een slaper ("ZZZ"), etiketten op flessen en
 zakken, de merknaam op een vleugel. En **gebruik geen (1), (2), (3) in een prompt**: de
-generator tekent de nummers als badges in beeld.
+generator tekent de nummers als badges in beeld. Schrijf "First sound source: …".
+
+**Alleen verbieden is niet genoeg.** Bij Sinterklaas kreeg de windwijzer twee keer
+kompasletters, de tweede keer mét een verbod in het negatief-blok. Beschrijf daarom hoe het
+er wél uitziet:
+- windwijzer: *"plain arrow arms, no compass letters"*
+- klok: *"a blank clock face, no digits"*; kalender en etiket: *"blank"*
+- antenne op een hoed (wordt een "1" of "i"): *"antenna sticking straight up out of the top"*
+
+#### Een mijter krijgt vanzelf een kruis
+
+*"Plain mitre with one gold band"* gaf een gouden kruis of een "1" op de voorkant. Schrijf:
+*"front PLAIN RED, ONE horizontal gold band along the bottom edge, NO vertical stripe, NO
+cross, NO symbol, antenna sticking straight up out of the top"*. Zoom er bij elk beeld op
+in. Dit geldt voor elke hoed of vlag waar een symbool op verwacht wordt.
+
+Een witte **baard** wordt snel een plooikraag. Beschrijf hem als *"a long beard of curled
+white ribbons hanging down under the screen"*.
+
+#### Kostuums: noem elk onderdeel, voor iedereen
+
+"In costume" geeft een deel van de robots alleen een baret, of niets. Noem alle onderdelen
+(baret met veer, kraag, pofpak) en zeg dat **elke** robot ze draagt, ook op de achtergrond.
+Vraag om veel verschillende kostuumkleuren. Groepen zoals een koor krijgen anders gewaden en
+grijze poppengezichten.
 
 #### "Elf" en andere mensachtige woorden geven mensengezichten
 
@@ -628,6 +655,11 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   plein, het plein in de werkplaats. Zonder scènebeeld was de kopie meteen weg.
 - **Voor een plattegrond ook geen locatiebeelden**: een personage dat in elke locatie staat,
   komt dan meerdere keren op de kaart (vijf kerstmannen).
+- **Ook geen vorige versie als referentie als je iets anders wilt.** Bij het
+  Sinterklaaspaleis gaf v4 als referentie bijna een kopie van v4, met dezelfde 14 kamers,
+  terwijl de prompt 23 kamers vroeg. Zonder referentie kwamen de 23 kamers er wel.
+- **Geen referentie met een personage dat niet in de nieuwe scène hoort.** De boot mét Sint
+  als referentie gaf een tweede Sint op de kaart.
 - **Geen referentie met de fout die je kwijt wilt.** De referentie wint van de prompt: de
   huidgezichten uit kasteel-v7 kwamen gewoon terug.
 - Gebruik **nooit een uitsnede uit een groepsbeeld** als referentie voor nieuw werk — daar
@@ -640,11 +672,23 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   betrouwbaar voor labels en accessoires — zo zijn de Engelse titelvariant en Ziggy's
   hoofddoek gemaakt.
 
+#### Drukte komt uit een nieuw beeld, niet uit een edit
+
+- Is een plaat te leeg, **genereer dan opnieuw** met de vaste dichtheidszin bovenaan (zie
+  [prompt-recept.md](prompt-recept.md)). Zo werden de stoomboot en het dak wél druk.
+- Vraag om **kleine figuren**. "Medium-sized" gaf grote figuren en juist minder drukte.
+- In een **doorsnede met losse kamers** blijft het bij 1-4 robots per kamer, ook als je er
+  5-8 vraagt. Vraag dan om **meer kamers**: 23 in plaats van 14 werkte.
+
 #### Edits: uitsnede → edit → terugplakken
 
 - **Eén figuur toevoegen of herstellen op een drukke plaat**: maak een uitsnede, edit alleen
   die uitsnede en plak hem terug. Een edit van het hele plein zette Mossy erbij, maar liet
   Bolt, Pip, het rendier en de slee verdwijnen. Met een uitsnede blijft de rest bit-identiek.
+- **Bekijk de hele bewerkte uitsnede vóór het terugplakken.** Er kan elders iets bij komen:
+  één edit zette tekst op Pips borst. Plak dan alleen het goede deel terug.
+- **Stapel geen edits van het hele beeld.** Na twee edits op de kaart verschoof de kleur naar
+  paars en verdwenen de mondjes. Begin dan opnieuw.
 - **Een edit kan de kleur van het hele beeld verschuiven** (de Engelse kerstkaart werd rozig).
   Meet een vast vlak vóór en na, en corrigeer met een kanaalmixer (`colorchannelmixer` in
   ffmpeg). Noteer de waarden in het logboek.
@@ -974,6 +1018,11 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 - **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd en wereld
   van het thema (piraten = age-of-sail: hout, touw, canvas, katrollen, houten kraan/derrick,
   vaten — **géén moderne stalen machines**). Alleen de robots zelf zijn futuristisch.
+- **Vaste dichtheidszin** (Bert, 16-11-2026): zet deze zin letterlijk bovenaan elke prompt
+  voor een scène (locatie, praatplaat, storyboard-achtergrond, promo):
+  *"Extremely crowded wimmelbild, packed with activity in every corner, zero empty space.
+  Include many funny, clumsy robot mishaps, accidents, and chaotic situations fitting the
+  theme."*
 - Bij "extreem druk": zet in de prompt ook expliciet "extremely crowded, packed edge to
   edge, dozens of robots, fill every corner" zodat de generator de dichtheid echt haalt.
 
@@ -1001,6 +1050,7 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 Negative: no text, letters, numbers, words, speech bubbles, labels or captions on or near
 any element; no onomatopoeia or comic sound-effect words (no BOOM, POW, SPLASH, etc.);
 no logos or watermarks; no realistic humans or real animals — robots only;
+no tin-man faces, no noses, no light metal faces — every face is a dark screen;
 no letterbox, frame or borders; fill the entire 16:9 frame.
 ```
 
@@ -1320,16 +1370,19 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 | # | Criterium |
 |---|---|
 | A1 | Volledig gevuld 16:9-vlak — geen letterbox, randen, kaders |
-| A2 | **Geen tekst**: geen letters, cijfers, tekstballonnen, logo's, watermerken, én **geen geluidswoorden/onomatopee** (BOOM, POW, SPLASH) — die sluipt Nano Banana er graag in bij kanonnen/klappen (uitzondering: de expliciet opgegeven labels op de plattegrond — dan NL-spelling letter voor letter checken) |
+| A2 | **Geen tekst**: geen letters, cijfers, tekstballonnen, logo's, watermerken, én **geen geluidswoorden/onomatopee** (BOOM, POW, SPLASH) — die sluipt Nano Banana er graag in bij kanonnen/klappen (uitzondering: de expliciet opgegeven labels op de plattegrond — dan NL-spelling letter voor letter checken). Kijk apart naar windwijzers, klokken, kalenders, etiketten en borstpanelen |
 | A3 | Stijlmatch met het stijlanker: lijnvoering, detaildichtheid, kleurbehandeling |
 | A4 | Palet conform themaplan (dominante themakleur aanwezig, niet vals) |
 | A5 | **Álles is een robot**: piraten/bewoners/monsters zijn robot-versies; géén mensen. **Gezicht = scherm/visor met gloeiende ogen + simpel mondje; géén menselijke mond/tanden/lippen**. Zoom in op **elk** elfje, elke pop, sneeuwpop en elk portret aan de muur: daar zit de fout meestal |
 | A5b | **Dieren zijn mechanische robot-dieren** (metaal, panelen, gloeiende ogen, zichtbare naden/bouten) — géén echte vacht, veren of huid (let op: meeuwen, apen, krabben komen snel organisch uit de generator) |
 | A6 | Kindvriendelijk (geen enge/gewelddadige elementen) |
-| A7 | Geen AI-artefacten: extra ledematen, half gerenderde objecten, onmogelijke aansluitingen, smeltende vormen |
+| A7 | Geen AI-artefacten: extra ledematen, half gerenderde objecten, onmogelijke aansluitingen, smeltende vormen. **Tel armen en handen** bij de hoofdrolspelers en zoek losse lichaamsdelen (Sint had drie armen; er bleef een losse vuist op een deur achter) |
 | A8 | **Robot-diversiteit** (zie stijl-robots.md): brede kleurmix, geen kleur > ~20%, niet overwegend zilver/grijs; variatie in vorm (blik/android/chibi) en grootte; herkenbare robotfamilie |
 | A9 | **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd/wereld van het thema (piraten = hout/touw/canvas, géén moderne stalen machines); alleen de robots zijn futuristisch |
 | A10 | **Drukte gehaald**: het aantal zichtbare acties matcht de afspraak (extreem druk ≥30 · vol ~25 · medium ~18) |
+| A11 | **Geen religieus teken**: geen kruis, kerk of engel. Zoom in op elke hoed, mijter, vlag en staf |
+| A12 | **Kostuums compleet** (als het thema een kostuum heeft): elke robot die het hoort te dragen heeft alle onderdelen, ook op de achtergrond |
+| A13 | **De hoofdpersoon valt op**: niet te veel andere robots in zijn kleur (bij de stoomboot viel de rode Sint te weinig op tussen rode robots) |
 
 #### Praatplaat (extra)
 
@@ -1687,7 +1740,8 @@ muzikale loops **onderling mixbaar** zijn. Lock daarom voor het hele thema:
 - Zo stapelt elke combinatie naadloos, en een **instrumentale praatplaat-mix** = gewoon
   alle stems samen.
 - **Suno**: zet toonsoort + akkoorden + 120 BPM in elke prompt; Suno gehoorzaamt niet
-  altijd exact en levert geen echte losse stems → hou het sparse, controleer achteraf op
+  altijd exact. Losse nummers per rol botsen snel; stems uit **één** nummer stapelen vanzelf
+  (zie [muziek-stems.md](muziek-stems.md)). Maak je toch losse nummers: hou het sparse, controleer achteraf op
   120 BPM (tempo/pitch corrigeren met ffmpeg indien nodig) en regenereer een botsende stem.
 
 #### Routes
@@ -1929,7 +1983,29 @@ Minimale set voor een thema: **fundament** (bas + drums) · **akkoorden** (skank
 **melodie** · **sfeer** (pad/fluit) · **percussie** (toon-neutraal). Daarna per locatie een
 eigen kleur.
 
-#### Aanleveren en verwerken
+#### Snelste route: één nummer, losse stems (Sinterklaas)
+
+Maak **één instrumentaal nummer** in Suno en exporteer de stems. Ze delen tempo, toonsoort en
+akkoorden al, dus ze stapelen vanzelf. Zo kwamen zeven loops uit één nummer.
+
+1. Bert levert de stems als wav. Bewaar ze in `.thema-studio/{themeId}/geluiden/`, samen met
+   de originele zip: losse bestanden kunnen later afwijken van de zip.
+2. Kies **één knippunt** voor alle stems (bijvoorbeeld maat 1-4) en meet *T* één keer.
+3. Rek alle stems met **dezelfde factor** *T* / 8. Bij Sinterklaas: 7,806 s (123 BPM), dus
+   `atempo` 0,9758. Dat is iets meer dan 2 %; de loops zijn zo live gegaan.
+4. Dwing de lengte af in samples: 8 s × 44.100 = **352.800**. `atempo` is niet op de sample
+   nauwkeurig, dus pad en trim erna:
+   ```bash
+   ffmpeg -ss <start> -i stem.wav -af \
+   "atempo=0.975750,aresample=44100,apad=whole_len=352800,atrim=end_sample=352800" uit.wav
+   ```
+5. Vergelijk de stems onderling. "Snare" en "trommel" waren hetzelfde geluid.
+6. Zet drie kopieën achter elkaar en laat Bert de naad beoordelen.
+
+**Rechten**: noteer bij het maken de datum en het Suno-abonnement in `BRONNEN.md`. Alleen
+nummers die met een betaald plan (Pro of Premier) zijn gemaakt, mag je commercieel gebruiken.
+
+#### Losse nummers aanleveren en verwerken
 
 1. Bert levert de Suno-downloads (mp3/wav).
 2. Zoek een schone lus van 4 maten. Meet die *T* seconden: werkelijk tempo = `960 / T`.
