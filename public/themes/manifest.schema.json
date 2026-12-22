@@ -366,6 +366,10 @@
       ],
       "type": "object"
     },
+    "titleImage": {
+      "minLength": 1,
+      "type": "string"
+    },
     "version": {
       "exclusiveMinimum": 0,
       "maximum": 9007199254740991,

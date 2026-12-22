@@ -34,6 +34,7 @@ Media did not move: `assetBase: "/"` keeps `audio/themes/...` and `images/themes
   "sort": 20,                         // picker order (low first)
   "assetBase": "/",                   // optional; omitted = the manifest's own folder
   "colors": { "primary": "#3B82F6", "accent": "#60A5FA", "mapBackground": "#E0F2FE" },
+  "titleImage": "images/themes/winterspelen/titel.jpg",  // optional, see below
   "map": {
     "image": { "nl": "images/themes/winterspelen/plattegrond.jpg", "en": "…-en.jpg" },  // nl required
     "positions": [{ "locationId": "winterdorp", "x": 83.2, "y": 78.8 }]
@@ -56,6 +57,7 @@ Media did not move: `assetBase: "/"` keeps `audio/themes/...` and `images/themes
 ```
 
 - Paths are relative to `assetBase` (or to the manifest folder); an absolute path or URL is used as is.
+- **`titleImage`** (optional): the picture a theme introduces itself with — the pupil's theme picker, the assignment screen of a free assignment, the teacher's wizard and lesson-card editor, the class page, and "Actuele thema's" on `/teacher`. Without it those places show the map. The map in the game itself never changes. One file for all languages, so **no lettering** (decision Bert 22-12-2026). Delivery: `public/images/themes/<id>/titel.jpg`, 1920×1080 JPG, at most 500 KB (guarded by `src/themes/__tests__/titleImage.test.ts`), main characters in the middle; then add the field to the manifest and run `npm run themes:index`. Code reads it only through `getThemeCoverImage(theme, language)`.
 - Any language code may be added under `texts` without code changes; `nl` must be complete.
 - `textKeys` (location) / `textKey` (sample) exist only for `basis`: its old i18n keys (`locations.boerderij.name`, `samples.boerderij-lach`) are stored inside saved compositions and libraries and must keep resolving. New themes omit them and get `themes.<id>.name`, `themes.<id>.description`, `themes.<id>.locations.<loc>`, `…<loc>_desc`, `themes.<id>.samples.<sid>`.
 

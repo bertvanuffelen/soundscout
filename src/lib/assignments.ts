@@ -16,7 +16,7 @@ import { ERR_RATE_LIMIT, matchesError } from './supabaseErrors';
 import { sanitizeError } from '../utils/errorSanitize';
 import { logger } from '../utils/logger';
 import { parseCompositionData } from '../utils/schemas';
-import { findStoryboardById, getThemeSummary, getMapBackgroundImage } from '../data/themes';
+import { findStoryboardById, getThemeSummary, getThemeCoverImage } from '../data/themes';
 import i18n from '../i18n';
 import type { Template, TemplateLockOptions, OpdrachtkaartContent } from '../types';
 import { DEFAULT_LOCK_OPTIONS } from '../types';
@@ -530,7 +530,7 @@ function mapAssignmentRow(row: RawAssignmentRow): ClassAssignmentRow {
     // free: naam + preview volgen uit het thema (app-content)
     assignmentName = themeDisplayName(row.free_theme_id);
     const vrijThema = getThemeSummary(row.free_theme_id);
-    imageUrl = vrijThema ? getMapBackgroundImage(vrijThema.map, i18n.language) : null;
+    imageUrl = vrijThema ? getThemeCoverImage(vrijThema, i18n.language) : null;
   }
 
   return {

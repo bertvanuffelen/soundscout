@@ -3326,7 +3326,10 @@
       "replace": "Beeld vervangen",
       "newFile": "Nieuw bestand (nog niet bewaard)",
       "notImage": "Kies een beeld (jpg, png, webp of avif).",
-      "noReencode": "Het dashboard meldt de maat, het snijdt of comprimeert niets."
+      "noReencode": "Het dashboard meldt de maat, het snijdt of comprimeert niets.",
+      "titleImage": "Titelbeeld (zonder letters)",
+      "noTitleImage": "Nog geen titelbeeld. Bij het kiezen staat de plattegrond.",
+      "choose": "Beeld kiezen"
     },
     "texts": {
       "intro": "Nederlands is verplicht; een ontbrekende vertaling valt terug op het Nederlands.",

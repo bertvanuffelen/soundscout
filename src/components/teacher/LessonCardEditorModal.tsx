@@ -12,7 +12,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getMapBackgroundImage } from '../../data/themes';
+import { getThemeCoverImage } from '../../data/themes';
 import { Plus, Trash2, Loader2, ArrowLeft, ArrowRight, Image as ImageIcon } from 'lucide-react';
 import { useAssignmentCards } from '../../hooks/useAssignmentCards';
 import { getPraatplaatCatalog } from '../../data/praatplaatCatalog';
@@ -194,7 +194,7 @@ export function LessonCardEditorModal({ isOpen, onClose, card, onSave, prefill =
     // free
     const theme = assignableThemes.find((th) => th.id === freeThemeId);
     if (!theme) { setError(t('lessonCards.editor.resourceRequired')); return null; }
-    return { ...base, freeThemeId: theme.id, coverImage: getMapBackgroundImage(theme.map, i18n.language) };
+    return { ...base, freeThemeId: theme.id, coverImage: getThemeCoverImage(theme, i18n.language) };
   };
 
   const handleSave = async () => {

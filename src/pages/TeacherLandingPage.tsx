@@ -32,6 +32,7 @@ import { fetchBuiltinLessonCards, localizeLessonCard, type PublicLessonCard } fr
 import type { AssignmentType } from '../lib/assignments';
 import { getLandingLessonKeys } from '../lib/landingLessons';
 import { getPublicThemes } from '../data/themes';
+import { getThemeCoverImage } from '../data/themes';
 import { PrivacyModal } from '../components/PrivacyModal';
 import { FeedbackModal } from '../components/feedback/FeedbackModal';
 
@@ -475,7 +476,7 @@ function FeedbackCycleSection() {
 // --- Sectie: Actuele thema's (leest het thema-register incl. seizoensrooster —
 //     nieuwe/seizoensgebonden thema's verschijnen hier automatisch) ---
 function ThemesSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const themes = getPublicThemes();
   return (
     <section className="flex flex-col gap-6 sm:gap-8">
@@ -498,7 +499,7 @@ function ThemesSection() {
             >
               <div className="relative aspect-video bg-neutral-100 overflow-hidden">
                 <img
-                  src={theme.map.backgroundImage}
+                  src={getThemeCoverImage(theme, i18n.language)}
                   alt={t(theme.name)}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

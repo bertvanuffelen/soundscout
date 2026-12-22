@@ -3327,7 +3327,10 @@
       "replace": "Replace image",
       "newFile": "New file (not saved yet)",
       "notImage": "Choose an image (jpg, png, webp or avif).",
-      "noReencode": "The dashboard reports the size; it never crops or compresses."
+      "noReencode": "The dashboard reports the size; it never crops or compresses.",
+      "titleImage": "Title image (no lettering)",
+      "noTitleImage": "No title image yet. The map is shown when choosing a theme.",
+      "choose": "Choose image"
     },
     "texts": {
       "intro": "Dutch is required; a missing translation falls back to Dutch.",

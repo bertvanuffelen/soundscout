@@ -161,6 +161,11 @@ export const ThemeManifestSchema = z.object({
    */
   assetBase: z.string().min(1).optional(),
   colors: ColorsSchema.optional(),
+  /**
+   * Titelbeeld (16:9, zonder letters): staat bij het kiezen van een thema.
+   * Weggelaten = daar staat de plattegrond.
+   */
+  titleImage: AssetPath.optional(),
   map: MapSchema,
   locations: z.array(LocationSchema).min(1),
   samples: z.array(SampleSchema),
@@ -191,6 +196,7 @@ export const ThemeIndexEntrySchema = z.object({
   sort: z.number().int().optional(),
   assetBase: z.string().min(1).optional(),
   colors: ColorsSchema.optional(),
+  titleImage: AssetPath.optional(),
   map: z.object({ image: MapSchema.shape.image }),
   locationCount: z.number().int().nonnegative(),
   sampleCount: z.number().int().nonnegative(),

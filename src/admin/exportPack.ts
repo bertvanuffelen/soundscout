@@ -48,6 +48,7 @@ export async function buildPackZip(draft: Draft, fetchBytes: FetchBytes = defaul
   const manifest: ThemeManifest = {
     ...m,
     status: 'draft',
+    ...(m.titleImage ? { titleImage: map(m.titleImage) } : {}),
     map: {
       ...m.map,
       image: Object.fromEntries(Object.entries(m.map.image).map(([k, p]) => [k, map(p)])) as ThemeManifest['map']['image'],
