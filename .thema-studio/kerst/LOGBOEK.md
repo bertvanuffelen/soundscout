@@ -89,3 +89,10 @@
 - titel-hf-v2 (edit, 2 credits, saldo 120 credits): Bolt staat nu op eigen benen met de taart, maar Ziggy is verdwenen (Bolt kwam op haar plek) en Bolts koksmuts zweeft los achter de taart.
 - titel-hf-v3 (crop 992x992 @1130,544 → edit met ziggy-ref → terugplakken, 2 credits, saldo 118 credits): Ziggy terug met handbel, naadloos. Koksmuts zweeft nog los achter de taart.
 - titel-hf-v3 = masters/titel.jpg (+png). GOEDGEKEURD.
+
+## 22-12 — werkmap, nacontrole en planning
+- De hele werkmap (516 bestanden, 264 MB) staat nu ook in de hoofdmap; vergeleken op inhoud met de oude worktree.
+- Doorgeklikt op soundscout.nl (browser, 1024×768): alle 74 geluiden zijn te bereiken en komen in de recorder; studio, Engelse kaart, docentenpagina en /les/kerst/ laden. Niet getest: geluid beluisteren, de leskaart activeren met een docentaccount, een echt apparaat.
+- Klein verschil: de Engelse kaart zegt THE WORKSHOP, de app zegt "Santa's Workshop".
+- Besluit Bert over de volgorde: januari promobeelden → storyboard → koksmuts; muziekloops voor het seizoen van 2027 (uiterlijk oktober 2027), na bevestiging van de Suno-rechten.
+- Lessen uit dit logboek staan nu in de skills (`.claude/skills/`).

@@ -1,0 +1,1911 @@
+{
+ "flow": "Leerling · kaart, locatie en studio",
+ "viewport": {
+  "id": "liggend-844x390",
+  "label": "Liggend 844×390",
+  "width": 844,
+  "height": 390
+ },
+ "shots": [
+  {
+   "id": "l-10-kaart-stad",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Kaart (De Stad)",
+   "route": "/kaart",
+   "component": "MapView",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-10-kaart-stad.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/kaart",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 83,
+      "h": 40
+     },
+     {
+      "label": "StudioStudio <button>",
+      "w": 66,
+      "h": 40
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [
+     "De Kinderboerderij <button> × De Gymzaal <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-11-locatie",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Locatie met hotspots",
+   "route": "/locatie/boerderij",
+   "component": "LocationScene · Hotspot · RecorderBar",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-11-locatie.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/locatie/boerderij",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "TerugTerug <button>",
+      "w": 63,
+      "h": 40
+     },
+     {
+      "label": "Naar Studio <button>",
+      "w": 101,
+      "h": 40
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [
+     "Naar Studio <button> × Kippen <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-12-locatie-verzameld",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Locatie met 4 verzamelde geluiden in de recorder",
+   "route": "/locatie/boerderij",
+   "component": "RecorderBar",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-12-locatie-verzameld.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/locatie/boerderij",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "TerugTerug <button>",
+      "w": 63,
+      "h": 40
+     },
+     {
+      "label": "Naar Studio <button>",
+      "w": 101,
+      "h": 40
+     },
+     {
+      "label": "Verwijder <button>",
+      "w": 77,
+      "h": 28
+     },
+     {
+      "label": "Verwijder <button>",
+      "w": 77,
+      "h": 28
+     },
+     {
+      "label": "Verwijder <button>",
+      "w": 77,
+      "h": 28
+     },
+     {
+      "label": "Verwijder <button>",
+      "w": 77,
+      "h": 28
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Lach",
+      "px": 10
+     },
+     {
+      "text": "Geit",
+      "px": 10
+     },
+     {
+      "text": "Hond",
+      "px": 10
+     },
+     {
+      "text": "Kippen",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 4,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-13-recorder-vol",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Recorder vol (7e geluid)",
+   "route": "/locatie/… → 7 geluiden",
+   "component": "RecorderFullModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-13-recorder-vol.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/locatie/speeltuin",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 252,
+     "top": 69,
+     "bottom": 321,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-14-studio-leeg",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Studio, lege tijdlijn",
+   "route": "/studio",
+   "component": "StudioView · SampleLibrary · Timeline",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-14-studio-leeg.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-14-studio-leeg--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 23,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Markeer deel <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Ongedaan maken <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Opnieuw <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 1 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 2 <button>",
+      "w": 23,
+      "h": 16
+     }
+    ],
+    "under44Count": 15,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [
+     "+ Geluidseffect <button> × Markeer deel <button>",
+     "Sleep naar tijdlijn <div> × Wis tijdlijn <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+     "Sleep naar tijdlijn <div> × Uitzoomen <button>",
+     "Sleep naar tijdlijn <div> × Volledige tijdlijn <button>",
+     "Sleep naar tijdlijn <div> × Inzoomen <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 424
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-15-studio-gevuld",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Studio, gevulde tijdlijn",
+   "route": "/studio",
+   "component": "Timeline · Track · Clip",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-15-studio-gevuld.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-15-studio-gevuld--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 23,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Markeer deel <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Ongedaan maken <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Opnieuw <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 1 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 2 <button>",
+      "w": 23,
+      "h": 16
+     }
+    ],
+    "under44Count": 15,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [
+     "+ Geluidseffect <button> × Markeer deel <button>",
+     "Sleep naar tijdlijn <div> × Wis tijdlijn <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+     "Sleep naar tijdlijn <div> × Uitzoomen <button>",
+     "Sleep naar tijdlijn <div> × Volledige tijdlijn <button>",
+     "Sleep naar tijdlijn <div> × Inzoomen <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 424
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-16-studio-clip-geselecteerd",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Clip geselecteerd (bewerkbalk)",
+   "route": "/studio",
+   "component": "EditToolbar",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-16-studio-clip-geselecteerd.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-16-studio-clip-geselecteerd--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 29,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Label <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inkorten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Dupliceren <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Clip volume <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Vervormen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Markeer deel <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     }
+    ],
+    "under44Count": 21,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [
+     "+ Sequence <button> × Label <button>",
+     "+ Sequence <button> × Inkorten <button>",
+     "+ Sequence <button> × Dupliceren <button>",
+     "+ Sequence <button> × Clip volume <button>",
+     "+ Geluidseffect <button> × Vervormen <button>",
+     "+ Geluidseffect <button> × Verwijderen <button>",
+     "+ Geluidseffect <button> × Markeer deel <button>",
+     "Sleep naar tijdlijn <div> × Wis tijdlijn <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+     "Sleep naar tijdlijn <div> × Uitzoomen <button>",
+     "Sleep naar tijdlijn <div> × Volledige tijdlijn <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 424
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-17-vervormen",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Vervormen (effecten)",
+   "route": "/studio → Vervormen",
+   "component": "EffectsModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-17-vervormen.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-17-vervormen--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 768,
+     "h": 358,
+     "top": 16,
+     "bottom": 374,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Toonhoogte <input>",
+      "w": 240,
+      "h": 6
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "KlankToonhoogte0LaagHoogGalm0%DroogGalmF",
+      "visible": 236,
+      "total": 484
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-18-inkorten",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Inkorten",
+   "route": "/studio → Inkorten",
+   "component": "TrimModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-18-inkorten.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 512,
+     "h": 296,
+     "top": 47,
+     "bottom": 343,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "<button.p-1.5.hover:bg-neutral-200>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Voorbeeld <button>",
+      "w": 114,
+      "h": 34
+     },
+     {
+      "label": "Reset <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Annuleren <button>",
+      "w": 98,
+      "h": 32
+     },
+     {
+      "label": "Toepassen <button>",
+      "w": 100,
+      "h": 32
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-19-clipvolume",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Clipvolume",
+   "route": "/studio → Clip volume",
+   "component": "VolumePopover",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-19-clipvolume.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 200,
+     "h": 78,
+     "top": 121,
+     "bottom": 199,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [
+     {
+      "label": "Dempen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volume <input>",
+      "w": 138,
+      "h": 6
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-20-spoorvolume",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Spoorvolume, solo en kleur",
+   "route": "/studio → Volume spoor 1",
+   "component": "VolumePopover",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-20-spoorvolume.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 231,
+     "h": 131,
+     "top": 209,
+     "bottom": 340,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Dempen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Alleen dit spoor horen (solo) <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volume <input>",
+      "w": 129,
+      "h": 6
+     },
+     {
+      "label": "Geen kleur <button>",
+      "w": 16,
+      "h": 16
+     },
+     {
+      "label": "#EF4444 <button>",
+      "w": 16,
+      "h": 16
+     },
+     {
+      "label": "#F97316 <button>",
+      "w": 16,
+      "h": 16
+     },
+     {
+      "label": "#EAB308 <button>",
+      "w": 16,
+      "h": 16
+     },
+     {
+      "label": "#22C55E <button>",
+      "w": 16,
+      "h": 16
+     },
+     {
+      "label": "#06B6D4 <button>",
+      "w": 16,
+      "h": 16
+     },
+     {
+      "label": "#3B82F6 <button>",
+      "w": 16,
+      "h": 16
+     },
+     {
+      "label": "#8B5CF6 <button>",
+      "w": 16,
+      "h": 16
+     },
+     {
+      "label": "#EC4899 <button>",
+      "w": 16,
+      "h": 16
+     }
+    ],
+    "under44Count": 12,
+    "under24Count": 10,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-21-tempo",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Tempokeuze",
+   "route": "/studio → Tempo",
+   "component": "TempoPicker",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-21-tempo.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-21-tempo--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 33,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Label <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inkorten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Dupliceren <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Clip volume <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Vervormen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Markeer deel <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     }
+    ],
+    "under44Count": 21,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [
+     "+ Sequence <button> × Label <button>",
+     "+ Sequence <button> × Inkorten <button>",
+     "+ Sequence <button> × Dupliceren <button>",
+     "+ Sequence <button> × Clip volume <button>",
+     "+ Geluidseffect <button> × Vervormen <button>",
+     "+ Geluidseffect <button> × Verwijderen <button>",
+     "+ Geluidseffect <button> × Markeer deel <button>",
+     "Sleep naar tijdlijn <div> × Wis tijdlijn <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+     "Sleep naar tijdlijn <div> × Uitzoomen <button>",
+     "Sleep naar tijdlijn <div> × Volledige tijdlijn <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 424
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-22-herhalen",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Herhalen-keuze",
+   "route": "/studio → Herhalen",
+   "component": "TransportControls",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-22-herhalen.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-22-herhalen--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 31,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Label <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inkorten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Dupliceren <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Clip volume <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Vervormen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Markeer deel <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     }
+    ],
+    "under44Count": 23,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [
+     "+ Sequence <button> × Label <button>",
+     "+ Sequence <button> × Inkorten <button>",
+     "+ Sequence <button> × Dupliceren <button>",
+     "+ Sequence <button> × Clip volume <button>",
+     "+ Geluidseffect <button> × Vervormen <button>",
+     "+ Geluidseffect <button> × Verwijderen <button>",
+     "+ Geluidseffect <button> × Markeer deel <button>",
+     "Sleep naar tijdlijn <div> × Wis tijdlijn <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+     "Sleep naar tijdlijn <div> × Uitzoomen <button>",
+     "Sleep naar tijdlijn <div> × Volledige tijdlijn <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 424
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-23-geluidseffect",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Geluidseffect maken: kies een geluid",
+   "route": "/studio → + Geluidseffect",
+   "component": "SamplePickerModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-23-geluidseffect.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 448,
+     "h": 252,
+     "top": 69,
+     "bottom": 321,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 6,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Skateboard"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-24-sequence-keuze",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Sequence: ritme of melodie",
+   "route": "/studio → + Sequence",
+   "component": "SequenceKindChooser",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-24-sequence-keuze.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 448,
+     "h": 304,
+     "top": 43,
+     "bottom": 347,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-25-sequencer-ritme",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Sequencer-paneel (ritme)",
+   "route": "/studio → Ritme",
+   "component": "StudioSequencerPanel · SequencerGrid",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-25-sequencer-ritme.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-25-sequencer-ritme--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 58,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Tijdlijn <button>",
+      "w": 67,
+      "h": 24
+     },
+     {
+      "label": "Sequencer sluiten <button>",
+      "w": 11,
+      "h": 11
+     },
+     {
+      "label": "Naam wijzigen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Dupliceren <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "−4 tellen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "+4 tellen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Kies een geluid <button>",
+      "w": 204,
+      "h": 36
+     },
+     {
+      "label": "Uitklinken <button>",
+      "w": 71,
+      "h": 28
+     },
+     {
+      "label": "Afkappen <button>",
+      "w": 67,
+      "h": 28
+     },
+     {
+      "label": "Dempen <button>",
+      "w": 24,
+      "h": 28
+     },
+     {
+      "label": "Geluid knippen <button>",
+      "w": 24,
+      "h": 28
+     }
+    ],
+    "under44Count": 49,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [
+     "Verzamel meer geluiden <button> × Tijdlijn <button>",
+     "Verzamel meer geluiden <button> × Sequencer sluiten <button>",
+     "+ Geluidseffect <button> × Naam wijzigen <button>",
+     "+ Geluidseffect <button> × Dupliceren <button>",
+     "+ Geluidseffect <button> × Verwijderen <button>",
+     "Sleep naar tijdlijn <div> × +4 tellen <button>",
+     "Afkappen <button> × Dempen <button>",
+     "Stap 4 <button> × Afspelen <button>",
+     "Stap 5 <button> × Terug <button>",
+     "Stap 6 <button> × Terug <button>",
+     "Stap 7 <button> × Herhalen <button>",
+     "Stap 15 <button> × Tempo: Normaal (120) <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Kies een geluidUitklinkenAfkappenKies ee",
+      "visible": 137,
+      "total": 370
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-26-sequencer-geluid-kiezen",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Sequencer: geluid kiezen voor een spoor",
+   "route": "/studio → Kies een geluid",
+   "component": "SamplePickerModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-26-sequencer-geluid-kiezen.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 768,
+     "h": 304,
+     "top": 43,
+     "bottom": 347,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Kiezen <button>",
+      "w": 111,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Kiezen <button>",
+      "w": 111,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Kiezen <button>",
+      "w": 111,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Kiezen <button>",
+      "w": 111,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Kiezen <button>",
+      "w": 111,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Kiezen <button>",
+      "w": 111,
+      "h": 36
+     }
+    ],
+    "under44Count": 12,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-27-sequencer-melodie",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Sequencer-paneel (melodie)",
+   "route": "/studio → + Sequence → Melodie",
+   "component": "MelodyEditor",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-27-sequencer-melodie.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-27-sequencer-melodie--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 57,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Tijdlijn <button>",
+      "w": 67,
+      "h": 24
+     },
+     {
+      "label": "Sequencer sluiten <button>",
+      "w": 11,
+      "h": 11
+     },
+     {
+      "label": "Naam wijzigen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Dupliceren <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "−4 tellen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "+4 tellen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "<input.w-24.sm:w-32>",
+      "w": 128,
+      "h": 16
+     },
+     {
+      "label": "B5, tel 1 <button>",
+      "w": 43,
+      "h": 44
+     },
+     {
+      "label": "B5, tel 2 <button>",
+      "w": 43,
+      "h": 44
+     },
+     {
+      "label": "B5, tel 3 <button>",
+      "w": 43,
+      "h": 44
+     },
+     {
+      "label": "B5, tel 4 <button>",
+      "w": 43,
+      "h": 44
+     }
+    ],
+    "under44Count": 42,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [
+     "Verzamel meer geluiden <button> × Tijdlijn <button>",
+     "Verzamel meer geluiden <button> × Sequencer sluiten <button>",
+     "+ Geluidseffect <button> × Naam wijzigen <button>",
+     "+ Geluidseffect <button> × Dupliceren <button>",
+     "+ Geluidseffect <button> × Verwijderen <button>",
+     "Sleep naar tijdlijn <div> × +4 tellen <button>",
+     "A5, tel 7 <button> × Afspelen <button>",
+     "A5, tel 8 <button> × Terug <button>",
+     "A5, tel 9 <button> × Herhalen <button>",
+     "A5, tel 16 <button> × Tempo: Normaal (120) <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Warm2 octavenSwingSterkteB5A5G5F5E5D5C5B",
+      "visible": 115,
+      "total": 744
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-28-studio-met-sequence",
+   "flow": "Leerling · kaart, locatie en studio",
+   "name": "Studio met sequences in de bibliotheek",
+   "route": "/studio",
+   "component": "SampleLibrary",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-28-studio-met-sequence.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-28-studio-met-sequence--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 29,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Label <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inkorten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Dupliceren <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Clip volume <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Vervormen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Markeer deel <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     }
+    ],
+    "under44Count": 21,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [
+     "+ Sequence <button> × Label <button>",
+     "+ Sequence <button> × Inkorten <button>",
+     "+ Sequence <button> × Dupliceren <button>",
+     "+ Sequence <button> × Clip volume <button>",
+     "+ Geluidseffect <button> × Vervormen <button>",
+     "+ Geluidseffect <button> × Verwijderen <button>",
+     "+ Geluidseffect <button> × Markeer deel <button>",
+     "Sleep naar tijdlijn <div> × Wis tijdlijn <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+     "Sleep naar tijdlijn <div> × Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+     "Sleep naar tijdlijn <div> × Uitzoomen <button>",
+     "Sleep naar tijdlijn <div> × Volledige tijdlijn <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 149,
+      "total": 424
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

@@ -125,6 +125,22 @@ describe('editor: beelden en opslaan als versie', () => {
     expect(uploads.map(([p]) => p)).toEqual(['images/kaart-nieuw.png']);
   });
 
+  it('titelbeeld: toevoegen, meecontroleren, en in een volgende versie hergebruiken', () => {
+    const asset = { bytes: new Uint8Array([1]), contentType: 'image/jpeg', size: { width: 1920, height: 1080 } };
+    const d = editorReducer(draft(), { type: 'replaceImage', target: { kind: 'title' }, path: 'images/titel.jpg', asset });
+    expect(d.manifest.map).toEqual(draft().manifest.map);
+    const { manifest, uploads } = prepareVersionManifest(d, 3);
+    expect(manifest.titleImage).toBe('images/titel.jpg');
+    expect(uploads.map(([p]) => p)).toEqual(['images/titel.jpg']);
+
+    const small = editorReducer(draft(), { type: 'replaceImage', target: { kind: 'title' }, path: 'images/titel.jpg', asset: { ...asset, size: { width: 1280, height: 720 } } });
+    expect(errors(small)).toContain('image-size');
+
+    const existing = draft();
+    existing.manifest = { ...existing.manifest, titleImage: 'images/titel.jpg' };
+    expect(prepareVersionManifest(existing, 3).manifest.titleImage).toBe('../v2/images/titel.jpg');
+  });
+
   it('een statisch thema (assetBase "/") overnemen: bestaande media blijven op de eigen site', () => {
     const d = createDraft(winter, '/themes/winterspelen/manifest.json', null);
     const { manifest } = prepareVersionManifest(d, 1);

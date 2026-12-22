@@ -30,7 +30,9 @@ import {
 } from '../components/compose/composeVariants';
 import { fetchBuiltinLessonCards, localizeLessonCard, type PublicLessonCard } from '../lib/lessonCards';
 import type { AssignmentType } from '../lib/assignments';
+import { getLandingLessonKeys } from '../lib/landingLessons';
 import { getPublicThemes } from '../data/themes';
+import { getThemeCoverImage } from '../data/themes';
 import { PrivacyModal } from '../components/PrivacyModal';
 import { FeedbackModal } from '../components/feedback/FeedbackModal';
 
@@ -474,7 +476,7 @@ function FeedbackCycleSection() {
 // --- Sectie: Actuele thema's (leest het thema-register incl. seizoensrooster —
 //     nieuwe/seizoensgebonden thema's verschijnen hier automatisch) ---
 function ThemesSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const themes = getPublicThemes();
   return (
     <section className="flex flex-col gap-6 sm:gap-8">
@@ -497,7 +499,7 @@ function ThemesSection() {
             >
               <div className="relative aspect-video bg-neutral-100 overflow-hidden">
                 <img
-                  src={theme.map.backgroundImage}
+                  src={getThemeCoverImage(theme, i18n.language)}
                   alt={t(theme.name)}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -800,14 +802,6 @@ const LESSON_TYPE_TAG: Record<AssignmentType, { labelKey: string; classes: strin
   template: { labelKey: 'templates.typeTemplate', classes: 'bg-accent-50 text-accent-700' },
 };
 
-/**
- * Curatie (testronde 2, wens Bert): alleen deze ingebouwde leskaarten zijn
- * zichtbaar op de publieke landingspagina — er komen meer leskaarten dan er
- * hier hoeven te staan. Het dashboard toont altijd alles. Volgorde hier =
- * volgorde op de pagina.
- */
-const LANDING_LESSON_KEYS = ['kerst', 'sinterklaas', 'robotfabriek', 'verspringen', 'vrij-basis', 'drumbeat'];
-
 function LessonsSection() {
   const { t } = useTranslation();
   const [lessons, setLessons] = useState<PublicLessonCard[]>([]);
@@ -819,7 +813,7 @@ function LessonsSection() {
     fetchBuiltinLessonCards()
       .then((data) => {
         if (cancelled) return;
-        const curated = LANDING_LESSON_KEYS
+        const curated = getLandingLessonKeys()
           .map((key) => data.find((l) => l.builtinKey === key))
           .filter((l): l is PublicLessonCard => !!l);
         setLessons(curated);

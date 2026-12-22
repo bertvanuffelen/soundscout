@@ -1,0 +1,568 @@
+{
+ "flow": "Leerling · klascode: praatplaat",
+ "viewport": {
+  "id": "staand-390x844",
+  "label": "Staand 390×844",
+  "width": 390,
+  "height": 844
+ },
+ "shots": [
+  {
+   "id": "k-20-landing-praatplaat",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Opdracht-landing: praatplaat",
+   "route": "/opdracht",
+   "component": "AssignmentLandingScreen",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/k-20-landing-praatplaat.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     },
+     {
+      "label": "Terug <button>",
+      "w": 358,
+      "h": 40
+     },
+     {
+      "label": "Starten <button>",
+      "w": 358,
+      "h": 40
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-21-praatplaat-plek",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Praatplaat: kies je plek",
+   "route": "/praatplaat/plek",
+   "component": "PraatplaatSelectScreen",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/k-21-praatplaat-plek.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/praatplaat/plek",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-22-praatplaat-plek-gekozen",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Praatplaat: plek gekozen",
+   "route": "/praatplaat/plek",
+   "component": "PraatplaatSelectScreen",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/k-22-praatplaat-plek-gekozen.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/praatplaat/plek",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-23-praatplaat-na-plek",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Na plekkeuze (kaart of locatie)",
+   "route": "na Ga verder",
+   "component": "MapView",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/k-23-praatplaat-na-plek.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/kaart",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 67,
+      "h": 36
+     },
+     {
+      "label": "StudioStudio <button>",
+      "w": 52,
+      "h": 36
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     },
+     {
+      "text": "0",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-24-studio-praatplaat-beeld",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Studio met praatplaat (tab Beeld, ingezoomd)",
+   "route": "/studio → Beeld",
+   "component": "StorytellingPanel",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/k-24-studio-praatplaat-beeld.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/k-24-studio-praatplaat-beeld--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 26,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 71,
+      "h": 36
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 88,
+      "h": 36
+     },
+     {
+      "label": "Geluiden <button>",
+      "w": 195,
+      "h": 34
+     },
+     {
+      "label": "Beeld <button>",
+      "w": 195,
+      "h": 34
+     },
+     {
+      "label": "Toon volledige afbeelding <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Markeer deel <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Ongedaan maken <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Opnieuw <button>",
+      "w": 28,
+      "h": 28
+     }
+    ],
+    "under44Count": 22,
+    "under24Count": 8,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 300,
+      "total": 360
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-25-studio-praatplaat-geluiden",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Studio met praatplaat (tab Geluiden)",
+   "route": "/studio → Geluiden",
+   "component": "StudioView",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/k-25-studio-praatplaat-geluiden.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/k-25-studio-praatplaat-geluiden--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 33,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 71,
+      "h": 36
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 88,
+      "h": 36
+     },
+     {
+      "label": "Geluiden <button>",
+      "w": 195,
+      "h": 34
+     },
+     {
+      "label": "Beeld <button>",
+      "w": 195,
+      "h": 34
+     },
+     {
+      "label": "Sleep naar tijdlijn <div>",
+      "w": 108,
+      "h": 38
+     },
+     {
+      "label": "Luister <button>",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "label": "Sleep naar tijdlijn <div>",
+      "w": 105,
+      "h": 38
+     },
+     {
+      "label": "Luister <button>",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "label": "Sleep naar tijdlijn <div>",
+      "w": 112,
+      "h": 38
+     },
+     {
+      "label": "Luister <button>",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "label": "Markeer deel <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 32 maten, min  <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 32 maten, max  <button>",
+      "w": 28,
+      "h": 28
+     }
+    ],
+    "under44Count": 26,
+    "under24Count": 8,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891011121314151617181920212223242",
+      "visible": 300,
+      "total": 360
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-26-podium-praatplaat",
+   "flow": "Leerling · klascode: praatplaat",
+   "name": "Podium bij praatplaat",
+   "route": "/podium",
+   "component": "StageView · StageVisual",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/k-26-podium-praatplaat.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/k-26-podium-praatplaat--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 10,
+    "under44": [
+     {
+      "label": "Terug naar Studio <button>",
+      "w": 34,
+      "h": 36
+     },
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 162,
+      "h": 28
+     },
+     {
+      "label": "Opnieuw vanaf het begin <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 183,
+      "h": 32
+     },
+     {
+      "label": "Luister <button>",
+      "w": 330,
+      "h": 40
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "0:00 / 0:10Jouw soundscapeOpdrachtMaak e",
+      "visible": 787,
+      "total": 1167
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

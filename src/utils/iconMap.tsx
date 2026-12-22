@@ -71,6 +71,29 @@ import {
   DoorClosed,
   Drum,
   Utensils,
+  // Klaslokaal (basis)
+  Boxes,
+  Laugh,
+  Paintbrush,
+  Pencil,
+  Wrench,
+  // Kerst samples
+  Grid,
+  Disc,
+  // Winterspelen samples
+  Activity,
+  AlertTriangle,
+  ArrowUp,
+  Cross,
+  Lightbulb,
+  Mountain,
+  Radio,
+  Rocket,
+  Siren,
+  Sun,
+  Truck,
+  Users,
+  UtensilsCrossed,
   // Sequencer-bundels (fase 2)
   Grid3x3,
 } from 'lucide-react';
@@ -147,6 +170,29 @@ const sampleIconMap: Record<string, LucideIcon> = {
   DoorClosed,
   Drum,
   Utensils,
+  // Klaslokaal (basis)
+  Boxes,
+  Laugh,
+  Paintbrush,
+  Pencil,
+  Wrench,
+  // Kerst samples
+  Grid,
+  Disc,
+  // Winterspelen samples
+  Activity,
+  AlertTriangle,
+  ArrowUp,
+  Cross,
+  Lightbulb,
+  Mountain,
+  Radio,
+  Rocket,
+  Siren,
+  Sun,
+  Truck,
+  Users,
+  UtensilsCrossed,
   // Sequencer-bundels (fase 2)
   Grid3x3,
 };

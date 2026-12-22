@@ -1,0 +1,814 @@
+{
+ "flow": "Docent · opdracht-wizard",
+ "viewport": {
+  "id": "staand-390x844",
+  "label": "Staand 390×844",
+  "width": 390,
+  "height": 844
+ },
+ "shots": [
+  {
+   "id": "d-20-wizard-stap1",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — zelf samenstellen",
+   "route": "/docent → Opdracht kiezen",
+   "component": "AssignmentWizard",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-20-wizard-stap1.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-20-wizard-stap1--pagina.jpg",
+     "w": 390,
+     "h": 974
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 130,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 10,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zelf samenstellenkies een vorm en een bron <button>",
+      "w": 169,
+      "h": 40
+     },
+     {
+      "label": "Kant-en-klare lesmet lesdoel en fases <button>",
+      "w": 169,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "Vrij componerenEen eigen stuk met geluiden uit é <button> × Volgende <button>",
+     "Vrij componerenEen eigen stuk met geluiden uit é <button> × Annuleren <button>"
+    ],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 4,
+    "truncated": [],
+    "fixedBars": [
+     {
+      "label": "Volgende Annuleren <div>",
+      "edge": "onder",
+      "h": 77
+     }
+    ],
+    "fixedPct": 9,
+    "coveredByBar": [
+     "Vrij componerenEen eigen stuk met geluiden uit é <button>"
+    ],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-21-wizard-stap1-lessen",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — kant-en-klare les",
+   "route": "wizard → tab Kant-en-klare les",
+   "component": "AssignmentWizard",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-21-wizard-stap1-lessen.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-21-wizard-stap1-lessen--pagina.jpg",
+     "w": 390,
+     "h": 985
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 141,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zelf samenstellenkies een vorm en een bron <button>",
+      "w": 169,
+      "h": 40
+     },
+     {
+      "label": "Kant-en-klare lesmet lesdoel en fases <button>",
+      "w": 169,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "Hard en zacht in de stadVrije compositieGroep 5- <button> × Volgende <button>",
+     "Hard en zacht in de stadVrije compositieGroep 5- <button> × Annuleren <button>"
+    ],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 6,
+    "truncated": [],
+    "fixedBars": [
+     {
+      "label": "Volgende Annuleren <div>",
+      "edge": "onder",
+      "h": 77
+     }
+    ],
+    "fixedPct": 9,
+    "coveredByBar": [
+     "Hard en zacht in de stadVrije compositieGroep 5- <button>"
+    ],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-22-wizard-bron-praatplaat",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — bron kiezen (praatplaat)",
+   "route": "wizard → Samen één plaat verklanken",
+   "component": "AssignmentWizard · SourceGrid",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-22-wizard-bron-praatplaat.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-22-wizard-bron-praatplaat--pagina.jpg",
+     "w": 390,
+     "h": 2340
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 1496,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 28,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zelf samenstellenkies een vorm en een bron <button>",
+      "w": 169,
+      "h": 40
+     },
+     {
+      "label": "Kant-en-klare lesmet lesdoel en fases <button>",
+      "w": 169,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "Vrij componerenEen eigen stuk met geluiden uit é <button> × Volgende <button>",
+     "Vrij componerenEen eigen stuk met geluiden uit é <button> × Annuleren <button>"
+    ],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 4,
+    "truncated": [
+     "De pepernotenbakkerij"
+    ],
+    "fixedBars": [
+     {
+      "label": "Volgende Annuleren <div>",
+      "edge": "onder",
+      "h": 77
+     }
+    ],
+    "fixedPct": 9,
+    "coveredByBar": [
+     "Vrij componerenEen eigen stuk met geluiden uit é <button>"
+    ],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-23-wizard-bron-vrij",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — bron kiezen (vrij componeren)",
+   "route": "wizard → Vrij componeren",
+   "component": "AssignmentWizard · SourceGrid",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-23-wizard-bron-vrij.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-23-wizard-bron-vrij--pagina.jpg",
+     "w": 390,
+     "h": 1306
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 462,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 13,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zelf samenstellenkies een vorm en een bron <button>",
+      "w": 169,
+      "h": 40
+     },
+     {
+      "label": "Kant-en-klare lesmet lesdoel en fases <button>",
+      "w": 169,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "Winterspelen <button> × Annuleren <button>"
+    ],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 4,
+    "truncated": [],
+    "fixedBars": [
+     {
+      "label": "Volgende Annuleren <div>",
+      "edge": "onder",
+      "h": 77
+     }
+    ],
+    "fixedPct": 9,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-24-wizard-bron-template",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — bron kiezen (template)",
+   "route": "wizard → Een begin afmaken",
+   "component": "AssignmentWizard · SourceGrid",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-24-wizard-bron-template.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-24-wizard-bron-template--pagina.jpg",
+     "w": 390,
+     "h": 1174
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 330,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zelf samenstellenkies een vorm en een bron <button>",
+      "w": 169,
+      "h": 40
+     },
+     {
+      "label": "Kant-en-klare lesmet lesdoel en fases <button>",
+      "w": 169,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 4,
+    "truncated": [
+     "Een beat staat klaar; de leerlingen maken er muz",
+     "Begin – midden – einde"
+    ],
+    "fixedBars": [
+     {
+      "label": "Volgende Annuleren <div>",
+      "edge": "onder",
+      "h": 77
+     }
+    ],
+    "fixedPct": 9,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-25-wizard-bron-storyboard",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 1 — bron gekozen (storyboard)",
+   "route": "wizard → Een verhaal op muziek zetten",
+   "component": "AssignmentWizard · SourceGrid",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-25-wizard-bron-storyboard.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-25-wizard-bron-storyboard--pagina.jpg",
+     "w": 390,
+     "h": 1256
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 412,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zelf samenstellenkies een vorm en een bron <button>",
+      "w": 169,
+      "h": 40
+     },
+     {
+      "label": "Kant-en-klare lesmet lesdoel en fases <button>",
+      "w": 169,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Praatplaat",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Template",
+      "px": 11
+     },
+     {
+      "text": "Vrije compositie",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 4,
+    "truncated": [],
+    "fixedBars": [
+     {
+      "label": "Volgende Annuleren <div>",
+      "edge": "onder",
+      "h": 77
+     }
+    ],
+    "fixedPct": 9,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-26-wizard-stap2",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 2 — instellingen + leerlingvoorbeeld",
+   "route": "wizard → Volgende",
+   "component": "AssignmentWizard · AssignmentSettingsFields · StudentPreview",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-26-wizard-stap2.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-26-wizard-stap2--pagina.jpg",
+     "w": 390,
+     "h": 1038
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 194,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 86,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Wijzig <button>",
+      "w": 78,
+      "h": 40
+     },
+     {
+      "label": "StandaarduitlegMaak muziek bij de sprongHard en  <select>",
+      "w": 324,
+      "h": 41
+     },
+     {
+      "label": "bijv. 2 lessen <input>",
+      "w": 324,
+      "h": 40
+     },
+     {
+      "label": "Klasgenoten laten luisteren <button>",
+      "w": 44,
+      "h": 24
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 1,
+    "truncated": [],
+    "fixedBars": [
+     {
+      "label": "Zet klaar Terug <div>",
+      "edge": "onder",
+      "h": 77
+     }
+    ],
+    "fixedPct": 9,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-27-wizard-stap3-codebord",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Wizard stap 3 — code op het bord",
+   "route": "wizard → Zet klaar",
+   "component": "ClassCodeBoard",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-27-wizard-stap3-codebord.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 4,
+    "under44": [
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-28-wizard-naar-klas",
+   "flow": "Docent · opdracht-wizard",
+   "name": "Na de wizard — klaspagina (tijdens de les)",
+   "route": "wizard → Naar de klas",
+   "component": "ClassDetail · ClassLiveTab",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-28-wizard-naar-klas.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-28-wizard-naar-klas--pagina.jpg",
+     "w": 390,
+     "h": 916
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 72,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Les afronden <button>",
+      "w": 131,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 1,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "flow": "Docent · handleiding",
+ "viewport": {
+  "id": "staand-390x844",
+  "label": "Staand 390×844",
+  "width": 390,
+  "height": 844
+ },
+ "shots": [
+  {
+   "id": "d-80-handleiding",
+   "flow": "Docent · handleiding",
+   "name": "Handleiding — overzicht",
+   "route": "/handleiding",
+   "component": "TeacherGuideScreen",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-80-handleiding.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-80-handleiding--pagina.jpg",
+     "w": 390,
+     "h": 2060
+    }
+   ],
+   "metrics": {
+    "url": "/handleiding",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 1216,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 17,
+    "under44": [
+     {
+      "label": "Terug naar dashboard <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-81-handleiding-sectie",
+   "flow": "Docent · handleiding",
+   "name": "Handleiding — tweede sectie open",
+   "route": "/handleiding → tweede sectie",
+   "component": "TeacherGuideScreen",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-81-handleiding-sectie.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-81-handleiding-sectie--pagina.jpg",
+     "w": 390,
+     "h": 2124
+    }
+   ],
+   "metrics": {
+    "url": "/handleiding",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 1280,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 17,
+    "under44": [
+     {
+      "label": "Terug naar dashboard <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-82-handleiding-sequencer",
+   "flow": "Docent · handleiding",
+   "name": "Handleiding — sectie met animatie (De sequencer)",
+   "route": "/handleiding?section=sequencer",
+   "component": "TeacherGuideScreen · SoundScoutAnimation",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/d-82-handleiding-sequencer.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/d-82-handleiding-sequencer--pagina.jpg",
+     "w": 390,
+     "h": 3027
+    }
+   ],
+   "metrics": {
+    "url": "/handleiding",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 2183,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 17,
+    "under44": [
+     {
+      "label": "Terug naar dashboard <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

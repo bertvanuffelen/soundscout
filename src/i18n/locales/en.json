@@ -942,7 +942,16 @@
             "name": "Evaluate",
             "text": "reflect together."
           }
-        ]
+        ],
+        "card": {
+          "title": "How this assignment works",
+          "bullets": [
+            "You'll pick a spot on the image next.",
+            "Collect sounds on the map.",
+            "Make a soundscape that fits your spot.",
+            "Done? Hand in your soundscape."
+          ]
+        }
       },
       "verspringen": {
         "title": "Long jump",
@@ -965,7 +974,16 @@
             "name": "Evaluate",
             "text": "discuss: does the music support each scene?"
           }
-        ]
+        ],
+        "card": {
+          "title": "How this assignment works",
+          "bullets": [
+            "Look at the scenes of the story.",
+            "Collect sounds on the map.",
+            "Make a soundscape that fits each scene.",
+            "Done? Hand in your soundscape."
+          ]
+        }
       },
       "vrij-basis": {
         "title": "Free composing",
@@ -988,7 +1006,16 @@
             "name": "Evaluate",
             "text": "discuss the musical choices you hear."
           }
-        ]
+        ],
+        "card": {
+          "title": "How this assignment works",
+          "bullets": [
+            "Collect sounds on the map.",
+            "Experiment with the sounds.",
+            "Make your own soundscape.",
+            "Done? Hand in your soundscape."
+          ]
+        }
       },
       "drumbeat": {
         "title": "Drum beat",
@@ -1011,7 +1038,16 @@
             "name": "Evaluate",
             "text": "discuss how each variation changes the rhythm."
           }
-        ]
+        ],
+        "card": {
+          "title": "How this assignment works",
+          "bullets": [
+            "Your teacher has already set up a rhythm for you.",
+            "Listen carefully and build on it.",
+            "Drag sounds onto the timeline.",
+            "Done? Hand in your soundscape."
+          ]
+        }
       },
       "sinterklaas": {
         "title": "Sinterklaas: what does present night sound like?",
@@ -1034,7 +1070,16 @@
             "name": "Evaluate",
             "text": "The class guesses the spot. What gave it away?"
           }
-        ]
+        ],
+        "card": {
+          "title": "How this assignment works",
+          "bullets": [
+            "Choose one spot in the picture.",
+            "Collect six sounds.",
+            "Start softly and build up.",
+            "Hand it in. The class guesses your spot."
+          ]
+        }
       },
       "kerst": {
         "title": "Christmas: what does Santa's house sound like?",
@@ -1057,7 +1102,16 @@
             "name": "Evaluate",
             "text": "The class guesses the room. What gave it away?"
           }
-        ]
+        ],
+        "card": {
+          "title": "How this assignment works",
+          "bullets": [
+            "Choose one room in the picture.",
+            "Collect six sounds.",
+            "Start calmly and build up.",
+            "Hand it in. The class guesses your room."
+          ]
+        }
       }
     },
     "sectionSubtitle": "Ready-made lessons: pick one, choose a class and check what your students will see. Or create your own.",
@@ -1154,7 +1208,8 @@
       "g56": "Ages 8-10",
       "g78": "Ages 10-12",
       "range": "Ages {{fromAge}}-{{toAge}}"
-    }
+    },
+    "oneLesson": "1 lesson"
   },
   "templates": {
     "activeBanner": "Assignment:",
@@ -3272,7 +3327,10 @@
       "replace": "Replace image",
       "newFile": "New file (not saved yet)",
       "notImage": "Choose an image (jpg, png, webp or avif).",
-      "noReencode": "The dashboard reports the size; it never crops or compresses."
+      "noReencode": "The dashboard reports the size; it never crops or compresses.",
+      "titleImage": "Title image (no lettering)",
+      "noTitleImage": "No title image yet. The map is shown when choosing a theme.",
+      "choose": "Choose image"
     },
     "texts": {
       "intro": "Dutch is required; a missing translation falls back to Dutch.",

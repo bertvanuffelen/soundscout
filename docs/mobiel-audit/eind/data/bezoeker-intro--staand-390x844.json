@@ -1,0 +1,62 @@
+{
+ "flow": "Bezoeker",
+ "viewport": {
+  "id": "staand-390x844",
+  "label": "Staand 390×844",
+  "width": 390,
+  "height": 844
+ },
+ "shots": [
+  {
+   "id": "b-13-eerste-keer-intro",
+   "flow": "Bezoeker",
+   "name": "Eerste keer: \"In 4 stappen\"-introductie",
+   "route": "/ → Nieuwe soundscape (eerste keer)",
+   "component": "OnboardingAnimation",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/b-13-eerste-keer-intro.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 133,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 390,
+     "h": 387,
+     "top": 457,
+     "bottom": 844,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

@@ -17,6 +17,7 @@ import type { Submission } from '../../hooks/useSubmissions';
 import { PresentationSurface } from '../presentation/PresentationSurface';
 import { Button } from '../ui/Button';
 import { audioService } from '../../services/AudioService';
+import { localizePraatplaatName } from '../../lib/builtinLessonText';
 import { findStoryboardById, getThemeSummary } from '../../data/themes';
 import { logger } from '../../utils/logger';
 
@@ -82,7 +83,7 @@ export function SharedAlbumViewer({ code, onBack }: SharedAlbumViewerProps) {
 
   // Weergavenaam van de opdracht: server-naam of client-resolutie via de refs
   const assignmentName = data
-    ? data.assignment_name
+    ? (data.assignment_name ? localizePraatplaatName(t, data.assignment_name) : null)
       ?? (data.storyboard_ref ? (() => {
         const found = findStoryboardById(data.storyboard_ref!);
         return found ? t(found.storyboard.name) : null;

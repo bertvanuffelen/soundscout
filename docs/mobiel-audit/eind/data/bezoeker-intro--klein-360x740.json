@@ -1,0 +1,62 @@
+{
+ "flow": "Bezoeker",
+ "viewport": {
+  "id": "klein-360x740",
+  "label": "Kleine telefoon 360×740",
+  "width": 360,
+  "height": 740
+ },
+ "shots": [
+  {
+   "id": "b-13-eerste-keer-intro",
+   "flow": "Bezoeker",
+   "name": "Eerste keer: \"In 4 stappen\"-introductie",
+   "route": "/ → Nieuwe soundscape (eerste keer)",
+   "component": "OnboardingAnimation",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-13-eerste-keer-intro.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 360,
+     "h": 407,
+     "top": 333,
+     "bottom": 740,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

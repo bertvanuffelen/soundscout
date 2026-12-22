@@ -512,7 +512,8 @@ function ImagesTab({ draft, dispatch, issues }: { draft: Draft; dispatch: Dispat
   const [measured, setMeasured] = useState<Record<string, { width: number; height: number }>>({});
   const [error, setError] = useState<string | null>(null);
   const m = draft.manifest;
-  const items = [
+  const items: Array<{ key: string; label: string; path: string | null; target: Extract<EditorAction, { type: 'replaceImage' }>['target'] }> = [
+    { key: 'titel', label: t('admin.images.titleImage'), path: m.titleImage ?? null, target: { kind: 'title' } },
     ...Object.entries(m.map.image).map(([lang, path]) => ({ key: `map-${lang}`, label: t('admin.images.mapImage', { lang }), path, target: { kind: 'map' as const, lang } })),
     ...m.locations.map((l) => ({ key: l.id, label: m.texts.nl.locations[l.id]?.name ?? l.id, path: l.image, target: { kind: 'location' as const, locationId: l.id } })),
   ];
@@ -533,25 +534,27 @@ function ImagesTab({ draft, dispatch, issues }: { draft: Draft; dispatch: Dispat
       {error && <Notice tone="error">{error}</Notice>}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
         {items.map((item) => {
-          const asset = draft.assets[item.path];
-          const size = asset?.size ?? measured[item.path] ?? null;
-          const bad = issues.some((i) => i.rule === 'image-size' && i.path === item.path) || (size && (size.width !== 1920 || size.height !== 1080));
+          const { path } = item;
+          const asset = path ? draft.assets[path] : undefined;
+          const size = asset?.size ?? (path ? measured[path] : null) ?? null;
+          const bad = issues.some((i) => i.rule === 'image-size' && i.path === path) || (size && (size.width !== 1920 || size.height !== 1080));
           return (
             <div key={item.key} className="rounded-2xl bg-white border border-border-subtle overflow-hidden">
-              <img src={assetUrl(draft, item.path)} alt="" className="w-full aspect-video object-cover"
-                onLoad={(e) => { const img = e.currentTarget; if (!asset) setMeasured((prev) => ({ ...prev, [item.path]: { width: img.naturalWidth, height: img.naturalHeight } })); }} />
+              {path && <img src={assetUrl(draft, path)} alt="" className="w-full aspect-video object-cover"
+                onLoad={(e) => { const img = e.currentTarget; if (!asset) setMeasured((prev) => ({ ...prev, [path]: { width: img.naturalWidth, height: img.naturalHeight } })); }} />}
               <div className="p-3 flex flex-col gap-1.5">
                 <p className="font-bold text-text-main break-words">{item.label}</p>
-                <p className={cn('flex items-center gap-1.5 text-sm', bad ? 'text-error-700 font-semibold' : 'text-text-main')}>
+                {!path && <p className="text-sm text-text-muted">{t('admin.images.noTitleImage')}</p>}
+                {path && <p className={cn('flex items-center gap-1.5 text-sm', bad ? 'text-error-700 font-semibold' : 'text-text-main')}>
                   {bad ? <CircleAlert size={16} className="text-error-600" aria-hidden /> : <CheckCircle2 size={16} className="text-success-600" aria-hidden />}
                   {!size ? t('admin.images.sizeUnknown') : bad ? t('admin.images.sizeBad', size) : t('admin.images.sizeOk')}
-                </p>
+                </p>}
                 {asset && <p className="text-xs text-warning-800">{t('admin.images.newFile')}</p>}
                 <label className="mt-1 inline-flex items-center justify-center gap-1.5 min-h-11 rounded-lg border-2 border-border-subtle text-sm font-bold hover:bg-neutral-50 cursor-pointer">
-                  <Upload size={14} aria-hidden /> {t('admin.images.replace')}
+                  <Upload size={14} aria-hidden /> {t(path ? 'admin.images.replace' : 'admin.images.choose')}
                   <input type="file" accept="image/*" className="sr-only" aria-label={`${t('admin.images.replace')}: ${item.label}`} onChange={(e) => { const f = e.target.files?.[0]; if (f) void replace(f, item); e.target.value = ''; }} />
                 </label>
-                {asset && <CreditFields path={item.path} credit={draft.credits[item.path]} onChange={(credit) => dispatch({ type: 'setCredit', path: item.path, credit })} />}
+                {path && asset && <CreditFields path={path} credit={draft.credits[path]} onChange={(credit) => dispatch({ type: 'setCredit', path, credit })} />}
               </div>
             </div>
           );

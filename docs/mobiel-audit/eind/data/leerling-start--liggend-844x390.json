@@ -1,0 +1,490 @@
+{
+ "flow": "Leerling · start",
+ "viewport": {
+  "id": "liggend-844x390",
+  "label": "Liggend 844×390",
+  "width": 844,
+  "height": 390
+ },
+ "shots": [
+  {
+   "id": "l-01-wizard-vorm",
+   "flow": "Leerling · start",
+   "name": "Nieuwe soundscape · stap 1: hoe wil je componeren?",
+   "route": "/ → Nieuwe soundscape",
+   "component": "NewCompositionWizard · ComposeModeScreen",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-01-wizard-vorm.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 140,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 760,
+     "h": 374,
+     "top": 8,
+     "bottom": 382,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 5,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Kies hoe je je soundscape maaktVrij comp",
+      "visible": 245,
+      "total": 281
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-02-wizard-wereld",
+   "flow": "Leerling · start",
+   "name": "Nieuwe soundscape · stap 2: kies je wereld (vrij)",
+   "route": "/ → Volgende",
+   "component": "ThemePicker",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-02-wizard-wereld.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-02-wizard-wereld--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 140,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 760,
+     "h": 374,
+     "top": 8,
+     "bottom": 382,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 4,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 59,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "TerugDe StadBoerderij, speeltuin, gymzaa",
+      "visible": 330,
+      "total": 643
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-03-wizard-afbeelding",
+   "flow": "Leerling · start",
+   "name": "Nieuwe soundscape · bij een afbeelding",
+   "route": "/ → Bij een afbeelding → Volgende",
+   "component": "NewCompositionWizard",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-03-wizard-afbeelding.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-03-wizard-afbeelding--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 140,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 760,
+     "h": 374,
+     "top": 8,
+     "bottom": 382,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 59,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "TerugKoningsdagDe StadKiezenRobotfabriek",
+      "visible": 330,
+      "total": 601
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-04-wizard-storyboard",
+   "flow": "Leerling · start",
+   "name": "Nieuwe soundscape · bij een storyboard",
+   "route": "/ → Bij een storyboard → Volgende",
+   "component": "StoryboardPicker",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-04-wizard-storyboard.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 140,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 760,
+     "h": 357,
+     "top": 17,
+     "bottom": 373,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 4,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 59,
+      "h": 20
+     },
+     {
+      "label": "Bekijk afbeeldingen <button>",
+      "w": 113,
+      "h": 24
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "VerspringenDe StadKiezen <button> × Bekijk afbeeldingen <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-05-storyboard-lightbox",
+   "flow": "Leerling · start",
+   "name": "Storyboard-afbeeldingen bekijken",
+   "route": "/ → Bekijk afbeeldingen",
+   "component": "StoryboardLightbox",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-05-storyboard-lightbox.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 140,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 812,
+     "h": 273,
+     "top": 41,
+     "bottom": 314,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-06-code-modal",
+   "flow": "Leerling · start",
+   "name": "\"Ik heb een code\"",
+   "route": "/ → Ik heb een code",
+   "component": "ShareCodeModal · ShareCodeInput",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-06-code-modal.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 140,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 448,
+     "h": 277,
+     "top": 57,
+     "bottom": 334,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Voer code in"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-07-code-onbekend",
+   "flow": "Leerling · start",
+   "name": "Code niet gevonden (foutmelding)",
+   "route": "/ → code 123456",
+   "component": "ShareCodeInput",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-07-code-onbekend.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 140,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 448,
+     "h": 297,
+     "top": 47,
+     "bottom": 344,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Voer code in"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-08-wereldkiezer",
+   "flow": "Leerling · start",
+   "name": "\"Kies een wereld\"",
+   "route": "/ → Kies een wereld",
+   "component": "ThemePicker",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/l-08-wereldkiezer.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/l-08-wereldkiezer--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 140,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 760,
+     "h": 374,
+     "top": 8,
+     "bottom": 382,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 4,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "De StadBoerderij, speeltuin, gymzaal en ",
+      "visible": 330,
+      "total": 611
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

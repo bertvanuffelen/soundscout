@@ -1,0 +1,136 @@
+{
+ "flow": "Leerling · klascode: vrije opdracht en podium",
+ "viewport": {
+  "id": "staand-390x844",
+  "label": "Staand 390×844",
+  "width": 390,
+  "height": 844
+ },
+ "shots": [
+  {
+   "id": "k-01-landing-vrij",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Opdracht-landing: vrije opdracht",
+   "route": "/opdracht (klascode)",
+   "component": "AssignmentLandingScreen · OpdrachtkaartCard",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/k-01-landing-vrij.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     },
+     {
+      "label": "Terug <button>",
+      "w": 358,
+      "h": 40
+     },
+     {
+      "label": "Starten <button>",
+      "w": 358,
+      "h": 40
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-02-kaart-in-klas",
+   "flow": "Leerling · klascode: vrije opdracht en podium",
+   "name": "Kaart in de klas (klasbadge)",
+   "route": "/kaart",
+   "component": "MapView · ClassSessionBadge",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/k-02-kaart-in-klas.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/k-02-kaart-in-klas--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/kaart",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 2,
+    "under44": [
+     {
+      "label": "Technische details <summary>",
+      "w": 294,
+      "h": 16
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Cannot read properties of undefined (reading 'ma",
+      "px": 10
+     }
+    ],
+    "smallTextCount": 1,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Cannot read properties of undefined (rea",
+      "visible": 128,
+      "total": 196
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,1248 @@
+{
+ "flow": "Presenteren · presentatiescherm",
+ "viewport": {
+  "id": "tablet-820x1180",
+  "label": "Tablet staand 820×1180",
+  "width": 820,
+  "height": 1180
+ },
+ "shots": [
+  {
+   "id": "p-01-public-een",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Publiek, één soundscape (deellink)",
+   "route": "mode=public",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-01-public-een.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 796,
+     "h": 1044,
+     "top": 56,
+     "bottom": 1100,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-02-public-album",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Publiek, album met 5 soundscapes",
+   "route": "mode=public",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-02-public-album.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 496,
+     "h": 1044,
+     "top": 56,
+     "bottom": 1100,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 15,
+    "under44": [
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Speel na afloop automatisch de volgende composit <button>",
+      "w": 110,
+      "h": 32
+     }
+    ],
+    "under44Count": 8,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Hond"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-03-public-album-zijpaneel",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Publiek album, afspeellijst open",
+   "route": "mode=public → Afspeellijst",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-03-public-album-zijpaneel.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 796,
+     "h": 1044,
+     "top": 56,
+     "bottom": 1100,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Speel na afloop automatisch de volgende composit <button>",
+      "w": 110,
+      "h": 32
+     },
+     {
+      "label": "Afspeellijst openen <button>",
+      "w": 36,
+      "h": 66
+     }
+    ],
+    "under44Count": 9,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-04-public-storyboard",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Publiek, storyboard (montagelijn dicht)",
+   "route": "mode=public",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-04-public-storyboard.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 796,
+     "h": 1044,
+     "top": 56,
+     "bottom": 1100,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Open montage <button>",
+      "w": 129,
+      "h": 32
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-05-public-storyboard-montage",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Publiek, storyboard met montagelijn open",
+   "route": "mode=public → Montagelijn",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-05-public-storyboard-montage.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 796,
+     "h": 1044,
+     "top": 56,
+     "bottom": 1100,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 11,
+    "under44": [
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Sluit montage <button>",
+      "w": 125,
+      "h": 32
+     }
+    ],
+    "under44Count": 9,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-06-peer",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Peer (anoniem, beoordelen)",
+   "route": "mode=peer",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-06-peer.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 796,
+     "h": 840,
+     "top": 56,
+     "bottom": 896,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-07-docent-presenteren",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Docent presenteert (6 inzendingen)",
+   "route": "mode=teacher-present",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-07-docent-presenteren.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 496,
+     "h": 860,
+     "top": 56,
+     "bottom": 916,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 25,
+    "under44": [
+     {
+      "label": "Ververs inzendingen (gaat ook automatisch elke 2 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Speel na afloop automatisch de volgende composit <button>",
+      "w": 110,
+      "h": 32
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Toon per inzending of je al feedback hebt gegeve <button>",
+      "w": 128,
+      "h": 16
+     }
+    ],
+    "under44Count": 11,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Hond"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-08-docent-presenteren-zijpaneel",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Docent presenteert, afspeellijst open",
+   "route": "mode=teacher-present → Afspeellijst",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-08-docent-presenteren-zijpaneel.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 796,
+     "h": 912,
+     "top": 56,
+     "bottom": 968,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 19,
+    "under44": [
+     {
+      "label": "Ververs inzendingen (gaat ook automatisch elke 2 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Speel na afloop automatisch de volgende composit <button>",
+      "w": 110,
+      "h": 32
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Afspeellijst openen <button>",
+      "w": 36,
+      "h": 66
+     }
+    ],
+    "under44Count": 11,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-09-docent-presenteren-storyboard",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Docent presenteert storyboard, montagelijn open",
+   "route": "mode=teacher-present",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-09-docent-presenteren-storyboard.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 496,
+     "h": 820,
+     "top": 56,
+     "bottom": 876,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 26,
+    "under44": [
+     {
+      "label": "Ververs inzendingen (gaat ook automatisch elke 2 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Speel na afloop automatisch de volgende composit <button>",
+      "w": 110,
+      "h": 32
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Sluit montage <button>",
+      "w": 125,
+      "h": 32
+     },
+     {
+      "label": "Toon per inzending of je al feedback hebt gegeve <button>",
+      "w": 128,
+      "h": 16
+     }
+    ],
+    "under44Count": 14,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Hond"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-10-docent-presenteren-praatplaat",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Docent presenteert praatplaat (bord met plekken)",
+   "route": "mode=teacher-present + interactiveBoard",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-10-docent-presenteren-praatplaat.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 496,
+     "h": 820,
+     "top": 56,
+     "bottom": 876,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 27,
+    "under44": [
+     {
+      "label": "Ververs inzendingen (gaat ook automatisch elke 2 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Speel na afloop automatisch de volgende composit <button>",
+      "w": 110,
+      "h": 32
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Open montage <button>",
+      "w": 129,
+      "h": 32
+     },
+     {
+      "label": "Toon per inzending of je al feedback hebt gegeve <button>",
+      "w": 128,
+      "h": 16
+     }
+    ],
+    "under44Count": 9,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-11-docent-nakijken",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Docent bekijkt één inzending (montagelijn open)",
+   "route": "mode=teacher-review",
+   "component": "PresentationSurface · FeedbackPanel",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-11-docent-nakijken.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 796,
+     "h": 1044,
+     "top": 56,
+     "bottom": 1100,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Sluit montage <button>",
+      "w": 125,
+      "h": 32
+     }
+    ],
+    "under44Count": 10,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-12-docent-nakijken-montage-dicht",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Docent bekijkt één inzending (montagelijn dicht)",
+   "route": "mode=teacher-review → Montagelijn",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-12-docent-nakijken-montage-dicht.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 796,
+     "h": 1044,
+     "top": 56,
+     "bottom": 1100,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Open montage <button>",
+      "w": 129,
+      "h": 32
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-13-docent-nakijken-vrij",
+   "flow": "Presenteren · presentatiescherm",
+   "name": "Docent bekijkt vrije soundscape (tijdlijn is het beeld)",
+   "route": "mode=teacher-review",
+   "component": "PresentationSurface",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/p-13-docent-nakijken-vrij.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 796,
+     "h": 1044,
+     "top": 56,
+     "bottom": 1100,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 9,
+    "under44": [
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     }
+    ],
+    "under44Count": 7,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

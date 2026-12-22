@@ -1,0 +1,838 @@
+{
+ "flow": "Bezoeker",
+ "viewport": {
+  "id": "klein-360x740",
+  "label": "Kleine telefoon 360×740",
+  "width": 360,
+  "height": 740
+ },
+ "shots": [
+  {
+   "id": "b-01-start",
+   "flow": "Bezoeker",
+   "name": "Startscherm",
+   "route": "/",
+   "component": "StartScreen",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-01-start.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/b-01-start--pagina.jpg",
+     "w": 360,
+     "h": 998
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 16,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Voor docenten"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-02-start-engels",
+   "flow": "Bezoeker",
+   "name": "Startscherm na taalwissel (Engels)",
+   "route": "/ → English",
+   "component": "StartHeader · LanguageSwitcher",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-02-start-engels.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/b-02-start-engels--pagina.jpg",
+     "w": 360,
+     "h": 998
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 16,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "For teachers"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-03-privacy-modal",
+   "flow": "Bezoeker",
+   "name": "Privacy-venster",
+   "route": "/ → Privacy",
+   "component": "PrivacyModal",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-03-privacy-modal.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/b-03-privacy-modal--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 360,
+     "h": 666,
+     "top": 74,
+     "bottom": 740,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 1,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Hoe SoundScout met je gegevens omgaatJe ",
+      "visible": 612,
+      "total": 1090
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-04-hulp-modal",
+   "flow": "Bezoeker",
+   "name": "Hulp / bug melden",
+   "route": "/ → Hulp nodig of bug melden?",
+   "component": "FeedbackModal",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-04-hulp-modal.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 258,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 360,
+     "h": 515,
+     "top": 225,
+     "bottom": 740,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Voor eventuele follow-up vragen <input>",
+      "w": 328,
+      "h": 38
+     },
+     {
+      "label": "Verstuur <button>",
+      "w": 328,
+      "h": 40
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-05-uitleg",
+   "flow": "Bezoeker",
+   "name": "Uitleg & video's",
+   "route": "/uitleg",
+   "component": "TutorialScreen",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-05-uitleg.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/b-05-uitleg--pagina.jpg",
+     "w": 360,
+     "h": 2794
+    }
+   ],
+   "metrics": {
+    "url": "/uitleg",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 2054,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 9,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 36,
+      "h": 36
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-06-docentenpagina",
+   "flow": "Bezoeker",
+   "name": "Publieke docentenpagina",
+   "route": "/teacher",
+   "component": "TeacherLandingPage",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-06-docentenpagina.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/b-06-docentenpagina--pagina.jpg",
+     "w": 360,
+     "h": 6693
+    }
+   ],
+   "metrics": {
+    "url": "/teacher",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 5953,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 24,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 158,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Lees het hoofdstuk in de handleiding <button>",
+      "w": 261,
+      "h": 40
+     },
+     {
+      "label": "Over SoundScout <a>",
+      "w": 110,
+      "h": 20
+     },
+     {
+      "label": "Privacy <button>",
+      "w": 45,
+      "h": 20
+     },
+     {
+      "label": "Voor docenten <button>",
+      "w": 91,
+      "h": 20
+     },
+     {
+      "label": "Contact <button>",
+      "w": 48,
+      "h": 20
+     }
+    ],
+    "under44Count": 7,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Samen · digibord",
+      "px": 11
+     },
+     {
+      "text": "Scène voor scène",
+      "px": 11
+     },
+     {
+      "text": "Open",
+      "px": 11
+     },
+     {
+      "text": "2",
+      "px": 9
+     },
+     {
+      "text": "5",
+      "px": 9
+     },
+     {
+      "text": "2",
+      "px": 9
+     },
+     {
+      "text": "2",
+      "px": 9
+     }
+    ],
+    "smallTextCount": 7,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-07-over",
+   "flow": "Bezoeker",
+   "name": "Over SoundScout",
+   "route": "/over",
+   "component": "AboutPage",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-07-over.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/b-07-over--pagina.jpg",
+     "w": 360,
+     "h": 3725
+    }
+   ],
+   "metrics": {
+    "url": "/over",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 2985,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 171,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 169,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "hello@soundscout.nl <a>",
+      "w": 152,
+      "h": 22
+     },
+     {
+      "label": "linkedin.com/in/bvanuffelen/ <a>",
+      "w": 202,
+      "h": 22
+     },
+     {
+      "label": "bertvanuffelen.nl <a>",
+      "w": 124,
+      "h": 22
+     },
+     {
+      "label": "Bericht sturen <button>",
+      "w": 264,
+      "h": 40
+     },
+     {
+      "label": "privacyverklaring <button>",
+      "w": 109,
+      "h": 23
+     },
+     {
+      "label": "Thema Piraten — 24 geluiden <summary>",
+      "w": 264,
+      "h": 28
+     },
+     {
+      "label": "Thema Sinterklaas — 55 geluiden <summary>",
+      "w": 264,
+      "h": 28
+     },
+     {
+      "label": "Naar de app <a>",
+      "w": 77,
+      "h": 20
+     },
+     {
+      "label": "Voor docenten <a>",
+      "w": 91,
+      "h": 20
+     }
+    ],
+    "under44Count": 11,
+    "under24Count": 7,
+    "offscreen": [],
+    "overlaps": [
+     "Bedroom wooden door close <a> × Thema Sinterklaas — 55 geluiden <summary>",
+     "CC BY 4.0 <a> × Thema Sinterklaas — 55 geluiden <summary>",
+     "Dice Set A <a> × Steam Whistle <a>",
+     "CC BY 4.0 <a> × CC0 1.0 <a>",
+     "Tin Whistle, Flutter, A <a> × CC BY 4.0 <a>",
+     "Tin Whistle, Flutter, A <a> × Steam engine <a>",
+     "CC BY 4.0 <a> × Steam engine <a>",
+     "CC BY 4.0 <a> × Water lapping on lake Pukaki,South Island,New Ze <a>",
+     "Plasticwaterjug BigBelly <a> × Water lapping on lake Pukaki,South Island,New Ze <a>",
+     "Plasticwaterjug BigBelly <a> × CC0 1.0 <a>",
+     "bell3 <a> × Ship Bell Single Ring <a>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-08-les-drumbeat",
+   "flow": "Bezoeker",
+   "name": "Leskaart-pagina (drumbeat)",
+   "route": "/les/drumbeat/",
+   "component": "statische HTML (generate-les-pages)",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-08-les-drumbeat.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/b-08-les-drumbeat--pagina.jpg",
+     "w": 360,
+     "h": 1391
+    }
+   ],
+   "metrics": {
+    "url": "/les/drumbeat/index.html",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 651,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "SoundScout <a>",
+      "w": 114,
+      "h": 32
+     },
+     {
+      "label": "Voor docenten <a>",
+      "w": 96,
+      "h": 22
+     },
+     {
+      "label": "soundscout.nl/teacher <a>",
+      "w": 119,
+      "h": 16
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-09-les-sinterklaas",
+   "flow": "Bezoeker",
+   "name": "Leskaart-pagina (sinterklaas)",
+   "route": "/les/sinterklaas/",
+   "component": "statische HTML (generate-les-pages)",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-09-les-sinterklaas.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/b-09-les-sinterklaas--pagina.jpg",
+     "w": 360,
+     "h": 1673
+    }
+   ],
+   "metrics": {
+    "url": "/les/sinterklaas/index.html",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 933,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "SoundScout <a>",
+      "w": 114,
+      "h": 32
+     },
+     {
+      "label": "Voor docenten <a>",
+      "w": 96,
+      "h": 22
+     },
+     {
+      "label": "soundscout.nl/teacher <a>",
+      "w": 119,
+      "h": 16
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-10-privacy-pagina",
+   "flow": "Bezoeker",
+   "name": "Privacypagina",
+   "route": "/privacy/",
+   "component": "statische HTML",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-10-privacy-pagina.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/b-10-privacy-pagina--pagina.jpg",
+     "w": 360,
+     "h": 9386
+    }
+   ],
+   "metrics": {
+    "url": "/privacy/index.html",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 8646,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "SoundScout <a>",
+      "w": 114,
+      "h": 32
+     },
+     {
+      "label": "Voor docenten <a>",
+      "w": 96,
+      "h": 22
+     },
+     {
+      "label": "soundscout.nl <a>",
+      "w": 88,
+      "h": 19
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-11-privacy-pagina-en",
+   "flow": "Bezoeker",
+   "name": "Privacypagina (Engels)",
+   "route": "/privacy/en/",
+   "component": "statische HTML",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-11-privacy-pagina-en.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/klein-360x740/b-11-privacy-pagina-en--pagina.jpg",
+     "w": 360,
+     "h": 8635
+    }
+   ],
+   "metrics": {
+    "url": "/privacy/en/index.html",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 7895,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 8,
+    "under44": [
+     {
+      "label": "SoundScout <a>",
+      "w": 114,
+      "h": 32
+     },
+     {
+      "label": "For teachers <a>",
+      "w": 82,
+      "h": 22
+     },
+     {
+      "label": "soundscout.nl <a>",
+      "w": 88,
+      "h": 19
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "b-12-composities-leeg",
+   "flow": "Bezoeker",
+   "name": "Mijn soundscapes (leeg)",
+   "route": "/composities",
+   "component": "CompositionsView",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/b-12-composities-leeg.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/composities",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 2,
+    "under44": [
+     {
+      "label": "TerugTerug <button>",
+      "w": 69,
+      "h": 36
+     },
+     {
+      "label": "Nieuwe soundscape maken <button>",
+      "w": 200,
+      "h": 40
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

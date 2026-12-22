@@ -105,8 +105,9 @@ export function CompositionCard({
             )}
           </div>
 
-          {/* Actions - always visible on touch, hover on desktop */}
-          <div className="flex items-center gap-2 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+          {/* Altijd zichtbaar op een aanraakscherm (ook iPad, dus niet op breedte
+              alleen); met een muis pas bij aanwijzen of toetsenbordfocus. */}
+          <div className="flex items-center gap-2 sm:[@media(hover:hover)]:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
             <Button
               variant="primary"
               size="sm"

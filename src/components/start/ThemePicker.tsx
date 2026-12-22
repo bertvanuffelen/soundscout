@@ -1,5 +1,5 @@
 /**
- * ThemePicker — presentational thema-grid (map-preview + naam + omschrijving).
+ * ThemePicker — presentational thema-grid (titelbeeld + naam + omschrijving).
  *
  * Geëxtraheerd uit de oude ThemeSelectionModal zodat de "Nieuwe compositie"-
  * wizard dit als stap 2 (vrij componeren → thema kiezen) kan tonen, zonder eigen
@@ -7,7 +7,7 @@
  */
 
 import { useTranslation } from 'react-i18next';
-import { getMapBackgroundImage } from '../../data/themes';
+import { getThemeCoverImage } from '../../data/themes';
 import { getPickerThemes, type ThemeSummary } from '../../data/themes';
 
 
@@ -65,10 +65,10 @@ function ThemeCard({ theme, onSelect, isLoading, preselected = false }: ThemeCar
           {t('themeSelection.preselected')}
         </span>
       )}
-      {/* Map preview image */}
+      {/* Titelbeeld (of de plattegrond) */}
       <div className="aspect-video w-full overflow-hidden bg-neutral-100">
         <img
-          src={getMapBackgroundImage(theme.map, i18n.language)}
+          src={getThemeCoverImage(theme, i18n.language)}
           alt={t(theme.name)}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />

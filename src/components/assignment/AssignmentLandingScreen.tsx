@@ -19,7 +19,7 @@
 
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getMapBackgroundImage } from '../../data/themes';
+import { getThemeCoverImage } from '../../data/themes';
 import { ArrowLeft, BookOpen, Image as ImageIcon, Clapperboard, Music, AlertCircle, Loader2, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { activatePendingAssignment, openSavedComposition } from '../../utils/compositionInit';
@@ -31,6 +31,7 @@ import { OnboardingAnimation } from '../common/OnboardingAnimation';
 import { hasSeenFirstRun, markFirstRunSeen } from '../../utils/firstRun';
 import { OpdrachtkaartCard } from './OpdrachtkaartCard';
 import { logger } from '../../utils/logger';
+import { localizeCard, localizeDuration } from '../../lib/builtinLessonText';
 import type { TFunction } from 'i18next';
 import type { ActiveAssignment, AssignmentStoryboard } from '../../lib/assignments';
 import type { OpdrachtkaartContent, Template } from '../../types';
@@ -184,7 +185,7 @@ export default function AssignmentLandingScreen() {
         {assignment?.durationLabel && (
           <p className="flex items-center justify-center gap-1.5 text-sm text-text-muted mt-3">
             <Clock className="w-4 h-4 text-accent-500" aria-hidden="true" />
-            {t('assignmentLanding.duration', { duration: assignment.durationLabel })}
+            {t('assignmentLanding.duration', { duration: localizeDuration(t, assignment.durationLabel) })}
           </p>
         )}
 
@@ -270,7 +271,7 @@ function RouteCActions() {
  */
 function resolveCard(t: TFunction, assignment: ActiveAssignment): OpdrachtkaartContent {
   if (assignment.card && (assignment.card.title || assignment.card.bullets.length > 0)) {
-    return assignment.card;
+    return localizeCard(t, assignment.card);
   }
   const base = `assignmentCards.defaults.${assignment.type}`;
   const raw: unknown = t(`${base}.bullets`, { returnObjects: true });
@@ -461,7 +462,7 @@ function StoryboardBody({ storyboard, showDescription }: { storyboard: Assignmen
 function FreeBody({ free, showDescription }: { free: { themeId: string; themeName: string }; showDescription: boolean }) {
   const { t, i18n } = useTranslation();
   const theme = getThemeSummary(free.themeId);
-  const preview = theme ? getMapBackgroundImage(theme.map, i18n.language) : null;
+  const preview = theme ? getThemeCoverImage(theme, i18n.language) : null;
   return (
     <div>
       <div className="flex items-start gap-3 mb-4">

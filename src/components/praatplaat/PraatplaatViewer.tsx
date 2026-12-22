@@ -13,6 +13,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, Loader2 } from 'lucide-react';
 import { getPraatplaatSubmissions } from '../../lib/praatplaat';
+import { localizePraatplaatName } from '../../lib/builtinLessonText';
 import type { PraatplaatRow } from '../../lib/praatplaat';
 import type { Submission } from '../../hooks/useSubmissions';
 import { PresentationSurface } from '../presentation/PresentationSurface';
@@ -30,6 +31,7 @@ interface PraatplaatViewerProps {
 
 export function PraatplaatViewer({ praatplaat, classId, hideSpots = false, onClose }: PraatplaatViewerProps) {
   const { t } = useTranslation();
+  const name = localizePraatplaatName(t, praatplaat.name);
 
   const [playlist, setPlaylist] = useState<Submission[] | null>(null);
   const [loading, setLoading] = useState(true);
@@ -81,7 +83,7 @@ export function PraatplaatViewer({ praatplaat, classId, hideSpots = false, onClo
     return (
       <div className="fixed inset-0 z-50 bg-brand-900 flex flex-col">
         <div className="flex items-center justify-between px-4 py-2.5 shrink-0">
-          <span className="text-brand-200 text-sm font-semibold truncate">{praatplaat.name}</span>
+          <span className="text-brand-200 text-sm font-semibold truncate">{name}</span>
           <button
             onClick={onClose}
             className="p-2 text-brand-300 hover:text-white rounded-lg hover:bg-brand-800 transition-colors"
@@ -93,7 +95,7 @@ export function PraatplaatViewer({ praatplaat, classId, hideSpots = false, onClo
         <div className="flex-1 min-h-0 relative flex items-center justify-center p-3">
           <img
             src={praatplaat.image_url}
-            alt={praatplaat.name}
+            alt={name}
             className="h-full w-auto max-w-full rounded-xl object-contain"
             draggable={false}
           />
@@ -134,7 +136,7 @@ export function PraatplaatViewer({ praatplaat, classId, hideSpots = false, onClo
       playlist={playlist}
       mode="teacher-present"
       onClose={onClose}
-      interactiveBoard={{ imageUrl: praatplaat.image_url, name: praatplaat.name }}
+      interactiveBoard={{ imageUrl: praatplaat.image_url, name }}
       hiddenSpotIds={hiddenSpotIds}
     />
   );
