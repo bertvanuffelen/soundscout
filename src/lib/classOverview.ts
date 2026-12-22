@@ -21,6 +21,7 @@ export interface OverviewSubmission {
   assignment_id?: string | null;
   assignment_ref?: string | null;
   praatplaat_id?: string | null;
+  class_assignment_id?: string | null;
 }
 
 export interface ClassSummary {

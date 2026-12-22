@@ -9,7 +9,8 @@
  *
  * Vervangt de typekaarten, ActivateAssignmentModal en LessonCardPickerModal (verwijderd) en
  * de losse vervangbevestiging op de klaspagina. Activeren gebeurt via
- * wizardActivation (bestaande RPC's, geen migratie).
+ * wizardActivation. Is de les in deze klas al eens gedaan, dan vraagt de wizard
+ * eerst: verder met de vorige, of een nieuwe les (migratie 052).
  */
 
 import { useEffect, useMemo, useState, useRef } from 'react';
@@ -24,20 +25,21 @@ import { useAssignmentCards } from '../../../hooks/useAssignmentCards';
 import { useLessonCards } from '../../../hooks/useLessonCards';
 import {
   activateAssignment, fetchClassAssignment, updateAssignmentCard, updateAssignmentDuration,
-  fetchShowSpots, updateShowSpots,
-  type AssignmentType, type ClassAssignmentRow,
+  fetchShowSpots, updateShowSpots, fetchPreviousLesson,
+  type AssignmentType, type ClassAssignmentRow, type PreviousLesson,
 } from '../../../lib/assignments';
 import { activatePraatplaatFromCatalog, updatePraatplaatTheme } from '../../../lib/praatplaat';
 import { activateLessonCard, localizeLessonCard, getLessonCardThemeId, formatLevel, type LessonCard } from '../../../lib/lessonCards';
 import { localizeCard, localizeDuration } from '../../../lib/builtinLessonText';
 import { setAssignmentPeerReview } from '../../../lib/peerFeedback';
-import { activateFromWizard, choiceType, type WizardChoice, type WizardSettings } from '../../../lib/wizardActivation';
+import { activateFromWizard, choiceSource, choiceType, type WizardChoice, type WizardSettings } from '../../../lib/wizardActivation';
 import {
   getTeacherThemes, getThemeSeasonInfo, DEFAULT_THEME_ID,
 } from '../../../data/themes';
 import { getPraatplaatCatalog } from '../../../data/praatplaatCatalog';
 import { TYPE_META, TYPE_ORDER } from '../assignmentTypeMeta';
 import { TeacherPageHeader } from '../common';
+import { PreviousLessonModal } from '../PreviousLessonModal';
 import { ThemeSeasonBadge } from '../ThemeSeasonBadge';
 import { ClassCodeBoard } from '../ClassCodeBoard';
 import { StudentPreview } from './StudentPreview';
@@ -93,6 +95,9 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
   // Snelle weg: hooguit één automatische poging
   const autoTried = useRef(false);
   const [saving, setSaving] = useState(false);
+  // Deze les is hier al gedaan: eerst kiezen tussen verder gaan en opnieuw beginnen
+  const [previous, setPrevious] = useState<PreviousLesson | null>(null);
+  const [previousAsked, setPreviousAsked] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ assignment: ClassAssignmentRow; partial: boolean } | null>(null);
 
@@ -200,11 +205,20 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
     return () => clearTimeout(timer);
   }, [initialLessonCardId, selectedLesson, settings.praatplaatThemeId, t]);
 
-  const handleActivate = async () => {
+  const handleActivate = async (newLesson?: boolean) => {
     if (!choice) return;
     setSaving(true);
     setError(null);
+    setPrevious(null);
     try {
+      if (newLesson === undefined) {
+        const earlier = await fetchPreviousLesson(classData.id, choiceSource(choice));
+        if (earlier) {
+          setPrevious(earlier);
+          setPreviousAsked(true);
+          return;
+        }
+      }
       const res = await activateFromWizard(classData.id, choice, settings, {
         activateAssignment,
         activatePraatplaatFromCatalog,
@@ -216,7 +230,7 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
         setAssignmentPeerReview,
         fetchShowSpots,
         updateShowSpots,
-      });
+      }, newLesson ?? false);
       // V2-cache: de wizard schrijft rechtstreeks naar de database; laat de
       // klaspagina (opdracht, inzendingen) daarna vers ophalen.
       if (teacherId) void queryClient.invalidateQueries({ queryKey: queryKeys.teacher.class(teacherId, classData.id) });
@@ -234,7 +248,7 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
   // vervangen wordt, meteen klaarzetten. Eén poging; bij een fout of een
   // waarschuwing blijft de docent op stap 2 met alles in beeld.
   const autoBlocked = currentFailed || (!lessonsLoading && !choice) || (currentLoaded && !!choice && (!!current || outOfSeason));
-  const autoBusy = autoStart && step === 2 && !error && !autoBlocked;
+  const autoBusy = autoStart && step === 2 && !error && !autoBlocked && !previousAsked;
   useEffect(() => {
     if (!autoStart || autoTried.current || step !== 2 || !choice || !currentLoaded) return;
     autoTried.current = true;
@@ -427,6 +441,13 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
           </aside>
         </div>
       </main>
+
+      <PreviousLessonModal
+        previous={previous}
+        className={classData.name}
+        onChoose={(newLesson) => void handleActivate(newLesson)}
+        onClose={() => setPrevious(null)}
+      />
 
       {/* Telefoon: vaste knoppenbalk onderaan */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-bg-app/95 backdrop-blur border-t border-border-subtle px-4 py-3 flex flex-row-reverse gap-2">

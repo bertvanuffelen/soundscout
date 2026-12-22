@@ -74,6 +74,9 @@ export interface ClassSession {
   assignmentType: 'template' | 'praatplaat' | 'storyboard' | 'free';
   /** Identifier of the active assignment: template_id/praatplaat_id (UUID), storyboard-registry-id or theme-id (TEXT) */
   assignmentId: string;
+  /** Nummer van de les (class_assignments-rij, migratie 052). Twee lessen kunnen
+   *  dezelfde assignmentId hebben; ontbreekt op oudere databases en sessies. */
+  lessonId?: string | null;
   /** Display name of the assignment */
   assignmentName: string;
   /** Opdrachtkaart van de docent (null = standaardkaart per type) — podium v4 */
