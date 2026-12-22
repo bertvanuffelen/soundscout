@@ -12,6 +12,7 @@ import { useLibraryStore } from '../stores/libraryStore';
 import { storageService } from '../services/StorageService';
 import { clearWorkInProgress } from '../services/workInProgress';
 import { markOwnSitting } from '../services/sitting';
+import { keepOnlyVersions } from './handInVersions';
 import i18n from '../i18n';
 
 export function finishSession(): void {
@@ -27,6 +28,14 @@ export function finishSession(): void {
   if (submissionId) storageService.removeSubmissionSecret(submissionId);
   storageService.clearClassFeedbackCode();
   storageService.clearSaveOnlineInfo();
+  // Versies zijn alleen nog nodig voor werk dat hier blijft staan. Zo gaan ook
+  // codes mee die nergens meer bij horen: wie eerst los bewaarde en daarna bij
+  // de klas inleverde, houdt de eerste code alleen nog hier over.
+  keepOnlyVersions(
+    storageService.getCompositions()
+      .flatMap((c) => [c.submissionId, c.saveCode])
+      .filter((key): key is string => !!key),
+  );
 
   useTimelineStore.getState().resetTimeline();
   useLibraryStore.getState().clearLibrary();

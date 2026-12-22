@@ -98,3 +98,15 @@ export function recordVersion(key: string, fingerprint: string): VersionInfo {
   writeAll(map);
   return info;
 }
+
+/**
+ * Vergeet alle versies behalve die van de genoemde inzendingen en bewaarcodes.
+ * De sleutel kan zelf een bewaarcode zijn; die mag na "Klaar, ik stop" niet
+ * leesbaar op een gedeeld apparaat achterblijven.
+ */
+export function keepOnlyVersions(keys: Iterable<string>): void {
+  const keep = new Set(keys);
+  const map = readAll();
+  const kept = Object.entries(map).filter(([key]) => keep.has(key));
+  if (kept.length < Object.keys(map).length) writeAll(Object.fromEntries(kept));
+}
