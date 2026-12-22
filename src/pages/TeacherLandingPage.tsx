@@ -30,6 +30,7 @@ import {
 } from '../components/compose/composeVariants';
 import { fetchBuiltinLessonCards, localizeLessonCard, type PublicLessonCard } from '../lib/lessonCards';
 import type { AssignmentType } from '../lib/assignments';
+import { getLandingLessonKeys } from '../lib/landingLessons';
 import { getPublicThemes } from '../data/themes';
 import { PrivacyModal } from '../components/PrivacyModal';
 import { FeedbackModal } from '../components/feedback/FeedbackModal';
@@ -800,14 +801,6 @@ const LESSON_TYPE_TAG: Record<AssignmentType, { labelKey: string; classes: strin
   template: { labelKey: 'templates.typeTemplate', classes: 'bg-accent-50 text-accent-700' },
 };
 
-/**
- * Curatie (testronde 2, wens Bert): alleen deze ingebouwde leskaarten zijn
- * zichtbaar op de publieke landingspagina — er komen meer leskaarten dan er
- * hier hoeven te staan. Het dashboard toont altijd alles. Volgorde hier =
- * volgorde op de pagina.
- */
-const LANDING_LESSON_KEYS = ['kerst', 'sinterklaas', 'robotfabriek', 'verspringen', 'vrij-basis', 'drumbeat'];
-
 function LessonsSection() {
   const { t } = useTranslation();
   const [lessons, setLessons] = useState<PublicLessonCard[]>([]);
@@ -819,7 +812,7 @@ function LessonsSection() {
     fetchBuiltinLessonCards()
       .then((data) => {
         if (cancelled) return;
-        const curated = LANDING_LESSON_KEYS
+        const curated = getLandingLessonKeys()
           .map((key) => data.find((l) => l.builtinKey === key))
           .filter((l): l is PublicLessonCard => !!l);
         setLessons(curated);

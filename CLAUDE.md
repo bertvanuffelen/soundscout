@@ -294,7 +294,7 @@ A teacher shares all formally submitted compositions of an assignment as one pub
 
 ### Statische leskaart-pagina's (/les/<key>, R4)
 
-`scripts/generate-les-pages.mjs` (runs via `prebuild`) writes pure-HTML SEO pages to `public/les/<key>/index.html` + shared `public/les/les.css` and refreshes the `/les/` entries in `public/sitemap.xml` (idempotent). Content: i18n `lessonCards.builtin.<key>` (title/level/goal/phases) + non-i18n fields from `scripts/les-pages-data.json` (cover/typeLabel/pdf — keep in sync with `LANDING_LESSON_KEYS` and seed migrations 020/023). No JavaScript (CSP `script-src 'self'`-proof); CTA deeplinks to `/?screen=teacher&lesson=<key>`. `TeacherLandingPage` links each card to its page. Deploy: upload `dist/les/` along with the build.
+`scripts/generate-les-pages.mjs` (runs via `prebuild`) writes pure-HTML SEO pages to `public/les/<key>/index.html` + shared `public/les/les.css` and refreshes the `/les/` entries in `public/sitemap.xml` (idempotent). Content: i18n `lessonCards.builtin.<key>` (title/level/goal/phases) + non-i18n fields from `scripts/les-pages-data.json` (cover/typeLabel/pdf — keep in sync with `LANDING_LESSONS` in `src/lib/landingLessons.ts` and seed migrations 020/023). No JavaScript (CSP `script-src 'self'`-proof); CTA deeplinks to `/?screen=teacher&lesson=<key>`. `TeacherLandingPage` links each card to its page and shows seasonal cards only in their theme's season (`getLandingLessonKeys(date)`; the static pages stay up all year). Deploy: upload `dist/les/` along with the build.
 
 ### Supabase Security
 
