@@ -25,12 +25,11 @@ import { PraatplaatMarker } from '../ui/PraatplaatMarker';
 import FittedImage from '../presentation/FittedImage';
 import { withSequenceSamples } from '../../utils/sequencer';
 import { beatsToSeconds, getEffectiveClipEndBeat } from '../../utils/audio';
-import { getActiveImageIndex } from '../../utils/storytelling';
+import { getActiveImageIndex, imageStartBeat, imageStartBeats } from '../../utils/storytelling';
 import { cn } from '../../utils/cn';
 import { useBeatFrame, useDerivedBeat } from '../../hooks/useBeatFrame';
 import { usePhoneLayout } from '../../hooks/usePhoneLayout';
 import { StagePhoneStoryboard } from './StagePhoneStoryboard';
-import type { Section } from '../../types';
 
 interface StageVisualProps {
   /** Praatplaat: ingezoomd op de eigen plek (gestuurd door de stap "Je plek") */
@@ -42,15 +41,6 @@ interface StageVisualProps {
 function formatTime(seconds: number): string {
   const s = Math.max(0, Math.round(seconds));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}
-
-/** Startbeat van beeld i: omgekeerde van getActiveImageIndex */
-function imageStartBeat(index: number, totalBeats: number, imageCount: number, sections: Section[]): number {
-  if (index <= 0) return 0;
-  if (sections.length === imageCount || sections.length === imageCount - 1) {
-    return sections[index - 1]?.endBeat ?? 0;
-  }
-  return (totalBeats / imageCount) * index;
 }
 
 export function StageVisual({ zoomed, onPlayed }: StageVisualProps) {
@@ -65,7 +55,7 @@ export function StageVisual({ zoomed, onPlayed }: StageVisualProps) {
   const sections = useTimelineStore((s) => s.sections);
   const sequences = useTimelineStore((s) => s.sequences);
   const isPlaying = useAudioStore((s) => s.isPlaying);
-  const { initAudio, loadSamples, scheduleTimeline, playTimeline, stopTimeline, setTransportLoop } = useAudioEngine();
+  const { initAudio, loadSamples, scheduleTimeline, playTimeline, stopTimeline, setTransportLoop, setStoryboardImages } = useAudioEngine();
   // Telefoon (voorstel 9): storyboard met stipjes + vegen i.p.v. miniaturen
   const phone = usePhoneLayout();
 
@@ -101,9 +91,10 @@ export function StageVisual({ zoomed, onPlayed }: StageVisualProps) {
     stopTimeline();
     scheduleTimeline(tracks, librarySamples);
     setTransportLoop(false, totalBeats);
+    setStoryboardImages(imageStartBeats(totalBeats, activeStoryboard?.images.length ?? 0, sections));
     playTimeline(Math.max(0, beat));
     onPlayed?.();
-  }, [initAudio, stopTimeline, scheduleTimeline, setTransportLoop, playTimeline, tracks, librarySamples, totalBeats, onPlayed]);
+  }, [initAudio, stopTimeline, scheduleTimeline, setTransportLoop, setStoryboardImages, playTimeline, tracks, librarySamples, totalBeats, activeStoryboard, sections, onPlayed]);
 
   const handlePlayStop = () => {
     if (isPlaying) stopTimeline();

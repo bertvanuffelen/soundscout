@@ -29,6 +29,7 @@ import { wrapBeat } from '../services/audibleBeat';
 import { audioDiag } from '../utils/audioDiagnostics';
 import { DEFAULT_BPM } from '../constants/config';
 import { normalizeBpm } from '../utils/audio';
+import { imageStartBeats } from '../utils/storytelling';
 import { logger } from '../utils/logger';
 import type { CompositionData } from '../types';
 
@@ -55,11 +56,16 @@ interface UseCompositionPlaybackOptions {
    * gebruikersgebaar initialiseren). Default true.
    */
   autoLoad?: boolean;
+  /**
+   * Aantal beelden van het storyboard. Is de muziek eerder klaar, dan komen de
+   * overige beelden elk 3 seconden in stilte, en pas daarna `onEnded`.
+   */
+  storyboardImageCount?: number;
 }
 
 export function useCompositionPlayback(
   data: CompositionData | null,
-  { onEnded, respectLoop = true, autoLoad = true }: UseCompositionPlaybackOptions = {},
+  { onEnded, respectLoop = true, autoLoad = true, storyboardImageCount = 0 }: UseCompositionPlaybackOptions = {},
 ) {
   const [state, setState] = useState<CompositionPlaybackState>('idle');
   const [loadingProgress, setLoadingProgress] = useState(0);
@@ -77,13 +83,15 @@ export function useCompositionPlayback(
   const loopingRef = useRef(effectiveLooping);
   const onEndedRef = useRef(onEnded);
   const dataRef = useRef(data);
+  const imageCountRef = useRef(storyboardImageCount);
   useEffect(() => {
     bpmRef.current = bpm;
     totalBeatsRef.current = totalBeats;
     loopingRef.current = effectiveLooping;
     onEndedRef.current = onEnded;
     dataRef.current = data;
-  }, [bpm, totalBeats, effectiveLooping, onEnded, data]);
+    imageCountRef.current = storyboardImageCount;
+  }, [bpm, totalBeats, effectiveLooping, onEnded, data, storyboardImageCount]);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -222,6 +230,9 @@ export function useCompositionPlayback(
         bpmRef.current
       );
       audioService.setLoop(loopingRef.current, totalBeatsRef.current);
+      audioService.setStoryboardImages(
+        imageStartBeats(totalBeatsRef.current, imageCountRef.current, current.sections ?? []),
+      );
       audioService.play(startBeat);
     }
     restBeatRef.current = startBeat;

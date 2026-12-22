@@ -94,7 +94,7 @@ Three things back this up:
   - The save and share dialogs have an optional name field, so a child *can* enter a name. No copy may claim full anonymity.
   - Decided for V2, not yet built: typed names are hidden by default on public share pages; names on class showcases are off by default.
 - **Retention:**
-  - class work: deleted one school year after the last activity;
+  - class work: deleted one year (365 days) after the last activity;
   - loose save codes: deleted after 60 days.
 - **Hosting:**
   - static files on Strato;
