@@ -1,0 +1,62 @@
+{
+ "flow": "Bezoeker",
+ "viewport": {
+  "id": "tablet-820x1180",
+  "label": "Tablet staand 820×1180",
+  "width": 820,
+  "height": 1180
+ },
+ "shots": [
+  {
+   "id": "b-13-eerste-keer-intro",
+   "flow": "Bezoeker",
+   "name": "Eerste keer: \"In 4 stappen\"-introductie",
+   "route": "/ → Nieuwe soundscape (eerste keer)",
+   "component": "OnboardingAnimation",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/b-13-eerste-keer-intro.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 768,
+     "h": 611,
+     "top": 285,
+     "bottom": 896,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

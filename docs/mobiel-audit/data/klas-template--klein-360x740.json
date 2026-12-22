@@ -1,0 +1,243 @@
+{
+ "flow": "Leerling · klascode: template",
+ "viewport": {
+  "id": "klein-360x740",
+  "label": "Kleine telefoon 360×740",
+  "width": 360,
+  "height": 740
+ },
+ "shots": [
+  {
+   "id": "k-40-landing-template",
+   "flow": "Leerling · klascode: template",
+   "name": "Opdracht-landing: template",
+   "route": "/opdracht",
+   "component": "AssignmentLandingScreen",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/k-40-landing-template.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     },
+     {
+      "label": "Terug <button>",
+      "w": 328,
+      "h": 40
+     },
+     {
+      "label": "Starten <button>",
+      "w": 328,
+      "h": 40
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-41-studio-template",
+   "flow": "Leerling · klascode: template",
+   "name": "Studio met template (vergrendelde clips + banner)",
+   "route": "/studio",
+   "component": "StudioView",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/k-41-studio-template.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 27,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 71,
+      "h": 36
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 66,
+      "h": 40
+     },
+     {
+      "label": "Sleep naar tijdlijn <div>",
+      "w": 108,
+      "h": 38
+     },
+     {
+      "label": "Luister <button>",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "label": "Sleep naar tijdlijn <div>",
+      "w": 105,
+      "h": 38
+     },
+     {
+      "label": "Luister <button>",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "label": "Sleep naar tijdlijn <div>",
+      "w": 112,
+      "h": 38
+     },
+     {
+      "label": "Luister <button>",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 8 maten, min 1 <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 8 maten, max 6 <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Ongedaan maken <button>",
+      "w": 28,
+      "h": 28
+     }
+    ],
+    "under44Count": 20,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-42-landing-geen-opdracht",
+   "flow": "Leerling · klascode: template",
+   "name": "Klas zonder opdracht (\"Nog geen opdracht klaar\")",
+   "route": "/opdracht",
+   "component": "AssignmentLandingScreen",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/k-42-landing-geen-opdracht.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     },
+     {
+      "label": "Andere code proberen <button>",
+      "w": 328,
+      "h": 40
+     },
+     {
+      "label": "Vrij componeren <button>",
+      "w": 328,
+      "h": 40
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

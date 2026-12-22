@@ -1,0 +1,2027 @@
+{
+ "flow": "Docent · klaspagina",
+ "viewport": {
+  "id": "desktop-1280x800",
+  "label": "Desktop 1280×800",
+  "width": 1280,
+  "height": 800
+ },
+ "shots": [
+  {
+   "id": "d-30-klas-live",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — 2 · Tijdens de les (ingeleverd)",
+   "route": "/docent → Open klas",
+   "component": "ClassDetail · ClassLiveTab",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-30-klas-live.jpg",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/desktop-1280x800/d-30-klas-live--pagina.jpg",
+     "w": 1280,
+     "h": 837
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 37,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 16,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 124,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     },
+     {
+      "text": "12 min",
+      "px": 11
+     },
+     {
+      "text": "Beluisterd",
+      "px": 11
+     },
+     {
+      "text": "18 min",
+      "px": 11
+     },
+     {
+      "text": "Feedback gegeven",
+      "px": 11
+     },
+     {
+      "text": "25 min",
+      "px": 11
+     },
+     {
+      "text": "Feedback gegeven",
+      "px": 11
+     },
+     {
+      "text": "31 min",
+      "px": 11
+     },
+     {
+      "text": "Nieuw",
+      "px": 11
+     },
+     {
+      "text": "40 min",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 11,
+    "truncated": [
+     "Zandbak-soundscape met een heel lange titel"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-31-klas-live-bezig",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — Tijdens de les (nog bezig)",
+   "route": "klas → tab nog bezig",
+   "component": "ClassLiveTab",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-31-klas-live-bezig.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 13,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 124,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Bezig",
+      "px": 11
+     },
+     {
+      "text": "laatst opgeslagen 3 min",
+      "px": 11
+     },
+     {
+      "text": "Bezig",
+      "px": 11
+     },
+     {
+      "text": "laatst opgeslagen 5 min",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 5,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-32-inzending-speler",
+   "flow": "Docent · klaspagina",
+   "name": "Inzending bekijken (in bewerking) — teacher-review",
+   "route": "klas → nog bezig → Yara",
+   "component": "SubmissionPlayer · PresentationSurface (teacher-review)",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-32-inzending-speler.jpg",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/desktop-1280x800/d-32-inzending-speler--gescrold.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 1256,
+     "h": 664,
+     "top": 56,
+     "bottom": 720,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Sluit montage <button>",
+      "w": 125,
+      "h": 32
+     }
+    ],
+    "under44Count": 10,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "12345678910111213141516171LachLach2GeitG",
+      "visible": 354,
+      "total": 400
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-33-les-afronden",
+   "flow": "Docent · klaspagina",
+   "name": "Les afronden — bevestiging",
+   "route": "klas → Les afronden",
+   "component": "ClassLiveTab · Modal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-33-les-afronden.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 37,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 224,
+     "top": 288,
+     "bottom": 512,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-34-klas-klaarzetten",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — 1 · Klaarzetten (opdracht + leerlingcodes)",
+   "route": "klas → tab 1 · Klaarzetten",
+   "component": "ClassPrepareTab · ClassMembersPanel",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-34-klas-klaarzetten.jpg",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/desktop-1280x800/d-34-klas-klaarzetten--pagina.jpg",
+     "w": 1280,
+     "h": 1265
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 465,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 32,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 124,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Opdracht stoppen… <button>",
+      "w": 184,
+      "h": 40
+     },
+     {
+      "label": "Print kaartjes <button>",
+      "w": 133,
+      "h": 40
+     },
+     {
+      "label": "Bewaar voor volgend jaar <button>",
+      "w": 211,
+      "h": 40
+     },
+     {
+      "label": "<input.w-20.px-3>",
+      "w": 80,
+      "h": 36
+     },
+     {
+      "label": "Maak codes <button>",
+      "w": 100,
+      "h": 40
+     },
+     {
+      "label": "Nieuwe code <button>",
+      "w": 105,
+      "h": 24
+     },
+     {
+      "label": "Zet uit <button>",
+      "w": 69,
+      "h": 24
+     },
+     {
+      "label": "Nieuwe code <button>",
+      "w": 105,
+      "h": 24
+     },
+     {
+      "label": "Zet uit <button>",
+      "w": 69,
+      "h": 24
+     },
+     {
+      "label": "Nieuwe code <button>",
+      "w": 105,
+      "h": 24
+     },
+     {
+      "label": "Zet uit <button>",
+      "w": 69,
+      "h": 24
+     }
+    ],
+    "under44Count": 24,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-35-klas-meer-opties",
+   "flow": "Docent · klaspagina",
+   "name": "Klaarzetten — Meer opties open (instellingen + peer review)",
+   "route": "klas → Klaarzetten → Meer opties",
+   "component": "LiveAssignmentSettings · PeerReviewSettings",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-35-klas-meer-opties.jpg",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/desktop-1280x800/d-35-klas-meer-opties--pagina.jpg",
+     "w": 1280,
+     "h": 1743
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 943,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 40,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 124,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Opdracht stoppen… <button>",
+      "w": 184,
+      "h": 40
+     },
+     {
+      "label": "StandaarduitlegMaak muziek bij de sprongHard en  <select>",
+      "w": 384,
+      "h": 41
+     },
+     {
+      "label": "bijv. 2 lessen <input>",
+      "w": 384,
+      "h": 40
+     },
+     {
+      "label": "Klasgenoten laten luisteren <button>",
+      "w": 44,
+      "h": 24
+     },
+     {
+      "label": "Tijdslot <select>",
+      "w": 139,
+      "h": 37
+     },
+     {
+      "label": "Feedbackkaart <select>",
+      "w": 251,
+      "h": 37
+     },
+     {
+      "label": "Nieuwe kaart <button>",
+      "w": 91,
+      "h": 16
+     },
+     {
+      "label": "Klas verwijderen… <button>",
+      "w": 156,
+      "h": 40
+     },
+     {
+      "label": "Print kaartjes <button>",
+      "w": 133,
+      "h": 40
+     },
+     {
+      "label": "Bewaar voor volgend jaar <button>",
+      "w": 211,
+      "h": 40
+     },
+     {
+      "label": "<input.w-20.px-3>",
+      "w": 80,
+      "h": 36
+     }
+    ],
+    "under44Count": 31,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-36-klas-verwijderen",
+   "flow": "Docent · klaspagina",
+   "name": "Klas verwijderen — bevestiging",
+   "route": "klas → Meer opties → Klas verwijderen…",
+   "component": "Modal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-36-klas-verwijderen.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 943,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 202,
+     "top": 299,
+     "bottom": 501,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-37-zoals-leerlingen",
+   "flow": "Docent · klaspagina",
+   "name": "Zoals leerlingen het zien (modal)",
+   "route": "klas → Klaarzetten → Zoals leerlingen het zien",
+   "component": "StudentViewModal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-37-zoals-leerlingen.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 943,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 460,
+     "top": 170,
+     "bottom": 630,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 0,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Maak muziek bij de sprong",
+      "px": 11
+     },
+     {
+      "text": "Bekijk eerst alle drie de plaatjes.",
+      "px": 11
+     },
+     {
+      "text": "Verzamel geluiden die bij de aanloop passen.",
+      "px": 11
+     },
+     {
+      "text": "Laat de spanning groeien tot de sprong.",
+      "px": 11
+     },
+     {
+      "text": "Sluit rustig af bij de landing.",
+      "px": 11
+     },
+     {
+      "text": "2 lessen",
+      "px": 11
+     },
+     {
+      "text": "Starten",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 7,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-38-opdracht-stoppen",
+   "flow": "Docent · klaspagina",
+   "name": "Opdracht stoppen — bevestiging",
+   "route": "klas → Klaarzetten → Opdracht stoppen…",
+   "component": "Modal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-38-opdracht-stoppen.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 943,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 224,
+     "top": 288,
+     "bottom": 512,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-39-codebord-klas",
+   "flow": "Docent · klaspagina",
+   "name": "Op het bord (vanaf klaspagina)",
+   "route": "klas → Op het bord",
+   "component": "ClassCodeBoard",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-39-codebord-klas.jpg",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/desktop-1280x800/d-39-codebord-klas--pagina.jpg",
+     "w": 1280,
+     "h": 1743
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 943,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 44,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 124,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Opdracht stoppen… <button>",
+      "w": 184,
+      "h": 40
+     },
+     {
+      "label": "StandaarduitlegMaak muziek bij de sprongHard en  <select>",
+      "w": 384,
+      "h": 41
+     },
+     {
+      "label": "bijv. 2 lessen <input>",
+      "w": 384,
+      "h": 40
+     },
+     {
+      "label": "Klasgenoten laten luisteren <button>",
+      "w": 44,
+      "h": 24
+     },
+     {
+      "label": "Tijdslot <select>",
+      "w": 139,
+      "h": 37
+     },
+     {
+      "label": "Feedbackkaart <select>",
+      "w": 251,
+      "h": 37
+     },
+     {
+      "label": "Nieuwe kaart <button>",
+      "w": 91,
+      "h": 16
+     },
+     {
+      "label": "Klas verwijderen… <button>",
+      "w": 156,
+      "h": 40
+     },
+     {
+      "label": "Print kaartjes <button>",
+      "w": 133,
+      "h": 40
+     },
+     {
+      "label": "Bewaar voor volgend jaar <button>",
+      "w": 211,
+      "h": 40
+     },
+     {
+      "label": "<input.w-20.px-3>",
+      "w": 80,
+      "h": 36
+     }
+    ],
+    "under44Count": 32,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [
+     "StandaarduitlegMaak muziek bij de sprongHard en  <select> × Volledig scherm <button>",
+     "StandaarduitlegMaak muziek bij de sprongHard en  <select> × Instellingen <button>",
+     "StandaarduitlegMaak muziek bij de sprongHard en  <select> × Naar de klas <button>"
+    ],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "Storyboard",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-40-klas-terugkijken",
+   "flow": "Docent · klaspagina",
+   "name": "Klaspagina — 3 · Terugkijken (eerdere opdrachten)",
+   "route": "klas → tab 3 · Terugkijken",
+   "component": "ClassReviewTab · PeerFeedbackOverview",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-40-klas-terugkijken.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 16,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 124,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Alle composities presenteren <button>",
+      "w": 248,
+      "h": 40
+     },
+     {
+      "label": "Bekijk <button>",
+      "w": 75,
+      "h": 40
+     },
+     {
+      "label": "Meer acties <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Bekijk <button>",
+      "w": 75,
+      "h": 40
+     },
+     {
+      "label": "Meer acties <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Bekijk <button>",
+      "w": 75,
+      "h": 40
+     },
+     {
+      "label": "Meer acties <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Bekijk alles <button>",
+      "w": 110,
+      "h": 40
+     }
+    ],
+    "under44Count": 11,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "nu actief",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-41-meer-acties-menu",
+   "flow": "Docent · klaspagina",
+   "name": "Terugkijken — Meer acties (menu)",
+   "route": "klas → Terugkijken → Meer acties",
+   "component": "ClassReviewTab",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-41-meer-acties-menu.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 19,
+    "under44": [
+     {
+      "label": "Overzicht <button>",
+      "w": 79,
+      "h": 20
+     },
+     {
+      "label": "Op het bord <button>",
+      "w": 124,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Alle composities presenteren <button>",
+      "w": 248,
+      "h": 40
+     },
+     {
+      "label": "Bekijk <button>",
+      "w": 75,
+      "h": 40
+     },
+     {
+      "label": "Meer acties <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Bekijk <button>",
+      "w": 75,
+      "h": 40
+     },
+     {
+      "label": "Meer acties <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Delen met ouders (link) <button>",
+      "w": 226,
+      "h": 36
+     },
+     {
+      "label": "Opnieuw gebruiken <button>",
+      "w": 226,
+      "h": 36
+     },
+     {
+      "label": "Uit de lijst halen <button>",
+      "w": 226,
+      "h": 36
+     },
+     {
+      "label": "Bekijk <button>",
+      "w": 75,
+      "h": 40
+     },
+     {
+      "label": "Meer acties <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Bekijk alles <button>",
+      "w": 110,
+      "h": 40
+     }
+    ],
+    "under44Count": 14,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [
+     "Delen met ouders (link) <button> × Bekijk <button>",
+     "Delen met ouders (link) <button> × Meer acties <button>",
+     "Opnieuw gebruiken <button> × Bekijk <button>",
+     "Opnieuw gebruiken <button> × Meer acties <button>"
+    ],
+    "smallText": [
+     {
+      "text": "Storyboard",
+      "px": 11
+     },
+     {
+      "text": "nu actief",
+      "px": 11
+     }
+    ],
+    "smallTextCount": 2,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-42-album-delen",
+   "flow": "Docent · klaspagina",
+   "name": "Klas-album delen (modal)",
+   "route": "klas → Meer acties → Delen met ouders",
+   "component": "ShareAlbumModal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-42-album-delen.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 422,
+     "top": 189,
+     "bottom": 611,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Link kopiëren <button>",
+      "w": 336,
+      "h": 42
+     },
+     {
+      "label": "Toon QR-code <button>",
+      "w": 336,
+      "h": 40
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "http://localhost:5196/?album=ALBM2345"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-43-album-delen-qr",
+   "flow": "Docent · klaspagina",
+   "name": "Klas-album delen — met QR-code",
+   "route": "album delen → Toon QR-code",
+   "component": "ShareAlbumModal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-43-album-delen-qr.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 712,
+     "top": 44,
+     "bottom": 756,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Link kopiëren <button>",
+      "w": 336,
+      "h": 42
+     },
+     {
+      "label": "Verberg QR-code <button>",
+      "w": 336,
+      "h": 40
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "http://localhost:5196/?album=ALBM2345"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-44-praatplaat-delen-keuze",
+   "flow": "Docent · klaspagina",
+   "name": "Praatplaat delen — wat wil je delen? (modal)",
+   "route": "klas → Meer acties (praatplaat) → Delen",
+   "component": "ClassDetail · Modal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-44-praatplaat-delen-keuze.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 340,
+     "top": 230,
+     "bottom": 570,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-45-praatplaat-delen",
+   "flow": "Docent · klaspagina",
+   "name": "Praatplaat delen — het bord (modal)",
+   "route": "Wat wil je delen? → Het bord",
+   "component": "SharePraatplaatModal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-45-praatplaat-delen.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 446,
+     "top": 177,
+     "bottom": 623,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Kopieer link <button>",
+      "w": 42,
+      "h": 40
+     },
+     {
+      "label": "Toon QR-code <button>",
+      "w": 336,
+      "h": 40
+     },
+     {
+      "label": "Maak luisterpagina aan <button>",
+      "w": 336,
+      "h": 40
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-46-opdracht-uit-lijst",
+   "flow": "Docent · klaspagina",
+   "name": "Opdracht uit de lijst halen — bevestiging",
+   "route": "klas → Meer acties → Uit de lijst halen",
+   "component": "Modal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-46-opdracht-uit-lijst.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 325,
+     "top": 238,
+     "bottom": 562,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-47-peer-overzicht",
+   "flow": "Docent · klaspagina",
+   "name": "Wat klasgenoten ervan vonden (modal)",
+   "route": "klas → Terugkijken → Bekijk alles",
+   "component": "PeerFeedbackOverview",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-47-peer-overzicht.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 1024,
+     "h": 655,
+     "top": 73,
+     "bottom": 728,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Presenteer top 3 <button>",
+      "w": 154,
+      "h": 40
+     },
+     {
+      "label": "Ontvangen <button>",
+      "w": 482,
+      "h": 36
+     },
+     {
+      "label": "Gegeven <button>",
+      "w": 482,
+      "h": 36
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Zandbak-soundscape met een heel lange titel"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-48-peer-overzicht-gegeven",
+   "flow": "Docent · klaspagina",
+   "name": "Wat klasgenoten ervan vonden — Gegeven",
+   "route": "peer-overzicht → Gegeven",
+   "component": "PeerFeedbackOverview",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-48-peer-overzicht-gegeven.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 1024,
+     "h": 649,
+     "top": 76,
+     "bottom": 725,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Presenteer top 3 <button>",
+      "w": 154,
+      "h": 40
+     },
+     {
+      "label": "Ontvangen <button>",
+      "w": 482,
+      "h": 36
+     },
+     {
+      "label": "Gegeven <button>",
+      "w": 482,
+      "h": 36
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Zandbak-soundscape met een heel lange titel"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-49-presenteren-keuze",
+   "flow": "Docent · klaspagina",
+   "name": "Presenteren — wat wil je presenteren? (modal)",
+   "route": "klas → Presenteren",
+   "component": "ClassDetail · Modal",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-49-presenteren-keuze.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 286,
+     "top": 257,
+     "bottom": 543,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-50-presenteren",
+   "flow": "Docent · klaspagina",
+   "name": "Presenteren — teacher-present (storyboard, zijpaneel standaard)",
+   "route": "Presenteren → Actieve opdracht",
+   "component": "ClassPresentationView · PresentationSurface (teacher-present)",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-50-presenteren.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 956,
+     "h": 532,
+     "top": 56,
+     "bottom": 588,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 23,
+    "under44": [
+     {
+      "label": "Ververs inzendingen (gaat ook automatisch elke 2 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Speel na afloop automatisch de volgende composit <button>",
+      "w": 110,
+      "h": 32
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Open montage <button>",
+      "w": 129,
+      "h": 32
+     },
+     {
+      "label": "Toon per inzending of je al feedback hebt gegeve <button>",
+      "w": 128,
+      "h": 16
+     }
+    ],
+    "under44Count": 10,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Zandbak-soundscape met een heel lange titel"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-51-presenteren-feedback",
+   "flow": "Docent · klaspagina",
+   "name": "Presenteren — feedbackrij open",
+   "route": "presenteren → Feedback geven",
+   "component": "PresentationSurface · FeedbackPanel",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-51-presenteren-feedback.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 956,
+     "h": 587,
+     "top": 56,
+     "bottom": 643,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 28,
+    "under44": [
+     {
+      "label": "Ververs inzendingen (gaat ook automatisch elke 2 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "1 van 3 sterren: op weg <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "2 van 3 sterren: goed <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "3 van 3 sterren: top <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Schrijf een persoonlijk berichtje (niet verplich <input>",
+      "w": 253,
+      "h": 40
+     },
+     {
+      "label": "Feedback versturen <button>",
+      "w": 181,
+      "h": 36
+     },
+     {
+      "label": "Speel na afloop automatisch de volgende composit <button>",
+      "w": 110,
+      "h": 32
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Open montage <button>",
+      "w": 129,
+      "h": 32
+     }
+    ],
+    "under44Count": 15,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Zandbak-soundscape met een heel lange titel"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-52-presenteren-montage",
+   "flow": "Docent · klaspagina",
+   "name": "Presenteren — montagelijn open",
+   "route": "presenteren → Open montage",
+   "component": "PresentationSurface",
+   "viewport": "desktop-1280x800",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/desktop-1280x800/d-52-presenteren-montage.jpg",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/desktop-1280x800/d-52-presenteren-montage--gescrold.jpg",
+     "w": 1280,
+     "h": 800
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 1280,
+     "h": 800
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 956,
+     "h": 532,
+     "top": 56,
+     "bottom": 588,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 27,
+    "under44": [
+     {
+      "label": "Ververs inzendingen (gaat ook automatisch elke 2 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Montagelijn tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Volledig scherm <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Vergroten <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Speel na afloop automatisch de volgende composit <button>",
+      "w": 110,
+      "h": 32
+     },
+     {
+      "label": "Feedback geven <button>",
+      "w": 135,
+      "h": 32
+     },
+     {
+      "label": "Sluit montage <button>",
+      "w": 125,
+      "h": 32
+     },
+     {
+      "label": "Toon per inzending of je al feedback hebt gegeve <button>",
+      "w": 128,
+      "h": 16
+     }
+    ],
+    "under44Count": 14,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Zandbak-soundscape met een heel lange titel"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "12345678910111213141516171LachLach2GeitG",
+      "visible": 354,
+      "total": 400
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "flow": "Leerling · klascode: template",
+ "viewport": {
+  "id": "tablet-820x1180",
+  "label": "Tablet staand 820×1180",
+  "width": 820,
+  "height": 1180
+ },
+ "shots": [
+  {
+   "id": "k-40-landing-template",
+   "flow": "Leerling · klascode: template",
+   "name": "Opdracht-landing: template",
+   "route": "/opdracht",
+   "component": "AssignmentLandingScreen",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/k-40-landing-template.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-41-studio-template",
+   "flow": "Leerling · klascode: template",
+   "name": "Studio met template (vergrendelde clips + banner)",
+   "route": "/studio",
+   "component": "StudioView",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/k-41-studio-template.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 28,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 8 maten, min 1 <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 8 maten, max 6 <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Ongedaan maken <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Opnieuw <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     }
+    ],
+    "under44Count": 18,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-42-landing-geen-opdracht",
+   "flow": "Leerling · klascode: template",
+   "name": "Klas zonder opdracht (\"Nog geen opdracht klaar\")",
+   "route": "/opdracht",
+   "component": "AssignmentLandingScreen",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/k-42-landing-geen-opdracht.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

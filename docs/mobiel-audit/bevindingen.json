@@ -1,0 +1,187 @@
+{
+  "_uitleg": "Handmatige bevindingen uit het bekijken van de foto's (6-12-2026). vps = deel van de formaatnaam; leeg = alle formaten. Wordt door build-review.mjs in de reviewpagina gezet.",
+  "l-10-kaart-stad": [
+    {
+      "vps": [
+        "klein",
+        "staand"
+      ],
+      "sev": "oranje",
+      "text": "De plattegrond vult maar ongeveer een derde van de hoogte; boven en onder veel lege donkere ruimte."
+    },
+    {
+      "vps": [],
+      "sev": "grijs",
+      "text": "De regel 'Thema: basis | Locaties: 5' onderaan staat alleen in de ontwikkelversie, niet live."
+    }
+  ],
+  "l-11-locatie": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "rood",
+      "text": "De recorder neemt ongeveer 142 van de 390px hoogte (36%): liggend is het scherm 844px breed en krijgt daardoor de tabletmaten (vakjes 88px hoog, extra marges). De scène houdt zijn verhouding en wordt daardoor ook smal (ongeveer de helft van de breedte)."
+    },
+    {
+      "vps": [
+        "klein",
+        "staand"
+      ],
+      "sev": "oranje",
+      "text": "De scène is een smalle strook midden in het scherm; de hotspots zijn daardoor klein en er is veel lege ruimte."
+    }
+  ],
+  "l-50-kaart-sinterklaas": [
+    {
+      "vps": [
+        "klein",
+        "staand"
+      ],
+      "sev": "oranje",
+      "text": "Zelfde als de stadskaart: de plattegrond is klein, met veel lege ruimte erboven en eronder."
+    }
+  ],
+  "l-51-locatie-sinterklaas": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "rood",
+      "text": "De recorder neemt ongeveer 142 van de 390px hoogte (36%): liggend is het scherm 844px breed en krijgt daardoor de tabletmaten (vakjes 88px hoog, extra marges). De scène houdt zijn verhouding en wordt daardoor ook smal (ongeveer de helft van de breedte)."
+    },
+    {
+      "vps": [
+        "klein",
+        "staand"
+      ],
+      "sev": "oranje",
+      "text": "Zelfde als de andere locatie: smalle scène met veel lege ruimte."
+    }
+  ],
+  "l-14-studio-leeg": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "rood",
+      "text": "De bibliotheek is maar ongeveer 40px hoog: van de knoppen Verzamelen, + Sequence en + Geluidseffect is alleen de bovenste 20px aan te tikken, de rest valt onder de tijdlijn. Geluiden uit de bibliotheek zijn niet te zien."
+    }
+  ],
+  "l-15-studio-gevuld": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "rood",
+      "text": "Bibliotheek bijna onzichtbaar (zie studio leeg); slepen vanuit de bibliotheek is liggend praktisch niet te doen."
+    }
+  ],
+  "l-22-herhalen": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "oranje",
+      "text": "Tijdlijn toont liggend maar drie sporen; de rest moet gescrold worden."
+    }
+  ],
+  "l-23-geluidseffect": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "oranje",
+      "text": "De knop '+ Geluidseffect' was alleen aan de bovenrand aan te tikken (de test tikt daarom bovenaan)."
+    }
+  ],
+  "l-24-sequence-keuze": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "oranje",
+      "text": "De knop '+ Sequence' was alleen aan de bovenrand aan te tikken (de test tikt daarom bovenaan)."
+    }
+  ],
+  "k-24-studio-praatplaat-beeld": [
+    {
+      "vps": [
+        "klein",
+        "staand"
+      ],
+      "sev": "grijs",
+      "text": "Met de tab Beeld neemt het beeld de bovenste helft in; de bibliotheek zit achter de tab Geluiden."
+    }
+  ],
+  "p-07-docent-presenteren": [
+    {
+      "vps": [
+        "klein",
+        "staand"
+      ],
+      "sev": "oranje",
+      "text": "De titelpil kapt af ('Nu te horen: R...'); onder de korte tijdlijn blijft een groot leeg wit vlak."
+    }
+  ],
+  "d-13-codebord-dashboard": [
+    {
+      "vps": [],
+      "sev": "grijs",
+      "text": "'Ga naar localhost' komt door de testomgeving; live staat hier de echte hostnaam."
+    }
+  ],
+  "d-41-meer-acties-menu": [
+    {
+      "vps": [
+        "staand"
+      ],
+      "sev": "oranje",
+      "text": "Het meer-acties-menu opent tegen de onderrand en is daar deels afgesneden (gezien door de docent-audit)."
+    }
+  ],
+  "d-50-presenteren": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "oranje",
+      "text": "Het beeld is een smalle strook met een half afgesneden titel; complimentknoppen, afspeelknoppen en de inzendingenlijst vullen het scherm."
+    }
+  ],
+  "d-51-presenteren-feedback": [
+    {
+      "vps": [
+        "klein",
+        "staand"
+      ],
+      "sev": "oranje",
+      "text": "Het tekstveld en de knop 'Feedback versturen' lopen rechts uit beeld; de titelpil kapt af."
+    }
+  ],
+  "d-56-klascode-overlay": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "rood",
+      "text": "De knop 'Sluiten' ligt over de regel 'Druk op ESC om te sluiten'; tikken op Sluiten werkte in de test niet, alleen Escape."
+    }
+  ],
+  "d-79-leskaarten-uitleg-handleiding": [
+    {
+      "vps": [],
+      "sev": "oranje",
+      "text": "'Uitleg openen' bij Lesideeën opent de handleiding midden in sectie 10, niet bovenaan."
+    }
+  ],
+  "l-12-locatie-verzameld": [
+    {
+      "vps": [
+        "liggend"
+      ],
+      "sev": "rood",
+      "text": "De recorder neemt ongeveer 142 van de 390px hoogte (36%): liggend is het scherm 844px breed en krijgt daardoor de tabletmaten (vakjes 88px hoog, extra marges). De scène houdt zijn verhouding en wordt daardoor ook smal (ongeveer de helft van de breedte)."
+    }
+  ]
+}

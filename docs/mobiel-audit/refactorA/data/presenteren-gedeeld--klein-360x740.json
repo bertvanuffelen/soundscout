@@ -1,0 +1,449 @@
+{
+ "flow": "Presenteren · gedeelde links",
+ "viewport": {
+  "id": "klein-360x740",
+  "label": "Kleine telefoon 360×740",
+  "width": 360,
+  "height": 740
+ },
+ "shots": [
+  {
+   "id": "p-20-gedeeld-wachten",
+   "flow": "Presenteren · gedeelde links",
+   "name": "Gedeelde soundscape: tik om te luisteren",
+   "route": "/gedeeld/AB12CD34",
+   "component": "SharedPlayer",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/p-20-gedeeld-wachten.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/gedeeld/AB12CD34",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 2,
+    "under44": [
+     {
+      "label": "Terug naar SoundScoutTerug <button>",
+      "w": 71,
+      "h": 36
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-21-gedeeld-speler",
+   "flow": "Presenteren · gedeelde links",
+   "name": "Gedeelde soundscape: speler",
+   "route": "/gedeeld/AB12CD34",
+   "component": "SharedPlayer → PresentationSurface (public)",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/p-21-gedeeld-speler.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/gedeeld/AB12CD34",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 344,
+     "h": 237,
+     "top": 60,
+     "bottom": 297,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-22-gedeeld-niet-gevonden",
+   "flow": "Presenteren · gedeelde links",
+   "name": "Gedeelde soundscape: niet gevonden",
+   "route": "/gedeeld/NIETBEST",
+   "component": "SharedPlayer",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/p-22-gedeeld-niet-gevonden.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/gedeeld/NIETBEST",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 2,
+    "under44": [
+     {
+      "label": "Terug naar SoundScoutTerug <button>",
+      "w": 71,
+      "h": 36
+     },
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 176,
+      "h": 40
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-23-album-wachten",
+   "flow": "Presenteren · gedeelde links",
+   "name": "Klasalbum: openingsscherm",
+   "route": "/album/ALBUM002",
+   "component": "SharedAlbumViewer",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/p-23-album-wachten.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/album/ALBUM002",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 2,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 147,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-24-album-speler",
+   "flow": "Presenteren · gedeelde links",
+   "name": "Klasalbum: afspelen",
+   "route": "/album/ALBUM002",
+   "component": "SharedAlbumViewer → PresentationSurface (public)",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/p-24-album-speler.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/p-24-album-speler--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/album/ALBUM002",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 360,
+     "h": 203,
+     "top": 60,
+     "bottom": 263,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 12,
+    "under44": [
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 360,
+      "h": 24
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [
+     "StormSam <button> × Vorige soundscape <button>",
+     "StormSam <button> × Terug <button>",
+     "StormSam <button> × Afspelen <button>",
+     "StormSam <button> × Doorspelen <button>",
+     "StormSam <button> × Volgende soundscape <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "OchtendRobinStormSamFeestNoorNachtDaan <",
+      "visible": 95,
+      "total": 252
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-25-praatplaat-wachten",
+   "flow": "Presenteren · gedeelde links",
+   "name": "Gedeelde praatplaat: openingsscherm",
+   "route": "/praatplaat/gedeeld/PPSHARE2",
+   "component": "SharedPraatplaatViewer",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/p-25-praatplaat-wachten.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/praatplaat/gedeeld/PPSHARE2",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 2,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 147,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "p-26-praatplaat-bord",
+   "flow": "Presenteren · gedeelde links",
+   "name": "Gedeelde praatplaat: bord met plekken",
+   "route": "/praatplaat/gedeeld/PPSHARE2",
+   "component": "SharedPraatplaatViewer → PresentationSurface (public, interactiveBoard)",
+   "viewport": "klein-360x740",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/klein-360x740/p-26-praatplaat-bord.jpg",
+     "w": 360,
+     "h": 740
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/klein-360x740/p-26-praatplaat-bord--gescrold.jpg",
+     "w": 360,
+     "h": 740
+    }
+   ],
+   "metrics": {
+    "url": "/praatplaat/gedeeld/PPSHARE2",
+    "viewport": {
+     "w": 360,
+     "h": 740
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 360,
+     "h": 156,
+     "top": 511,
+     "bottom": 667,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 16,
+    "under44": [
+     {
+      "label": "Robin <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Sam <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Noor <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Daan <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Afspeellijst tonen/verbergen <button>",
+      "w": 360,
+      "h": 24
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [
+     "StormSam <button> × Vorige soundscape <button>",
+     "StormSam <button> × Terug <button>",
+     "StormSam <button> × Afspelen <button>",
+     "StormSam <button> × Doorspelen <button>",
+     "StormSam <button> × Volgende soundscape <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "OchtendRobinStormSamFeestNoorNachtDaan <",
+      "visible": 95,
+      "total": 252
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}

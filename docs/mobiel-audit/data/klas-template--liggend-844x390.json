@@ -1,0 +1,237 @@
+{
+ "flow": "Leerling · klascode: template",
+ "viewport": {
+  "id": "liggend-844x390",
+  "label": "Liggend 844×390",
+  "width": 844,
+  "height": 390
+ },
+ "shots": [
+  {
+   "id": "k-40-landing-template",
+   "flow": "Leerling · klascode: template",
+   "name": "Opdracht-landing: template",
+   "route": "/opdracht",
+   "component": "AssignmentLandingScreen",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-40-landing-template.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/liggend-844x390/k-40-landing-template--pagina.jpg",
+     "w": 844,
+     "h": 656
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 266,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-41-studio-template",
+   "flow": "Leerling · klascode: template",
+   "name": "Studio met template (vergrendelde clips + banner)",
+   "route": "/studio",
+   "component": "StudioView",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-41-studio-template.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 21,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Wis tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten korter maken (nu 8 maten, min 1 <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Tijdlijn 8 maten langer maken (nu 8 maten, max 6 <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Volledige tijdlijn <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Ongedaan maken <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Opnieuw <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 1 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 2 <button>",
+      "w": 23,
+      "h": 16
+     },
+     {
+      "label": "Volume spoor 3 <button>",
+      "w": 23,
+      "h": 16
+     }
+    ],
+    "under44Count": 14,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [
+     "Verzamel meer geluiden <button> × Afspeelpositie <div>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1234567891LachLach2GeitGeit3HondHondspoo",
+      "visible": 149,
+      "total": 184
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "k-42-landing-geen-opdracht",
+   "flow": "Leerling · klascode: template",
+   "name": "Klas zonder opdracht (\"Nog geen opdracht klaar\")",
+   "route": "/opdracht",
+   "component": "AssignmentLandingScreen",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/k-42-landing-geen-opdracht.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/opdracht",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Terug <button>",
+      "w": 58,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

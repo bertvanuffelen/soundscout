@@ -1,0 +1,262 @@
+{
+ "flow": "Docent · inloggen",
+ "viewport": {
+  "id": "tablet-820x1180",
+  "label": "Tablet staand 820×1180",
+  "width": 820,
+  "height": 1180
+ },
+ "shots": [
+  {
+   "id": "d-01-login",
+   "flow": "Docent · inloggen",
+   "name": "Inloggen",
+   "route": "/docent",
+   "component": "TeacherLogin",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-01-login.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Wachtwoord vergeten? <button>",
+      "w": 147,
+      "h": 20
+     },
+     {
+      "label": "Registreer hier <button>",
+      "w": 93,
+      "h": 20
+     },
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-02-login-ingevuld",
+   "flow": "Docent · inloggen",
+   "name": "Inloggen — ingevuld, toetsenbordfocus",
+   "route": "/docent",
+   "component": "TeacherLogin",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-02-login-ingevuld.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Wachtwoord vergeten? <button>",
+      "w": 147,
+      "h": 20
+     },
+     {
+      "label": "Registreer hier <button>",
+      "w": 93,
+      "h": 20
+     },
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-03-registreren",
+   "flow": "Docent · inloggen",
+   "name": "Registreren",
+   "route": "/docent → Registreer hier",
+   "component": "TeacherRegister",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-03-registreren.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 10,
+    "under44": [
+     {
+      "label": "<input.mt-0.5.w-4>",
+      "w": 16,
+      "h": 16
+     },
+     {
+      "label": "Log hier in <button>",
+      "w": 66,
+      "h": 20
+     },
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-04-wachtwoord-vergeten",
+   "flow": "Docent · inloggen",
+   "name": "Wachtwoord vergeten",
+   "route": "/docent → Wachtwoord vergeten?",
+   "component": "TeacherForgotPassword",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/d-04-wachtwoord-vergeten.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 5,
+    "under44": [
+     {
+      "label": "Terug naar inloggen <button>",
+      "w": 147,
+      "h": 20
+     },
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

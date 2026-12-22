@@ -1,0 +1,860 @@
+{
+ "flow": "Docent · dashboard",
+ "viewport": {
+  "id": "liggend-844x390",
+  "label": "Liggend 844×390",
+  "width": 844,
+  "height": 390
+ },
+ "shots": [
+  {
+   "id": "d-10-dashboard-leeg",
+   "flow": "Docent · dashboard",
+   "name": "Dashboard — nieuwe docent, nog geen klassen",
+   "route": "/docent",
+   "component": "TeacherDashboard",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-10-dashboard-leeg.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/liggend-844x390/d-10-dashboard-leeg--pagina.jpg",
+     "w": 844,
+     "h": 900
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 510,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 9,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Handleiding <button>",
+      "w": 97,
+      "h": 20
+     },
+     {
+      "label": "Uitloggen <button>",
+      "w": 82,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Bekijk de lesideeën <button>",
+      "w": 127,
+      "h": 20
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-11-nieuwe-klas-modal",
+   "flow": "Docent · dashboard",
+   "name": "Nieuwe klas (modal)",
+   "route": "/docent → Nieuwe klas",
+   "component": "CreateClassModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-11-nieuwe-klas-modal.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/liggend-844x390/d-11-nieuwe-klas-modal--pagina.jpg",
+     "w": 844,
+     "h": 900
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 510,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 13,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Handleiding <button>",
+      "w": 97,
+      "h": 20
+     },
+     {
+      "label": "Uitloggen <button>",
+      "w": 82,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Bekijk de lesideeën <button>",
+      "w": 127,
+      "h": 20
+     },
+     {
+      "label": "<button.text-neutral-400.hover:text-neutral-600>",
+      "w": 32,
+      "h": 32
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 4,
+    "offscreen": [],
+    "overlaps": [
+     "Eigen materiaal0 <button> × <button.text-neutral-400.hover:text-neutral-600>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-12-dashboard-klassen",
+   "flow": "Docent · dashboard",
+   "name": "Dashboard — Mijn klassen (3 klassen)",
+   "route": "/docent",
+   "component": "TeacherDashboard · ClassesToday",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-12-dashboard-klassen.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/liggend-844x390/d-12-dashboard-klassen--pagina.jpg",
+     "w": 844,
+     "h": 762
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 372,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 15,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Handleiding <button>",
+      "w": 97,
+      "h": 20
+     },
+     {
+      "label": "Uitloggen <button>",
+      "w": 82,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Opdracht kiezen <button>",
+      "w": 140,
+      "h": 40
+     },
+     {
+      "label": "Open klas <button>",
+      "w": 99,
+      "h": 40
+     },
+     {
+      "label": "Presenteren · Groep 7B — muziekles donderdag <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Open klas <button>",
+      "w": 99,
+      "h": 40
+     }
+    ],
+    "under44Count": 8,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-13-codebord-dashboard",
+   "flow": "Docent · dashboard",
+   "name": "Code op het bord (vanaf dashboard)",
+   "route": "/docent → Code op het bord",
+   "component": "ClassCodeBoard",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-13-codebord-dashboard.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/liggend-844x390/d-13-codebord-dashboard--pagina.jpg",
+     "w": 844,
+     "h": 762
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 372,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 16,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Handleiding <button>",
+      "w": 97,
+      "h": 20
+     },
+     {
+      "label": "Uitloggen <button>",
+      "w": 82,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Opdracht kiezen <button>",
+      "w": 140,
+      "h": 40
+     },
+     {
+      "label": "Open klas <button>",
+      "w": 99,
+      "h": 40
+     },
+     {
+      "label": "Presenteren · Groep 7B — muziekles donderdag <button>",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "label": "Open klas <button>",
+      "w": 99,
+      "h": 40
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     }
+    ],
+    "under44Count": 9,
+    "under24Count": 3,
+    "offscreen": [],
+    "overlaps": [
+     "Eigen materiaal4 <button> × Switch to English <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "NLENGroep 6A · Verspringen staat klaarGa",
+      "visible": 390,
+      "total": 521
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-14-codebord-instellingen",
+   "flow": "Docent · dashboard",
+   "name": "Codebord — Instellingen (modal)",
+   "route": "/docent → Code op het bord → Instellingen",
+   "component": "LiveAssignmentSettings · PeerReviewSettings",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-14-codebord-instellingen.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 372,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 448,
+     "h": 521,
+     "top": -131,
+     "bottom": 390,
+     "fits": false,
+     "scrolls": true,
+     "cutOff": 131
+    },
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "StandaarduitlegMaak muziek bij de sprongHard en  <select>",
+      "w": 384,
+      "h": 41
+     },
+     {
+      "label": "bijv. 2 lessen <input>",
+      "w": 384,
+      "h": 40
+     },
+     {
+      "label": "Klasgenoten laten luisteren <button>",
+      "w": 44,
+      "h": 24
+     },
+     {
+      "label": "Tijdslot <select>",
+      "w": 139,
+      "h": 37
+     },
+     {
+      "label": "Feedbackkaart <select>",
+      "w": 251,
+      "h": 37
+     },
+     {
+      "label": "Nieuwe kaart <button>",
+      "w": 91,
+      "h": 16
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-15-dashboard-eigen-materiaal",
+   "flow": "Docent · dashboard",
+   "name": "Dashboard — Eigen materiaal",
+   "route": "/docent → tab Eigen materiaal",
+   "component": "TeacherDashboard · TemplateCard",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-15-dashboard-eigen-materiaal.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/liggend-844x390/d-15-dashboard-eigen-materiaal--pagina.jpg",
+     "w": 844,
+     "h": 1224
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 834,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 23,
+    "under44": [
+     {
+      "label": "Terug naar SoundScout <button>",
+      "w": 167,
+      "h": 20
+     },
+     {
+      "label": "Handleiding <button>",
+      "w": 97,
+      "h": 20
+     },
+     {
+      "label": "Uitloggen <button>",
+      "w": 82,
+      "h": 20
+     },
+     {
+      "label": "Switch to English <button>",
+      "w": 64,
+      "h": 24
+     },
+     {
+      "label": "Zo bouw je eigen materiaal <button>",
+      "w": 762,
+      "h": 28
+     },
+     {
+      "label": "Bekijk de volledige handleiding <button>",
+      "w": 219,
+      "h": 20
+     },
+     {
+      "label": "Nieuwe opdrachtkaart <button>",
+      "w": 188,
+      "h": 40
+     },
+     {
+      "label": "Bewerken <button>",
+      "w": 63,
+      "h": 16
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "label": "Bewerken <button>",
+      "w": 63,
+      "h": 16
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "label": "Nieuwe template <button>",
+      "w": 156,
+      "h": 40
+     },
+     {
+      "label": "Kopieer code <button>",
+      "w": 111,
+      "h": 28
+     },
+     {
+      "label": "Maak er een leskaart van <button>",
+      "w": 207,
+      "h": 40
+     }
+    ],
+    "under44Count": 18,
+    "under24Count": 6,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-16-opdrachtkaart-editor",
+   "flow": "Docent · dashboard",
+   "name": "Nieuwe opdrachtkaart (modal)",
+   "route": "/docent → Eigen materiaal → Nieuwe opdrachtkaart",
+   "component": "AssignmentCardEditorModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-16-opdrachtkaart-editor.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/d-16-opdrachtkaart-editor--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 834,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 448,
+     "h": 342,
+     "top": 24,
+     "bottom": 366,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 6,
+    "under44": [
+     {
+      "label": "Bijv. Zo maak je jouw compositie <input>",
+      "w": 400,
+      "h": 38
+     },
+     {
+      "label": "Een korte instructie... <input>",
+      "w": 340,
+      "h": 38
+     },
+     {
+      "label": "Punt verwijderen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Punt toevoegen <button>",
+      "w": 120,
+      "h": 20
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Geef de kaart een titel en maximaal 10 k",
+      "visible": 278,
+      "total": 326
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-17-opdrachtkaart-bewerken",
+   "flow": "Docent · dashboard",
+   "name": "Opdrachtkaart bewerken (modal, gevuld)",
+   "route": "/docent → Eigen materiaal → Bewerken",
+   "component": "AssignmentCardEditorModal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-17-opdrachtkaart-bewerken.jpg",
+     "w": 844,
+     "h": 390
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/liggend-844x390/d-17-opdrachtkaart-bewerken--gescrold.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 834,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 448,
+     "h": 342,
+     "top": 24,
+     "bottom": 366,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Bijv. Zo maak je jouw compositie <input>",
+      "w": 400,
+      "h": 38
+     },
+     {
+      "label": "Een korte instructie... <input>",
+      "w": 340,
+      "h": 38
+     },
+     {
+      "label": "Punt verwijderen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Een korte instructie... <input>",
+      "w": 340,
+      "h": 38
+     },
+     {
+      "label": "Punt verwijderen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Een korte instructie... <input>",
+      "w": 340,
+      "h": 38
+     },
+     {
+      "label": "Punt verwijderen <button>",
+      "w": 28,
+      "h": 28
+     }
+    ],
+    "under44Count": 7,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Geef de kaart een titel en maximaal 10 k",
+      "visible": 278,
+      "total": 444
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-18-template-uitleg",
+   "flow": "Docent · dashboard",
+   "name": "Nieuwe template — uitleg (modal)",
+   "route": "/docent → Eigen materiaal → Nieuwe template",
+   "component": "TeacherDashboard",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-18-template-uitleg.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 834,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 342,
+     "top": 24,
+     "bottom": 366,
+     "fits": true,
+     "scrolls": true,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Uitleg openen <button>",
+      "w": 111,
+      "h": 20
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "1. Bouw een compositie in de studio — pl",
+      "visible": 278,
+      "total": 316
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "d-19-materiaal-verwijderen",
+   "flow": "Docent · dashboard",
+   "name": "Eigen materiaal verwijderen — bevestiging",
+   "route": "/docent → Eigen materiaal → prullenbak",
+   "component": "Eigen materiaal · Modal",
+   "viewport": "liggend-844x390",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/liggend-844x390/d-19-materiaal-verwijderen.jpg",
+     "w": 844,
+     "h": 390
+    }
+   ],
+   "metrics": {
+    "url": "/docent",
+    "viewport": {
+     "w": 844,
+     "h": 390
+    },
+    "overflowX": 0,
+    "overflowY": 834,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 384,
+     "h": 224,
+     "top": 83,
+     "bottom": 307,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 2,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,863 @@
+{
+ "flow": "Leerling · podium (zonder klas)",
+ "viewport": {
+  "id": "staand-390x844",
+  "label": "Staand 390×844",
+  "width": 390,
+  "height": 844
+ },
+ "shots": [
+  {
+   "id": "l-30-podium",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Podium (stappen)",
+   "route": "/podium",
+   "component": "StageView · StageMission",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-30-podium.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/l-30-podium--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 13,
+    "under44": [
+     {
+      "label": "Terug naar Studio <button>",
+      "w": 34,
+      "h": 36
+     },
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 191,
+      "h": 28
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 175,
+      "h": 32
+     },
+     {
+      "label": "Luister <button>",
+      "w": 330,
+      "h": 40
+     }
+    ],
+    "under44Count": 7,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Tijdlijn12345678910111213141516171819202",
+      "visible": 787,
+      "total": 935
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-31-podium-luisteren",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Podium: luisteren op volledig scherm",
+   "route": "/podium → Luister",
+   "component": "PresentationSurface (snapshot)",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-31-podium-luisteren.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 374,
+     "h": 270,
+     "top": 60,
+     "bottom": 330,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 7,
+    "under44": [
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     }
+    ],
+    "under44Count": 3,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-32-podium-titel",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Podium: titel geven",
+   "route": "/podium → stap 2",
+   "component": "StageMission",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-32-podium-titel.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/l-32-podium-titel--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 16,
+    "under44": [
+     {
+      "label": "Terug naar Studio <button>",
+      "w": 34,
+      "h": 36
+     },
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 191,
+      "h": 28
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 175,
+      "h": 32
+     },
+     {
+      "label": "Geheime Droom <button>",
+      "w": 130,
+      "h": 30
+     },
+     {
+      "label": "Zachte Parade <button>",
+      "w": 117,
+      "h": 30
+     },
+     {
+      "label": "Zachte Haven <button>",
+      "w": 114,
+      "h": 30
+     },
+     {
+      "label": "Dit is mijn titel <button>",
+      "w": 330,
+      "h": 40
+     }
+    ],
+    "under44Count": 10,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Tijdlijn12345678910111213141516171819202",
+      "visible": 787,
+      "total": 1041
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-33-podium-bewaren",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Podium: bewaren-stap",
+   "route": "/podium → Bewaar je soundscape",
+   "component": "StageMission",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-33-podium-bewaren.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/l-33-podium-bewaren--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 13,
+    "under44": [
+     {
+      "label": "Terug naar Studio <button>",
+      "w": 34,
+      "h": 36
+     },
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 191,
+      "h": 28
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 175,
+      "h": 32
+     },
+     {
+      "label": "Heb je een klascode? Lever in bij je docent <button>",
+      "w": 330,
+      "h": 40
+     }
+    ],
+    "under44Count": 7,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Tijdlijn12345678910111213141516171819202",
+      "visible": 787,
+      "total": 997
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-34-podium-bewaard",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Podium: bewaard, code + muziekkaart",
+   "route": "/podium → Bewaar",
+   "component": "StageMission · SaveCodeTakeHome",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-34-podium-bewaard.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/l-34-podium-bewaard--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 14,
+    "under44": [
+     {
+      "label": "Terug naar Studio <button>",
+      "w": 34,
+      "h": 36
+     },
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 242,
+      "h": 28
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 175,
+      "h": 32
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Tijdlijn12345678910111213141516171819202",
+      "visible": 787,
+      "total": 1029
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-36-podium-exporteren",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Podium: exporteren",
+   "route": "/podium → Exporteer",
+   "component": "StageMission",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-36-podium-exporteren.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/staand-390x844/l-36-podium-exporteren--gescrold.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 14,
+    "under44": [
+     {
+      "label": "Terug naar Studio <button>",
+      "w": 34,
+      "h": 36
+     },
+     {
+      "label": "Titel van je soundscape <input>",
+      "w": 242,
+      "h": 28
+     },
+     {
+      "label": "Uitzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Inzoomen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Afspeelpositie <div>",
+      "w": 44,
+      "h": 16
+     },
+     {
+      "label": "Spring naar een plek in je soundscape <button>",
+      "w": 175,
+      "h": 32
+     }
+    ],
+    "under44Count": 6,
+    "under24Count": 1,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Geit"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Tijdlijn12345678910111213141516171819202",
+      "visible": 787,
+      "total": 1029
+     }
+    ],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-35-muziekkaart",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Muziekkaart (code + QR)",
+   "route": "/podium → Muziekkaart",
+   "component": "MusicCardModal",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-35-muziekkaart.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 390,
+     "h": 436,
+     "top": 408,
+     "bottom": 844,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 6,
+    "under44": [
+     {
+      "label": "Kopieer code <button>",
+      "w": 175,
+      "h": 36
+     },
+     {
+      "label": "Kopieer link <button>",
+      "w": 175,
+      "h": 36
+     },
+     {
+      "label": "Mail <button>",
+      "w": 175,
+      "h": 36
+     },
+     {
+      "label": "QR-code <button>",
+      "w": 175,
+      "h": 36
+     },
+     {
+      "label": "Sluiten <button>",
+      "w": 358,
+      "h": 40
+     }
+    ],
+    "under44Count": 5,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-37-delen",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Deellink maken",
+   "route": "/podium → Delen",
+   "component": "ShareLinkModal",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-37-delen.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 390,
+     "h": 236,
+     "top": 608,
+     "bottom": 844,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 3,
+    "under44": [
+     {
+      "label": "Sluiten <button>",
+      "w": 166,
+      "h": 40
+     },
+     {
+      "label": "Link aanmaken <button>",
+      "w": 164,
+      "h": 40
+     }
+    ],
+    "under44Count": 2,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-38-klas-meedoen",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "\"Heb je een klascode?\" (inleveren zonder klas)",
+   "route": "/podium → Heb je een klascode?",
+   "component": "JoinClassModal",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-38-klas-meedoen.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/podium",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": true,
+    "dialog": {
+     "w": 390,
+     "h": 282,
+     "top": 562,
+     "bottom": 844,
+     "fits": true,
+     "scrolls": false,
+     "cutOff": 0
+    },
+    "interactive": 4,
+    "under44": [
+     {
+      "label": "Annuleren <button>",
+      "w": 358,
+      "h": 40
+     }
+    ],
+    "under44Count": 1,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-39-composities-gevuld",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Mijn soundscapes (met werk)",
+   "route": "/composities",
+   "component": "CompositionsView · CompositionCard",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-39-composities-gevuld.jpg",
+     "w": 390,
+     "h": 844
+    }
+   ],
+   "metrics": {
+    "url": "/composities",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 4,
+    "under44": [
+     {
+      "label": "TerugTerug <button>",
+      "w": 69,
+      "h": 36
+     },
+     {
+      "label": "Afspelen <button>",
+      "w": 86,
+      "h": 36
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 32,
+      "h": 32
+     },
+     {
+      "label": "Nieuwe soundscape maken <button>",
+      "w": 366,
+      "h": 40
+     }
+    ],
+    "under44Count": 4,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Ochtend op de boerderij"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "l-40-start-met-werk",
+   "flow": "Leerling · podium (zonder klas)",
+   "name": "Startscherm met werk (\"Ga verder\")",
+   "route": "/",
+   "component": "StartScreen",
+   "viewport": "staand-390x844",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/staand-390x844/l-40-start-met-werk.jpg",
+     "w": 390,
+     "h": 844
+    },
+    {
+     "kind": "pagina",
+     "file": "shots/staand-390x844/l-40-start-met-werk--pagina.jpg",
+     "w": 390,
+     "h": 1040
+    }
+   ],
+   "metrics": {
+    "url": "/",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overflowX": 0,
+    "overflowY": 196,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 17,
+    "under44": [],
+    "under44Count": 0,
+    "under24Count": 0,
+    "offscreen": [],
+    "overlaps": [],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [
+     "Voor docenten"
+    ],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  }
+ ]
+}

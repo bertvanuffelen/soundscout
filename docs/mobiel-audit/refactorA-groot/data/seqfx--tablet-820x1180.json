@@ -1,0 +1,405 @@
+{
+ "flow": "Sequencer op de telefoon",
+ "viewport": {
+  "id": "tablet-820x1180",
+  "label": "Tablet staand 820×1180",
+  "width": 820,
+  "height": 1180
+ },
+ "shots": [
+  {
+   "id": "s-01-ritme",
+   "flow": "Sequencer op de telefoon",
+   "name": "Sequencer ritme (volledig scherm)",
+   "route": "/studio → sequence",
+   "component": "PhoneSequencerScreen",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/s-01-ritme.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 118,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister: Ritme 1 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Tijdlijn <button>",
+      "w": 67,
+      "h": 24
+     },
+     {
+      "label": "Sequencer sluiten <button>",
+      "w": 11,
+      "h": 11
+     },
+     {
+      "label": "Naam wijzigen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Dupliceren <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "−4 tellen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "+4 tellen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Ander geluid <button>",
+      "w": 204,
+      "h": 36
+     }
+    ],
+    "under44Count": 106,
+    "under24Count": 5,
+    "offscreen": [],
+    "overlaps": [
+     "Afkappen <button> × Dempen <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "s-02-spoorinstellingen",
+   "flow": "Sequencer op de telefoon",
+   "name": "Spoorinstellingen achter de naam",
+   "route": "→ tik op naam",
+   "component": "TrackSettingsPanel",
+   "viewport": "tablet-820x1180",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "s-03-inkorten",
+   "flow": "Sequencer op de telefoon",
+   "name": "Sequencer inkorten (volledig scherm)",
+   "route": "→ Geluid knippen",
+   "component": "SequencerTrimModal",
+   "viewport": "tablet-820x1180",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Geluid knippen' }) resolved to 4 elements:"
+  },
+  {
+   "id": "s-04-tellen-9-16",
+   "flow": "Sequencer op de telefoon",
+   "name": "Tel 9–16 (staand)",
+   "route": "→ Tel 9–16",
+   "component": "StepPager",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/s-04-tellen-9-16.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 118,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister: Ritme 1 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Tijdlijn <button>",
+      "w": 67,
+      "h": 24
+     },
+     {
+      "label": "Sequencer sluiten <button>",
+      "w": 11,
+      "h": 11
+     },
+     {
+      "label": "Naam wijzigen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Dupliceren <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "−4 tellen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "+4 tellen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Ander geluid <button>",
+      "w": 204,
+      "h": 36
+     }
+    ],
+    "under44Count": 106,
+    "under24Count": 5,
+    "offscreen": [],
+    "overlaps": [
+     "Afkappen <button> × Dempen <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [],
+    "vhElements": []
+   }
+  },
+  {
+   "id": "s-05-menu",
+   "flow": "Sequencer op de telefoon",
+   "name": "Meer-menu",
+   "route": "→ ⋯",
+   "component": "PhoneSequencerScreen",
+   "viewport": "tablet-820x1180",
+   "reached": false,
+   "files": [],
+   "note": "Niet bereikt: TimeoutError: locator.click: Timeout 12000ms exceeded."
+  },
+  {
+   "id": "s-06-melodie",
+   "flow": "Sequencer op de telefoon",
+   "name": "Sequencer melodie (volledig scherm)",
+   "route": "/studio → melodie",
+   "component": "MelodyEditor",
+   "viewport": "tablet-820x1180",
+   "reached": true,
+   "files": [
+    {
+     "kind": "venster",
+     "file": "shots/tablet-820x1180/s-06-melodie.jpg",
+     "w": 820,
+     "h": 1180
+    },
+    {
+     "kind": "gescrold",
+     "file": "shots/tablet-820x1180/s-06-melodie--gescrold.jpg",
+     "w": 820,
+     "h": 1180
+    }
+   ],
+   "metrics": {
+    "url": "/studio",
+    "viewport": {
+     "w": 820,
+     "h": 1180
+    },
+    "overflowX": 0,
+    "overflowY": 0,
+    "wideElements": [],
+    "dialogOpen": false,
+    "dialog": null,
+    "interactive": 194,
+    "under44": [
+     {
+      "label": "Terug naar plattegrondTerug <button>",
+      "w": 195,
+      "h": 40
+     },
+     {
+      "label": "Naar Podium <button>",
+      "w": 108,
+      "h": 40
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister: Ritme 1 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Luister: Melodie 1 <button>",
+      "w": 36,
+      "h": 36
+     },
+     {
+      "label": "Tijdlijn <button>",
+      "w": 67,
+      "h": 24
+     },
+     {
+      "label": "Sequencer sluiten <button>",
+      "w": 11,
+      "h": 11
+     },
+     {
+      "label": "Naam wijzigen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Dupliceren <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "Verwijderen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "−4 tellen <button>",
+      "w": 28,
+      "h": 28
+     },
+     {
+      "label": "+4 tellen <button>",
+      "w": 28,
+      "h": 28
+     }
+    ],
+    "under44Count": 175,
+    "under24Count": 2,
+    "offscreen": [],
+    "overlaps": [
+     "G4, tel 7 <button> × Afspelen <button>",
+     "G4, tel 16 <button> × Tempo: Normaal (120) <button>"
+    ],
+    "smallText": [],
+    "smallTextCount": 0,
+    "truncated": [],
+    "fixedBars": [],
+    "fixedPct": 0,
+    "coveredByBar": [],
+    "innerScrollers": [
+     {
+      "label": "Warm2 octavenSwingSterkteB5A5G5F5E5D5C5B",
+      "visible": 510,
+      "total": 744
+     }
+    ],
+    "vhElements": []
+   }
+  }
+ ]
+}
