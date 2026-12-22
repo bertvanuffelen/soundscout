@@ -2,7 +2,7 @@
 
 # Handboek Thema-studio
 
-*Gegenereerd op 2026-09-12 uit de drie SoundScout-skills. Dit is de leesversie voor Bert;
+*Gegenereerd op 2026-12-22 uit de drie SoundScout-skills. Dit is de leesversie voor Bert;
 Claude leest de skills zelf. Wijzig je iets, doe dat in `.claude/skills/` en draai
 `npm run handboek` — dan blijven beide gelijk.*
 
@@ -75,6 +75,9 @@ eigen wereld, palet en muziek.
 
 - Werkmap per thema: `.thema-studio/{themeId}/` in de repo-root met `themaplan.md`,
   `manifest.json`, `prompts/`, `kandidaten/`, `stijlanker/`, `package/`.
+  Gebruik altijd de **hoofdmap** van de repo, nooit een worktree: een worktree verdwijnt en
+  deze map staat grotendeels niet in git. Bij Sinterklaas stond al het materiaal alleen in
+  een worktree. Kopieer ook wat Bert aanlevert (zoals Suno-stems in Downloads) hierheen.
 - **Hervatten**: check bij de start of er al een `.thema-studio/*/themaplan.md` bestaat. Zo
   ja: vraag of Bert daarmee verder wil en lees themaplan + manifest om te bepalen in welke
   fase je zit. Zo nee: start fase A.
@@ -159,10 +162,12 @@ themaplan, het palet en het stijlanker. Die skill doet de mini-wizard, de elemen
 de generatie, de checklist en de Bert-gate.
 
 Wat jij hier bewaakt:
-- **Ankerbeeld eerst**: één beeld goedgekeurd → dat wordt `stijlanker/anker-01.jpg` en gaat
-  verplicht mee in alle volgende generaties van dit thema.
+- **Ankerbeeld eerst**: één beeld goedgekeurd → dat wordt `stijlanker/anker-01.jpg`,
+  de maatstaf voor alle volgende beelden. Het gaat **niet** mee als referentie: de generator
+  kopieert er hele groepen uit. Alleen de cast-portretten gaan mee.
 - **De vaste cast** komt terug in praatplaten en storyboards, met thema-flavor.
-- **Kostenbegroting**: ~2,5× het aantal finale beelden aan generaties; 2 credits per stuk.
+- **Kostenbegroting**: ~2,5× het aantal finale beelden aan generaties; 2 credits per stuk,
+  4 credits voor een 4k-beeld (plattegrond, praatplaat).
   Meld Bert bij 2× de begroting of saldo < ~30.
 - Elk goedgekeurd beeld → juiste `package/`-pad + prompt/job-id/akkoord in `LOGBOEK.md`.
 - **Locatiebeelden**: laat de x/y-schatting per geluidsbron vastleggen — dat wordt het
@@ -170,7 +175,7 @@ Wat jij hier bewaakt:
 - **Volgorde die werkt**: ankerbeeld → locaties → plattegrond NL → plattegrond EN
   (gerichte edit: alleen de labels) → praatplaat → storyboards → **titelbeeld NL → EN**
   (gerichte edit: alleen het woord) → **groepsposter** (alle 6 cast-portretten als
-  referentie + het stijlanker; recept in `stijl-cast.md`). Promo-beelden als laatste,
+  referentie, geen scènebeeld; recept in `stijl-cast.md`). Promo-beelden als laatste,
   zodat ze de gevestigde stijl van het thema erven.
 
 #### Fase D — Geluidsproductie → soundscout-geluiden-verzamelen
@@ -196,6 +201,11 @@ mee terug naar fase E.
    Lucide-iconen toevoegen aan `src/utils/iconMap.tsx`, `npm run build` als rooktest.
    Hotspots plaatst Bert daarna zelf in `/editor` en levert de JSON-export aan; jij merget
    alleen de x/y-waarden terug in `locations.ts`.
+
+**Hotspot-regels.** `checkManifest` (`src/themes/rules.ts`) eist verticaal 12-88 % en minstens
+44 px afstand tussen hotspots op de kleinste scène (373×210 px). Berts eerste plaatsing bij
+Kerst gaf 35 meldingen: 12 buiten de veilige zone en 23 paren te dicht op elkaar. Draai de
+regels dus direct na zijn plaatsing, verschuif zo weinig mogelijk en meld wat je verschoof.
 
 **Hotspot-merge — hoe en waarom alleen x/y.** Bert opent per locatie
 `/editor?location={locationId}` (het thema wordt er automatisch bij gevonden), sleept,
@@ -486,20 +496,24 @@ wintermuts) komt er los overheen.
 
 Bij praatplaten/storyboards: kies 3-6 relevante leden, neem hun **letterlijke prompt-zin**
 uit [stijl-cast.md](#afbeeldingen-generator--stijl-cast) over, en geef hun portretten mee als
-`--image-reference` naast het stijlanker. Wil Bert een lid toevoegen of wijzigen: stylen als
+`--image-reference`. Wil Bert een lid toevoegen of wijzigen: stylen als
 los portret (`--aspect-ratio 1:1`) → zijn akkoord → opslaan in `reference/cast/` → **spec in
 stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
 
 #### Ankersysteem (stijlconsistentie binnen een reeks)
 
-- Beeld in de bestaande basis-stijl → gebruik de 3 bestaande praatplaten
-  (`public/images/praatplaten/*.jpg`) als referenties.
+- **Stuur nooit een scènebeeld mee als stijlreferentie**, ook niet met "style only" en ook
+  niet het ankerbeeld. Nano Banana kopieert dan hele figuren en groepen (bij Kerst drie keer
+  misgegaan). Alleen de cast-portretten gaan mee; die dragen de stijl. Zie
+  [gotchas.md](#afbeeldingen-generator--gotchas).
 - Nieuwe reeks/thema → genereer eerst één **ankerbeeld** (het beeld dat de sfeer het best
-  draagt) zónder anker, puur op het stijlcontract. Na Berts goedkeuring wordt dat het
-  stijlanker en gaat het **verplicht** mee als `--image-reference` in elke volgende
-  generatie. Werk je in een thema, bewaar het dan als
+  draagt), met alleen de cast-portretten als referentie. Na Berts goedkeuring wordt dat het
+  stijlanker: de **maatstaf** waar je elk volgend beeld naast legt (checklist A3). Het gaat
+  **niet** mee als `--image-reference`. Werk je in een thema, bewaar het dan als
   `.thema-studio/{themeId}/stijlanker/anker-01.jpg`.
-- Storyboards: frame 1 goedgekeurd → frames 2-5 met frame 1 als extra referentie.
+- Storyboards zijn de enige uitzondering: daar moeten held en decor juist gelijk blijven,
+  dus frame 1 goedgekeurd → frames 2-5 met frame 1 als extra referentie. Een **locatiebeeld**
+  gaat ook bij een storyboard niet mee.
 - **Eén model per reeks** voor finale beelden (`nano_banana_pro`); lichtere modellen mogen
   voor drafts, nooit mixen in het eindresultaat.
 
@@ -515,9 +529,10 @@ stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
    (audit trail — je moet later kunnen zien waaróm een beeld werd zoals het werd).
 2. ```bash
    python3 scripts/genereer-afbeelding-higgsfield.py --prompt-file … --out … \
-     --image-reference <stijlanker> [--image-reference <cast/…>] --aspect-ratio 16:9 \
+     --image-reference <cast/…> [--image-reference <cast/…>] --aspect-ratio 16:9 \
      --resolution 2k --manifest <manifest.json>
    ```
+   Plattegrond en praatplaat: `--resolution 4k`.
    Gerichte aanpassing van een bestaand beeld: `--edit-van <bestaand.jpg>` + een prompt die
    letterlijk zegt dat de rest identiek blijft.
    Gemini-fallback: `scripts/genereer-afbeelding.py … --style-ref …` (alleen als
@@ -527,14 +542,15 @@ stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
    `--formaat vierkant`).
 4. **Read** het jpg en loop de checklist af: per criterium ✓/✗ met één regel toelichting.
 5. Alles ✓ → toon aan Bert (pad + samenvatting). Hij keurt goed of stuurt bij.
-6. Bij ✗: lokale fout → gerichte edit · structurele fout (compositie/stijl/drukte) →
+6. Bij ✗: lokale fout → uitsnede maken, uitsnede editen, terugplakken (een edit van het
+   hele beeld herschikt het) · structurele fout (compositie/stijl/drukte) →
    regenereer met aangescherpte prompt. **Verander per iteratie één ding.**
 7. **Max 3 iteraties** per beeld. Daarna stoppen en de beste 2-3 kandidaten mét analyse aan
    Bert voorleggen.
 8. Goedgekeurd → op zijn definitieve plek zetten; overweeg promotie tot stijlanker; noteer
    prompt + job-id + akkoord in het logboek (in een thema: `LOGBOEK.md`).
 
-**Kostenbewaking**: 2 credits per beeld. Check `higgsfield account status`. Meld Bert zodra
+**Kostenbewaking**: 2 credits per beeld op 2k, 4 credits op 4k. Check `higgsfield account status`. Meld Bert zodra
 je op 2× de begroting zit of het saldo onder ~30 credits zakt. Een onderbroken download is
 géén reden om opnieuw te genereren — zie [gotchas.md](#afbeeldingen-generator--gotchas).
 
@@ -572,6 +588,44 @@ Hard geleerd tijdens het piratenthema en de cast-productie. Elke regel heeft ons
 mag — spel 'm dan letterlijk voor en verbied álle andere tekst:
 `no text anywhere EXCEPT the single title "<Naam>" (spelled exactly, no other words)`.
 
+**Ook deze details krijgen vanzelf letters** (verbied ze met naam): windwijzers en
+kompasrozen (kompasletters), een uil ("HOOT"), een slaper ("ZZZ"), etiketten op flessen en
+zakken, de merknaam op een vleugel. En **gebruik geen (1), (2), (3) in een prompt**: de
+generator tekent de nummers als badges in beeld. Schrijf "First sound source: …".
+
+**Alleen verbieden is niet genoeg.** Bij Sinterklaas kreeg de windwijzer twee keer
+kompasletters, de tweede keer mét een verbod in het negatief-blok. Beschrijf daarom hoe het
+er wél uitziet:
+- windwijzer: *"plain arrow arms, no compass letters"*
+- klok: *"a blank clock face, no digits"*; kalender en etiket: *"blank"*
+- antenne op een hoed (wordt een "1" of "i"): *"antenna sticking straight up out of the top"*
+
+#### Een mijter krijgt vanzelf een kruis
+
+*"Plain mitre with one gold band"* gaf een gouden kruis of een "1" op de voorkant. Schrijf:
+*"front PLAIN RED, ONE horizontal gold band along the bottom edge, NO vertical stripe, NO
+cross, NO symbol, antenna sticking straight up out of the top"*. Zoom er bij elk beeld op
+in. Dit geldt voor elke hoed of vlag waar een symbool op verwacht wordt.
+
+Een witte **baard** wordt snel een plooikraag. Beschrijf hem als *"a long beard of curled
+white ribbons hanging down under the screen"*.
+
+#### Kostuums: noem elk onderdeel, voor iedereen
+
+"In costume" geeft een deel van de robots alleen een baret, of niets. Noem alle onderdelen
+(baret met veer, kraag, pofpak) en zeg dat **elke** robot ze draagt, ook op de achtergrond.
+Vraag om veel verschillende kostuumkleuren. Groepen zoals een koor krijgen anders gewaden en
+grijze poppengezichten.
+
+#### "Elf" en andere mensachtige woorden geven mensengezichten
+
+Bij het kerstthema kregen elfjes steeds huid, een neus en oren, ook met de
+schermgezicht-regel in de prompt. Hetzelfde gebeurt bij poppen, notenkrakers, sneeuwpoppen
+en portretten aan de muur.
+- Schrijf altijd **"elf ROBOT with a screen face, no skin"**, nooit alleen "elf". Doe
+  hetzelfde voor poppen, sneeuwpoppen en notenkrakers.
+- Zoom bij de checklist op **elk** elfje in. Op ware grootte zie je de fout niet.
+
 #### Organische dieren blijven terugkomen
 
 Tropische dieren (papegaaien, apen, krabben, meeuwen) komen hardnekkig als **echte** dieren
@@ -596,14 +650,56 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
 
 #### Referenties: alleen canonieke bronnen
 
+- **Nooit een scènebeeld als stijlreferentie**, ook niet met "style only", ook niet het
+  goedgekeurde stijlanker. De generator kopieert hele groepen: het kasteel dook op in het
+  plein, het plein in de werkplaats. Zonder scènebeeld was de kopie meteen weg.
+- **Voor een plattegrond ook geen locatiebeelden**: een personage dat in elke locatie staat,
+  komt dan meerdere keren op de kaart (vijf kerstmannen).
+- **Ook geen vorige versie als referentie als je iets anders wilt.** Bij het
+  Sinterklaaspaleis gaf v4 als referentie bijna een kopie van v4, met dezelfde 14 kamers,
+  terwijl de prompt 23 kamers vroeg. Zonder referentie kwamen de 23 kamers er wel.
+- **Geen referentie met een personage dat niet in de nieuwe scène hoort.** De boot mét Sint
+  als referentie gaf een tweede Sint op de kaart.
+- **Geen referentie met de fout die je kwijt wilt.** De referentie wint van de prompt: de
+  huidgezichten uit kasteel-v7 kwamen gewoon terug.
 - Gebruik **nooit een uitsnede uit een groepsbeeld** als referentie voor nieuw werk — daar
-  zit al drift in, die je dan vermenigvuldigt. Alleen `reference/cast/{naam}.jpg` en het
-  goedgekeurde stijlanker zijn geldige bronnen.
+  zit al drift in, die je dan vermenigvuldigt. Alleen `reference/cast/{naam}.jpg` is een
+  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard).
 - 2-3 gerichte referenties werkt beter dan 14 vage. Bij een groepsbeeld zijn alle 6
   cast-portretten wél juist — dat is bewezen (zie de groepsposters).
 - Bij een **gerichte edit** (`--edit-van`): beschrijf letterlijk dat de rest identiek blijft
   (*"Reproduce the attached illustration EXACTLY … Change ONE thing only: …"*). Dat werkt
-  betrouwbaar — zo zijn de Engelse titelvariant en Ziggy's hoofddoek gemaakt.
+  betrouwbaar voor labels en accessoires — zo zijn de Engelse titelvariant en Ziggy's
+  hoofddoek gemaakt.
+
+#### Drukte komt uit een nieuw beeld, niet uit een edit
+
+- Is een plaat te leeg, **genereer dan opnieuw** met de vaste dichtheidszin bovenaan (zie
+  [prompt-recept.md](prompt-recept.md)). Zo werden de stoomboot en het dak wél druk.
+- Vraag om **kleine figuren**. "Medium-sized" gaf grote figuren en juist minder drukte.
+- In een **doorsnede met losse kamers** blijft het bij 1-4 robots per kamer, ook als je er
+  5-8 vraagt. Vraag dan om **meer kamers**: 23 in plaats van 14 werkte.
+
+#### Edits: uitsnede → edit → terugplakken
+
+- **Eén figuur toevoegen of herstellen op een drukke plaat**: maak een uitsnede, edit alleen
+  die uitsnede en plak hem terug. Een edit van het hele plein zette Mossy erbij, maar liet
+  Bolt, Pip, het rendier en de slee verdwijnen. Met een uitsnede blijft de rest bit-identiek.
+- **Bekijk de hele bewerkte uitsnede vóór het terugplakken.** Er kan elders iets bij komen:
+  één edit zette tekst op Pips borst. Plak dan alleen het goede deel terug.
+- **Stapel geen edits van het hele beeld.** Na twee edits op de kaart verschoof de kleur naar
+  paars en verdwenen de mondjes. Begin dan opnieuw.
+- **Een edit kan de kleur van het hele beeld verschuiven** (de Engelse kerstkaart werd rozig).
+  Meet een vast vlak vóór en na, en corrigeer met een kanaalmixer (`colorchannelmixer` in
+  ffmpeg). Noteer de waarden in het logboek.
+- **Krijg je een "aangepaste versie" terug van Bert, controleer dan of het echt een ander
+  bestand is** (`shasum`). Eén keer was het byte voor byte de oude upload.
+
+#### Gemini-app (Bert, met de hand, gratis)
+
+- "2K" in de prompt van een **nieuw** beeld geeft 2000×1116; zonder krijg je 1376×768.
+- In een **edit** werkt "2K" niet: een edit houdt de resolutie van de upload.
+- Een Gemini-edit van een Higgsfield-basis werkt goed en kost geen credits.
 
 #### Bouw-drift bij personages
 
@@ -623,8 +719,8 @@ mannelijk, Mossy werd een klein eivormig wezen — kleur klopte in beide gevalle
 - **Formaten**: `verwerk-afbeelding.py --formaat breed` (1920×1080, default) voor
   app-beelden en posters · `--formaat vierkant` (1024×1024) voor cast-portretten, die je
   genereert met `--aspect-ratio 1:1`.
-- **Resolutie 2k volstaat**; 4k kost hetzelfde aan credits maar levert alleen grotere
-  bestanden die je toch terugschaalt.
+- **Resolutie**: 2k (2 credits) voor locaties, storyboards en posters · 4k (4 credits) voor
+  plattegrond en praatplaat, waar de details en labels klein zijn.
 
 
 <a id="afbeeldingen-generator--stijl-robots"></a>
@@ -843,7 +939,7 @@ Bestaand (gegenereerd met Nano Banana Pro):
 - `reference/cast/groep-stad-nl.jpg` — groepsposter thema "De Stad", met titel.
 
 De groepsposters worden gemaakt volgens het recept hieronder, met de 6 losse portretten
-samen als `--image-reference` (plus het thema-stijlanker).
+samen als `--image-reference`.
 
 **Wijzigt een cast-lid?** Vervang het portret in `reference/cast/`, werk de spec hieronder
 bij, en **regenereer elke groepsposter waarin dat lid staat** — anders lopen canon en
@@ -860,7 +956,7 @@ Elk thema kan een eigen groepsposter krijgen (zoals `groep-piraten.jpg`). Werkwi
    de rol eráchter ("… — the FISHERMAN: holding a fishing rod at the canal edge"). Zet erbij:
    *"must match their attached reference portraits EXACTLY in body build, proportions and
    colors; only their role props are added."*
-3. **Referenties** — alle 6 portretten mee als `--image-reference` (+ het thema-stijlanker).
+3. **Referenties** — alle 6 portretten mee als `--image-reference`, zonder scènebeeld.
 4. **Achtergrond** — expliciet **rustig** houden ("keep the background simple and uncluttered
    so the six characters stand out"), anders verdrinkt de cast.
 5. **Titel** (optioneel) — één groot hand-drawn cartoon-logo met de themanaam; spel 'm
@@ -880,8 +976,8 @@ nog een keer (elke run kadreert anders).
 #### Gebruik in de pipeline
 
 - **Praatplaat / storyboard**: kies 3-6 relevante cast-leden als hoofdrolspelers, geef hun
-  `reference/cast/*.jpg` mee als `--image-reference` (samen met het stijlanker; Nano Banana
-  Pro accepteert ≤14 refs), **benoem ze bij naam + hun kenmerk** in de prompt, en geef ze
+  `reference/cast/*.jpg` mee als `--image-reference` (zonder scènebeeld of stijlanker, want
+  daar worden figuren uit gekopieerd), **benoem ze bij naam + hun kenmerk** in de prompt, en geef ze
   de thema-flavor. Vul de rest aan met random familie-robots.
 - **Storyboards**: laat één of twee cast-leden de hoofdrol spelen (het meest gezicht-getrouw).
 - Bij een nieuw thema hoeft de cast niet opnieuw gestyled te worden — alleen de flavor
@@ -922,6 +1018,11 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 - **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd en wereld
   van het thema (piraten = age-of-sail: hout, touw, canvas, katrollen, houten kraan/derrick,
   vaten — **géén moderne stalen machines**). Alleen de robots zelf zijn futuristisch.
+- **Vaste dichtheidszin** (Bert, 16-11-2026): zet deze zin letterlijk bovenaan elke prompt
+  voor een scène (locatie, praatplaat, storyboard-achtergrond, promo):
+  *"Extremely crowded wimmelbild, packed with activity in every corner, zero empty space.
+  Include many funny, clumsy robot mishaps, accidents, and chaotic situations fitting the
+  theme."*
 - Bij "extreem druk": zet in de prompt ook expliciet "extremely crowded, packed edge to
   edge, dozens of robots, fill every corner" zodat de generator de dichtheid echt haalt.
 
@@ -935,7 +1036,7 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 5. **Vaste cast als hoofdrolspelers** (praatplaat/storyboard) uit
    [stijl-cast.md](stijl-cast.md): kies 3-6 relevante cast-leden, **benoem ze bij naam +
    kenmerk** in de prompt, geef ze de thema-flavor, en stuur hun `reference/cast/*.jpg` mee
-   als `--image-reference` (samen met het stijlanker; ≤14 refs). Rest = random familie-robots.
+   als `--image-reference` (geen scènebeeld en geen stijlanker erbij; zie gotchas.md). Rest = random familie-robots.
 6. **Robot-standaardblok** uit [stijl-robots.md](stijl-robots.md): kleur/vorm/grootte-
    diversiteit, geen kleur > ~20%.
 7. **Verborgen zoekdetails**: 3-5 kleine zoekelementen.
@@ -949,6 +1050,7 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 Negative: no text, letters, numbers, words, speech bubbles, labels or captions on or near
 any element; no onomatopoeia or comic sound-effect words (no BOOM, POW, SPLASH, etc.);
 no logos or watermarks; no realistic humans or real animals — robots only;
+no tin-man faces, no noses, no light metal faces — every face is a dark screen;
 no letterbox, frame or borders; fill the entire 16:9 frame.
 ```
 
@@ -975,8 +1077,8 @@ no letterbox, frame or borders; fill the entire 16:9 frame.
 > De thema-flavor zit in hóe de robots eruitzien (roest, houten-been-bouten, zeewier),
 > niet in óf ze robot zijn. Nooit fotorealistische mensen of echte dieren.
 
-Referentiebeelden (bekijk ze met Read vóór je de eerste prompt schrijft; gebruik ze als
-`--style-ref` bij thema's in de basis-stijl):
+Referentiebeelden (bekijk ze met Read vóór je de eerste prompt schrijft; stuur ze **niet** mee
+als referentie, want dan worden er figuren uit gekopieerd):
 - `public/images/praatplaten/koningsdag.jpg` — straatscène, hoog standpunt, oranje domineert
 - `public/images/praatplaten/robotfabriek.jpg` — dwarsdoorsnede met 4 verdiepingen
 - `public/images/praatplaten/sportveld.jpg` — arena-overzicht
@@ -1001,7 +1103,7 @@ variëren in shot: straatscène / dwarsdoorsnede / overzicht — kies per plaat 
    thema met veel samples hoeft niet elke sample afgebeeld te worden.
 5. **Vaste cast**: laat 3-6 leden van de [vaste cast](stijl-cast.md) als hoofdrolspelers
    opduiken (bij naam + kenmerk + thema-flavor), met hun `reference/cast/*.jpg` als
-   `--image-reference` naast het stijlanker. Vul de rest aan met random familie-robots.
+   `--image-reference` (zonder scènebeeld of stijlanker). Vul de rest aan met random familie-robots.
 6. **Diversiteit**: neem het robot-standaardblok uit
    [stijl-robots.md](stijl-robots.md) op — brede kleurmix (geen kleur > ~20%), variatie
    in vorm (blik/android/chibi) en grootte.
@@ -1127,8 +1229,9 @@ scène uit een kort verhaal.
   op de timeline).
 - **Consistentie over frames is heilig**: zelfde held (kleuren, bouw, gezicht), zelfde
   decor, zelfde belichting. Werkwijze: frame 1 eerst genereren en laten goedkeuren;
-  frames 2-5 genereren mét frame 1 als referentiebeeld (character consistency) +
-  het stijlanker.
+  frames 2-5 genereren mét frame 1 als referentiebeeld (character consistency) + de
+  cast-portretten. Geen locatiebeeld of stijlanker meesturen, ook niet als het verhaal zich
+  op die locatie afspeelt: beschrijf het decor in woorden.
 - **Varieer de houding/expressie van de held per frame** — nooit exact dezelfde pose in
   elk frame (dat oogt als copy-paste). De referentie borgt het *ontwerp*; de prompt stuurt
   *pose + expressie*. Een personage kan dus per frame anders staan en kijken — bv. eng/
@@ -1229,6 +1332,13 @@ leesbare tekst renderen:
 - Fallback bij herhaald falen: tekstloos genereren (bordjes leeg) en labels later als
   overlay toevoegen.
 
+#### Referenties en resolutie
+
+- Stuur **alleen de cast-portretten** mee, geen locatiebeelden: een personage dat in elke
+  locatie staat, komt anders meerdere keren op de kaart. Beschrijf de zones in woorden.
+- Genereer op **4k** en edit hoogstens één keer. De Engelse kaart is één edit van alleen de
+  labels; controleer daarna de labels letter voor letter én de kleur (zie gotchas.md).
+
 #### Promptstructuur
 
 1. "Wide horizontal illustration" + kaartstijl (landschapskaart óf isometrische stad) +
@@ -1260,16 +1370,19 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 | # | Criterium |
 |---|---|
 | A1 | Volledig gevuld 16:9-vlak — geen letterbox, randen, kaders |
-| A2 | **Geen tekst**: geen letters, cijfers, tekstballonnen, logo's, watermerken, én **geen geluidswoorden/onomatopee** (BOOM, POW, SPLASH) — die sluipt Nano Banana er graag in bij kanonnen/klappen (uitzondering: de expliciet opgegeven labels op de plattegrond — dan NL-spelling letter voor letter checken) |
+| A2 | **Geen tekst**: geen letters, cijfers, tekstballonnen, logo's, watermerken, én **geen geluidswoorden/onomatopee** (BOOM, POW, SPLASH) — die sluipt Nano Banana er graag in bij kanonnen/klappen (uitzondering: de expliciet opgegeven labels op de plattegrond — dan NL-spelling letter voor letter checken). Kijk apart naar windwijzers, klokken, kalenders, etiketten en borstpanelen |
 | A3 | Stijlmatch met het stijlanker: lijnvoering, detaildichtheid, kleurbehandeling |
 | A4 | Palet conform themaplan (dominante themakleur aanwezig, niet vals) |
-| A5 | **Álles is een robot**: piraten/bewoners/monsters zijn robot-versies; géén mensen. **Gezicht = scherm/visor met gloeiende ogen + simpel mondje; géén menselijke mond/tanden/lippen** |
+| A5 | **Álles is een robot**: piraten/bewoners/monsters zijn robot-versies; géén mensen. **Gezicht = scherm/visor met gloeiende ogen + simpel mondje; géén menselijke mond/tanden/lippen**. Zoom in op **elk** elfje, elke pop, sneeuwpop en elk portret aan de muur: daar zit de fout meestal |
 | A5b | **Dieren zijn mechanische robot-dieren** (metaal, panelen, gloeiende ogen, zichtbare naden/bouten) — géén echte vacht, veren of huid (let op: meeuwen, apen, krabben komen snel organisch uit de generator) |
 | A6 | Kindvriendelijk (geen enge/gewelddadige elementen) |
-| A7 | Geen AI-artefacten: extra ledematen, half gerenderde objecten, onmogelijke aansluitingen, smeltende vormen |
+| A7 | Geen AI-artefacten: extra ledematen, half gerenderde objecten, onmogelijke aansluitingen, smeltende vormen. **Tel armen en handen** bij de hoofdrolspelers en zoek losse lichaamsdelen (Sint had drie armen; er bleef een losse vuist op een deur achter) |
 | A8 | **Robot-diversiteit** (zie stijl-robots.md): brede kleurmix, geen kleur > ~20%, niet overwegend zilver/grijs; variatie in vorm (blik/android/chibi) en grootte; herkenbare robotfamilie |
 | A9 | **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd/wereld van het thema (piraten = hout/touw/canvas, géén moderne stalen machines); alleen de robots zijn futuristisch |
 | A10 | **Drukte gehaald**: het aantal zichtbare acties matcht de afspraak (extreem druk ≥30 · vol ~25 · medium ~18) |
+| A11 | **Geen religieus teken**: geen kruis, kerk of engel. Zoom in op elke hoed, mijter, vlag en staf |
+| A12 | **Kostuums compleet** (als het thema een kostuum heeft): elke robot die het hoort te dragen heeft alle onderdelen, ook op de achtergrond |
+| A13 | **De hoofdpersoon valt op**: niet te veel andere robots in zijn kleur (bij de stoomboot viel de rode Sint te weinig op tussen rode robots) |
 
 #### Praatplaat (extra)
 
@@ -1310,7 +1423,8 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 
 #### Bij afkeuring
 
-- Lokale fout (één element, tekst-restje, artefact) → **gerichte edit**:
+- Lokale fout (één element, tekst-restje, artefact) → **gerichte edit**, op een drukke plaat
+  altijd op een uitsnede die je daarna terugplakt (zie gotchas.md):
   `--edit-van <vorige>.png --edit-prompt "…"` (beschrijf alleen de wijziging).
 - Structurele fout (compositie, stijl, drukte, palet) → **regenereren** met
   aangescherpte prompt; noteer in de prompt-file wat je aanscherpte en waarom.
@@ -1331,7 +1445,7 @@ meteen bruikbaar — geen API-key, geen login. Alias: `higgs`.
 - Model: **`nano_banana_pro`** (Nano Banana Pro) — aspect ratios incl. **16:9** en **1:1**,
   resolutie **1k/2k/4k**, tot **14 image-references** (stijl- én karakterconsistentie).
   Dit is de consistentie-engine waar alles op leunt.
-- **Kosten: 2 credits per beeld.** Account: basic plan met gedeelde credits.
+- **Kosten: 2 credits per beeld op 2k, 4 credits op 4k.** Account: basic plan met gedeelde credits.
   Check saldo: `higgsfield account status`. **150 credits ≈ 75 generaties ≈ ruwweg
   één compleet thema** (begroot ~50 generaties = 100 credits). Meld Bert bij ~2× budget
   of als het saldo onder ~30 zakt.
@@ -1626,7 +1740,8 @@ muzikale loops **onderling mixbaar** zijn. Lock daarom voor het hele thema:
 - Zo stapelt elke combinatie naadloos, en een **instrumentale praatplaat-mix** = gewoon
   alle stems samen.
 - **Suno**: zet toonsoort + akkoorden + 120 BPM in elke prompt; Suno gehoorzaamt niet
-  altijd exact en levert geen echte losse stems → hou het sparse, controleer achteraf op
+  altijd exact. Losse nummers per rol botsen snel; stems uit **één** nummer stapelen vanzelf
+  (zie [muziek-stems.md](muziek-stems.md)). Maak je toch losse nummers: hou het sparse, controleer achteraf op
   120 BPM (tempo/pitch corrigeren met ffmpeg indien nodig) en regenereer een botsende stem.
 
 #### Routes
@@ -1868,7 +1983,29 @@ Minimale set voor een thema: **fundament** (bas + drums) · **akkoorden** (skank
 **melodie** · **sfeer** (pad/fluit) · **percussie** (toon-neutraal). Daarna per locatie een
 eigen kleur.
 
-#### Aanleveren en verwerken
+#### Snelste route: één nummer, losse stems (Sinterklaas)
+
+Maak **één instrumentaal nummer** in Suno en exporteer de stems. Ze delen tempo, toonsoort en
+akkoorden al, dus ze stapelen vanzelf. Zo kwamen zeven loops uit één nummer.
+
+1. Bert levert de stems als wav. Bewaar ze in `.thema-studio/{themeId}/geluiden/`, samen met
+   de originele zip: losse bestanden kunnen later afwijken van de zip.
+2. Kies **één knippunt** voor alle stems (bijvoorbeeld maat 1-4) en meet *T* één keer.
+3. Rek alle stems met **dezelfde factor** *T* / 8. Bij Sinterklaas: 7,806 s (123 BPM), dus
+   `atempo` 0,9758. Dat is iets meer dan 2 %; de loops zijn zo live gegaan.
+4. Dwing de lengte af in samples: 8 s × 44.100 = **352.800**. `atempo` is niet op de sample
+   nauwkeurig, dus pad en trim erna:
+   ```bash
+   ffmpeg -ss <start> -i stem.wav -af \
+   "atempo=0.975750,aresample=44100,apad=whole_len=352800,atrim=end_sample=352800" uit.wav
+   ```
+5. Vergelijk de stems onderling. "Snare" en "trommel" waren hetzelfde geluid.
+6. Zet drie kopieën achter elkaar en laat Bert de naad beoordelen.
+
+**Rechten**: noteer bij het maken de datum en het Suno-abonnement in `BRONNEN.md`. Alleen
+nummers die met een betaald plan (Pro of Premier) zijn gemaakt, mag je commercieel gebruiken.
+
+#### Losse nummers aanleveren en verwerken
 
 1. Bert levert de Suno-downloads (mp3/wav).
 2. Zoek een schone lus van 4 maten. Meet die *T* seconden: werkelijk tempo = `960 / T`.

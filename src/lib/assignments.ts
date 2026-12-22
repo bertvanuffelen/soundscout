@@ -12,7 +12,7 @@
 import { getSupabase } from './supabase';
 import { localizePraatplaatName } from './builtinLessonText';
 import { withTimeout, TimeoutError } from '../utils/withTimeout';
-import { ERR_RATE_LIMIT, matchesError } from './supabaseErrors';
+import { ERR_RATE_LIMIT, matchesError, isMissingDatabaseObject } from './supabaseErrors';
 import { sanitizeError } from '../utils/errorSanitize';
 import { logger } from '../utils/logger';
 import { parseCompositionData } from '../utils/schemas';
@@ -66,6 +66,8 @@ export interface ActiveAssignment {
   /** Praatplaat: staan de gekozen plekken op de plaat? (migratie 047, standaard ja).
    *  Nee = raad-de-plek: de leerling ziet bij klasgenoten geen plek. */
   showSpots: boolean;
+  /** Nummer van deze les (class_assignments-rij, migratie 052); null op oudere databases */
+  lessonId?: string | null;
   // Template fields (present when type = 'template')
   template?: Template;
   // Praatplaat fields (present when type = 'praatplaat')
@@ -274,6 +276,8 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
     const studentsTypeTitle = payload.students_type_title !== false;
     // Plekken tonen (migratie 047) — ontbreekt op oudere databases → tonen
     const showSpots = payload.show_spots !== false;
+    // Lesnummer (migratie 052) — ontbreekt op oudere databases
+    const lessonId = typeof payload.lesson_id === 'string' ? payload.lesson_id : null;
     // Peer-review (migratie 027/028) — kolom ontbreekt op oudere databases
     const peerReview: PeerReviewConfig | null =
       row.peer_review?.enabled && Array.isArray(row.peer_review.chips)
@@ -301,6 +305,7 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
         durationLabel,
         studentsTypeTitle,
         showSpots,
+        lessonId,
         template: {
           id: String(payload.template_id ?? ''),
           name: (payload.name as string) || '',
@@ -324,6 +329,7 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
         durationLabel,
         studentsTypeTitle,
         showSpots,
+        lessonId,
         praatplaat: {
           id: String(payload.praatplaat_id ?? ''),
           name: localizePraatplaatName(i18n.t, (payload.name as string) || ''),
@@ -346,6 +352,7 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
         durationLabel,
         studentsTypeTitle,
         showSpots,
+        lessonId,
         storyboard,
       };
     }
@@ -362,6 +369,7 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
         durationLabel,
         studentsTypeTitle,
         showSpots,
+        lessonId,
         free: { themeId, themeName: themeDisplayName(themeId) },
       };
     }
@@ -383,7 +391,7 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
  */
 export async function activateAssignment(
   classId: string,
-  opts: { templateId?: string; praatplaatId?: string; storyboardRef?: string; freeThemeId?: string; cardId?: string | null },
+  opts: { templateId?: string; praatplaatId?: string; storyboardRef?: string; freeThemeId?: string; cardId?: string | null; newLesson?: boolean },
 ): Promise<string> {
   const supabase = await getSupabase();
   const { data, error } = await withTimeout(
@@ -394,6 +402,8 @@ export async function activateAssignment(
       p_storyboard_ref: opts.storyboardRef || null,
       p_card_id: opts.cardId || null,
       p_free_theme_id: opts.freeThemeId || null,
+      // Alleen meesturen als het nodig is: vóór migratie 052 bestaat de parameter niet
+      ...(opts.newLesson ? { p_new_lesson: true } : {}),
     }),
     20_000,
     'errors.networkTimeout'
@@ -405,6 +415,70 @@ export async function activateAssignment(
   }
 
   return data as string;
+}
+
+/**
+ * Hervat een eerdere opdracht, of begin er een nieuwe les mee (migratie 052).
+ * Retourneert false als de database dit nog niet kent; de aanroeper activeert
+ * dan op de oude manier.
+ */
+export async function reuseAssignment(assignmentId: string, newLesson: boolean): Promise<boolean> {
+  const supabase = await getSupabase();
+  const { error } = await withTimeout(
+    supabase.rpc('reuse_assignment', { p_assignment_id: assignmentId, p_new_lesson: newLesson }),
+    20_000,
+    'errors.networkTimeout'
+  );
+  if (!error) return true;
+  if (isMissingDatabaseObject(error)) return false;
+  logger.error('reuse_assignment error:', sanitizeError(error));
+  throw new Error(i18n.t('errors.assignments.activate'));
+}
+
+/** Een eerdere keer dat deze les in deze klas is gedaan (migratie 052). */
+export interface PreviousLesson {
+  activatedAt: string;
+  submissionCount: number;
+}
+
+/** De bron van een les: een leskaart, of precies één van de losse bronnen. */
+export interface LessonSource {
+  lessonCardId?: string;
+  templateId?: string;
+  imageUrl?: string;
+  storyboardRef?: string;
+  freeThemeId?: string;
+}
+
+/**
+ * Is deze les in deze klas al eens gedaan, mét ingeleverd werk? Dan vraagt de
+ * wizard of de docent verder wil of een nieuwe les begint. `null` = nee, of de
+ * database kent migratie 052 nog niet. Andere fouten gaan door naar de
+ * aanroeper: stil doorgaan zou werk van twee lessen kunnen mengen.
+ */
+export async function fetchPreviousLesson(classId: string, source: LessonSource): Promise<PreviousLesson | null> {
+  const supabase = await getSupabase();
+  const { data, error } = await withTimeout(
+    supabase.rpc('get_previous_lesson', {
+      p_class_id: classId,
+      p_lesson_card_id: source.lessonCardId ?? null,
+      p_template_id: source.templateId ?? null,
+      p_image_url: source.imageUrl ?? null,
+      p_storyboard_ref: source.storyboardRef ?? null,
+      p_free_theme_id: source.freeThemeId ?? null,
+    }),
+    15_000,
+    'errors.networkTimeout'
+  );
+  if (error) {
+    if (isMissingDatabaseObject(error)) return null;
+    logger.error('get_previous_lesson error:', sanitizeError(error));
+    throw new Error(i18n.t('errors.assignments.activate'));
+  }
+  const row = (data as Array<{ activated_at: string; submission_count: number }> | null)?.[0];
+  return row && row.submission_count > 0
+    ? { activatedAt: row.activated_at, submissionCount: row.submission_count }
+    : null;
 }
 
 /**
@@ -773,15 +847,24 @@ export async function fetchPastAssignments(classId: string): Promise<ClassAssign
  * Match per type op de bijbehorende koppeling die submit_composition wegschrijft:
  * template/praatplaat via UUID (assignment_id; praatplaat legacy ook praatplaat_id),
  * storyboard/free via tekst-ref (assignment_ref, migratie 015/018).
+ *
+ * Sinds migratie 052 onthoudt een inzending haar les (`class_assignment_id`) en
+ * is dat het enige dat telt: twee lessen kunnen dezelfde bron hebben. `null` =
+ * de les is uit de lijst gehaald. Ontbreekt het veld (oudere database), dan
+ * geldt de bron.
  */
 export function submissionMatchesAssignment(
   submission: {
     assignment_id?: string | null;
     assignment_ref?: string | null;
     praatplaat_id?: string | null;
+    class_assignment_id?: string | null;
   },
-  assignment: Pick<ClassAssignmentRow, 'type' | 'templateId' | 'praatplaatId' | 'storyboardRef' | 'freeThemeId'>
+  assignment: Pick<ClassAssignmentRow, 'id' | 'type' | 'templateId' | 'praatplaatId' | 'storyboardRef' | 'freeThemeId'>
 ): boolean {
+  if (submission.class_assignment_id !== undefined) {
+    return submission.class_assignment_id === assignment.id;
+  }
   switch (assignment.type) {
     case 'template':
       return !!assignment.templateId && submission.assignment_id === assignment.templateId;

@@ -21,8 +21,9 @@ scène uit een kort verhaal.
   op de timeline).
 - **Consistentie over frames is heilig**: zelfde held (kleuren, bouw, gezicht), zelfde
   decor, zelfde belichting. Werkwijze: frame 1 eerst genereren en laten goedkeuren;
-  frames 2-5 genereren mét frame 1 als referentiebeeld (character consistency) +
-  het stijlanker.
+  frames 2-5 genereren mét frame 1 als referentiebeeld (character consistency) + de
+  cast-portretten. Geen locatiebeeld of stijlanker meesturen, ook niet als het verhaal zich
+  op die locatie afspeelt: beschrijf het decor in woorden.
 - **Varieer de houding/expressie van de held per frame** — nooit exact dezelfde pose in
   elk frame (dat oogt als copy-paste). De referentie borgt het *ontwerp*; de prompt stuurt
   *pose + expressie*. Een personage kan dus per frame anders staan en kijken — bv. eng/

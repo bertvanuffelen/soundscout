@@ -126,6 +126,8 @@ interface SubmitOrUpdateParams {
   assignmentId?: string;
   /** Type of assignment */
   assignmentType?: 'template' | 'praatplaat' | 'storyboard' | 'free';
+  /** Nummer van de les (migratie 052) */
+  lessonId?: string | null;
   /** Praatplaat position (only for praatplaat assignments) */
   praatplaatPositionX?: number;
   praatplaatPositionY?: number;
@@ -170,7 +172,7 @@ export async function submitOrUpdateComposition(
 ): Promise<SubmitOrUpdateResult> {
   const {
     classCode, studentName, compositionName, compositionData,
-    clientId, saveSecret, assignmentId, assignmentType,
+    clientId, saveSecret, assignmentId, assignmentType, lessonId,
     praatplaatPositionX, praatplaatPositionY,
   } = params;
 
@@ -181,7 +183,9 @@ export async function submitOrUpdateComposition(
     p_class_code: classCode.trim(),
     p_student_name: finalStudentName,
     p_composition_name: compositionName,
-    p_composition_data: compositionData,
+    // Het lesnummer reist mee in de data: een trigger (052) legt het vast en haalt
+    // het er weer uit. Zo hoeft de RPC niet te veranderen.
+    p_composition_data: lessonId ? { ...compositionData, lessonId } : compositionData,
   };
 
   // Only include optional params when they have a value (avoids PostgREST ambiguity)

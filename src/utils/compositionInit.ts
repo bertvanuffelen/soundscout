@@ -368,6 +368,7 @@ export function classSessionFromAssignment(
     durationLabel: assignment.durationLabel,
     studentsTypeTitle: assignment.studentsTypeTitle,
     showSpots: assignment.showSpots,
+    lessonId: assignment.lessonId,
   };
   if (assignment.type === 'template' && assignment.template) {
     return { ...base, assignmentType: 'template', assignmentId: assignment.template.id, assignmentName: assignment.template.name };
@@ -457,6 +458,7 @@ export async function activatePendingAssignment(): Promise<void> {
       durationLabel: assignment.durationLabel,
       studentsTypeTitle: assignment.studentsTypeTitle,
     showSpots: assignment.showSpots,
+      lessonId: assignment.lessonId,
       member: memberIdentity,
       assignmentType: 'template',
       assignmentId: assignment.template.id,
@@ -477,6 +479,7 @@ export async function activatePendingAssignment(): Promise<void> {
       durationLabel: assignment.durationLabel,
       studentsTypeTitle: assignment.studentsTypeTitle,
     showSpots: assignment.showSpots,
+      lessonId: assignment.lessonId,
       member: memberIdentity,
       assignmentType: 'praatplaat',
       assignmentId: assignment.praatplaat.id,
@@ -530,6 +533,7 @@ export async function activatePendingAssignment(): Promise<void> {
       durationLabel: assignment.durationLabel,
       studentsTypeTitle: assignment.studentsTypeTitle,
     showSpots: assignment.showSpots,
+      lessonId: assignment.lessonId,
       member: memberIdentity,
       assignmentType: 'storyboard',
       assignmentId: assignment.storyboard.ref,
@@ -552,6 +556,7 @@ export async function activatePendingAssignment(): Promise<void> {
       durationLabel: assignment.durationLabel,
       studentsTypeTitle: assignment.studentsTypeTitle,
     showSpots: assignment.showSpots,
+      lessonId: assignment.lessonId,
       member: memberIdentity,
       assignmentType: 'free',
       assignmentId: assignment.free.themeId,

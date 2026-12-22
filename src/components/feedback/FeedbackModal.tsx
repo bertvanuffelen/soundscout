@@ -19,12 +19,15 @@ import {
   type ErrorData,
   type FeedbackInput,
 } from './FeedbackService';
+import { detectFeedbackAudience, redactCodes, type FeedbackAudience } from './feedbackPrivacy';
 
 interface FeedbackModalProps {
   isOpen: boolean;
   onClose: () => void;
   mode: 'error' | 'feedback';
   errorData?: ErrorData;
+  /** Weggelaten: leerling, tenzij er op dit apparaat een docent is ingelogd */
+  audience?: FeedbackAudience;
 }
 
 const CATEGORIES: { id: FeedbackCategory; icon: typeof Bug }[] = [
@@ -33,8 +36,9 @@ const CATEGORIES: { id: FeedbackCategory; icon: typeof Bug }[] = [
   { id: 'other', icon: MessageSquare },
 ];
 
-export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModalProps) {
+export function FeedbackModal({ isOpen, onClose, mode, errorData, audience: audienceProp }: FeedbackModalProps) {
   const { t } = useTranslation();
+  const audience = audienceProp ?? detectFeedbackAudience();
   const phone = usePhoneLayout();
 
   // Form state
@@ -92,9 +96,10 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
 
     const input: FeedbackInput = {
       mode,
+      audience,
       category: mode === 'feedback' ? (category ?? undefined) : undefined,
       message: message.trim(),
-      userEmail: email.trim() || undefined,
+      userEmail: audience === 'teacher' ? email.trim() || undefined : undefined,
       errorData: mode === 'error' ? errorData : undefined,
     };
 
@@ -214,8 +219,8 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
             {showErrorDetails && (
               <div className="px-3 pb-3">
                 <pre className="text-xs text-error-600 bg-error-100 p-2 rounded overflow-auto max-h-32 whitespace-pre-wrap">
-                  {errorData.message}
-                  {errorData.stack && `\n\n${errorData.stack.slice(0, 500)}...`}
+                  {redactCodes(errorData.message)}
+                  {errorData.stack && `\n\n${redactCodes(errorData.stack).slice(0, 500)}...`}
                 </pre>
               </div>
             )}
@@ -273,9 +278,13 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
             <span>{t('feedback.descriptionHint')}</span>
             <span>{message.length}/500</span>
           </div>
+          <p className="text-sm font-medium text-text-main mt-2">
+            {t(audience === 'teacher' ? 'feedback.noNamesTeacher' : 'feedback.noNamesStudent')}
+          </p>
         </div>
 
-        {/* Email input (optional) */}
+        {/* Email input (optional) — alleen voor docenten */}
+        {audience === 'teacher' && (
         <div>
           <label className="block text-sm font-medium text-text-main mb-1">
             {t('feedback.emailLabel')}
@@ -289,6 +298,7 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData }: FeedbackModa
             disabled={isSubmitting}
           />
         </div>
+        )}
 
         {/* Rate limit message */}
         {rateLimitSeconds > 0 && (

@@ -88,13 +88,14 @@ export async function createPraatplaat(params: {
 
 /**
  * Activeer een praatplaat uit de catalogus voor een klas.
- * Vindt-of-maakt één praatplaat-instance per (klas + afbeelding) en activeert die
+ * Vindt-of-maakt één praatplaat-instance per les (migratie 052) en activeert die
  * als opdracht. Retourneert het class_assignments-id.
  */
 export async function activatePraatplaatFromCatalog(
   classId: string,
   entry: { name: string; themeId: string; locationId: string; imageUrl: string },
   cardId?: string | null,
+  newLesson?: boolean,
 ): Promise<string> {
   const supabase = await getSupabase();
   const { data, error } = await withTimeout(
@@ -105,6 +106,8 @@ export async function activatePraatplaatFromCatalog(
       p_location_id: entry.locationId,
       p_image_url: entry.imageUrl,
       p_card_id: cardId || null,
+      // Alleen als het nodig is: vóór migratie 052 bestaat de parameter niet
+      ...(newLesson ? { p_new_lesson: true } : {}),
     }),
     20_000,
     'errors.networkTimeout'
