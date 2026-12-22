@@ -18,7 +18,7 @@
 - `\|` is een echte pipe in de tekst.
 - Een lege cel betekent: leeg laten in de app (zelden nodig).
 
-_Stand: 2521 teksten in 57 secties._
+_Stand: 2633 teksten in 58 secties._
 
 ## app
 
@@ -911,6 +911,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.robotfabriek.phases.2.text` | inleveren en klassikaal laten klinken. | hand in and play for the class. |
 | `lessonCards.builtin.robotfabriek.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.robotfabriek.phases.3.text` | samen nabespreken. | reflect together. |
+| `lessonCards.builtin.robotfabriek.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.robotfabriek.card.bullets.0` | Je kiest straks een plek op de afbeelding. | You'll pick a spot on the image next. |
+| `lessonCards.builtin.robotfabriek.card.bullets.1` | Verzamel geluiden op de kaart. | Collect sounds on the map. |
+| `lessonCards.builtin.robotfabriek.card.bullets.2` | Maak een soundscape die bij jouw plek past. | Make a soundscape that fits your spot. |
+| `lessonCards.builtin.robotfabriek.card.bullets.3` | Klaar? Lever je soundscape in. | Done? Hand in your soundscape. |
 | `lessonCards.builtin.verspringen.title` | Verspringen | Long jump |
 | `lessonCards.builtin.verspringen.level` | Groep 5–8 | Ages 8–12 |
 | `lessonCards.builtin.verspringen.goal` | Leerlingen maken een soundtrack per scène en ervaren hoe muziek de beelden van een storyboard versterkt. | Students create a soundtrack for each scene and experience how music strengthens the images of a storyboard. |
@@ -922,6 +927,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.verspringen.phases.2.text` | inleveren en het verhaal klassikaal aaneen laten klinken. | submit and play the whole story together in class. |
 | `lessonCards.builtin.verspringen.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.verspringen.phases.3.text` | nabespreken: ondersteunt de muziek elke scène? | discuss: does the music support each scene? |
+| `lessonCards.builtin.verspringen.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.verspringen.card.bullets.0` | Bekijk de scènes van het verhaal. | Look at the scenes of the story. |
+| `lessonCards.builtin.verspringen.card.bullets.1` | Verzamel geluiden op de kaart. | Collect sounds on the map. |
+| `lessonCards.builtin.verspringen.card.bullets.2` | Maak een soundscape die bij elke scène past. | Make a soundscape that fits each scene. |
+| `lessonCards.builtin.verspringen.card.bullets.3` | Klaar? Lever je soundscape in. | Done? Hand in your soundscape. |
 | `lessonCards.builtin.vrij-basis.title` | Vrij componeren | Free composing |
 | `lessonCards.builtin.vrij-basis.level` | Alle groepen | All grades |
 | `lessonCards.builtin.vrij-basis.goal` | Leerlingen verkennen vrij de geluiden van een thema en maken hun eigen compositie — puur gericht op klank. | Students freely explore the sounds of a theme and create their own composition — focused purely on sound. |
@@ -933,6 +943,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.vrij-basis.phases.2.text` | composities inleveren en aan elkaar laten horen. | submit compositions and listen to each other. |
 | `lessonCards.builtin.vrij-basis.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.vrij-basis.phases.3.text` | samen bespreken welke muzikale keuzes je hoort. | discuss the musical choices you hear. |
+| `lessonCards.builtin.vrij-basis.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.vrij-basis.card.bullets.0` | Verzamel geluiden op de kaart. | Collect sounds on the map. |
+| `lessonCards.builtin.vrij-basis.card.bullets.1` | Experimenteer met de klanken. | Experiment with the sounds. |
+| `lessonCards.builtin.vrij-basis.card.bullets.2` | Maak je eigen soundscape. | Make your own soundscape. |
+| `lessonCards.builtin.vrij-basis.card.bullets.3` | Klaar? Lever je soundscape in. | Done? Hand in your soundscape. |
 | `lessonCards.builtin.drumbeat.title` | Drum beat | Drum beat |
 | `lessonCards.builtin.drumbeat.level` | Alle groepen | All grades |
 | `lessonCards.builtin.drumbeat.goal` | Leerlingen bouwen voort op een kant-en-klaar ritme en ontdekken hoe lagen en herhaling samen een beat maken. | Students build on a ready-made rhythm and discover how layers and repetition combine into a beat. |
@@ -944,6 +959,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.drumbeat.phases.2.text` | inleveren en de variaties klassikaal vergelijken. | submit and compare the variations in class. |
 | `lessonCards.builtin.drumbeat.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.drumbeat.phases.3.text` | bespreek hoe elke variatie het ritme verandert. | discuss how each variation changes the rhythm. |
+| `lessonCards.builtin.drumbeat.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.drumbeat.card.bullets.0` | Je docent heeft alvast een ritme klaargezet. | Your teacher has already set up a rhythm for you. |
+| `lessonCards.builtin.drumbeat.card.bullets.1` | Luister goed en bouw erop verder. | Listen carefully and build on it. |
+| `lessonCards.builtin.drumbeat.card.bullets.2` | Sleep geluiden op de tijdlijn. | Drag sounds onto the timeline. |
+| `lessonCards.builtin.drumbeat.card.bullets.3` | Klaar? Lever je soundscape in. | Done? Hand in your soundscape. |
 | `lessonCards.builtin.sinterklaas.title` | Sinterklaas: hoe klinkt pakjesavond? | Sinterklaas: what does present night sound like? |
 | `lessonCards.builtin.sinterklaas.level` | Groep 5–6 | Ages 8–10 |
 | `lessonCards.builtin.sinterklaas.goal` | Leerlingen maken een soundscape van één plek uit het Sinterklaasverhaal en ervaren hoe volgorde en lagen spanning opbouwen. | Pupils make a soundscape of one spot from the Sinterklaas story and discover how order and layers build suspense. |
@@ -955,6 +975,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.sinterklaas.phases.2.text` | Begin zacht, bouw op in lagen en lever in. | Start quietly, build up in layers and hand in. |
 | `lessonCards.builtin.sinterklaas.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.sinterklaas.phases.3.text` | De klas raadt de plek. Waar hoorde je dat aan? | The class guesses the spot. What gave it away? |
+| `lessonCards.builtin.sinterklaas.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.sinterklaas.card.bullets.0` | Kies één plek op de plaat. | Choose one spot in the picture. |
+| `lessonCards.builtin.sinterklaas.card.bullets.1` | Verzamel zes geluiden. | Collect six sounds. |
+| `lessonCards.builtin.sinterklaas.card.bullets.2` | Begin zacht en bouw op. | Start softly and build up. |
+| `lessonCards.builtin.sinterklaas.card.bullets.3` | Lever in. De klas raadt jouw plek. | Hand it in. The class guesses your spot. |
 | `lessonCards.builtin.kerst.title` | Kerst: hoe klinkt het huis van de kerstman? | Christmas: what does Santa's house sound like? |
 | `lessonCards.builtin.kerst.level` | Groep 3–8 | Ages 6–12 |
 | `lessonCards.builtin.kerst.goal` | Leerlingen maken een soundscape van één kamer in het huis van de kerstman en ervaren hoe volgorde en lagen een verhaal vertellen. | Pupils make a soundscape of one room in Santa's house and discover how order and layers tell a story. |
@@ -966,6 +991,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.kerst.phases.2.text` | Begin rustig, bouw op in lagen en lever in. | Start calmly, build up in layers and hand it in. |
 | `lessonCards.builtin.kerst.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.kerst.phases.3.text` | De klas raadt de kamer. Waar hoorde je dat aan? | The class guesses the room. What gave it away? |
+| `lessonCards.builtin.kerst.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.kerst.card.bullets.0` | Kies één kamer op de plaat. | Choose one room in the picture. |
+| `lessonCards.builtin.kerst.card.bullets.1` | Verzamel zes geluiden. | Collect six sounds. |
+| `lessonCards.builtin.kerst.card.bullets.2` | Begin rustig en bouw op. | Start calmly and build up. |
+| `lessonCards.builtin.kerst.card.bullets.3` | Lever in. De klas raadt jouw kamer. | Hand it in. The class guesses your room. |
 | `lessonCards.sectionSubtitle` | Kant-en-klare lessen: kies er een, kies een klas en controleer wat je leerlingen zien. Maak ook je eigen leskaarten. | Ready-made lessons: pick one, choose a class and check what your students will see. Or create your own. |
 | `lessonCards.newButton` | Nieuwe leskaart | New lesson card |
 | `lessonCards.builtinBadge` | Ingebouwd | Built-in |
@@ -1051,6 +1081,7 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.levels.g56` | Groep 5-6 | Ages 8-10 |
 | `lessonCards.levels.g78` | Groep 7-8 | Ages 10-12 |
 | `lessonCards.levels.range` | Groep {{from}}-{{to}} | Ages {{fromAge}}-{{toAge}} |
+| `lessonCards.oneLesson` | 1 les | 1 lesson |
 
 ## templates
 
@@ -2256,8 +2287,18 @@ _Stand: 2521 teksten in 57 secties._
 | `teacherLanding.curriculum.pill1` | 54 · luisteren | 54 · listening |
 | `teacherLanding.curriculum.pill2` | 55 · spelen en maken | 55 · playing and making |
 | `teacherLanding.curriculum.pill3` | 56 · vastleggen en ontwerpen | 56 · capturing and designing |
-| `teacherLanding.workshops.text` | SoundScout in je team introduceren? Bert verzorgt workshops voor lerarenteams en pabo's. | Want to introduce SoundScout to your team? Bert runs workshops for teaching teams and teacher-training colleges. |
-| `teacherLanding.workshops.cta` | Bekijk de workshops | See the workshops |
+| `teacherLanding.workshops.title` | Liever samen beginnen? | Prefer to start together? |
+| `teacherLanding.workshops.intro` | Je kunt vandaag zelf aan de slag, gratis. Wil je hulp bij de eerste keer? <name>Bert van Uffelen</name>, muziekdocent en maker van SoundScout, komt naar je school. | You can get started today, for free. Would you like help the first time? <name>Bert van Uffelen</name>, music teacher and maker of SoundScout, can come to your school. |
+| `teacherLanding.workshops.class.title` | Voor je klas | For your class |
+| `teacherLanding.workshops.class.meta` | Geluidenjagers · 60 minuten · groep 5 t/m 8 | Soundhunters · 60 minutes · ages 8 to 12 |
+| `teacherLanding.workshops.class.text` | Bert geeft de les, jij kijkt mee. Je leerlingen verzamelen geluiden en maken er een eigen soundscape van. | Bert teaches the lesson while you watch. Your pupils collect sounds and turn them into a soundscape of their own. |
+| `teacherLanding.workshops.class.cta` | Bekijk Geluidenjagers | View Soundhunters |
+| `teacherLanding.workshops.team.title` | Voor je team | For your team |
+| `teacherLanding.workshops.team.meta` | Op maat · bij jullie op school | Custom · at your school |
+| `teacherLanding.workshops.team.text` | Van een korte teamsessie tot een hele studiedag over muziek en technologie. Vertel erbij dat je met SoundScout wilt werken, dan bepalen jullie samen met Bert de invulling. | From a short team session to a full study day on music and technology. Mention that you want to work with SoundScout and you will decide on the content together with Bert. |
+| `teacherLanding.workshops.team.cta` | Bekijk de training op maat | View custom training |
+| `teacherLanding.workshops.site` | De workshops staan op bertvanuffelen.nl. | The workshops are on bertvanuffelen.nl. |
+| `teacherLanding.workshops.newTab` | opent in een nieuw tabblad | opens in a new tab |
 | `teacherLanding.trust.noAccounts` | Geen leerlingaccounts nodig | No student accounts needed |
 | `teacherLanding.trust.byTeacher` | Gemaakt door een muziekdocent | Made by a music teacher |
 | `teacherLanding.trust.curriculum` | Sluit aan bij de kerndoelen | Aligned with the curriculum |
@@ -2314,6 +2355,7 @@ _Stand: 2521 teksten in 57 secties._
 | `teacherLanding.privacyBand.point3` | Schuilnaam bij inleveren | Automatic alias when handing in |
 | `teacherLanding.privacyBand.point4` | Verwerkersovereenkomst op aanvraag | Data processing agreement on request |
 | `teacherLanding.privacyBand.link` | Lees hoe we met gegevens omgaan | Read how we handle data |
+| `teacherLanding.footer.workshops` | Workshops | Workshops |
 | `teacherLanding.footer.privacy` | Privacy | Privacy |
 | `teacherLanding.footer.guide` | Voor docenten | For teachers |
 | `teacherLanding.footer.contact` | Contact | Contact |
@@ -2765,6 +2807,9 @@ _Stand: 2521 teksten in 57 secties._
 | `admin.images.newFile` | Nieuw bestand (nog niet bewaard) | New file (not saved yet) |
 | `admin.images.notImage` | Kies een beeld (jpg, png, webp of avif). | Choose an image (jpg, png, webp or avif). |
 | `admin.images.noReencode` | Het dashboard meldt de maat, het snijdt of comprimeert niets. | The dashboard reports the size; it never crops or compresses. |
+| `admin.images.titleImage` | Titelbeeld (zonder letters) | Title image (no lettering) |
+| `admin.images.noTitleImage` | Nog geen titelbeeld. Bij het kiezen staat de plattegrond. | No title image yet. The map is shown when choosing a theme. |
+| `admin.images.choose` | Beeld kiezen | Choose image |
 | `admin.texts.intro` | Nederlands is verplicht; een ontbrekende vertaling valt terug op het Nederlands. | Dutch is required; a missing translation falls back to Dutch. |
 | `admin.texts.field` | Tekst | Text |
 | `admin.texts.missing` | ontbreekt | missing |
@@ -2825,3 +2870,75 @@ _Stand: 2521 teksten in 57 secties._
 | `admin.rules.credit-attribution` | CC BY vraagt maker en URL | CC BY needs author and URL |
 | `admin.severity.error` | fout | error |
 | `admin.severity.warning` | waarschuwing | warning |
+
+## mobile
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `mobile.scene.wholeImage` | Hele plaat | Whole picture |
+| `mobile.scene.zoomIn` | Groot | Zoom in |
+| `mobile.scene.panHint` | Veeg om rond te kijken | Swipe to look around |
+| `mobile.location.tapHint` | Tik op een cirkel in de plaat om een geluid te vangen. | Tap a circle in the picture to catch a sound. |
+| `mobile.location.slotHint` | Tik op een vakje om te luisteren. | Tap a slot to listen. |
+| `mobile.location.ejectSample` | {{name}} verwijderen | Remove {{name}} |
+| `mobile.location.recorderCount` | Recorder {{count}}/{{total}} | Recorder {{count}}/{{total}} |
+| `mobile.map.pickLocation` | Kies een locatie | Choose a location |
+| `mobile.map.locationsButton` | {{count}} locaties | {{count}} locations |
+| `mobile.map.listTitle` | Locaties | Locations |
+| `mobile.map.close` | Sluiten | Close |
+| `mobile.map.progress` | {{collected}} van {{total}} geluiden | {{collected}} of {{total}} sounds |
+| `mobile.praatplaat.instructionShort` | Tik op jouw plek op de plaat | Tap your spot on the picture |
+| `mobile.praatplaat.chosen` | Je plek is gekozen. Tik ergens anders om te wisselen. | Your spot is chosen. Tap somewhere else to change it. |
+| `mobile.studio.allSounds` | Alle geluiden | All sounds |
+| `mobile.studio.sounds` | Geluiden | Sounds |
+| `mobile.studio.soundsCount` | {{count}} geluiden | {{count}} sounds |
+| `mobile.studio.tapTrackHint` | Tik op een spoor om {{name}} neer te zetten | Tap a track to place {{name}} |
+| `mobile.studio.sheetHint` | Tik op een geluid en daarna op een spoor. Slepen kan ook. | Tap a sound, then tap a track. Dragging works too. |
+| `mobile.studio.emptyHint` | Tik op een geluid en daarna op een spoor | Tap a sound, then tap a track |
+| `mobile.studio.stopPlacing` | Klaar met neerzetten | Done placing |
+| `mobile.studio.more` | Meer | More |
+| `mobile.studio.menuTitle` | Tijdlijn | Timeline |
+| `mobile.studio.longer` | 8 maten erbij | Add 8 bars |
+| `mobile.studio.shorter` | 8 maten eraf | Remove 8 bars |
+| `mobile.studio.measures` | {{maten}} maten | {{maten}} bars |
+| `mobile.studio.collapseSounds` | Geluiden inklappen | Hide sounds |
+| `mobile.studio.expandSounds` | Geluiden uitklappen | Show sounds |
+| `mobile.studio.collapseImage` | Beeld inklappen | Hide picture |
+| `mobile.studio.expandImage` | Beeld uitklappen | Show picture |
+| `mobile.studio.enlargeImage` | Beeld groot | Large picture |
+| `mobile.studio.editSound` | Aanpassen | Edit |
+| `mobile.studio.toStageShort` | Podium | Stage |
+| `mobile.studio.clipBar` | Clip bewerken | Edit clip |
+| `mobile.studio.trim` | Inkorten | Trim |
+| `mobile.studio.effects` | Vervormen | Effects |
+| `mobile.studio.volume` | Volume | Volume |
+| `mobile.studio.copy` | Kopie | Copy |
+| `mobile.studio.copyLong` | Kopie maken | Make a copy |
+| `mobile.studio.delete` | Weg | Remove |
+| `mobile.studio.deleteLong` | Weghalen | Remove |
+| `mobile.studio.label` | Naam geven | Name it |
+| `mobile.studio.pattern` | Patroon bewerken | Edit pattern |
+| `mobile.studio.closeClip` | Clip loslaten | Deselect clip |
+| `mobile.studio.placed` | {{name}} staat op spoor {{track}} | {{name}} is on track {{track}} |
+| `mobile.studio.noRoom` | Daar is geen plek. Tik op een ander stukje. | No room there. Tap another spot. |
+| `mobile.sequencer.rotateTip` | Draai je telefoon: dan zie je het hele ritme. | Turn your phone to see the whole rhythm. |
+| `mobile.sequencer.rotateTipMelody` | Draai je telefoon: dan zie je meer tellen. | Turn your phone to see more beats. |
+| `mobile.sequencer.closeTip` | Tip sluiten | Close tip |
+| `mobile.sequencer.page` | Tel {{from}}–{{to}} | Beats {{from}}–{{to}} |
+| `mobile.sequencer.pages` | Welke tellen zie je | Which beats you see |
+| `mobile.sequencer.more` | Meer | More |
+| `mobile.sequencer.settings` | Instellingen voor {{name}} | Settings for {{name}} |
+| `mobile.sequencer.emptyTrack` | Leeg spoor | Empty track |
+| `mobile.sequencer.tapNameHint` | Tik op de naam van een geluid voor inkorten, volume en uitklinken of afkappen. | Tap the name of a sound to trim it, change the volume or choose ring out or cut off. |
+| `mobile.sequencer.rename` | Naam wijzigen | Rename |
+| `mobile.sequencer.length` | Lengte | Length |
+| `mobile.sequencer.muted` | gedempt | muted |
+| `mobile.fx.fadeHint` | Sleep de randen van de golf voor fade in en fade out. | Drag the edges of the wave for fade in and fade out. |
+| `mobile.presentation.compliment` | Compliment | Compliment |
+| `mobile.presentation.previous` | Vorige soundscape | Previous soundscape |
+| `mobile.presentation.next` | Volgende soundscape | Next soundscape |
+| `mobile.presentation.closePanel` | Paneel sluiten | Close panel |
+| `mobile.presentation.feedbackTitle` | Feedback geven | Give feedback |
+| `mobile.stage.enlarge` | Beeld vergroten | Enlarge image |
+| `mobile.stage.scene` | Scène {{n}} | Scene {{n}} |
+| `mobile.stage.swipeHint` | Veeg over het beeld om naar een andere scène te gaan | Swipe across the image to go to another scene |

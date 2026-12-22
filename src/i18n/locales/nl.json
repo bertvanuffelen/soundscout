@@ -2730,8 +2730,22 @@
       "pill3": "56 · vastleggen en ontwerpen"
     },
     "workshops": {
-      "text": "SoundScout in je team introduceren? Bert verzorgt workshops voor lerarenteams en pabo's.",
-      "cta": "Bekijk de workshops"
+      "title": "Liever samen beginnen?",
+      "intro": "Je kunt vandaag zelf aan de slag, gratis. Wil je hulp bij de eerste keer? <name>Bert van Uffelen</name>, muziekdocent en maker van SoundScout, komt naar je school.",
+      "class": {
+        "title": "Voor je klas",
+        "meta": "Geluidenjagers · 60 minuten · groep 5 t/m 8",
+        "text": "Bert geeft de les, jij kijkt mee. Je leerlingen verzamelen geluiden en maken er een eigen soundscape van.",
+        "cta": "Bekijk Geluidenjagers"
+      },
+      "team": {
+        "title": "Voor je team",
+        "meta": "Op maat · bij jullie op school",
+        "text": "Van een korte teamsessie tot een hele studiedag over muziek en technologie. Vertel erbij dat je met SoundScout wilt werken, dan bepalen jullie samen met Bert de invulling.",
+        "cta": "Bekijk de training op maat"
+      },
+      "site": "De workshops staan op bertvanuffelen.nl.",
+      "newTab": "opent in een nieuw tabblad"
     },
     "trust": {
       "noAccounts": "Geen leerlingaccounts nodig",
@@ -2836,6 +2850,7 @@
       "link": "Lees hoe we met gegevens omgaan"
     },
     "footer": {
+      "workshops": "Workshops",
       "privacy": "Privacy",
       "guide": "Voor docenten",
       "contact": "Contact",

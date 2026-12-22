@@ -20,8 +20,28 @@ export const CONTACT_EMAIL = 'hello@soundscout.nl';
 /** LinkedIn-profiel — zelfde URL als in de footer van het startscherm. */
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/bvanuffelen/';
 
-/** Eigen site. Wordt bijgewerkt met lead-zin + workshop-aanbod (lanceertaak). */
+/** Eigen site. */
 export const PERSONAL_SITE_URL = 'https://bertvanuffelen.nl';
+
+/**
+ * Adressen van het workshopaanbod, op één plek. Alleen gebruiken op
+ * docentenschermen: SoundScout is gratis en leerlingen zien nooit een aanbod.
+ *
+ * Zodra bertvanuffelen.nl/soundscout live staat, gaan `class` en `team` naar
+ * die pagina (#klas en #team). Eerst controleren dat de pagina bestaat. De
+ * lespagina's (/les/...) hebben hun eigen kopie in scripts/les-pages-data.json;
+ * een test bewaakt dat die gelijk blijft.
+ */
+const WORKSHOP_PATHS = {
+  overview: '/workshops',
+  class: '/workshops/geluidenjagers',
+  team: '/workshops/op-maat',
+} as const;
+
+export function getWorkshopUrl(kind: keyof typeof WORKSHOP_PATHS, language: string): string {
+  const prefix = language.startsWith('en') ? '/en' : '';
+  return `${PERSONAL_SITE_URL}${prefix}${WORKSHOP_PATHS[kind]}`;
+}
 
 /** Bedrijfsnaam zoals ingeschreven bij de KvK. */
 export const COMPANY_NAME = 'UFB Productions';
