@@ -17,6 +17,10 @@ import {
   DEFAULT_BPM,
   PLAYHEAD_UPDATE_INTERVAL_MS,
 } from '../constants/config';
+import {
+  buildSilentTail, engineToStoryBeat, silentTailEnd, storyToEngineBeat,
+  SILENT_IMAGE_SECONDS, type SilentTail,
+} from '../utils/storytelling';
 import { logger } from '../utils/logger';
 import { audioDiag } from '../utils/audioDiagnostics';
 import {
@@ -97,6 +101,8 @@ export class AudioService {
   // Auto-stop: beat waarop het laatste geluid is uitgestorven, inclusief
   // galmstaart (D12) — gelijk aan wat de export rendert. 0 = niet berekend.
   private autoStopBeat: number = 0;
+  /** Beelden die na de muziek nog in stilte komen (podium, digibord) */
+  private silentTail: SilentTail | null = null;
 
   // Ambient audio
   private readonly ambient = new AmbientPlayer();
@@ -766,6 +772,7 @@ export class AudioService {
     // Auto-stop-grens: hoorbaar einde incl. galmstaart (D12 — live laat de
     // reverb nu net als de export uitklinken)
     this.autoStopBeat = Math.max(generated.lastContentBeat, generated.lastAudibleBeat);
+    this.silentTail = null;
 
     // Create Tone.Part with ON-DEMAND player creation in callback.
     // Each event creates a fresh player → effects → trackBus, plays it,
@@ -837,6 +844,22 @@ export class AudioService {
   }
 
   /**
+   * Muziek korter dan het verhaal: toon de overige beelden elk 3 seconden in
+   * stilte voordat het afspelen stopt. Aanroepen ná scheduleTimeline (die wist
+   * het). Vanaf het einde van de muziek geeft de motor als positie de start
+   * van het beeld dat je ziet; bij een loop telt de staart niet mee.
+   */
+  setStoryboardImages(imageStarts: number[]): void {
+    this.silentTail = buildSilentTail(
+      imageStarts, this.autoStopBeat, secondsToBeats(SILENT_IMAGE_SECONDS, this.bpm),
+    );
+  }
+
+  private activeTail(): SilentTail | null {
+    return Tone.getTransport().loop ? null : this.silentTail;
+  }
+
+  /**
    * Start all events that are already sounding at the given beat position
    * (seek / resume mid-clip). V2 Fase 4: built from the SAME scheduled events
    * as the Part (loops, sequence steps, recipes, effects), so seek can't
@@ -898,10 +921,11 @@ export class AudioService {
    * but still playing), we start them immediately with adjusted parameters.
    * Future clips are handled normally by Tone.Part.
    *
-   * @param fromBeat - Beat position to start from (default: 0)
+   * @param storyBeat - Beat position to start from (default: 0)
    */
-  play(fromBeat: number = 0): void {
+  play(storyBeat: number = 0): void {
     const transport = Tone.getTransport();
+    const fromBeat = storyToEngineBeat(storyBeat, this.activeTail());
     const offsetSeconds = beatsToSeconds(fromBeat, this.bpm);
 
     audioDiag.play(fromBeat, offsetSeconds, transport.state);
@@ -967,6 +991,7 @@ export class AudioService {
       try { player.stop(); } catch { /* ignore */ }
     });
     this._isScheduled = false;
+    this.silentTail = null; // hoort bij de schedule: de studio kent geen staart
     this.stopPlayheadUpdates();
     // Notify listeners that we're back at beat 0
     this.beatUpdateCallbacks.forEach((cb) => cb(0));
@@ -1174,10 +1199,11 @@ export class AudioService {
     // playbackClock/frameLoop. Het interval bewaakt alleen nog de auto-stop.
     this.playheadIntervalId = window.setInterval(() => {
       const currentBeat = secondsToBeats(transport.seconds, this.bpm);
+      const stopBeat = this.silentTail ? silentTailEnd(this.silentTail) : this.autoStopBeat;
 
       // Auto-stop: when not looping and playhead passed the audible end
       // (incl. galmstaart — D12: live laat de reverb net als de export uitklinken)
-      if (!transport.loop && this.autoStopBeat > 0 && currentBeat >= this.autoStopBeat) {
+      if (!transport.loop && this.autoStopBeat > 0 && currentBeat >= stopBeat) {
         this.stop();
         this.playbackEndCallbacks.forEach((cb) => cb());
       }
@@ -1216,7 +1242,7 @@ export class AudioService {
   }
 
   getCurrentBeat(): number {
-    return secondsToBeats(Tone.getTransport().seconds, this.bpm);
+    return engineToStoryBeat(secondsToBeats(Tone.getTransport().seconds, this.bpm), this.activeTail());
   }
 
   /**
@@ -1237,7 +1263,7 @@ export class AudioService {
       const raw = Tone.getContext().rawContext as AudioContext;
       const latency = sanitizeLatency(raw.outputLatency, raw.baseLatency);
       const seconds = Tone.getTransport().getSecondsAtTime(Tone.immediate() - latency);
-      return secondsToAudibleBeat(seconds, this.bpm);
+      return engineToStoryBeat(secondsToAudibleBeat(seconds, this.bpm), this.activeTail());
     } catch {
       return this.getCurrentBeat();
     }
@@ -1249,7 +1275,7 @@ export class AudioService {
    */
   seek(beat: number): void {
     const transport = Tone.getTransport();
-    const seconds = beatsToSeconds(beat, this.bpm);
+    const seconds = beatsToSeconds(storyToEngineBeat(beat, this.activeTail()), this.bpm);
     transport.seconds = seconds;
     // Notify listeners of new position
     this.beatUpdateCallbacks.forEach((cb) => cb(beat));

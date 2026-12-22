@@ -23,6 +23,7 @@ vi.mock('../../services/AudioService', () => ({
     play: vi.fn(),
     seek: vi.fn(),
     setLoop: vi.fn(),
+    setStoryboardImages: vi.fn(),
     scheduleTimeline: vi.fn(() => { engine.scheduled = true; }),
     hasActiveSchedule: () => engine.scheduled,
     getAudibleBeat: () => engine.audible,
@@ -168,5 +169,18 @@ describe('useCompositionPlayback — getBeat', () => {
     expect(view.result.current.state).toBe('ready');
     expect(view.result.current.getBeat()).toBe(0);
     expect(onEnded).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('useCompositionPlayback — muziek korter dan het verhaal', () => {
+  it('geeft de motor de starttellen van de beelden, ná het inplannen', async () => {
+    engine.scheduled = false;
+    vi.mocked(audioService.setStoryboardImages).mockClear();
+    const { view } = await mount(composition({ totalBeats: 128 }), { storyboardImageCount: 4 });
+    act(() => view.result.current.play(0));
+    expect(audioService.setStoryboardImages).toHaveBeenCalledWith([0, 32, 64, 96]);
+    const order = (fn: unknown) => Math.max(...vi.mocked(fn as () => void).mock.invocationCallOrder);
+    expect(order(audioService.setStoryboardImages)).toBeGreaterThan(order(audioService.scheduleTimeline));
+    view.unmount();
   });
 });
