@@ -80,7 +80,7 @@ Eight independent stores in `src/stores/`:
 | Service | Responsibility |
 |---|---|
 | `AudioService.ts` | Tone.js audio engine — sample loading (parallel with retry), playback scheduling, seek, ambient audio, waveform cache |
-| `StorageService.ts` | Local storage, synchronous API. Compositions (max 10, `MAX_LOCAL_COMPOSITIONS`) live in IndexedDB via `compositionStore.ts` (Dexie; in-memory cache + write-through, localStorage as backup/fallback — see `docs/v2/LOCAL-STORAGE.md`); library, preferences and codes stay in localStorage. Detects `QuotaExceededError` via `isQuotaExceeded()` helper; exposes `lastSaveError` for UI feedback |
+| `StorageService.ts` | Local storage, synchronous API. Compositions (max 40, `MAX_LOCAL_COMPOSITIONS`; above that, copies that are also online go first: `utils/localCompositionLimit.ts`) live in IndexedDB via `compositionStore.ts` (Dexie; in-memory cache + write-through, localStorage as backup/fallback — see `docs/v2/LOCAL-STORAGE.md`); library, preferences and codes stay in localStorage. Detects `QuotaExceededError` via `isQuotaExceeded()` helper; exposes `lastSaveError` for UI feedback |
 
 ### Audio Engine — Key Architecture
 

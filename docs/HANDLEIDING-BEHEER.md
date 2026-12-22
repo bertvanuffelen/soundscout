@@ -285,7 +285,7 @@ staand project; tot die tijd is deze tabel het beheerpaneel.
 
 - Audio autoplay unlock bij eerste gebruikersinteractie
 - Rate limiting op Supabase RPC's (automatische reset per tijdvenster)
-- localStorage cleanup: max 10 composities per browser
+- localStorage cleanup: max 40 composities per browser (daarboven eerst weg wat ook online staat)
 
 ### Wat je periodiek moet checken
 
