@@ -326,7 +326,7 @@ These are hard-won lessons — violating them causes subtle audio bugs:
 ```bash
 # .env.local
 VITE_SUPABASE_URL=xxx                  # Teacher dashboard
-VITE_SUPABASE_ANON_KEY=xxx
+VITE_SUPABASE_ANON_KEY=xxx             # Publieke sleutel, oud (eyJ) of nieuw (sb_publishable_); headers via src/lib/supabaseKey.ts
 ```
 
 ## Documentation

@@ -132,7 +132,11 @@ export default defineConfig(({ mode }) => ({
     tailwindcss(),
     pwa,
     // CSP-host per omgeving + staging nooit indexeren (docs/v2/STAGING.md)
-    deployEnvPlugin({ mode, supabaseUrl: loadEnv(mode, process.cwd(), '').VITE_SUPABASE_URL }),
+    deployEnvPlugin({
+      mode,
+      supabaseUrl: loadEnv(mode, process.cwd(), '').VITE_SUPABASE_URL,
+      supabaseKey: loadEnv(mode, process.cwd(), '').VITE_SUPABASE_ANON_KEY,
+    }),
   ],
   build: {
     rollupOptions: {

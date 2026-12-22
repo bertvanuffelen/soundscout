@@ -25,6 +25,7 @@
  * (zoals usageStats.ts), zodat leerlingen de ~168 kB-client niet laden.
  */
 
+import { publicKeyHeaders } from '../lib/supabaseKey';
 import { z } from 'zod';
 import { compareThemes, manifestToSummary, manifestToThemeConfig, type ThemeSummary } from './mapping';
 import { parseManifest, type LoadedManifest, type ThemeRepository } from './repository';
@@ -128,7 +129,7 @@ export function createRestPublishedSource({ supabaseUrl, anonKey, fetchImpl, tim
         const response = await doFetch(
           `${trimSlash(supabaseUrl)}/rest/v1/published_themes?select=id,status,is_public,season_from,season_until,sort,version,manifest`,
           {
-            headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, Accept: 'application/json' },
+            headers: { ...publicKeyHeaders(anonKey), Accept: 'application/json' },
             signal: controller?.signal,
           },
         );

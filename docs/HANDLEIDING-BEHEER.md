@@ -53,7 +53,7 @@ fouten in de console en maken de meting onbetrouwbaar.
 | Variabele | Doel | Waar te vinden |
 |-----------|------|----------------|
 | `VITE_SUPABASE_URL` | Supabase project URL | Supabase dashboard → Settings → API |
-| `VITE_SUPABASE_ANON_KEY` | Supabase anonieme sleutel | Supabase dashboard → Settings → API |
+| `VITE_SUPABASE_ANON_KEY` | Publieke Supabase-sleutel (`sb_publishable_...`), zie `docs/SUPABASE-SLEUTEL-VERVANGEN.md` | Supabase dashboard → Settings → API Keys |
 | `VITE_APP_URL` | Open Graph meta tags | Optioneel |
 
 Bestanden: `.env.local` (lokaal) of `.env.production` (build). Nooit committen. Template: `.env.example`.
