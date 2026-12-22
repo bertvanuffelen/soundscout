@@ -33,16 +33,17 @@ import {
   parseLibraryState,
 } from '../utils/schemas';
 import { logUsageEvent } from '../utils/usageStats';
+import { pickCompositionToRemove } from '../utils/localCompositionLimit';
 
 // Current storage version for migrations (reserved for future use)
 // const STORAGE_VERSION = 1;
 /**
- * Maximum aantal lokaal bewaarde composities ("Mijn composities"). Bij de
- * volgende die erbij komt verdwijnt de oudste. De technische reden (de 5 MB
- * van localStorage) is met IndexedDB vervallen; het getal is nu een
- * productkeuze en staat alleen hier. Verhogen: zie docs/v2/LOCAL-STORAGE.md.
+ * Maximum aantal lokaal bewaarde composities ("Mijn soundscapes"). Bij de
+ * volgende die erbij komt maakt er één plaats: eerst werk dat ook online
+ * staat, anders de oudste (utils/localCompositionLimit.ts). Het getal is een
+ * productkeuze en staat alleen hier; metingen: docs/v2/LOCAL-STORAGE.md.
  */
-export const MAX_LOCAL_COMPOSITIONS = 10;
+export const MAX_LOCAL_COMPOSITIONS = 40;
 // H3 (eindtest): een computerlokaal levert op één apparaat veel meer dan 20
 // keer per week in; te weinig ruimte maakte van versie 2 een nieuwe inzending
 const MAX_SUBMISSION_SECRETS = 200;
@@ -156,12 +157,9 @@ class StorageServiceImpl {
   ): SavedComposition | null {
     const compositions = this.getCompositions();
 
-    // Check max limit: de oudste maakt plaats, maar pas als de nieuwe er staat
-    const oldest = compositions.length >= MAX_LOCAL_COMPOSITIONS
-      ? [...compositions].sort(
-        (a, b) =>
-          new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime()
-      )[0]
+    // Vol: één maakt plaats, maar pas als de nieuwe er staat
+    const toRemove = compositions.length >= MAX_LOCAL_COMPOSITIONS
+      ? pickCompositionToRemove(compositions)
       : null;
 
     const now = new Date().toISOString();
@@ -187,9 +185,9 @@ class StorageServiceImpl {
       return null;
     }
 
-    if (oldest) {
-      this.compositionStore.remove(oldest.id);
-      logger.warn('Max compositions reached, removed oldest');
+    if (toRemove) {
+      this.compositionStore.remove(toRemove.id);
+      logger.warn('Max compositions reached, removed one', { id: toRemove.id });
     }
 
     logger.info('Composition saved', { id: newComposition.id, name });

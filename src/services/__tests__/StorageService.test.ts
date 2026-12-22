@@ -65,7 +65,7 @@ describe('StorageService met IndexedDB', () => {
   it('houdt het maximum aan: de oudste maakt plaats voor de nieuwe', async () => {
     const { service, max } = await loadService(true);
     await service.whenCompositionsReady();
-    expect(max).toBe(10);
+    expect(max).toBe(40);
 
     vi.useFakeTimers();
     const names: string[] = [];
@@ -79,6 +79,28 @@ describe('StorageService met IndexedDB', () => {
     expect(kept).toHaveLength(max);
     expect(kept).not.toContain('Nummer 1');
     expect(kept).toContain(`Nummer ${max + 1}`);
+  });
+
+  it('boven het maximum gaat ingeleverd werk weg vóór ouder werk dat alleen hier staat', async () => {
+    const { service, max } = await loadService(true);
+    const { recordVersion, compositionFingerprint } = await import('../../utils/handInVersions');
+    await service.whenCompositionsReady();
+
+    vi.useFakeTimers();
+    for (let i = 1; i <= max; i++) {
+      vi.setSystemTime(new Date(Date.UTC(2026, 0, i)));
+      service.saveComposition(`Nummer ${i}`, timeline(), [], undefined, undefined, i === 5 ? 'sub-5' : undefined);
+    }
+    recordVersion('sub-5', compositionFingerprint(timeline(), 'Nummer 5'));
+    service.saveComposition('Nieuw', timeline(), []);
+    vi.useRealTimers();
+    await service.whenCompositionsPersisted();
+
+    const kept = service.getCompositions().map((c) => c.name);
+    expect(kept).toHaveLength(max);
+    expect(kept).toContain('Nummer 1');
+    expect(kept).not.toContain('Nummer 5');
+    expect(kept).toContain('Nieuw');
   });
 
   it('neemt bestaande composities over en meldt kapotte items', async () => {
