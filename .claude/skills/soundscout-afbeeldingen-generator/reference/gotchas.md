@@ -15,6 +15,20 @@ Hard geleerd tijdens het piratenthema en de cast-productie. Elke regel heeft ons
 mag — spel 'm dan letterlijk voor en verbied álle andere tekst:
 `no text anywhere EXCEPT the single title "<Naam>" (spelled exactly, no other words)`.
 
+**Ook deze details krijgen vanzelf letters** (verbied ze met naam): windwijzers en
+kompasrozen (kompasletters), een uil ("HOOT"), een slaper ("ZZZ"), etiketten op flessen en
+zakken, de merknaam op een vleugel. En **gebruik geen (1), (2), (3) in een prompt**: de
+generator tekent de nummers als badges in beeld.
+
+## "Elf" en andere mensachtige woorden geven mensengezichten
+
+Bij het kerstthema kregen elfjes steeds huid, een neus en oren, ook met de
+schermgezicht-regel in de prompt. Hetzelfde gebeurt bij poppen, notenkrakers, sneeuwpoppen
+en portretten aan de muur.
+- Schrijf altijd **"elf ROBOT with a screen face, no skin"**, nooit alleen "elf". Doe
+  hetzelfde voor poppen, sneeuwpoppen en notenkrakers.
+- Zoom bij de checklist op **elk** elfje in. Op ware grootte zie je de fout niet.
+
 ## Organische dieren blijven terugkomen
 
 Tropische dieren (papegaaien, apen, krabben, meeuwen) komen hardnekkig als **echte** dieren
@@ -39,14 +53,39 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
 
 ## Referenties: alleen canonieke bronnen
 
+- **Nooit een scènebeeld als stijlreferentie**, ook niet met "style only", ook niet het
+  goedgekeurde stijlanker. De generator kopieert hele groepen: het kasteel dook op in het
+  plein, het plein in de werkplaats. Zonder scènebeeld was de kopie meteen weg.
+- **Voor een plattegrond ook geen locatiebeelden**: een personage dat in elke locatie staat,
+  komt dan meerdere keren op de kaart (vijf kerstmannen).
+- **Geen referentie met de fout die je kwijt wilt.** De referentie wint van de prompt: de
+  huidgezichten uit kasteel-v7 kwamen gewoon terug.
 - Gebruik **nooit een uitsnede uit een groepsbeeld** als referentie voor nieuw werk — daar
-  zit al drift in, die je dan vermenigvuldigt. Alleen `reference/cast/{naam}.jpg` en het
-  goedgekeurde stijlanker zijn geldige bronnen.
+  zit al drift in, die je dan vermenigvuldigt. Alleen `reference/cast/{naam}.jpg` is een
+  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard).
 - 2-3 gerichte referenties werkt beter dan 14 vage. Bij een groepsbeeld zijn alle 6
   cast-portretten wél juist — dat is bewezen (zie de groepsposters).
 - Bij een **gerichte edit** (`--edit-van`): beschrijf letterlijk dat de rest identiek blijft
   (*"Reproduce the attached illustration EXACTLY … Change ONE thing only: …"*). Dat werkt
-  betrouwbaar — zo zijn de Engelse titelvariant en Ziggy's hoofddoek gemaakt.
+  betrouwbaar voor labels en accessoires — zo zijn de Engelse titelvariant en Ziggy's
+  hoofddoek gemaakt.
+
+## Edits: uitsnede → edit → terugplakken
+
+- **Eén figuur toevoegen of herstellen op een drukke plaat**: maak een uitsnede, edit alleen
+  die uitsnede en plak hem terug. Een edit van het hele plein zette Mossy erbij, maar liet
+  Bolt, Pip, het rendier en de slee verdwijnen. Met een uitsnede blijft de rest bit-identiek.
+- **Een edit kan de kleur van het hele beeld verschuiven** (de Engelse kerstkaart werd rozig).
+  Meet een vast vlak vóór en na, en corrigeer met een kanaalmixer (`colorchannelmixer` in
+  ffmpeg). Noteer de waarden in het logboek.
+- **Krijg je een "aangepaste versie" terug van Bert, controleer dan of het echt een ander
+  bestand is** (`shasum`). Eén keer was het byte voor byte de oude upload.
+
+## Gemini-app (Bert, met de hand, gratis)
+
+- "2K" in de prompt van een **nieuw** beeld geeft 2000×1116; zonder krijg je 1376×768.
+- In een **edit** werkt "2K" niet: een edit houdt de resolutie van de upload.
+- Een Gemini-edit van een Higgsfield-basis werkt goed en kost geen credits.
 
 ## Bouw-drift bij personages
 
@@ -66,5 +105,5 @@ mannelijk, Mossy werd een klein eivormig wezen — kleur klopte in beide gevalle
 - **Formaten**: `verwerk-afbeelding.py --formaat breed` (1920×1080, default) voor
   app-beelden en posters · `--formaat vierkant` (1024×1024) voor cast-portretten, die je
   genereert met `--aspect-ratio 1:1`.
-- **Resolutie 2k volstaat**; 4k kost hetzelfde aan credits maar levert alleen grotere
-  bestanden die je toch terugschaalt.
+- **Resolutie**: 2k (2 credits) voor locaties, storyboards en posters · 4k (4 credits) voor
+  plattegrond en praatplaat, waar de details en labels klein zijn.
