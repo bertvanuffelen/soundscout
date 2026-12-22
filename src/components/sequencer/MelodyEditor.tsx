@@ -44,6 +44,7 @@ import { cn } from '../../utils/cn';
 import { logger } from '../../utils/logger';
 import MelodyVoiceModal from './MelodyVoiceModal';
 import SamplePickerModal from './SamplePickerModal';
+import { useSequencerLayout } from './mobile/SequencerLayoutContext';
 
 interface MelodyEditorProps {
   /** Kiesbare bibliotheekgeluiden (studio: de verzamelde bibliotheek) */
@@ -55,6 +56,8 @@ const LEVEL_ALPHA: Record<VelocityLevel, string> = { loud: 'ff', medium: 'b3', s
 
 export default function MelodyEditor({ samples }: MelodyEditorProps) {
   const { t } = useTranslation();
+  // Telefoon (voorstel 7): bediening op één veegbare regel, zichtbare tellen [van, tot)
+  const { layout, stepRange } = useSequencerLayout();
   const sequence = useSequencerStore((s) =>
     s.sequences.find((seq) => seq.id === s.activeSequenceId)
   );
@@ -128,6 +131,7 @@ export default function MelodyEditor({ samples }: MelodyEditorProps) {
   if (!sequence || !melody) return null;
 
   const rows = melodyRowCount(melody);
+  const [fromStep, toStep] = stepRange ?? [0, sequence.lengthSteps];
   const color = sequence.color ?? SEQUENCE_COLOR;
   const swing = sequence.swing ?? 0;
   const voiceSample =
@@ -154,12 +158,12 @@ export default function MelodyEditor({ samples }: MelodyEditorProps) {
   return (
     <div className="flex flex-col gap-2 pb-2">
       {/* --- Bediening --- */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 phone:flex-nowrap phone:overflow-x-auto phone:-mx-1 phone:px-1 phone:shrink-0">
         <button
           type="button"
           onClick={() => setVoiceModal('voice')}
           aria-label={t('melodie.voice.button', { name: voiceLabel })}
-          className="min-h-11 px-3 rounded-lg border-2 bg-white flex items-center gap-2 text-sm font-semibold text-text-main hover:bg-neutral-50 max-w-56"
+          className="min-h-11 px-3 rounded-lg border-2 bg-white flex items-center gap-2 text-sm font-semibold text-text-main hover:bg-neutral-50 max-w-56 phone:shrink-0"
           style={{ borderColor: color }}
         >
           {voiceSample ? (
@@ -170,7 +174,7 @@ export default function MelodyEditor({ samples }: MelodyEditorProps) {
           <span className="truncate">{voiceLabel}</span>
         </button>
 
-        <div className="flex items-center gap-1" role="group" aria-label={t('melodie.octaves.label')}>
+        <div className="flex items-center gap-1 phone:shrink-0" role="group" aria-label={t('melodie.octaves.label')}>
           <button
             type="button"
             onClick={() => setMelodyOctaves(melody.octaves - 1)}
@@ -194,7 +198,7 @@ export default function MelodyEditor({ samples }: MelodyEditorProps) {
           </button>
         </div>
 
-        <label className="flex items-center gap-2 min-h-11 text-xs font-semibold text-text-muted">
+        <label className="flex items-center gap-2 min-h-11 text-xs font-semibold text-text-muted phone:shrink-0">
           {t('melodie.swing.label')}
           <input
             type="range"
@@ -212,7 +216,7 @@ export default function MelodyEditor({ samples }: MelodyEditorProps) {
           />
         </label>
 
-        <div className="flex items-center gap-1" role="group" aria-label={t('melodie.velocity.label')}>
+        <div className="flex items-center gap-1 phone:shrink-0" role="group" aria-label={t('melodie.velocity.label')}>
           <span className="text-xs font-semibold text-text-muted mr-1" aria-hidden>
             {t('melodie.velocity.label')}
           </span>
@@ -259,6 +263,7 @@ export default function MelodyEditor({ samples }: MelodyEditorProps) {
               </span>
               <div className="flex items-center gap-1 flex-1 min-w-0">
                 {Array.from({ length: sequence.lengthSteps }, (_, step) => {
+                  if (step < fromStep || step >= toStep) return null;
                   const velocity = noteMap.get(`${step}:${row}`);
                   const isActive = velocity !== undefined;
                   const level = isActive ? velocityLevelOf(velocity) : null;
@@ -282,6 +287,7 @@ export default function MelodyEditor({ samples }: MelodyEditorProps) {
                         'relative flex-1 min-w-0 max-w-11 h-11 rounded-lg border-2 transition-colors',
                         'data-[current=true]:ring-2 data-[current=true]:ring-accent-600 data-[current=true]:ring-offset-1',
                         step % 4 === 0 && step > 0 && 'ml-2',
+                        layout && step % 4 === 0 && step > 0 && (step > fromStep ? 'ml-1.5' : 'ml-0'),
                         !isActive &&
                           (isRoot
                             ? 'bg-neutral-100 border-border-subtle hover:border-neutral-400'

@@ -16,6 +16,8 @@ import { sequencerEngine } from '../../services/SequencerEngine';
 import SequencerTrackRow from './SequencerTrackRow';
 import SamplePickerModal from './SamplePickerModal';
 import SequencerTrimModal from './SequencerTrimModal';
+import TrackSettingsPanel from './mobile/TrackSettingsPanel';
+import { useSequencerLayout } from './mobile/SequencerLayoutContext';
 
 interface SequencerGridProps {
   /**
@@ -49,6 +51,9 @@ export default function SequencerGrid({ samples: samplesProp }: SequencerGridPro
   const [pickerTrackId, setPickerTrackId] = useState<string | null>(null);
   const [trimTrackId, setTrimTrackId] = useState<string | null>(null);
   const [removeConfirmId, setRemoveConfirmId] = useState<string | null>(null);
+  // Telefoon (voorstel 7): indeling + zichtbare tellen uit de telefoonschil
+  const { layout, stepRange } = useSequencerLayout();
+  const [settingsTrackId, setSettingsTrackId] = useState<string | null>(null);
 
   // --- Playhead-poll (alleen tijdens afspelen) ---
   useEffect(() => {
@@ -70,11 +75,12 @@ export default function SequencerGrid({ samples: samplesProp }: SequencerGridPro
   const trimSample = trimTrack?.sampleId
     ? getSampleById(trimTrack.sampleId)
     : undefined;
+  const settingsTrack = sequence.tracks.find((tr) => tr.id === settingsTrackId);
 
   return (
     <>
       <div className="pb-2">
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 portrait-phone:gap-3">
           {sequence.tracks.map((track) => (
             <SequencerTrackRow
               key={track.id}
@@ -94,10 +100,34 @@ export default function SequencerGrid({ samples: samplesProp }: SequencerGridPro
                 sequencerEngine.setTrackVolume(track.id, volume);
               }}
               onRemove={() => setRemoveConfirmId(track.id)}
+              layout={layout}
+              stepRange={stepRange}
+              onOpenSettings={() => setSettingsTrackId(track.id)}
             />
           ))}
         </div>
       </div>
+
+      {/* --- Spoorinstellingen (telefoon: achter de naam van het geluid) --- */}
+      {layout && (
+        <TrackSettingsPanel
+          isOpen={!!settingsTrack}
+          track={settingsTrack}
+          sample={settingsTrack?.sampleId ? getSampleById(settingsTrack.sampleId) : undefined}
+          canRemove={sequence.tracks.length > 1}
+          onClose={() => setSettingsTrackId(null)}
+          onOpenPicker={() => { setSettingsTrackId(null); setPickerTrackId(settingsTrackId); }}
+          onOpenTrim={() => { setSettingsTrackId(null); setTrimTrackId(settingsTrackId); }}
+          onSetMode={(mode) => settingsTrackId && setTrackMode(settingsTrackId, mode)}
+          onToggleMute={() => settingsTrackId && toggleTrackMute(settingsTrackId)}
+          onSetVolume={(volume) => {
+            if (!settingsTrackId) return;
+            setTrackVolume(settingsTrackId, volume);
+            sequencerEngine.setTrackVolume(settingsTrackId, volume);
+          }}
+          onRemove={() => { setSettingsTrackId(null); setRemoveConfirmId(settingsTrackId); }}
+        />
+      )}
 
       {/* --- Sample-picker --- */}
       <SamplePickerModal

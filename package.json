@@ -23,7 +23,8 @@
     "e2e:sw": "playwright test -c playwright.sw.config.ts",
     "pwa:icons": "node scripts/generate-pwa-icons.mjs",
     "themes:index": "node scripts/export-theme-manifests.mjs",
-    "themes:convert": "node scripts/export-theme-manifests.mjs --from-ts"
+    "themes:convert": "node scripts/export-theme-manifests.mjs --from-ts",
+    "check:desktop": "node scripts/check-desktop-untouched.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",

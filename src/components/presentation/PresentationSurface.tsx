@@ -72,6 +72,8 @@ import { cn } from '../../utils/cn';
 import { withSequenceSamples } from '../../utils/sequencer';
 import { isSpotVisible, toggleRevealed } from '../../utils/spotVisibility';
 import { useSampleThemes } from '../../hooks/useSampleThemes';
+import { usePhoneLayout } from '../../hooks/usePhoneLayout';
+import { PresentationSurfacePhone } from './PresentationSurfacePhone';
 
 export type PresentationMode = 'teacher-present' | 'teacher-review' | 'public' | 'peer';
 
@@ -164,6 +166,9 @@ export function PresentationSurface({
   // daar schuift het als overlay over de kaart en start het dicht
   // (PRAATPLAAT-MOBIEL, 6-10).
   const [sidebarOpen, setSidebarOpen] = useState(() => !isNarrowViewport());
+  // Telefoon (staand én liggend): eigen indeling in PresentationSurfacePhone.
+  // Desktop, tablet en digibord (phone === null) blijven precies zoals ze waren.
+  const phone = usePhoneLayout();
   const [showFeedbackRow, setShowFeedbackRow] = useState(false);
   const [feedbackStatusOn, setFeedbackStatusOn] = useState(false);
   // Montagelijn: docent-review start uitgeklapt (opbouw zien), rest ingeklapt
@@ -419,6 +424,71 @@ export function PresentationSurface({
   }, []);
 
   if (!current) return null;
+
+  if (phone) {
+    return (
+      <PresentationSurfacePhone
+        landscape={phone === 'landscape'}
+        dialogRef={dialogRef}
+        mode={mode}
+        current={current}
+        index={index}
+        playlist={playlist}
+        peerStars={peerStars}
+        shapeIconFor={shapeIconFor}
+        showNames={showNames}
+        isTeacherMode={isTeacherMode}
+        hasPlaylistUi={hasPlaylistUi}
+        hasVisual={hasVisual}
+        reviewMeta={reviewMeta}
+        isLoading={isLoading}
+        isPlaying={isPlaying}
+        isError={effectiveState === 'error'}
+        noSamples={noSamples}
+        loadingProgress={loadingProgress}
+        errorMessage={errorMessage}
+        data={data ?? null}
+        bpm={bpm}
+        totalBeats={totalBeats}
+        getBeat={getBeat}
+        onPlayPause={handlePlayPause}
+        onSeek={seekComposition}
+        goTo={goTo}
+        onClose={handleClose}
+        onRefresh={onRefresh}
+        fullscreenSupported={fullscreenSupported}
+        isFullscreen={isFullscreen}
+        toggleFullscreen={toggleFullscreen}
+        montageOpen={montageOpen}
+        setMontageOpen={setMontageOpen}
+        autoAdvance={autoAdvance}
+        setAutoAdvance={setAutoAdvance}
+        showFeedbackRow={showFeedbackRow}
+        setShowFeedbackRow={setShowFeedbackRow}
+        feedbackStatusOn={feedbackStatusOn}
+        setFeedbackStatusOn={setFeedbackStatusOn}
+        announcing={announcing}
+        canReveal={canReveal}
+        currentSpotHidden={currentSpotHidden}
+        currentRevealed={currentRevealed}
+        revealAll={revealAll}
+        onRevealCurrent={handleRevealCurrent}
+        onRevealAll={handleRevealAll}
+        board={interactiveBoard}
+        boardClusters={boardClusters}
+        dropdownCluster={dropdownCluster}
+        setDropdownCluster={setDropdownCluster}
+        onBoardSpot={handleBoardSpot}
+        onBoardItem={handleBoardItem}
+        storyboard={storyboard}
+        activeImageIndex={activeImageIndex}
+        praatplaatImage={praatplaatImage}
+        praatplaatSpots={praatplaatSpots}
+        ratingSlot={ratingSlot}
+        onSetFeedback={onSetFeedback}
+      />
+    );
+  }
 
   return (
     <div
@@ -918,3 +988,6 @@ export function PresentationSurface({
 }
 
 export default PresentationSurface;
+
+// Gedeeld met de telefoonindeling (PresentationSurfacePhone)
+export type { BoardSpotItem };
