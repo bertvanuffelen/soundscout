@@ -16,7 +16,7 @@
 |---|---|---|---|
 | **Lokaal** ("Mijn composities") | In de browser (IndexedDB; zie `docs/v2/LOCAL-STORAGE.md`) van dát apparaat | Automatisch, op hetzelfde apparaat | Blijft, maar **max. 40**: daarboven verdwijnt eerst werk dat ook online staat, anders de oudste; weg bij browser-opschoning. Opslaan werkt dezelfde compositie bij (sinds 14-10 geen kopie per klik) |
 | **Online bewaarcode** | Onze database (Supabase) | De **6-tekens bewaarcode** | Werkt tot **60 dagen** ná de laatste wijziging |
-| **Klas-inzending** (klascode) | Onze database | De **klascode** (docent) · de bewaarcode (leerling) | **1 schooljaar** na de laatste activiteit, dan automatisch verwijderd (docent 30 d vooraf gewaarschuwd) |
+| **Klas-inzending** (klascode) | Onze database | De **klascode** (docent) · de bewaarcode (leerling) | **1 jaar** (365 dagen) na de laatste activiteit, dan automatisch verwijderd (docent 30 d vooraf gewaarschuwd) |
 | **Praatplaat-inzending** | Onze database | Via de klas/praatplaat (docent) | Zoals klas-inzending |
 | **Deel-link** (luisteren) | Onze database | De **8-tekens deelcode** | Link werkt **30 dagen** |
 | **Album-link** (hele opdracht) | Onze database | De **8-tekens albumcode** | Link werkt **30 dagen** (verlengbaar) |
@@ -25,7 +25,7 @@
 > eerst dat de **code/link stopt met werken**. Sinds migratie 035 wordt het werk
 > daarna óók echt **automatisch verwijderd**: losse bewaarcodes/deellinks na
 > 60 dagen inactiviteit, en klas-inzendingen (leerlingwerk met schuilnaam) na
-> **1 schooljaar** — alléén de inzending, de klas/opdracht/code blijven. De
+> **1 jaar** — alléén de inzending, de klas/opdracht/code blijven. De
 > opruiming draait dagelijks (pg_cron); de docent krijgt 30 dagen vooraf een
 > waarschuwing in het dashboard. Back-ups van Supabase rouleren daarna vanzelf uit.
 
@@ -118,7 +118,7 @@
   overzichtsregel** — het leerlingwerk blijft bij de inzendingen staan.
 - **Automatische opschoning** (migratie 035, dagelijks 03:00 via pg_cron):
   losse bewaarcodes/deellinks na 60 dagen inactiviteit, klas-inzendingen na
-  1 schooljaar, verlopen deel-/albumcodes worden gewist, en (sinds migratie 036)
+  1 jaar, verlopen deel-/albumcodes worden gewist, en (sinds migratie 036)
   de rate-limit-administratie na 1 dag.
 
 ## Wat betekent "verloopt" precies? (eerlijk over privacy)
