@@ -547,7 +547,7 @@ export function StageView() {
         />
       )}
 
-      <JoinClassModal isOpen={showJoin} onClose={() => setShowJoin(false)} onJoin={handleJoin} />
+      <JoinClassModal storyboardId={activeStoryboard?.id ?? null} isOpen={showJoin} onClose={() => setShowJoin(false)} onJoin={handleJoin} />
 
       {showShareLinkModal && (
         <ShareLinkModal
