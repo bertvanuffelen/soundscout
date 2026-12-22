@@ -3,6 +3,7 @@
  */
 
 export { FeedbackModal } from './FeedbackModal';
+export { detectFeedbackAudience, type FeedbackAudience } from './feedbackPrivacy';
 export {
   sendFeedback,
   validateFeedback,
