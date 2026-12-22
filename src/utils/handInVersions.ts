@@ -12,7 +12,9 @@ import type { CompositionData } from '../types';
 import { DEFAULT_BPM } from '../constants/config';
 
 const KEY = 'soundscout:versions';
-const MAX_ENTRIES = 30;
+// Ruim boven het maximum van Mijn soundscapes (40): valt een versie weg, dan
+// weet de app niet meer dat dat werk ook online staat (localCompositionLimit)
+const MAX_ENTRIES = 100;
 
 export interface VersionInfo {
   version: number;
@@ -28,7 +30,10 @@ type VersionMap = Record<string, VersionInfo>;
  * patronen, praatplaat-plek en titel. Snelle 32-bit hash (FNV-1a), geen
  * beveiliging: alleen "is dit nog hetzelfde?".
  */
-export function compositionFingerprint(data: CompositionData, title: string): string {
+type FingerprintData = Pick<CompositionData,
+  'tracks' | 'bpm' | 'totalBeats' | 'sections' | 'sequences' | 'effectSounds' | 'praatplaatPosition'>;
+
+export function compositionFingerprint(data: FingerprintData, title: string): string {
   const parts: unknown[] = [
     data.tracks,
     data.totalBeats,
