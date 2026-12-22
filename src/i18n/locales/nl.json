@@ -701,6 +701,8 @@
     "descriptionLabel": "Beschrijf je probleem",
     "descriptionPlaceholder": "Vertel wat er mis gaat...",
     "descriptionHint": "Minimaal 10 karakters",
+    "noNamesStudent": "Schrijf geen namen op.",
+    "noNamesTeacher": "Zet geen namen van leerlingen in je bericht.",
     "emailLabel": "Email (optioneel)",
     "emailPlaceholder": "Voor eventuele follow-up vragen",
     "submitError": "Stuur foutmelding",
