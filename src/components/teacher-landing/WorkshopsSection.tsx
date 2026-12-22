@@ -30,7 +30,10 @@ export function WorkshopsSection() {
             {t('teacherLanding.workshops.title')}
           </h2>
           <p className="text-text-muted text-base sm:text-lg mt-2 max-w-2xl mx-auto">
-            {t('teacherLanding.workshops.intro')}
+            <Trans
+              i18nKey="teacherLanding.workshops.intro"
+              components={{ name: <strong className="text-text-main" /> }}
+            />
           </p>
         </div>
 
@@ -70,12 +73,7 @@ export function WorkshopsSection() {
           ))}
         </div>
 
-        <p className="text-center text-text-muted">
-          <Trans
-            i18nKey="teacherLanding.workshops.maker"
-            components={{ name: <strong className="text-text-main" /> }}
-          />
-        </p>
+        <p className="text-center text-text-muted">{t('teacherLanding.workshops.site')}</p>
       </div>
     </section>
   );

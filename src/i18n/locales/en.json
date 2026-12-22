@@ -2715,20 +2715,20 @@
     },
     "workshops": {
       "title": "Prefer to start together?",
-      "intro": "You can get started today, for free. If you would like help the first time, I can come to your school.",
+      "intro": "You can get started today, for free. Would you like help the first time? <name>Bert van Uffelen</name>, music teacher and maker of SoundScout, can come to your school.",
       "class": {
         "title": "For your class",
         "meta": "Soundhunters · 60 minutes · ages 8 to 12",
-        "text": "I teach the lesson while you watch. Your pupils collect sounds and turn them into a soundscape of their own.",
+        "text": "Bert teaches the lesson while you watch. Your pupils collect sounds and turn them into a soundscape of their own.",
         "cta": "View Soundhunters"
       },
       "team": {
         "title": "For your team",
         "meta": "Custom · at your school",
-        "text": "From a short team session to a full study day on music and technology. Mention that you want to work with SoundScout and we will decide on the content together.",
+        "text": "From a short team session to a full study day on music and technology. Mention that you want to work with SoundScout and you will decide on the content together with Bert.",
         "cta": "View custom training"
       },
-      "maker": "<name>Bert van Uffelen</name>, music teacher and maker of SoundScout. The workshops are on bertvanuffelen.nl.",
+      "site": "The workshops are on bertvanuffelen.nl.",
       "newTab": "opens in a new tab"
     },
     "trust": {

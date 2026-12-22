@@ -2288,16 +2288,16 @@ _Stand: 2633 teksten in 58 secties._
 | `teacherLanding.curriculum.pill2` | 55 · spelen en maken | 55 · playing and making |
 | `teacherLanding.curriculum.pill3` | 56 · vastleggen en ontwerpen | 56 · capturing and designing |
 | `teacherLanding.workshops.title` | Liever samen beginnen? | Prefer to start together? |
-| `teacherLanding.workshops.intro` | Je kunt vandaag zelf aan de slag, gratis. Wil je hulp bij de eerste keer, dan kom ik naar je school. | You can get started today, for free. If you would like help the first time, I can come to your school. |
+| `teacherLanding.workshops.intro` | Je kunt vandaag zelf aan de slag, gratis. Wil je hulp bij de eerste keer? <name>Bert van Uffelen</name>, muziekdocent en maker van SoundScout, komt naar je school. | You can get started today, for free. Would you like help the first time? <name>Bert van Uffelen</name>, music teacher and maker of SoundScout, can come to your school. |
 | `teacherLanding.workshops.class.title` | Voor je klas | For your class |
 | `teacherLanding.workshops.class.meta` | Geluidenjagers · 60 minuten · groep 5 t/m 8 | Soundhunters · 60 minutes · ages 8 to 12 |
-| `teacherLanding.workshops.class.text` | Ik geef de les, jij kijkt mee. Je leerlingen verzamelen geluiden en maken er een eigen soundscape van. | I teach the lesson while you watch. Your pupils collect sounds and turn them into a soundscape of their own. |
+| `teacherLanding.workshops.class.text` | Bert geeft de les, jij kijkt mee. Je leerlingen verzamelen geluiden en maken er een eigen soundscape van. | Bert teaches the lesson while you watch. Your pupils collect sounds and turn them into a soundscape of their own. |
 | `teacherLanding.workshops.class.cta` | Bekijk Geluidenjagers | View Soundhunters |
 | `teacherLanding.workshops.team.title` | Voor je team | For your team |
 | `teacherLanding.workshops.team.meta` | Op maat · bij jullie op school | Custom · at your school |
-| `teacherLanding.workshops.team.text` | Van een korte teamsessie tot een hele studiedag over muziek en technologie. Vertel erbij dat je met SoundScout wilt werken, dan bepalen we samen de invulling. | From a short team session to a full study day on music and technology. Mention that you want to work with SoundScout and we will decide on the content together. |
+| `teacherLanding.workshops.team.text` | Van een korte teamsessie tot een hele studiedag over muziek en technologie. Vertel erbij dat je met SoundScout wilt werken, dan bepalen jullie samen met Bert de invulling. | From a short team session to a full study day on music and technology. Mention that you want to work with SoundScout and you will decide on the content together with Bert. |
 | `teacherLanding.workshops.team.cta` | Bekijk de training op maat | View custom training |
-| `teacherLanding.workshops.maker` | <name>Bert van Uffelen</name>, muziekdocent en maker van SoundScout. De workshops staan op bertvanuffelen.nl. | <name>Bert van Uffelen</name>, music teacher and maker of SoundScout. The workshops are on bertvanuffelen.nl. |
+| `teacherLanding.workshops.site` | De workshops staan op bertvanuffelen.nl. | The workshops are on bertvanuffelen.nl. |
 | `teacherLanding.workshops.newTab` | opent in een nieuw tabblad | opens in a new tab |
 | `teacherLanding.trust.noAccounts` | Geen leerlingaccounts nodig | No student accounts needed |
 | `teacherLanding.trust.byTeacher` | Gemaakt door een muziekdocent | Made by a music teacher |
