@@ -87,6 +87,60 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
 - In een **edit** werkt "2K" niet: een edit houdt de resolutie van de upload.
 - Een Gemini-edit van een Higgsfield-basis werkt goed en kost geen credits.
 
+## Een cast-lid in een hoofdrol-kostuum (Sint, kerstman)
+
+Een thema met een hoofdfiguur krijgt **geen zevende robot**: één van de zes speelt de rol
+(Bolt was de Sint, Mossy de kerstman). Kies het lid waarvan bouw en kleur de rol al dragen.
+- Maak **eerst één los kostuumportret** (`--aspect-ratio 1:1`) uit het cast-portret, laat
+  Bert het goedkeuren en bewaar het in `.thema-studio/{themeId}/stijlanker/`, niet in
+  `reference/cast/`: het is een kostuum, geen nieuw cast-lid. Dat portret gaat daarna mee
+  als referentie.
+- **Het herkenningsteken blijft zichtbaar door het kostuum heen** (Bolts antenne recht
+  omhoog door de mijter, zijn borstmeter in de open cape, Mossy's sprietje door de muts).
+  Schrijf het in elke prompt en controleer het bij elke versie: het verdwijnt bij een edit.
+- **"Plain" is niet genoeg voor een hoofddeksel.** "Plain mitre with one gold band" gaf een
+  kruis of een "1". Schrijf wat erop staat én wat niet: *"front PLAIN RED, ONE horizontal
+  band along the bottom edge, NO vertical stripe, no symbol, antenna sticking straight up
+  out of the top"*.
+- **De hoofdfiguur staat op elk beeld hoogstens één keer.** Stuur zijn kostuumportret niet
+  mee bij een beeld waar hij niet in hoort, en zeg bij een kaart of praatplaat letterlijk
+  "exactly one …".
+- **Laat de kleur van de hoofdfiguur schaars.** Zijn er veel roestrode robots, dan valt de
+  rode Sint weg. Houd de 20 %-regel (A8) juist voor zíjn kleur streng aan.
+- Dragen de helpers een kostuum, zeg dan per beeld dat **elke** helper het draagt, elk in
+  een andere kleur. Anders draagt de helft niets, of allemaal hetzelfde.
+
+## Meer drukte komt uit een nieuwe generatie, niet uit een edit
+
+- Vraag je in een edit om "nog drukker", dan wordt het beeld juist leger: grotere figuren,
+  minder per kamer (praatplaat Sinterklaas, v3 en v4). Wil je meer drukte, **genereer
+  opnieuw** met een langere actielijst.
+- **Zet elke activiteit met naam in de prompt**, minstens 20-25 per locatie, en laat elke
+  activiteit een geluid maken (geen stille grappen). Een aantal alleen ("60-80 robots")
+  haalt de generator niet; een lijst wel. Zo ontstaat ook ruimte bij het zoeken naar geluiden.
+- Zet de vaste dichtheidszin **letterlijk bovenaan elke prompt** van een thema:
+  *"Extremely crowded wimmelbild, packed with activity in every corner, zero empty space.
+  Include many funny, clumsy robot mishaps, accidents, and chaotic situations fitting the
+  theme."*
+- Een doorsnede met losse kamers (praatplaat) wordt per kamer niet voller dan ~5-8 figuren.
+  Meer kamers geeft meer drukte dan meer figuren per kamer.
+
+## Cultuurgebonden thema's: de woorden sturen het beeld
+
+De generator volgt de woorden. Bij een thema rond een traditie (Sinterklaas, carnaval, een
+feest uit een andere cultuur) gelden de regels uit het themaplan, en deze altijd:
+- **Traditiewoorden komen nooit in een beeldprompt.** Beschrijf wat je ziet: "helper robots
+  in colourful page costumes", niet de naam van de figuur.
+- Alle robots houden het gewone schermgezicht, de hoofdfiguur ook: het gezicht is een
+  familietrek. Geen lippen, pruiken, oorringen of verf op een scherm.
+- Helpers in alle kleuren, bouwen en maten, en in gemengde rollen (sturen, uitvinden,
+  dirigeren). Geen rij gelijke dienaren achter één baas.
+- **Uitsnede-test** (checklist A11): snij een figuur uit tot hoofd en schouders. Leest de
+  uitsnede als "robot", dan is hij goed. Leest hij als "geschminkt gezicht in een kostuum",
+  dan is het beeld afgekeurd, wat er verder ook klopt.
+- Traditie-attributen met letters (chocoladeletters, naamkaartjes, een bootnaam) botsen met
+  de geen-tekst-regel: laat ze weg. Een boek is dicht.
+
 ## Bouw-drift bij personages
 
 Terugkerende personages verliezen hun bouw sneller dan hun kleur. Ziggy werd log en

@@ -1,5 +1,10 @@
 # Datamodel: wat een compleet thema omvat
 
+> **Let op (sinds V2, 02-12-2026):** een thema is nu één `manifest.json` in
+> `public/themes/{themeId}/`, geen vier TS-bestanden. De bron is `docs/v2/THEMES.md` en het
+> schema in `src/themes/manifest.ts`. Dit document beschrijft de oude vorm; gebruik het
+> alleen voor de betekenis van de velden en de asset-paden.
+
 Een thema = **4 TS-bestanden** + **registratie** + **i18n-keys** + **2 asset-mappen**.
 Praatplaten en storyboards zijn losse registries die via `themeId` koppelen.
 

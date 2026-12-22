@@ -56,6 +56,10 @@ uit [stijl-cast.md](reference/stijl-cast.md) over, en geef hun portretten mee al
 los portret (`--aspect-ratio 1:1`) → zijn akkoord → opslaan in `reference/cast/` → **spec in
 stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
 
+Speelt een cast-lid in dit thema een hoofdfiguur (de Sint, de kerstman), dan komt er geen
+zevende robot: maak één kostuumportret en bewaar het bij het thema. Recept en valkuilen:
+[gotchas.md](reference/gotchas.md) § "Een cast-lid in een hoofdrol-kostuum".
+
 ## Ankersysteem (stijlconsistentie binnen een reeks)
 
 - **Stuur nooit een scènebeeld mee als stijlreferentie**, ook niet met "style only" en ook

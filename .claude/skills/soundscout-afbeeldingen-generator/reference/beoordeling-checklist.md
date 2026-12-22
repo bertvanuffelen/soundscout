@@ -20,6 +20,7 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 | A8 | **Robot-diversiteit** (zie stijl-robots.md): brede kleurmix, geen kleur > ~20%, niet overwegend zilver/grijs; variatie in vorm (blik/android/chibi) en grootte; herkenbare robotfamilie |
 | A9 | **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd/wereld van het thema (piraten = hout/touw/canvas, géén moderne stalen machines); alleen de robots zijn futuristisch |
 | A10 | **Drukte gehaald**: het aantal zichtbare acties matcht de afspraak (extreem druk ≥30 · vol ~25 · medium ~18) |
+| A11 | **Alleen bij een thema met een hoofdfiguur of een traditie**: de hoofdfiguur staat er precies één keer en zijn herkenningsteken is zichtbaar (antenne, sprietje); en de **uitsnede-test**: elke helper leest op hoofd en schouders als "robot", niet als "geschminkt gezicht in een kostuum" (zie gotchas.md) |
 
 ## Praatplaat (extra)
 

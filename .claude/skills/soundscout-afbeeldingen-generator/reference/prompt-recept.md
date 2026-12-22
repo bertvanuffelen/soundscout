@@ -32,6 +32,11 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
   vaten — **géén moderne stalen machines**). Alleen de robots zelf zijn futuristisch.
 - Bij "extreem druk": zet in de prompt ook expliciet "extremely crowded, packed edge to
   edge, dozens of robots, fill every corner" zodat de generator de dichtheid echt haalt.
+- **Elke activiteit staat met naam in de prompt** (minstens 20-25 per locatie) en maakt een
+  hoorbaar geluid. Een aantal alleen haalt de generator niet; zie
+  [gotchas.md](gotchas.md) voor de vaste dichtheidszin.
+- **De zes cast-leden staan in elke locatie**, elk in een eigen activiteit (besluit Bert,
+  06-12-2026), met hun portretten als referentie.
 
 ## 2. Vaste prompt-opbouw (gem-skelet, in het Engels naar Higgsfield)
 

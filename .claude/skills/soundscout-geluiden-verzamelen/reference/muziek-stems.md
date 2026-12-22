@@ -79,6 +79,43 @@ Minimale set voor een thema: **fundament** (bas + drums) · **akkoorden** (skank
 **melodie** · **sfeer** (pad/fluit) · **percussie** (toon-neutraal). Daarna per locatie een
 eigen kleur.
 
+## Voorkeursroute: één nummer, stems eruit (bewezen bij Sinterklaas)
+
+Losse loops per locatie maken werkt, maar elke loop moet dan apart in tempo en toonsoort
+passen. Bij Sinterklaas ging het anders, en dat is sindsdien de voorkeur:
+
+1. **Bert maakt één Suno-nummer** met alle instrumenten van het thema erin, elk in een eigen
+   register (bas laag, koper laag-midden, piano midden, klokkenspel hoog, percussie zonder
+   toonhoogte). Jij schrijft de prompt uit het muziekcontract in het themaplan.
+2. **Bert haalt de stems eruit** in Suno en levert ze aan: één bestand per instrument.
+3. **Jij knipt álle stems op hetzelfde punt**: dezelfde 4 maten, hetzelfde begin en einde.
+   Meet het echte tempo op één stem (bij Sinterklaas 123,0 BPM: maat 1-4 = 0-7,806 s).
+4. **Jij rekt álle stems met dezelfde factor** naar exact 8,000 s, met behoud van toonhoogte
+   (`atempo`, bij Sinterklaas 0,9758), en zet de lengte daarna vast op **352.800 samples**
+   (44,1 kHz). `atempo` is niet op de sample nauwkeurig; vul dus aan en knip af.
+5. Verdeel de stems over de locaties: één of twee per plek, en **elke loop hoort bij een
+   muzikant die op de plaat te zien is** (de robot met de tuba, de piano in de huiskamer).
+
+Omdat alle stems uit hetzelfde nummer komen en gelijk geknipt en gerekt zijn, lopen ze
+onderling precies gelijk en stapelen ze vanzelf. Je hoeft geen harmonie te bewaken.
+
+**Let op**
+- Twee stems kunnen hetzelfde geluid bevatten ("drums (Snare)" en "trommel" verschilden
+  −91 dB). Vergelijk ze en gebruik er één.
+- Knip een loop alleen op de maatstreep. Stilte wegknippen verschuift de tel.
+- Geen lange fades op een loop: 3-5 ms, en alleen als de naad tikt. Een langere fade geeft
+  elke acht seconden een hoorbaar gat.
+- **Naadtest op de WAV**, niet op aan elkaar geplakte mp3's: speel drie kopieën achter
+  elkaar. Mp3's plakken voegt bij elke las opvulling toe en bewijst niets.
+- **Bewijs van de lengte**: decodeer de mp3 en tel de samples; het moeten er 352.800 zijn.
+  In de app decoderen alle loops dan met dezelfde duur.
+- **Rechten**: de muziek valt onder Berts Suno-abonnement. Alleen bij een betaald plan
+  (Pro/Premier) liggen de rechten bij de maker. Zolang dat niet bevestigd is, meld je het
+  bij de livegang als open punt voor Bert, en zet je het in de bronvermelding.
+- **Plan het op tijd.** De loops vragen een nummer van Bert, en dat is bij Kerst niet vóór
+  de livegang gelukt. Een thema kan zonder loops live; zeg dat dan hardop en leg de
+  verdeling per locatie vast in het themaplan, zodat het later zo ingevoegd kan worden.
+
 ## Aanleveren en verwerken
 
 1. Bert levert de Suno-downloads (mp3/wav).
