@@ -205,6 +205,7 @@ describe('REST-bron', () => {
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(url.startsWith(`${SUPA}/rest/v1/published_themes?select=`)).toBe(true);
     expect((init.headers as Record<string, string>).apikey).toBe('anon');
+    expect(init.headers).not.toHaveProperty('Authorization');
   });
 
   it('herkent een ontbrekende migratie (PostgREST 404 / PGRST205 / 42P01)', async () => {
