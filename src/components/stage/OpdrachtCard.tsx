@@ -9,6 +9,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ClipboardList, ChevronDown, ChevronUp, Clock } from 'lucide-react';
+import { localizeCard, localizeDuration } from '../../lib/builtinLessonText';
 import type { ClassSession } from '../../types';
 
 interface OpdrachtCardProps {
@@ -20,7 +21,7 @@ export function OpdrachtCard({ session }: OpdrachtCardProps) {
   const [open, setOpen] = useState(false);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
 
-  const own = session.card && (session.card.title || session.card.bullets.length > 0) ? session.card : null;
+  const own = session.card && (session.card.title || session.card.bullets.length > 0) ? localizeCard(t, session.card) : null;
   const base = `assignmentCards.defaults.${session.assignmentType}`;
   const rawDefault: unknown = t(`${base}.bullets`, { returnObjects: true });
   const bullets = own
@@ -65,7 +66,7 @@ export function OpdrachtCard({ session }: OpdrachtCardProps) {
           {session.durationLabel && (
             <span className="flex items-center gap-1.5 text-sm font-semibold text-text-main mt-1">
               <Clock className="w-4 h-4 text-accent-700" aria-hidden="true" />
-              {t('podium.assignment.time', { label: session.durationLabel })}
+              {t('podium.assignment.time', { label: localizeDuration(t, session.durationLabel) })}
             </span>
           )}
         </div>

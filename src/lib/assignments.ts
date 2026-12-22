@@ -10,6 +10,7 @@
  */
 
 import { getSupabase } from './supabase';
+import { localizePraatplaatName } from './builtinLessonText';
 import { withTimeout, TimeoutError } from '../utils/withTimeout';
 import { ERR_RATE_LIMIT, matchesError } from './supabaseErrors';
 import { sanitizeError } from '../utils/errorSanitize';
@@ -308,7 +309,7 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
         showSpots,
         praatplaat: {
           id: String(payload.praatplaat_id ?? ''),
-          name: (payload.name as string) || '',
+          name: localizePraatplaatName(i18n.t, (payload.name as string) || ''),
           imageUrl: (payload.image_url as string) || '',
           themeId: (payload.theme_id as string) || '',
           locationId: (payload.location_id as string) || '',
@@ -520,7 +521,7 @@ function mapAssignmentRow(row: RawAssignmentRow): ClassAssignmentRow {
     assignmentName = getJoinedName(row.templates, 'Template');
     // Template-preview vergt composition_data (niet in deze metadata-fetch) → geen image.
   } else if (type === 'praatplaat') {
-    assignmentName = getJoinedName(row.praatplaten, 'Praatplaat');
+    assignmentName = localizePraatplaatName(i18n.t, getJoinedName(row.praatplaten, 'Praatplaat'));
     imageUrl = getJoinedImage(row.praatplaten);
   } else if (type === 'storyboard') {
     assignmentName = storyboardDisplayName(row.storyboard_ref);

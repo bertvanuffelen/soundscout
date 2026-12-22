@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Loader2 } from 'lucide-react';
 import { getActiveAssignment, type ActiveAssignment } from '../../../lib/assignments';
+import { localizeCard, localizeDuration } from '../../../lib/builtinLessonText';
 import { Modal } from '../../ui/Modal';
 import { StudentPreview } from '../wizard/StudentPreview';
 
@@ -46,6 +47,7 @@ export function StudentViewModal({ isOpen, onClose, classCode }: StudentViewModa
   let content = <div className="py-10 text-center"><Loader2 className="w-6 h-6 text-accent-500 animate-spin mx-auto" aria-hidden="true" /></div>;
   if (!loading && data) {
     const { title, imageUrl } = titleAndImage(data, t);
+    const card = data.card ? localizeCard(t, data.card) : null;
     const defaults = t(`assignmentCards.defaults.${data.type}.bullets`, { returnObjects: true }) as unknown;
     content = (
       <div className="flex justify-center">
@@ -53,9 +55,9 @@ export function StudentViewModal({ isOpen, onClose, classCode }: StudentViewModa
           title={title}
           imageUrl={imageUrl}
           type={data.type}
-          cardTitle={data.card?.title ?? t(`assignmentCards.defaults.${data.type}.title`)}
-          bullets={data.card?.bullets ?? (Array.isArray(defaults) ? defaults.map(String) : [])}
-          durationLabel={data.durationLabel ?? undefined}
+          cardTitle={card?.title ?? t(`assignmentCards.defaults.${data.type}.title`)}
+          bullets={card?.bullets ?? (Array.isArray(defaults) ? defaults.map(String) : [])}
+          durationLabel={data.durationLabel ? localizeDuration(t, data.durationLabel) : undefined}
         />
       </div>
     );
