@@ -252,7 +252,7 @@ opnieuw bouwen en uploaden (of, bij de SQL-regels, een migratie draaien).
 |---|---|---|
 | **Thema zichtbaar voor iedereen** | `src/data/themes/{thema}/index.ts` → `isPublic` | `true` = staat in de themakiezer, `false` = alleen via `?theme={id}` |
 | **Thema alleen in een seizoen** | zelfde bestand → `activeFrom` / `activeUntil` (`'MM-DD'`) | Beide weglaten = altijd beschikbaar; venster over de jaargrens mag (`'11-15'` → `'01-15'`). Leerling-kiezers verbergen buiten-seizoen thema's, docent-kiezers tonen ze mét badge (`isThemeInSeason` in `src/data/themes/index.ts`) |
-| **Welke leskaarten op `/teacher` staan** | `src/pages/TeacherLandingPage.tsx` → `LANDING_LESSON_KEYS` | Lijst van `builtin_key`s, in deze volgorde getoond |
+| **Welke leskaarten op `/teacher` staan** | `src/lib/landingLessons.ts` → `LANDING_LESSONS` | Lijst van `builtin_key`s, in deze volgorde getoond. Een les met een `themeId` verschijnt en verdwijnt vanzelf met het seizoen van dat thema |
 | **Welke statische lespagina's bestaan** (`/les/<key>`) | `scripts/generate-les-pages.mjs` + `public/les/` | Draait automatisch bij `npm run build` (prebuild) |
 | **Praatplaten die de docent kan activeren** | `src/data/praatplaatCatalog.ts` (+ `src/data/praatplaatImages.ts`) | `availableFor: 'teacher' \| 'student' \| 'both'` bepaalt waar een plaat opduikt |
 | **Storyboards** | `src/data/storyboards.ts` + `/public/images/storyboards/{id}/` | Registry-entry + i18n-teksten onder `storyboards.{id}.*` |
