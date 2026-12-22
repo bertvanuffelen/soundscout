@@ -274,7 +274,7 @@ export const Clip = memo(function Clip({
           // anders na 150ms de hele clip i.p.v. de greep (telefoon, test 06-12)
           onTouchStart={(e) => e.stopPropagation()}
           onMouseDown={(e) => e.stopPropagation()}
-          className="absolute right-0 top-0 bottom-0 w-4 sm:w-2 phone:w-5 cursor-ew-resize z-30
+          className="absolute right-0 top-0 bottom-0 w-4 sm:w-2 pointer-coarse:w-5 pointer-coarse:max-w-[40%] phone:w-5 phone:max-w-none cursor-ew-resize z-30
                      hover:bg-white/30 active:bg-white/50 transition-colors
                      after:absolute after:content-[''] after:-inset-x-2 after:inset-y-0"
           style={{ touchAction: 'none' }}
