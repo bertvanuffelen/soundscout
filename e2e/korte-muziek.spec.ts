@@ -45,3 +45,63 @@ test('podium: na korte muziek komen beeld 2, 3 en 4 in stilte', async ({ page })
     expect(duration).toBeLessThan(3800);
   }
 });
+
+/** Exporteert een echte video en leest duur en beeld per seconde terug */
+async function exportVideo(page: Page, times: number[], startBeats: number[]) {
+  return page.evaluate(async ({ times, startBeats }) => {
+    const { exportToVideo } = await import('/src/utils/videoExport.ts' as string);
+    const { useTimelineStore } = await import('/src/stores/timelineStore.ts' as string);
+    const { useLibraryStore } = await import('/src/stores/libraryStore.ts' as string);
+    const { useAppStore } = await import('/src/stores/appStore.ts' as string);
+    const { generateClipEvents, playbackEndBeat } = await import('/src/services/audioEvents.ts' as string);
+    const samples = useLibraryStore.getState().librarySamples;
+    startBeats.forEach((startBeat, i) => useTimelineStore.getState().addClip(
+      1, { id: `extra-${i}`, sampleId: samples[0].id, startBeat, trimStart: 0, trimEnd: 1 }, samples,
+    ));
+    const { tracks, totalBeats, sections, bpm } = useTimelineStore.getState();
+    const storyboard = useAppStore.getState().activeStoryboard;
+    const result = await exportToVideo(storyboard, tracks, samples, totalBeats, sections, { width: 320, height: 180, fps: 10, bpm });
+
+    const video = document.createElement('video');
+    video.muted = true;
+    video.src = URL.createObjectURL(result.blob);
+    await new Promise((ok, no) => { video.onloadeddata = ok; video.onerror = no; });
+    const g = Object.assign(document.createElement('canvas'), { width: 32, height: 18 }).getContext('2d', { willReadFrequently: true })!;
+    const pixels = (source: CanvasImageSource) => { g.drawImage(source, 0, 0, 32, 18); return g.getImageData(0, 0, 32, 18).data; };
+    const refs: Uint8ClampedArray[] = [];
+    for (const { url } of storyboard.images) {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      refs.push(pixels(image));
+    }
+    const images: number[] = [];
+    const musicEnd = (playbackEndBeat(generateClipEvents(tracks, samples, { bpm })) / bpm) * 60;
+    for (const t of times) {
+      await new Promise((ok) => { video.onseeked = ok; video.currentTime = t < 0 ? musicEnd - t : t; });
+      const frame = pixels(video);
+      const diffs = refs.map((ref) => ref.reduce((sum, value, i) => sum + Math.abs(value - frame[i]), 0));
+      images.push(diffs.indexOf(Math.min(...diffs)) + 1);
+    }
+    return { duration: video.duration, musicEnd, storyEnd: (totalBeats / bpm) * 60, images };
+  }, { times, startBeats });
+}
+
+test('video: korte muziek duurt even lang als het podium', async ({ page }) => {
+  await shortMusicOnStage(page);
+  // Negatief = zoveel seconden na het einde van de muziek
+  const video = await exportVideo(page, [0.3, -1, -4, -7], []);
+  console.log('korte muziek', JSON.stringify(video));
+  expect(video.images).toEqual([1, 2, 3, 4]);
+  expect(Math.abs(video.duration - (video.musicEnd + 9))).toBeLessThan(0.3);
+});
+
+test('video: muziek tot het eind houdt elk beeld zijn volle tijd', async ({ page }) => {
+  test.setTimeout(120_000);
+  await shortMusicOnStage(page);
+  const video = await exportVideo(page, [1, 20, 40, 60], [126]);
+  console.log('lange muziek', JSON.stringify(video));
+  expect(video.images).toEqual([1, 2, 3, 4]);
+  expect(video.musicEnd).toBeGreaterThanOrEqual(video.storyEnd);
+  expect(Math.abs(video.duration - (video.musicEnd + 0.5))).toBeLessThan(0.3);
+});

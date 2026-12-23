@@ -104,7 +104,7 @@ AudioService (singleton)
 
 **Playback flow**: `scheduleTimeline()` creates a `Tone.Part` with all clip events (each carrying `trackIndex` + `effects` config) → `play(fromBeat)` starts transport. Part callback calls `createOnDemandPlayer()` per event. For seek (fromBeat > 0), a **hybrid approach** is used: clips already active at the seek position are started directly via `startActiveClips()` (which also creates on-demand players), while future clips play via `Tone.Part`.
 
-**Stille staart (muziek korter dan het verhaal)**: na `scheduleTimeline()` geven het podium (`StageVisual`) en `useCompositionPlayback` (optie `storyboardImageCount`; digibord, delen, klasgenoten) de starttellen van de beelden door met `audioService.setStoryboardImages()`. Beelden die pas ná het hoorbare einde komen, blijven elk `SILENT_IMAGE_SECONDS` (3 s) staan; daarna pas auto-stop en `onEnded` (doorspelen). De motor telt door, maar `getAudibleBeat()`/`getCurrentBeat()` geven dan de starttel van het beeld dat je ziet. Pure rekenregels in `src/utils/storytelling.ts`. Niet bij een loop, niet in de studio en niet in de video-export: die toont elk beeld zijn volle sectielengte.
+**Stille staart (muziek korter dan het verhaal)**: na `scheduleTimeline()` geven het podium (`StageVisual`) en `useCompositionPlayback` (optie `storyboardImageCount`; digibord, delen, klasgenoten) de starttellen van de beelden door met `audioService.setStoryboardImages()`. Beelden die pas ná het hoorbare einde komen, blijven elk `SILENT_IMAGE_SECONDS` (3 s) staan; daarna pas auto-stop en `onEnded` (doorspelen). De motor telt door, maar `getAudibleBeat()`/`getCurrentBeat()` geven dan de starttel van het beeld dat je ziet. Pure rekenregels in `src/utils/storytelling.ts`. Niet bij een loop en niet in de studio. De **video-export** gebruikt dezelfde regels (`playbackEndBeat` in `audioEvents.ts`, `buildSilentTail`, `computeImageTimeline(…, tail)`) en duurt dus even lang als het podium.
 
 **Track bus submix**: `Tone.Gain` buses (grow-only, één per track — `ensureTrackBuses(count)` groeit mee met `tracks.length` tot max 12) + 1 `Tone.Volume` master → Destination. Buses handle mute + solo (gain 0 or 1; `setSoloTrack` past gains live toe zonder reschedule). Track + clip volume is baked into per-clip on-demand players. Total permanent nodes: ~9 (vs 170+ before refactor).
 
@@ -133,7 +133,7 @@ AudioService (singleton)
 - **Primary**: WebCodecs + Mediabunny → MP4 (H.264 + AAC). Uses `CanvasSource` + `AudioBufferSource`.
 - **Fallback**: MediaRecorder → WebM (VP8 + Opus). Real-time rendering.
 - Engine detection tries H.264 profiles in order: Main (`avc1.4d0028`) → High (`avc1.640028`) → Baseline (`avc1.42001f`), with hardware-first then software-fallback for each. Not all GPUs support Baseline encoding despite it being the most compatible for playback.
-- Video duration = `Math.max(audioDuration, timelineDuration)` so silent storyboard sections are fully rendered.
+- Video duration = what the stage plays: audible end + 0.5s, or, when images are still to come, audible end + 3s per remaining image (see **Stille staart**). No music at all: the full timeline.
 - `useVideoExport` hook provides React interface (mirrors `useAudioExport` pattern).
 - Settings: 1920×1080, 4 Mbps video, 128 kbps audio, 30 fps, 0.5s crossfade between images.
 
