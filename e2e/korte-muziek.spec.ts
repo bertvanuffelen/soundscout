@@ -91,7 +91,6 @@ test('video: korte muziek duurt even lang als het podium', async ({ page }) => {
   await shortMusicOnStage(page);
   // Negatief = zoveel seconden na het einde van de muziek
   const video = await exportVideo(page, [0.3, -1, -4, -7], []);
-  console.log('korte muziek', JSON.stringify(video));
   expect(video.images).toEqual([1, 2, 3, 4]);
   expect(Math.abs(video.duration - (video.musicEnd + 9))).toBeLessThan(0.3);
 });
@@ -100,7 +99,6 @@ test('video: muziek tot het eind houdt elk beeld zijn volle tijd', async ({ page
   test.setTimeout(120_000);
   await shortMusicOnStage(page);
   const video = await exportVideo(page, [1, 20, 40, 60], [126]);
-  console.log('lange muziek', JSON.stringify(video));
   expect(video.images).toEqual([1, 2, 3, 4]);
   expect(video.musicEnd).toBeGreaterThanOrEqual(video.storyEnd);
   expect(Math.abs(video.duration - (video.musicEnd + 0.5))).toBeLessThan(0.3);
