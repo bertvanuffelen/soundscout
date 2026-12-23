@@ -1,0 +1,16 @@
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#0f172a;max-width:520px">
+{{ if eq .Data.lang "en" }}
+<p>Hi {{ .Data.display_name }},</p>
+<p>You created a teacher account on soundscout.nl. Click the button to confirm your email address. Then you can start right away.</p>
+<p style="margin:24px 0"><a href="{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=email" style="display:inline-block;background:#fbbf24;color:#0f172a;font-weight:bold;text-decoration:none;padding:14px 28px;border-radius:999px">Confirm my email address</a></p>
+<p>Button not working? Copy this link:<br><span style="word-break:break-all">{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=email</span></p>
+<p>Didn't ask for this? Then there is nothing you need to do.</p>
+{{ else }}
+<p>Hoi {{ .Data.display_name }},</p>
+<p>Je hebt een docentaccount gemaakt op soundscout.nl. Klik op de knop om je e-mailadres te bevestigen. Daarna kun je meteen beginnen.</p>
+<p style="margin:24px 0"><a href="{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=email" style="display:inline-block;background:#fbbf24;color:#0f172a;font-weight:bold;text-decoration:none;padding:14px 28px;border-radius:999px">Bevestig mijn e-mailadres</a></p>
+<p>Werkt de knop niet? Kopieer dan deze link:<br><span style="word-break:break-all">{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=email</span></p>
+<p>Heb je dit niet aangevraagd? Dan hoef je niets te doen.</p>
+{{ end }}
+<p>SoundScout</p>
+</div>
