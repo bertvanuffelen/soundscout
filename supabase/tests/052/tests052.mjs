@@ -79,6 +79,29 @@ const share = async (db, row) => { await as(db, OWNER, `select * from share_clas
 const album = async (db, code) => (await as(db, 'anon', `select get_shared_class_album('${code}') v`))[0].v.submissions.map((s) => s.student_name).sort().join(',');
 const previous = async (db, args) => (await as(db, OWNER, `select * from get_previous_lesson(p_class_id=>'${CLASS}', ${args})`))[0] ?? null;
 
+// Compositieopdrachten (src/opdrachten): zelfde functies, met een eigen kenmerk en
+// een leerlingkaart die de app als docent aanmaakt (ensureDerivedCard).
+test('C1', 'compositieopdracht: eigen les naast een zelf samengestelde met dezelfde bron, hervat op kenmerk', async () => {
+  const db = await freshDb();
+  const key = 'op:stilte:basis:free';
+  const card = (await as(db, OWNER, `insert into assignment_cards(teacher_id, title, bullets, is_derived)
+    values ('${OWNER}', 'De stilte', '["Kies vier geluiden."]', true) returning id`))[0].id;
+  const own = await compose(db, 'free'); await submit(db, 'Een', await current(db));
+  const start = async (extra = '') => (await as(db, OWNER,
+    `select activate_assignment(p_class_id=>'${CLASS}', p_free_theme_id=>'basis', p_card_id=>'${card}', p_lesson_key=>'${key}'${extra}) v`))[0].v;
+  const les = await start(); const a = await current(db);
+  check(les !== own, 'deelt de rij van de eigen les');
+  check(a.card.title === 'De stilte', JSON.stringify(a.card));
+  await submit(db, 'Twee', a);
+  check(await names(db, own) === 'Een' && await names(db, les) === 'Twee', 'werk door elkaar');
+  const found = await as(db, OWNER, `select ca.id, (select count(*) from submissions s where s.class_assignment_id = ca.id and s.submitted_at is not null) n
+    from class_assignments ca where ca.class_id='${CLASS}' and ca.lesson_key='${key}'`);
+  check(found.length === 1 && found[0].id === les && Number(found[0].n) === 1, JSON.stringify(found));
+  check((await as(db, OTHER, `select id from class_assignments where lesson_key='${key}'`)).length === 0, 'ander ziet de les');
+  check(await start() === les, 'niet hervat');
+  check(await start(', p_new_lesson=>true') !== les, 'nieuwe les hergebruikt de rij');
+});
+
 for (const type of TYPES) {
   test(`L-${type}`, `${type}: twee lessen met dezelfde bron blijven gescheiden`, async () => {
     const db = await freshDb();

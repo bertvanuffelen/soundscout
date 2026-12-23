@@ -1,0 +1,80 @@
+{
+  "grouping": "Tweetallen",
+  "goals": [
+    "Je laat de spanning groeien met geluid en zet daarna een bewuste stilte.",
+    "Je luistert terug, verandert één ding en zegt waarom.",
+    "Je wijst aan waar het in een soundscape spannend wordt en vertelt waardoor."
+  ],
+  "subject": {
+    "text": "Vorm: spanning opbouwen, stilte, ontlading.",
+    "words": ["opbouw", "stilte", "spanning"],
+    "background": "Dezelfde stilte kan langer of spannender lijken door de muziek eromheen. De opbouw maakt dus de stilte."
+  },
+  "story": "Er staat iets te gebeuren, iedereen houdt de adem in, en dan gebeurt het.",
+  "ways": {
+    "storyboard": { "when": "Kies dit als je klas steun heeft aan beelden.", "how": "Leerlingen maken muziek bij het beeld, van opbouw naar stilte." },
+    "praatplaat": { "when": "Kies dit als je samen één spannend beeld wilt laten horen.", "how": "Elk tweetal kiest een plek waar iets staat te gebeuren." },
+    "free": { "when": "Kies dit als de klas al ervaring heeft.", "how": "Leerlingen krijgen alleen de zin \"er staat iets te gebeuren\" en bedenken zelf wat." }
+  },
+  "before": {
+    "minutes": 10,
+    "title": "Eerst zonder scherm",
+    "steps": [
+      "Iedereen roffelt zacht met de vingers op tafel. Gaat jouw hand omhoog, dan wordt het sterker.",
+      "Jouw hand sluit: iedereen is meteen stil. Tel in gedachten tot drie en geef dan samen één klap.",
+      "Doe het nog twee keer, met een heel korte en een heel lange stilte. Laat daarna een leerling dirigeren.",
+      "Vraag: \"Welke stilte was het spannendst? Wat hoorde je daarvoor?\""
+    ]
+  },
+  "make": {
+    "minutes": 35,
+    "phases": [
+      { "name": "Verkennen", "minutes": 8, "pupils": "Geluiden verzamelen en beluisteren. Vier kiezen.", "teacher": "Zet een timer. Vraag: \"Welk geluid maakt het spannend?\"" },
+      { "name": "Versie 1", "minutes": 12, "pupils": "De opbouw, de stilte en de ontlading op de tijdlijn zetten.", "teacher": "Loop rond. Vraag: \"Hoe hoor ik dat er iets gaat gebeuren?\"" },
+      { "name": "Luisteren", "minutes": 5, "pupils": "Twee tweetallen luisteren naar elkaar en wijzen aan waar het spannend werd.", "teacher": "Bewaak dat ze eerst zeggen wat ze horen, daarna pas een tip." },
+      { "name": "Versie 2", "minutes": 10, "pupils": "Eén ding veranderen, vergelijken en inleveren.", "teacher": "Vraag: \"Wat is er nu anders? Is de stilte spannender geworden?\"" }
+    ],
+    "sounds": { "before": "Voor de opbouw", "after": "Na de stilte" },
+    "soundsNote": "Eén of twee lege maten is een goede stilte. Let op galm en lange geluiden: het is pas stil als er niets meer doorklinkt.",
+    "easier": "Drie geluiden. Begin met één geluid en zet er steeds één bij.",
+    "harder": "Maak twee stiltes. Na de eerste gebeurt er niets. Hoe fop je de luisteraar? Dit past ook bij groep 7 en 8."
+  },
+  "example": {
+    "label": "Tijdlijn van twaalf maten: zeven maten opbouw, twee maten stilte, drie maten ontlading",
+    "parts": [
+      { "name": "Opbouw", "bars": 7 },
+      { "name": "Stilte", "bars": 2 },
+      { "name": "Ontlading", "bars": 3 }
+    ]
+  },
+  "review": {
+    "minutes": 15,
+    "steps": [
+      "Presenteer drie soundscapes. De klas luistert met de ogen dicht en steekt een hand op zodra het spannend wordt.",
+      "Luister er één nog een keer, nu met de montagelijn in beeld. De klas ziet de stilte als lege plek.",
+      "Stel drie vragen: \"Wat hoorde je?\" \"Waardoor werd het spannend?\" \"Wat zou er gebeuren als de stilte korter was?\"",
+      "Elk tweetal maakt de zin af: \"Wij hebben ... veranderd, want nu ...\""
+    ],
+    "rubric": [
+      { "name": "Opbouw", "levels": ["De geluiden volgen elkaar op.", "Het wordt hoorbaar drukker of sterker.", "De opbouw stuurt je echt naar de stilte toe."] },
+      { "name": "Stilte", "levels": ["De stilte lijkt toevallig.", "De stilte zit bewust vlak voor de ontlading.", "De lengte is gekozen en ze leggen uit waarom."] },
+      { "name": "Versie 2", "levels": ["Er is iets veranderd.", "Ze zeggen wat er veranderd is.", "Ze leggen uit wat je daardoor anders hoort."] }
+    ]
+  },
+  "teacherDoes": [
+    { "when": "Na de opdracht vooraf", "what": "Code op het bord. Dan begint iedereen tegelijk." },
+    { "when": "Tijdens het presenteren", "what": "Doorspelen uit. Montagelijn eerst dicht, daarna open." },
+    { "when": "Na de les", "what": "Feedback met de sticker \"Mooie opbouw!\"." }
+  ],
+  "background": {
+    "picrat": {
+      "creative": { "amplifies": "Versie 1 en versie 2" },
+      "interactive": { "amplifies": "Verkennen en samen luisteren" }
+    },
+    "notes": [
+      "De app voegt toe dat je exact terugluistert en één ding verandert, terwijl de rest gelijk blijft.",
+      "Kerndoelen 54 en 55.",
+      "Bron over stilte: Margulis, 2007."
+    ]
+  }
+}

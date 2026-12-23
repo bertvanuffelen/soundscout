@@ -1,0 +1,80 @@
+{
+  "grouping": "In pairs",
+  "goals": [
+    "You build up tension with sound and then place a deliberate silence.",
+    "You listen back, change one thing and say why.",
+    "You point out where a soundscape becomes exciting and explain what causes it."
+  ],
+  "subject": {
+    "text": "Form: building tension, silence, release.",
+    "words": ["build-up", "silence", "tension"],
+    "background": "The same silence can seem longer or more exciting because of the music around it. So it is the build-up that makes the silence."
+  },
+  "story": "Something is about to happen, everyone holds their breath, and then it happens.",
+  "ways": {
+    "storyboard": { "when": "Choose this if pictures help your class.", "how": "Students make music for the picture, from build-up to silence." },
+    "praatplaat": { "when": "Choose this if you want to bring one exciting picture to life together.", "how": "Each pair picks a spot where something is about to happen." },
+    "free": { "when": "Choose this if your class already has some experience.", "how": "Students only get the line \"something is about to happen\" and decide for themselves what it is." }
+  },
+  "before": {
+    "minutes": 10,
+    "title": "First, without a screen",
+    "steps": [
+      "Everyone drums softly on the table with their fingers. When you raise your hand, it gets louder.",
+      "You close your hand: everyone is silent at once. Count to three in your head, then all clap once together.",
+      "Do it twice more, with a very short and a very long silence. Then let a student conduct.",
+      "Ask: \"Which silence was the most exciting? What did you hear before it?\""
+    ]
+  },
+  "make": {
+    "minutes": 35,
+    "phases": [
+      { "name": "Explore", "minutes": 8, "pupils": "Collect sounds and listen to them. Choose four.", "teacher": "Set a timer. Ask: \"Which sound makes it exciting?\"" },
+      { "name": "Version 1", "minutes": 12, "pupils": "Put the build-up, the silence and the release on the timeline.", "teacher": "Walk around. Ask: \"How can I hear that something is about to happen?\"" },
+      { "name": "Listen", "minutes": 5, "pupils": "Two pairs listen to each other and point out where it became exciting.", "teacher": "Make sure they first say what they hear, and only then give a tip." },
+      { "name": "Version 2", "minutes": 10, "pupils": "Change one thing, compare and hand in.", "teacher": "Ask: \"What is different now? Has the silence become more exciting?\"" }
+    ],
+    "sounds": { "before": "For the build-up", "after": "After the silence" },
+    "soundsNote": "One or two empty bars make a good silence. Watch out for reverb and long sounds: it is only silent when nothing is still ringing.",
+    "easier": "Three sounds. Start with one sound and add one more each time.",
+    "harder": "Make two silences. After the first one, nothing happens. How do you fool the listener? This also suits ages 10-12."
+  },
+  "example": {
+    "label": "Timeline of twelve bars: seven bars of build-up, two bars of silence, three bars of release",
+    "parts": [
+      { "name": "Build-up", "bars": 7 },
+      { "name": "Silence", "bars": 2 },
+      { "name": "Release", "bars": 3 }
+    ]
+  },
+  "review": {
+    "minutes": 15,
+    "steps": [
+      "Present three soundscapes. The class listens with eyes closed and raises a hand as soon as it becomes exciting.",
+      "Listen to one of them again, now with the timeline strip on screen. The class sees the silence as an empty space.",
+      "Ask three questions: \"What did you hear?\" \"What made it exciting?\" \"What would happen if the silence were shorter?\"",
+      "Each pair completes the sentence: \"We changed ..., because now ...\""
+    ],
+    "rubric": [
+      { "name": "Build-up", "levels": ["The sounds follow one another.", "You can hear it getting busier or louder.", "The build-up really leads you to the silence."] },
+      { "name": "Silence", "levels": ["The silence seems accidental.", "The silence is placed deliberately, right before the release.", "They chose the length and explain why."] },
+      { "name": "Version 2", "levels": ["Something has changed.", "They say what has changed.", "They explain what you hear differently because of it."] }
+    ]
+  },
+  "teacherDoes": [
+    { "when": "After the warm-up", "what": "Code on the board. Then everyone starts at the same time." },
+    { "when": "While presenting", "what": "\"Play through\" off. Timeline strip hidden first, then shown." },
+    { "when": "After the lesson", "what": "Feedback with the sticker \"Nice build-up!\"." }
+  ],
+  "background": {
+    "picrat": {
+      "creative": { "amplifies": "Version 1 and version 2" },
+      "interactive": { "amplifies": "Exploring and listening together" }
+    },
+    "notes": [
+      "What the app adds: you can listen back exactly and change one thing while the rest stays the same.",
+      "Dutch core objectives 54 and 55.",
+      "Source on silence: Margulis, 2007."
+    ]
+  }
+}

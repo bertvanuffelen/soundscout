@@ -7,6 +7,7 @@
 
 import { getSupabase } from './supabase';
 import { ERR_RATE_LIMIT, matchesError } from './supabaseErrors';
+import { withLessonKey } from './assignments';
 import { withTimeout } from '../utils/withTimeout';
 import { generateRandomName } from '../utils/randomNames';
 import { sanitizeError } from '../utils/errorSanitize';
@@ -96,9 +97,10 @@ export async function activatePraatplaatFromCatalog(
   entry: { name: string; themeId: string; locationId: string; imageUrl: string },
   cardId?: string | null,
   newLesson?: boolean,
+  lessonKey?: string,
 ): Promise<string> {
   const supabase = await getSupabase();
-  const { data, error } = await withTimeout(
+  const { data, error } = await withLessonKey(lessonKey, (keyArg) => withTimeout(
     supabase.rpc('activate_praatplaat_from_catalog', {
       p_class_id: classId,
       p_name: entry.name.trim(),
@@ -108,10 +110,11 @@ export async function activatePraatplaatFromCatalog(
       p_card_id: cardId || null,
       // Alleen als het nodig is: vóór migratie 052 bestaat de parameter niet
       ...(newLesson ? { p_new_lesson: true } : {}),
+      ...keyArg,
     }),
     20_000,
     'errors.networkTimeout'
-  );
+  ));
 
   if (error) {
     logger.error('Fout bij activeren praatplaat uit catalogus:', sanitizeError(error));

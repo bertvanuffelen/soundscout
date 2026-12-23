@@ -459,7 +459,7 @@ function StoryboardBody({ storyboard, showDescription }: { storyboard: Assignmen
   );
 }
 
-function FreeBody({ free, showDescription }: { free: { themeId: string; themeName: string }; showDescription: boolean }) {
+function FreeBody({ free, showDescription }: { free: { themeId: string; themeName: string; title?: string }; showDescription: boolean }) {
   const { t, i18n } = useTranslation();
   const theme = getThemeSummary(free.themeId);
   const preview = theme ? getThemeCoverImage(theme, i18n.language) : null;
@@ -474,7 +474,7 @@ function FreeBody({ free, showDescription }: { free: { themeId: string; themeNam
             {t('assignmentLanding.free.kind')}
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold text-white md:text-text-main truncate">
-            {free.themeName}
+            {free.title ?? free.themeName}
           </h1>
         </div>
       </div>

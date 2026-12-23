@@ -11,6 +11,7 @@
 
 import { getSupabase } from './supabase';
 import { localizePraatplaatName } from './builtinLessonText';
+import { localizeOpdrachtTitle } from '../opdrachten';
 import { withTimeout, TimeoutError } from '../utils/withTimeout';
 import { ERR_RATE_LIMIT, matchesError, isMissingDatabaseObject } from './supabaseErrors';
 import { sanitizeError } from '../utils/errorSanitize';
@@ -86,6 +87,8 @@ export interface ActiveAssignment {
     themeId: string;
     /** Leesbare themanaam (vertaald) */
     themeName: string;
+    /** Titel, als dit een compositieopdracht uit Lesideeën is */
+    title?: string;
   };
 }
 
@@ -110,7 +113,7 @@ export function assignmentDisplayName(type: AssignmentType, ref: string, serverN
 export function activeAssignmentName(assignment: ActiveAssignment): string {
   return assignment.storyboard
     ? i18n.t(assignment.storyboard.nameKey)
-    : assignment.free?.themeName ?? assignment.template?.name ?? assignment.praatplaat?.name ?? '';
+    : assignment.free?.title ?? assignment.free?.themeName ?? assignment.template?.name ?? assignment.praatplaat?.name ?? '';
 }
 
 /** Class assignment row for teacher dashboard */
@@ -155,6 +158,15 @@ function resolveStoryboardRef(ref: string | null | undefined): AssignmentStorybo
     imageCount: found.storyboard.images.length,
     themeId: found.themeId,
   };
+}
+
+/**
+ * Titel van een compositieopdracht bij de vormen vrij en praatplaat. Die
+ * bewaren zelf geen titel (vrij) of de naam van een eerdere les met dezelfde
+ * plaat (praatplaat), dus de leerlingkaart vertelt welke opdracht het is.
+ */
+function opdrachtTitleFromCard(cardTitle: string | null | undefined): string | null {
+  return localizeOpdrachtTitle(cardTitle, i18n.language);
 }
 
 /** Vertaal een storyboard-ref naar een leesbare naam (docent-dashboard). */
@@ -332,7 +344,7 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
         lessonId,
         praatplaat: {
           id: String(payload.praatplaat_id ?? ''),
-          name: localizePraatplaatName(i18n.t, (payload.name as string) || ''),
+          name: opdrachtTitleFromCard(card?.title) ?? localizePraatplaatName(i18n.t, (payload.name as string) || ''),
           imageUrl: (payload.image_url as string) || '',
           themeId: (payload.theme_id as string) || '',
           locationId: (payload.location_id as string) || '',
@@ -370,7 +382,7 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
         studentsTypeTitle,
         showSpots,
         lessonId,
-        free: { themeId, themeName: themeDisplayName(themeId) },
+        free: { themeId, themeName: themeDisplayName(themeId), title: opdrachtTitleFromCard(card?.title) ?? undefined },
       };
     }
 
@@ -386,15 +398,29 @@ export async function getActiveAssignment(classCode: string): Promise<ActiveAssi
 // --- Docent ---
 
 /**
+ * Zet een les klaar mét zijn kenmerk (`lesson_key`, migratie 052), zodat twee
+ * lessen met dezelfde bron uit elkaar blijven. Kent de database dat nog niet,
+ * dan zonder: precies zoals het vóór 052 ging.
+ */
+export async function withLessonKey<R extends { error: { code?: string; message: string } | null }>(
+  lessonKey: string | undefined,
+  run: (args: { p_lesson_key?: string }) => PromiseLike<R>,
+): Promise<R> {
+  if (!lessonKey) return run({});
+  const result = await run({ p_lesson_key: lessonKey });
+  return isMissingDatabaseObject(result.error) ? run({}) : result;
+}
+
+/**
  * Activeer een opdracht voor een klas.
  * Deactiveert automatisch de huidige opdracht (via DB trigger).
  */
 export async function activateAssignment(
   classId: string,
-  opts: { templateId?: string; praatplaatId?: string; storyboardRef?: string; freeThemeId?: string; cardId?: string | null; newLesson?: boolean },
+  opts: { templateId?: string; praatplaatId?: string; storyboardRef?: string; freeThemeId?: string; cardId?: string | null; newLesson?: boolean; lessonKey?: string },
 ): Promise<string> {
   const supabase = await getSupabase();
-  const { data, error } = await withTimeout(
+  const { data, error } = await withLessonKey(opts.lessonKey, (lessonKey) => withTimeout(
     supabase.rpc('activate_assignment', {
       p_class_id: classId,
       p_template_id: opts.templateId || null,
@@ -404,10 +430,11 @@ export async function activateAssignment(
       p_free_theme_id: opts.freeThemeId || null,
       // Alleen meesturen als het nodig is: vóór migratie 052 bestaat de parameter niet
       ...(opts.newLesson ? { p_new_lesson: true } : {}),
+      ...lessonKey,
     }),
     20_000,
     'errors.networkTimeout'
-  );
+  ));
 
   if (error) {
     logger.error('activate_assignment error:', sanitizeError(error));
@@ -482,6 +509,46 @@ export async function fetchPreviousLesson(classId: string, source: LessonSource)
 }
 
 /**
+ * Zelfde vraag als `fetchPreviousLesson`, voor een les met een eigen kenmerk
+ * (compositieopdrachten). `null` ook als de database migratie 052 nog niet heeft.
+ */
+export async function fetchPreviousLessonByKey(classId: string, lessonKey: string): Promise<PreviousLesson | null> {
+  const supabase = await getSupabase();
+  const { data, error } = await withTimeout(
+    supabase
+      .from('class_assignments')
+      .select('id, activated_at')
+      .eq('class_id', classId)
+      .eq('lesson_key', lessonKey)
+      .order('activated_at', { ascending: false })
+      .limit(1),
+    15_000,
+    'errors.networkTimeout'
+  );
+  if (error) {
+    if (isMissingDatabaseObject(error)) return null;
+    logger.error('fetchPreviousLessonByKey error:', sanitizeError(error));
+    throw new Error(i18n.t('errors.assignments.activate'));
+  }
+  const row = (data as Array<{ id: string; activated_at: string }> | null)?.[0];
+  if (!row) return null;
+  const { count, error: countError } = await withTimeout(
+    supabase
+      .from('submissions')
+      .select('id', { count: 'exact', head: true })
+      .eq('class_assignment_id', row.id)
+      .not('submitted_at', 'is', null),
+    15_000,
+    'errors.networkTimeout'
+  );
+  if (countError) {
+    logger.error('fetchPreviousLessonByKey error:', sanitizeError(countError));
+    throw new Error(i18n.t('errors.assignments.activate'));
+  }
+  return count ? { activatedAt: row.activated_at, submissionCount: count } : null;
+}
+
+/**
  * Deactiveer de actieve opdracht voor een klas.
  */
 export async function deactivateAssignment(classId: string): Promise<void> {
@@ -522,6 +589,7 @@ export async function fetchClassAssignment(classId: string): Promise<ClassAssign
         activated_at,
         duration_label,
         card_id,
+        assignment_cards:card_id ( title ),
         templates:template_id ( name ),
         praatplaten:praatplaat_id ( name, image_url, theme_id )
       `)
@@ -566,6 +634,7 @@ export async function fetchActiveAssignmentsForClasses(classIds: string[]): Prom
         activated_at,
         duration_label,
         card_id,
+        assignment_cards:card_id ( title ),
         templates:template_id ( name ),
         praatplaten:praatplaat_id ( name, image_url, theme_id )
       `)
@@ -599,6 +668,7 @@ interface RawAssignmentRow {
   activated_at: string;
   duration_label?: string | null;
   card_id?: string | null;
+  assignment_cards?: { title: string } | Array<{ title: string }> | null;
   templates: JoinedName | JoinedName[] | null;
   praatplaten: JoinedName | JoinedName[] | null;
 }
@@ -608,18 +678,20 @@ function mapAssignmentRow(row: RawAssignmentRow): ClassAssignmentRow {
   const type = row.assignment_type;
   let assignmentName: string;
   let imageUrl: string | null = null;
+  const card = Array.isArray(row.assignment_cards) ? row.assignment_cards[0] : row.assignment_cards;
+  const opdrachtTitle = opdrachtTitleFromCard(card?.title);
   if (type === 'template') {
     assignmentName = getJoinedName(row.templates, 'Template');
     // Template-preview vergt composition_data (niet in deze metadata-fetch) → geen image.
   } else if (type === 'praatplaat') {
-    assignmentName = localizePraatplaatName(i18n.t, getJoinedName(row.praatplaten, 'Praatplaat'));
+    assignmentName = opdrachtTitle ?? localizePraatplaatName(i18n.t, getJoinedName(row.praatplaten, 'Praatplaat'));
     imageUrl = getJoinedImage(row.praatplaten);
   } else if (type === 'storyboard') {
     assignmentName = storyboardDisplayName(row.storyboard_ref);
     imageUrl = resolveStoryboardRef(row.storyboard_ref)?.coverImage ?? null;
   } else {
     // free: naam + preview volgen uit het thema (app-content)
-    assignmentName = themeDisplayName(row.free_theme_id);
+    assignmentName = opdrachtTitle ?? themeDisplayName(row.free_theme_id);
     const vrijThema = getThemeSummary(row.free_theme_id);
     imageUrl = vrijThema ? getThemeCoverImage(vrijThema, i18n.language) : null;
   }
@@ -821,6 +893,7 @@ export async function fetchPastAssignments(classId: string): Promise<ClassAssign
         free_theme_id,
         is_active,
         activated_at,
+        assignment_cards:card_id ( title ),
         templates:template_id ( name ),
         praatplaten:praatplaat_id ( name, image_url )
       `)

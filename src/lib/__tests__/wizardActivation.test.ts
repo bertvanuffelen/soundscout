@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { activateFromWizard, choiceType, type ActivationDeps, type WizardSettings } from '../wizardActivation';
+import { activateFromWizard, choiceType, type ActivationDeps, type OpdrachtWizardChoice, type WizardSettings } from '../wizardActivation';
 import type { ClassAssignmentRow } from '../assignments';
 
 const row = (over: Partial<ClassAssignmentRow> = {}): ClassAssignmentRow => ({
@@ -21,6 +21,8 @@ function deps(over: Partial<ActivationDeps> = {}): ActivationDeps {
     setAssignmentPeerReview: vi.fn().mockResolvedValue(undefined),
     fetchShowSpots: vi.fn().mockResolvedValue(true),
     updateShowSpots: vi.fn().mockResolvedValue(undefined),
+    ensureDerivedCard: vi.fn().mockResolvedValue('leerlingkaart'),
+    findSystemTemplate: vi.fn().mockResolvedValue('tpl1'),
     ...over,
   };
 }
@@ -127,5 +129,50 @@ describe('activateFromWizard', () => {
   it('choiceType geeft de vorm van elke keuze', () => {
     expect(choiceType({ kind: 'lesson', lessonCardId: 'x', type: 'storyboard' })).toBe('storyboard');
     expect(choiceType({ kind: 'free', themeId: 'basis' })).toBe('free');
+  });
+});
+
+describe('compositieopdracht', () => {
+  const choice: OpdrachtWizardChoice = {
+    kind: 'opdracht', type: 'storyboard', lessonKey: 'op:stilte:kerst:storyboard',
+    card: { title: 'De stilte voor de knal', bullets: ['Kies vier geluiden.'] },
+    storyboardRef: 'opdracht-stilte-kerst', themeId: 'kerst',
+    entry: { name: 'De stilte voordat het gebeurt', themeId: 'kerst', locationId: 'kerstdiner', imageUrl: '/k.jpg' },
+    templateKey: null, showSpots: true,
+  };
+
+  it('zet beeld, leerlingkaart, kenmerk en duur klaar', async () => {
+    const d = deps();
+    await activateFromWizard('c1', choice, { ...base, durationLabel: '1 les' }, d);
+    expect(d.ensureDerivedCard).toHaveBeenCalledWith(choice.card);
+    expect(d.activateAssignment).toHaveBeenCalledWith('c1', { storyboardRef: 'opdracht-stilte-kerst', cardId: 'leerlingkaart', lessonKey: choice.lessonKey });
+    expect(d.updateAssignmentDuration).toHaveBeenCalledWith('a1', '1 les');
+  });
+
+  it('een eigen uitleg van de docent gaat voor', async () => {
+    const d = deps();
+    await activateFromWizard('c1', { ...choice, type: 'free' }, { ...base, cardId: 'eigen' }, d, true);
+    expect(d.ensureDerivedCard).not.toHaveBeenCalled();
+    expect(d.activateAssignment).toHaveBeenCalledWith('c1', { freeThemeId: 'kerst', cardId: 'eigen', lessonKey: choice.lessonKey, newLesson: true });
+  });
+
+  it('praatplaat via de catalogus, met de plekken-stand van de opdracht', async () => {
+    const d = deps();
+    await activateFromWizard('c1', { ...choice, type: 'praatplaat', showSpots: false }, base, d);
+    expect(d.activatePraatplaatFromCatalog).toHaveBeenCalledWith('c1', choice.entry, 'leerlingkaart', false, choice.lessonKey);
+    expect(d.updateShowSpots).toHaveBeenCalledWith('a1', false);
+  });
+
+  it('template gebruikt het klaarstaande beginstuk', async () => {
+    const d = deps();
+    await activateFromWizard('c1', { ...choice, type: 'template', templateKey: 'robotband' }, base, d);
+    expect(d.findSystemTemplate).toHaveBeenCalledWith('robotband');
+    expect(d.activateAssignment).toHaveBeenCalledWith('c1', expect.objectContaining({ templateId: 'tpl1' }));
+  });
+
+  it('lukt de leerlingkaart niet, dan staat er niets half klaar', async () => {
+    const d = deps({ ensureDerivedCard: vi.fn().mockRejectedValue(new Error('x')) });
+    await expect(activateFromWizard('c1', choice, base, d)).rejects.toThrow();
+    expect(d.activateAssignment).not.toHaveBeenCalled();
   });
 });

@@ -1,0 +1,102 @@
+{
+  "id": "stilte",
+  "order": 10,
+  "groups": ["g56"],
+  "angle": "contrast",
+  "minutes": 60,
+  "duration": { "nl": "1 les", "en": "1 lesson" },
+  "advice": "storyboard",
+  "idea": {
+    "nl": "Een stilte wordt spannend door wat je ervoor hoort.",
+    "en": "A silence becomes exciting because of what you hear before it."
+  },
+  "themes": [
+    {
+      "themeId": "winterspelen",
+      "locationId": "skipiste",
+      "title": { "nl": "De stilte voor de sprong", "en": "The silence before the jump" },
+      "lines": {
+        "start": { "nl": "Een robot staat boven op de schans.", "en": "A robot stands at the top of the ski jump." },
+        "event": { "nl": "Laat de sprong horen.", "en": "Let us hear the jump." }
+      },
+      "sounds": {
+        "before": ["skipiste-stoeltjeslift", "skipiste-robot-beeps", "skipiste-publiek"],
+        "after": ["skipiste-schans", "skipiste-ski-raket"]
+      }
+    },
+    {
+      "themeId": "basis",
+      "locationId": "gymzaal",
+      "title": { "nl": "De stilte voor de val", "en": "The silence before the fall" },
+      "lines": {
+        "start": { "nl": "Een robot rijdt veel te hard door de gymzaal.", "en": "A robot skates through the gym, much too fast." },
+        "event": { "nl": "Laat de val horen.", "en": "Let us hear the fall." }
+      },
+      "sounds": {
+        "before": ["gymzaal-rolschaatsen", "gymzaal-bal", "gymzaal-fluitje"],
+        "after": ["gymzaal-vallen"]
+      }
+    },
+    {
+      "themeId": "kerst",
+      "locationId": "kerstdiner",
+      "title": { "nl": "De stilte voor de knal", "en": "The silence before the bang" },
+      "lines": {
+        "start": { "nl": "Twee robots trekken aan een knalbonbon.", "en": "Two robots pull a Christmas cracker." },
+        "event": { "nl": "Laat de knal horen.", "en": "Let us hear the bang." }
+      },
+      "sounds": {
+        "before": ["kerstdiner-bestek", "kerstdiner-klok", "kerstdiner-lachen"],
+        "after": ["kerstdiner-knalpatroon"]
+      }
+    },
+    {
+      "themeId": "sinterklaas",
+      "locationId": "huiskamer",
+      "title": { "nl": "De stilte voor de klop", "en": "The silence before the knock" },
+      "lines": {
+        "start": { "nl": "Er loopt iemand buiten in het donker.", "en": "Someone is walking outside in the dark." },
+        "event": { "nl": "Laat de klop op de deur horen.", "en": "Let us hear the knock on the door." }
+      },
+      "sounds": {
+        "before": ["huiskamer-haard", "huiskamer-klok", "huiskamer-voetstappen"],
+        "after": ["huiskamer-klop"]
+      }
+    }
+  ],
+  "ways": {
+    "storyboard": {
+      "card": {
+        "nl": ["{start}", "Kies vier geluiden.", "Maak het steeds spannender. Dan wordt het stil.", "{event}", "Luister terug en verander één ding."],
+        "en": ["{start}", "Choose four sounds.", "Make it more and more exciting. Then it goes silent.", "{event}", "Listen back and change one thing."]
+      }
+    },
+    "praatplaat": {
+      "title": { "nl": "De stilte voordat het gebeurt", "en": "The silence before it happens" },
+      "card": {
+        "nl": ["Kies een plek waar iets gaat gebeuren.", "Kies vier geluiden.", "Maak het steeds spannender. Dan wordt het stil.", "Laat horen wat er gebeurt.", "Luister terug en verander één ding."],
+        "en": ["Choose a spot where something is about to happen.", "Choose four sounds.", "Make it more and more exciting. Then it goes silent.", "Let us hear what happens.", "Listen back and change one thing."]
+      }
+    },
+    "free": {
+      "title": { "nl": "De stilte voordat het gebeurt", "en": "The silence before it happens" },
+      "card": {
+        "nl": ["Er staat iets te gebeuren.", "Kies vier geluiden.", "Maak het steeds spannender. Dan wordt het stil.", "Laat horen wat er gebeurt.", "Luister terug en verander één ding."],
+        "en": ["Something is about to happen.", "Choose four sounds.", "Make it more and more exciting. Then it goes silent.", "Let us hear what happens.", "Listen back and change one thing."]
+      }
+    }
+  },
+  "example": {
+    "bars": 12,
+    "rows": 3,
+    "clips": [
+      { "row": 1, "bar": 1, "length": 7, "sound": 1 },
+      { "row": 2, "bar": 3, "length": 1, "sound": 2 },
+      { "row": 2, "bar": 5, "length": 3, "sound": 2 },
+      { "row": 3, "bar": 6, "length": 2, "sound": 3 },
+      { "row": 2, "bar": 10, "length": 1, "sound": 4 },
+      { "row": 3, "bar": 11, "length": 2, "sound": 3 }
+    ],
+    "silence": { "bar": 8, "length": 2 }
+  }
+}

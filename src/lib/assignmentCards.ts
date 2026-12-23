@@ -114,6 +114,50 @@ export async function createCard(params: CreateCardParams): Promise<Opdrachtkaar
   return mapRow(data);
 }
 
+/**
+ * De leerlingkaart van een compositieopdracht: zoek hem, of maak hem aan.
+ * `is_derived` (migratie 024) houdt hem uit de eigen kaarten van de docent,
+ * net als de kaarten van de ingebouwde lessen.
+ */
+export async function ensureDerivedCard(params: CreateCardParams): Promise<string> {
+  const supabase = await getSupabase();
+  const { data: { user } } = await withTimeout(supabase.auth.getUser(), 15_000, 'errors.networkTimeout');
+  if (!user) throw new Error(i18n.t('errors.notLoggedIn'));
+
+  const { data: existing, error: findError } = await withTimeout(
+    supabase
+      .from('assignment_cards')
+      .select('id, bullets')
+      .eq('teacher_id', user.id)
+      .eq('is_derived', true)
+      .eq('title', params.title),
+    15_000,
+    'errors.networkTimeout'
+  );
+  if (findError) {
+    logger.error('Leerlingkaart zoeken mislukt:', sanitizeError(findError));
+    throw new Error(i18n.t('errors.assignmentCards.load'));
+  }
+  const match = (existing as Array<{ id: string; bullets: unknown }> | null)
+    ?.find((row) => JSON.stringify(row.bullets) === JSON.stringify(params.bullets));
+  if (match) return match.id;
+
+  const { data, error } = await withTimeout(
+    supabase
+      .from('assignment_cards')
+      .insert({ teacher_id: user.id, title: params.title, bullets: params.bullets, is_derived: true })
+      .select('id')
+      .single(),
+    20_000,
+    'errors.networkTimeout'
+  );
+  if (error) {
+    logger.error('Leerlingkaart aanmaken mislukt:', sanitizeError(error));
+    throw new Error(i18n.t('errors.assignmentCards.create'));
+  }
+  return (data as { id: string }).id;
+}
+
 /** Werk een bestaande opdrachtkaart bij. */
 export async function updateCard(id: string, params: CreateCardParams): Promise<Opdrachtkaart> {
   const supabase = await getSupabase();

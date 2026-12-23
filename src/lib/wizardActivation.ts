@@ -11,6 +11,7 @@
  */
 
 import type { AssignmentType, ClassAssignmentRow, LessonSource } from './assignments';
+import type { OpdrachtkaartContent } from '../types';
 
 export interface PraatplaatEntry {
   name: string;
@@ -24,7 +25,24 @@ export type WizardChoice =
   | { kind: 'template'; templateId: string }
   | { kind: 'praatplaat'; entry: PraatplaatEntry }
   | { kind: 'storyboard'; storyboardRef: string }
-  | { kind: 'free'; themeId: string };
+  | { kind: 'free'; themeId: string }
+  | OpdrachtWizardChoice;
+
+/** Een compositieopdracht uit Lesideeën, al omgezet naar bron + leerlingkaart. */
+export interface OpdrachtWizardChoice {
+  kind: 'opdracht';
+  type: AssignmentType;
+  /** Eigen kenmerk, zodat lessen met dezelfde bron uit elkaar blijven (052) */
+  lessonKey: string;
+  card: OpdrachtkaartContent;
+  storyboardRef: string;
+  themeId: string;
+  /** Beeld van de locatie, bij een praatplaat */
+  entry: PraatplaatEntry;
+  /** builtin_key van het beginstuk, bij een template */
+  templateKey: string | null;
+  showSpots: boolean;
+}
 
 export interface WizardSettings {
   /** Gekozen eigen opdrachtkaart; null = standaarduitleg (of die van de les) */
@@ -45,10 +63,14 @@ export interface WizardSettings {
 export interface ActivationDeps {
   activateAssignment: (
     classId: string,
-    ref: { templateId?: string; storyboardRef?: string; freeThemeId?: string; cardId?: string | null; newLesson?: boolean },
+    ref: { templateId?: string; storyboardRef?: string; freeThemeId?: string; cardId?: string | null; newLesson?: boolean; lessonKey?: string },
   ) => Promise<unknown>;
-  activatePraatplaatFromCatalog: (classId: string, entry: PraatplaatEntry, cardId?: string | null, newLesson?: boolean) => Promise<unknown>;
+  activatePraatplaatFromCatalog: (classId: string, entry: PraatplaatEntry, cardId?: string | null, newLesson?: boolean, lessonKey?: string) => Promise<unknown>;
   activateLessonCard: (lessonCardId: string, classId: string, newLesson?: boolean) => Promise<unknown>;
+  /** Leerlingkaart van een compositieopdracht zoeken of aanmaken → id */
+  ensureDerivedCard: (card: OpdrachtkaartContent) => Promise<string>;
+  /** Id van een klaarstaand beginstuk (systeemtemplate) */
+  findSystemTemplate: (builtinKey: string) => Promise<string>;
   fetchClassAssignment: (classId: string) => Promise<ClassAssignmentRow | null>;
   updateAssignmentDuration: (assignmentId: string, label: string | null) => Promise<void>;
   updateAssignmentCard: (assignmentId: string, cardId: string | null) => Promise<void>;
@@ -68,7 +90,8 @@ export interface ActivationResult {
 /** Vorm van een wizard-keuze (voor kleur, icoon en welke instellingen gelden). */
 export function choiceType(choice: WizardChoice): AssignmentType {
   switch (choice.kind) {
-    case 'lesson': return choice.type;
+    case 'lesson':
+    case 'opdracht': return choice.type;
     case 'template': return 'template';
     case 'praatplaat': return 'praatplaat';
     case 'storyboard': return 'storyboard';
@@ -77,7 +100,7 @@ export function choiceType(choice: WizardChoice): AssignmentType {
 }
 
 /** De bron van een keuze, om een eerdere les mee op te zoeken (migratie 052). */
-export function choiceSource(choice: WizardChoice): LessonSource {
+export function choiceSource(choice: Exclude<WizardChoice, OpdrachtWizardChoice>): LessonSource {
   switch (choice.kind) {
     case 'lesson': return { lessonCardId: choice.lessonCardId };
     case 'template': return { templateId: choice.templateId };
@@ -85,6 +108,25 @@ export function choiceSource(choice: WizardChoice): LessonSource {
     case 'storyboard': return { storyboardRef: choice.storyboardRef };
     case 'free': return { freeThemeId: choice.themeId };
   }
+}
+
+async function activateOpdracht(
+  classId: string,
+  choice: OpdrachtWizardChoice,
+  settings: WizardSettings,
+  deps: ActivationDeps,
+  newLesson: boolean,
+): Promise<void> {
+  const cardId = settings.cardId ?? await deps.ensureDerivedCard(choice.card);
+  const { lessonKey } = choice;
+  if (choice.type === 'praatplaat') {
+    await deps.activatePraatplaatFromCatalog(classId, choice.entry, cardId, newLesson, lessonKey);
+    return;
+  }
+  const source = choice.type === 'storyboard' ? { storyboardRef: choice.storyboardRef }
+    : choice.type === 'free' ? { freeThemeId: choice.themeId }
+    : { templateId: await deps.findSystemTemplate(choice.templateKey ?? '') };
+  await deps.activateAssignment(classId, { ...source, cardId, lessonKey, ...(newLesson ? { newLesson } : {}) });
 }
 
 export async function activateFromWizard(
@@ -124,6 +166,9 @@ export async function activateFromWizard(
         ...lessonArg,
       );
       break;
+    case 'opdracht':
+      await activateOpdracht(classId, choice, settings, deps, newLesson);
+      break;
   }
 
   let assignment = await deps.fetchClassAssignment(classId);
@@ -162,7 +207,9 @@ export async function activateFromWizard(
   // les: de server zet de stand van de les; alleen een bewuste wijziging gaat
   // eroverheen. Bestaat de kolom nog niet, dan valt er niets te zetten.
   if (assignment.type === 'praatplaat') {
-    const wanted = choice.kind === 'lesson' ? settings.showSpots : (settings.showSpots ?? true);
+    const wanted = choice.kind === 'lesson'
+      ? settings.showSpots
+      : (settings.showSpots ?? (choice.kind === 'opdracht' ? choice.showSpots : true));
     if (wanted !== null) {
       await tryStep('spots', async () => {
         const currentValue = await deps.fetchShowSpots(id);

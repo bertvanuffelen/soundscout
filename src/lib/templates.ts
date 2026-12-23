@@ -110,6 +110,21 @@ export async function getTemplateByCode(code: string): Promise<Template | null> 
 
 // --- Docent CRUD functies ---
 
+/** Id van een klaarstaand beginstuk (template zonder eigenaar, migratie 022). */
+export async function findSystemTemplate(builtinKey: string): Promise<string> {
+  const supabase = await getSupabase();
+  const { data, error } = await withTimeout(
+    supabase.from('templates').select('id').eq('builtin_key', builtinKey).maybeSingle(),
+    15_000,
+    'errors.networkTimeout'
+  );
+  if (error || !data) {
+    logger.error(`Beginstuk ${builtinKey} niet gevonden:`, error ? sanitizeError(error) : 'geen rij');
+    throw new Error(i18n.t('errors.assignments.activateTemplate'));
+  }
+  return (data as { id: string }).id;
+}
+
 /**
  * Haal alle templates op van de ingelogde docent.
  */
