@@ -14,8 +14,6 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Loader2, Plus } from 'lucide-react';
 import type { TeacherClass } from '../../hooks/useClasses';
-import type { LessonCard } from '../../lib/lessonCards';
-import { localizeLessonCard } from '../../lib/lessonCards';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import { usePhoneLayout } from '../../hooks/usePhoneLayout';
@@ -24,11 +22,12 @@ import { logger } from '../../utils/logger';
 interface ActivateLessonCardModalProps {
   isOpen: boolean;
   onClose: () => void;
-  lessonCard: LessonCard | null;
+  /** Titel van de les, zoals de docent hem ziet */
+  title: string;
   classes: TeacherClass[];
   onCreateClass: (name: string) => Promise<TeacherClass>;
   /** Verder naar de wizard voor deze klas; `fast` = meteen klaarzetten en de code tonen */
-  onContinue: (classData: TeacherClass, lessonCard: LessonCard, fast: boolean) => void;
+  onContinue: (classData: TeacherClass, fast: boolean) => void;
 }
 
 const NEW_CLASS = '__new__';
@@ -36,7 +35,7 @@ const NEW_CLASS = '__new__';
 export function ActivateLessonCardModal({
   isOpen,
   onClose,
-  lessonCard,
+  title,
   classes,
   onCreateClass,
   onContinue,
@@ -56,10 +55,7 @@ export function ActivateLessonCardModal({
     setSaving(false);
   }, [isOpen, classes]);
 
-  if (!lessonCard) return null;
-
   const isNew = choice === NEW_CLASS;
-  const lessonTitle = localizeLessonCard(t, lessonCard).title;
 
   const handleConfirm = async (fast: boolean) => {
     setSaving(true);
@@ -82,7 +78,7 @@ export function ActivateLessonCardModal({
         setSaving(false);
         return;
       }
-      onContinue(target, lessonCard, fast);
+      onContinue(target, fast);
     } catch (err) {
       logger.error('Klas kiezen/maken voor leskaart mislukt:', err);
       setError(err instanceof Error ? err.message : t('lessonCards.activateModal.error'));
@@ -122,7 +118,7 @@ export function ActivateLessonCardModal({
     >
         <>
           <p className="text-text-muted text-sm mb-4">
-            {t('lessonCards.activateModal.description', { title: lessonTitle })}
+            {t('lessonCards.activateModal.description', { title })}
           </p>
 
           {error && (
