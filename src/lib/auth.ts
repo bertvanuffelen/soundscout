@@ -16,12 +16,30 @@ import {
   ERR_AUTH_INVALID_CREDENTIALS,
   ERR_AUTH_EMAIL_NOT_CONFIRMED,
   ERR_AUTH_RATE_LIMIT,
+  ERR_AUTH_TOO_SOON,
   matchesError,
 } from './supabaseErrors';
 import { sanitizeError } from '../utils/errorSanitize';
 import { logger } from '../utils/logger';
 import { withTimeout } from '../utils/withTimeout';
 import i18n from '../i18n';
+import { useAppStore } from '../stores/appStore';
+import { stringifySearch } from '../router/searchParams';
+import { CONFIRM_EMAIL_SCREEN } from '../router/emailConfirmation';
+
+/**
+ * Waar de link uit de bevestigingsmail op uitkomt. De mail opent een nieuw
+ * tabblad (of een ander apparaat), dus een les die de docent vóór het
+ * aanmelden koos reist mee in het adres.
+ */
+function confirmationRedirect(): string {
+  const { pendingLessonCardKey, pendingTeacherTab } = useAppStore.getState();
+  return `${window.location.origin}/${stringifySearch({
+    screen: CONFIRM_EMAIL_SCREEN,
+    lesson: pendingLessonCardKey,
+    tab: pendingTeacherTab,
+  })}`;
+}
 
 /**
  * Registreer een nieuwe docent
@@ -42,8 +60,11 @@ export async function signUpTeacher(
       email,
       password,
       options: {
+        emailRedirectTo: confirmationRedirect(),
         data: {
           display_name: displayName,
+          // Taal van de mails: de mailteksten in Supabase kiezen hierop
+          lang: i18n.language?.startsWith('en') ? 'en' : 'nl',
         },
       },
     }),
@@ -202,7 +223,7 @@ export async function resetPassword(email: string) {
  * Vereist een actieve sessie — de recovery-link uit de e-mail logt de
  * docent tijdelijk in, waarna dit het wachtwoord definitief wijzigt.
  *
- * @param newPassword - Het nieuwe wachtwoord (min 6 tekens)
+ * @param newPassword - Het nieuwe wachtwoord (min 8 tekens, letters en cijfers)
  */
 export async function updatePassword(newPassword: string) {
   const supabase = await getSupabase();
@@ -233,15 +254,38 @@ export async function updatePassword(newPassword: string) {
 export async function resendConfirmationEmail(email: string) {
   const supabase = await getSupabase();
   const { error } = await withTimeout(
-    supabase.auth.resend({ type: 'signup', email }),
+    supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: confirmationRedirect() } }),
     20_000,
     'errors.networkTimeout'
   );
 
   if (error) {
+    if (matchesError(error, ERR_AUTH_TOO_SOON)) {
+      throw new Error(i18n.t('auth.resendTooSoon'));
+    }
     if (matchesError(error, ERR_AUTH_RATE_LIMIT)) {
       throw new Error(i18n.t('auth.rateLimited'));
     }
     throw new Error(i18n.t('auth.resendConfirmationFailed'));
   }
+}
+
+/**
+ * Bevestig het e-mailadres met het token uit de mail en log de docent in.
+ *
+ * @returns 'ok', of 'expired' als de link verlopen of al gebruikt is.
+ *          Iets anders (geen internet) gooit een fout: opnieuw proberen mag.
+ */
+export async function confirmEmail(tokenHash: string): Promise<'ok' | 'expired'> {
+  const supabase = await getSupabase();
+  const { error } = await withTimeout(
+    supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'email' }),
+    20_000,
+    'errors.networkTimeout'
+  );
+  if (!error) return 'ok';
+  if (error.code === 'otp_expired' || error.status === 403) return 'expired';
+  if (matchesError(error, ERR_AUTH_RATE_LIMIT)) throw new Error(i18n.t('auth.rateLimited'));
+  logger.error('Bevestigen mislukt:', sanitizeError(error));
+  throw new Error(i18n.t('auth.confirmFailed'));
 }

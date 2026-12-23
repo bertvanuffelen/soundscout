@@ -13,6 +13,7 @@
  * Zie docs/v2/URL-CONTRACT.md voor de volledige tabel.
  */
 import { readSaveCodeFromHash } from '../utils/saveCodeLink';
+import { CONFIRM_EMAIL_SCREEN, readEmailConfirmation } from './emailConfirmation';
 import { pathForScreen, SCREEN_PATHS } from './paths';
 import { stringifySearch, type AppSearch } from './searchParams';
 
@@ -36,13 +37,10 @@ export interface LegacyEntry {
   effects: LegacyEffect[];
 }
 
-/** Supabase zet het recovery-token (of de verlopen-fout) in de hash. */
+/** Supabase zet het recovery-token (of de verlopen-fout) in de hash. Een
+ *  verlopen-fout zonder `?screen=reset-password` hoort bij de bevestigingsmail. */
 export function isPasswordRecovery(screen: string | undefined, hash: string): boolean {
-  return (
-    screen === 'reset-password' ||
-    hash.includes('type=recovery') ||
-    hash.includes('error_code=otp_expired')
-  );
+  return screen === 'reset-password' || hash.includes('type=recovery');
 }
 
 /**
@@ -104,6 +102,21 @@ export function resolveLegacyEntry(pathname: string, search: AppSearch, hash: st
     // "Link verlopen" (testronde 1).
     nextHash = hashText;
     if (search.screen === 'reset-password') delete rest.screen;
+    consumed = true;
+  }
+
+  if (readEmailConfirmation(search.screen, hashText)) {
+    path = SCREEN_PATHS.teacher;
+    // Net als bij de reset: het token zit in de hash en wordt later gelezen
+    nextHash = hashText;
+    if (search.screen === CONFIRM_EMAIL_SCREEN) {
+      // De les die de docent vóór het aanmelden koos
+      if (search.lesson) effects.push({ type: 'pendingLessonCard', key: search.lesson });
+      if (search.tab) effects.push({ type: 'pendingTeacherTab', tab: search.tab });
+      delete rest.screen;
+      delete rest.lesson;
+      delete rest.tab;
+    }
     consumed = true;
   }
 

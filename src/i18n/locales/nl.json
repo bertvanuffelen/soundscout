@@ -742,7 +742,8 @@
       "sendFailed": "Versturen mislukt. Probeer het later opnieuw.",
       "networkError": "Geen internetverbinding",
       "notConfigured": "Feedback systeem is niet geconfigureerd"
-    }
+    },
+    "preferEmail": "Liever mailen?"
   },
   "share": {
     "shareLink": "Deel link",
@@ -1305,7 +1306,9 @@
     "rateLimited": "Te veel verzoeken. Probeer het later opnieuw.",
     "resetEmailFailed": "Kon reset-email niet versturen. Probeer het opnieuw.",
     "updatePasswordFailed": "Kon het wachtwoord niet wijzigen. Probeer het opnieuw.",
-    "resendConfirmationFailed": "Kon de bevestigingsmail niet versturen. Probeer het opnieuw."
+    "resendConfirmationFailed": "Kon de bevestigingsmail niet versturen. Probeer het opnieuw.",
+    "resendTooSoon": "Er is net al een mail verstuurd. Wacht een minuut en probeer het dan opnieuw.",
+    "confirmFailed": "Bevestigen lukte niet. Controleer je internet en probeer het opnieuw."
   },
   "peerReview": {
     "title": "Luister naar klasgenoten",
@@ -1852,7 +1855,7 @@
       "emailLabel": "E-mailadres",
       "emailPlaceholder": "docent@school.nl",
       "passwordLabel": "Wachtwoord",
-      "passwordPlaceholder": "Minimaal 6 tekens",
+      "passwordPlaceholder": "Minimaal 8 tekens, met letters en cijfers",
       "confirmPasswordLabel": "Bevestig wachtwoord",
       "confirmPasswordPlaceholder": "Herhaal je wachtwoord",
       "submit": "Account aanmaken",
@@ -1864,7 +1867,8 @@
       "successMessage": "We hebben een bevestigingsmail gestuurd naar",
       "successHint": "Controleer ook je spam/ongewenste mail folder als je de mail niet ziet.",
       "tipLabel": "Tip:",
-      "activationInfo": "Klik op de link in de mail om je account te activeren."
+      "activationInfo": "De mail komt van SoundScout (hello@soundscout.nl). Bevestig daarin je e-mailadres, dan kun je meteen beginnen.",
+      "existingAccountHint": "Had je al een account? Log dan gewoon in."
     },
     "forgotPassword": {
       "title": "Wachtwoord vergeten?",
@@ -1948,7 +1952,8 @@
           "description": "Volg de inzendingen in de klas, presenteer op het digibord en geef feedback."
         }
       },
-      "adminLink": "Beheer"
+      "adminLink": "Beheer",
+      "help": "Hulp"
     },
     "classCodeMeaning": "Leerlingen typen deze code in om mee te doen.",
     "classDetail": {
@@ -2460,8 +2465,8 @@
       "newClass": "Nieuwe klas",
       "classesUsed": "{{used}} van {{max}} klassen gebruikt",
       "maxReachedText": "Verwijder een oude klas (in de klas onder Meer opties) of mail ons voor meer ruimte.",
-      "welcomeTitle": "Welkom bij SoundScout!",
-      "welcomeText": "Maak een klas. Je krijgt een code van 4 cijfers die je leerlingen intypen. Daarna kies je stap voor stap een opdracht.",
+      "welcomeTitle": "Welkom, {{name}}!",
+      "welcomeText": "Fijn dat je er bent. Maak een klas, kies een les en zet de code op het bord. Vragen? Klik op Hulp of mail hello@soundscout.nl.",
       "createFirst": "Maak je eerste klas",
       "lessonsHint": "Liever eerst rondkijken?",
       "lessonsLink": "Bekijk de lesideeën",
@@ -2471,7 +2476,18 @@
       "how2Title": "Kies een opdracht",
       "how2Desc": "Zelf samenstellen of een kant-en-klare les; je ziet meteen wat de leerling ziet.",
       "how3Title": "Zet de code op het bord",
-      "how3Desc": "Leerlingen typen de code in en je ziet hun composities binnenkomen."
+      "how3Desc": "Leerlingen typen de code in en je ziet hun composities binnenkomen.",
+      "viewLessons": "Bekijk de lessen"
+    },
+    "confirm": {
+      "title": "Welkom bij SoundScout!",
+      "message": "Nog één klik: bevestig je e-mailadres. Daarna kun je meteen beginnen.",
+      "submit": "Bevestig en ga verder",
+      "submitLoading": "Bevestigen...",
+      "expiredTitle": "Link verlopen",
+      "expiredMessage": "Deze link is verlopen of al gebruikt. Heb je je adres al bevestigd? Dan kun je gewoon inloggen.",
+      "newMailLabel": "Nog niet bevestigd? Vraag een nieuwe mail aan.",
+      "resendWait": "Opnieuw sturen kan over {{seconds}} s"
     }
   },
   "praatplaatImages": {
