@@ -9,7 +9,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2, Play, Monitor, Plus, BookOpen, Lightbulb } from 'lucide-react';
+import { Loader2, Play, Monitor, Plus, BookOpen, GraduationCap, Lightbulb } from 'lucide-react';
 import type { TeacherClass } from '../../../hooks/useClasses';
 import { useClassOverview } from '../../../hooks/useClassOverview';
 import type { ClassSummary } from '../../../lib/classOverview';
@@ -19,6 +19,8 @@ import { ClassCodeOverlay } from '../ClassCodeOverlay';
 import { cn } from '../../../utils/cn';
 
 interface ClassesTodayProps {
+  /** Naam van de docent, voor het welkom bij de eerste keer */
+  teacherName: string;
   classes: TeacherClass[];
   loading: boolean;
   maxClasses: number | null;
@@ -29,7 +31,7 @@ interface ClassesTodayProps {
   onLessons: () => void;
 }
 
-export function ClassesToday({ classes, loading, maxClasses, canCreateClass, onOpenClass, onWizard, onNewClass, onLessons }: ClassesTodayProps) {
+export function ClassesToday({ teacherName, classes, loading, maxClasses, canCreateClass, onOpenClass, onWizard, onNewClass, onLessons }: ClassesTodayProps) {
   const { t } = useTranslation();
   const { summaries, currentId, loading: overviewLoading } = useClassOverview(classes);
   const [codeFor, setCodeFor] = useState<TeacherClass | null>(null);
@@ -46,8 +48,10 @@ export function ClassesToday({ classes, loading, maxClasses, canCreateClass, onO
           <span className="w-16 h-16 rounded-2xl bg-accent-50 text-accent-600 border border-accent-200 inline-flex items-center justify-center">
             <BookOpen className="w-8 h-8" aria-hidden="true" />
           </span>
-          <h2 className="text-2xl font-extrabold text-text-main mt-3">{t('teacher.today.welcomeTitle')}</h2>
-          <p className="text-text-muted max-w-md mx-auto mt-1 mb-5">{t('teacher.today.welcomeText')}</p>
+          <h2 className="text-2xl font-extrabold text-text-main mt-3">{t('teacher.today.welcomeTitle', { name: teacherName })}</h2>
+          <p className="text-text-muted max-w-md mx-auto mt-1">{t('teacher.today.welcomeText')}</p>
+          <p className="text-text-main font-bold mt-2 mb-5">Bert</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={onNewClass}
@@ -55,6 +59,14 @@ export function ClassesToday({ classes, loading, maxClasses, canCreateClass, onO
           >
             <Plus className="w-5 h-5" aria-hidden="true" /> {t('teacher.today.createFirst')}
           </button>
+          <button
+            type="button"
+            onClick={onLessons}
+            className="inline-flex items-center gap-2 rounded-full border-2 border-border-subtle bg-bg-surface hover:bg-bg-app text-text-main font-bold text-lg px-7 min-h-[56px]"
+          >
+            <GraduationCap className="w-5 h-5" aria-hidden="true" /> {t('teacher.today.viewLessons')}
+          </button>
+          </div>
         </section>
 
         {/* Drie stappen — stijl zoals nu (HowItWorksSteps), wens Bert 14-10 */}

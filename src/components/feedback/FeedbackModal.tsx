@@ -231,6 +231,12 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData, audience: audi
         <p className="text-text-muted text-sm">
           {mode === 'error' ? t('feedback.errorIntro') : t('feedback.feedbackIntro')}
         </p>
+        {audience === 'teacher' && (
+          <p className="text-text-muted text-sm">
+            {t('feedback.preferEmail')}{' '}
+            <a href="mailto:hello@soundscout.nl" className="text-accent-700 font-medium underline underline-offset-2">hello@soundscout.nl</a>
+          </p>
+        )}
 
         {/* Category selection (feedback mode only) */}
         {mode === 'feedback' && (

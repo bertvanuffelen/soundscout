@@ -9,9 +9,9 @@
  *   app-inhoud (storyboards/catalogus) zie je in de activeer-kiezers
  */
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2, BookOpen, Plus, LogOut, FileText, ClipboardList, GraduationCap, HelpCircle, BarChart3, ShieldCheck } from 'lucide-react';
+import { Loader2, BookOpen, Plus, LogOut, FileText, ClipboardList, GraduationCap, HelpCircle, BarChart3, ShieldCheck, LifeBuoy } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { useAuth } from '../../contexts/useAuth';
 import { useClasses } from '../../hooks/useClasses';
@@ -34,6 +34,9 @@ import { useIsAdmin } from '../../hooks/useIsAdmin';
 import { UsageStatsPanel } from './UsageStatsPanel';
 import type { TeacherTemplate } from '../../lib/templates';
 import { SectionTitle, HowItWorksSteps, TeacherPageHeader, SegmentedTabs, GuideLink } from './common';
+
+// Lazy: FeedbackModal sleept @emailjs/browser mee — pas laden bij openen.
+const FeedbackModal = lazy(() => import('../feedback').then((m) => ({ default: m.FeedbackModal })));
 
 interface TeacherDashboardProps {
   /** Klas openen, optioneel op een tabblad en/of meteen presenteren */
@@ -63,6 +66,7 @@ export function TeacherDashboard({ onSelectClass, onOpenWizard, onLogout, onBack
   const [showTemplateInfo, setShowTemplateInfo] = useState(false);
   // Statistieken-dashboardje — alleen voor beheerders (useIsAdmin). Staat ook in /beheer.
   const [showStats, setShowStats] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [deleteTemplateId, setDeleteTemplateId] = useState<string | null>(null);
   // Opdrachtkaart-editor: showCardEditor stuurt de modal; editCard = te bewerken kaart (null = nieuw)
@@ -183,6 +187,13 @@ export function TeacherDashboard({ onSelectClass, onOpenWizard, onLogout, onBack
               {t('teacher.dashboard.guide')}
             </button>
             <button
+              onClick={() => setShowHelp(true)}
+              className="text-brand-300 hover:text-white text-sm inline-flex items-center gap-1 transition-colors"
+            >
+              <LifeBuoy className="w-4 h-4" />
+              {t('teacher.dashboard.help')}
+            </button>
+            <button
               onClick={handleLogout}
               className="text-brand-300 hover:text-white text-sm inline-flex items-center gap-1 transition-colors"
             >
@@ -264,6 +275,7 @@ export function TeacherDashboard({ onSelectClass, onOpenWizard, onLogout, onBack
               </div>
             )}
             <ClassesToday
+              teacherName={displayName}
               classes={classes}
               loading={loading}
               maxClasses={maxClasses}
@@ -559,6 +571,13 @@ export function TeacherDashboard({ onSelectClass, onOpenWizard, onLogout, onBack
           </Button>
         </div>
       </Modal>
+
+      {/* Hulp: het bestaande vraagformulier, met het mailadres erbij */}
+      {showHelp && (
+        <Suspense fallback={null}>
+          <FeedbackModal isOpen={showHelp} onClose={() => setShowHelp(false)} mode="feedback" audience="teacher" />
+        </Suspense>
+      )}
 
       {/* Statistieken-dashboardje (beheerder) */}
       <UsageStatsPanel isOpen={showStats} onClose={() => setShowStats(false)} />
