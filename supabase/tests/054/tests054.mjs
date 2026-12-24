@@ -80,13 +80,21 @@ test('A2', 'docent zet namen aan en weer uit; de link blijft gelijk, ook na verl
   check(!hasNames(await album(db, code)), 'namen nog zichtbaar');
   check(await share(db, 2) === code && !hasNames(await album(db, code)), 'verlengen zet namen aan');
 });
-test('A3', 'een lopend album houdt zijn namen; een verlopen of gewist album begint zonder', async () => {
-  const db = await freshDb();
+test('A3', 'een album van vóór 054: link blijft werken, namen weg; de docent kan ze weer aanzetten', async () => {
+  const db = await freshDb({ migrate: false });
   const code = await codeOf(db, 1);
-  check(hasNames(await album(db, code)), 'lopend album is namen kwijt');
-  check(await share(db, 1) === code && hasNames(await album(db, code)), 'verlengen verandert lopend album');
+  check(hasNames(await album(db, code)), 'opzet: vóór 054 horen er namen in te staan');
+  await db.exec(MIG);
+  const a = await album(db, code);
+  check(a.submissions.length === 2 && !hasNames(a), JSON.stringify(a));
+  check(await share(db, 1) === code && !hasNames(await album(db, code)), 'verlengen zet namen terug');
+  await setNames(db, 1, true);
+  check(hasNames(await album(db, code)), 'docent kan namen niet aanzetten');
+});
+test('A5', 'een verlopen of gewist album begint opnieuw zonder namen', async () => {
+  const db = await freshDb();
   check(!hasNames(await album(db, await share(db, 3))), 'verlopen vóór 054: toch namen');
-  // Na 054 verlopen, met namen aan
+  await setNames(db, 1, true);
   await db.exec(`update class_assignments set share_expires_at = now() - interval '1 hour' where id='${LES(1)}'`);
   check(!hasNames(await album(db, await share(db, 1))), 'verlopen na 054: toch namen');
   // Door de nachtelijke opruiming gewist
@@ -104,17 +112,12 @@ test('A4', 'alleen de eigen docent kan de keuze omzetten', async () => {
   check(!hasNames(await album(db, code)), 'keuze veranderd');
   check(await refused(share(db, 2, OTHER)), 'ander kon delen');
 });
-test('A5', 'lopende albums in één keer zonder namen (de regel uit de migratie)', async () => {
-  const db = await freshDb();
-  await db.exec(MIG.match(/^--\s+(UPDATE public\.class_assignments SET share_show_names = FALSE.*;)$/m)[1]);
-  check(!hasNames(await album(db, await codeOf(db, 1))), 'namen nog zichtbaar');
-});
 test('A6', '054 nog eens draaien verandert geen keuze', async () => {
   const db = await freshDb();
   const one = await codeOf(db, 1); const two = await share(db, 2);
-  await setNames(db, 1, false);
+  await setNames(db, 1, true);
   await db.exec(MIG);
-  check(!hasNames(await album(db, one)) && !hasNames(await album(db, two)), 'keuze teruggezet');
+  check(hasNames(await album(db, one)) && !hasNames(await album(db, two)), 'keuze teruggezet');
 });
 test('O1', 'zonder 052 weigert 054, en laat alles staan', async () => {
   const db = await buildDb();
@@ -125,6 +128,7 @@ test('O1', 'zonder 052 weigert 054, en laat alles staan', async () => {
 test('R1', 'terugdraaien: link zonder namen stopt, link met namen blijft, 054 kan opnieuw', async () => {
   const db = await freshDb();
   const one = await codeOf(db, 1); const two = await share(db, 2);
+  await setNames(db, 1, true);
   check(await refused(db.exec(RB052)), '052 terugdraaien kon vóór 054');
   await db.exec('rollback');
   await db.exec(ROLLBACK); await db.exec(ROLLBACK);
@@ -132,8 +136,8 @@ test('R1', 'terugdraaien: link zonder namen stopt, link met namen blijft, 054 ka
   check(hasNames(await album(db, one)), 'link met namen kapot');
   check(await share(db, 2) !== two, 'oude link komt terug');
   await db.exec(MIG);
-  check(hasNames(await album(db, one)), 'opnieuw 054: lopend album namen kwijt');
-  await db.exec(ROLLBACK); await db.exec(RB052);
+  check(!hasNames(await album(db, one)), 'opnieuw 054: toch namen');
+  await setNames(db, 1, true); await db.exec(ROLLBACK); await db.exec(RB052);
   check(hasNames(await album(db, one)), 'na beide rollbacks werkt het album niet');
 });
 

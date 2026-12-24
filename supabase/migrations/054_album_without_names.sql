@@ -2,20 +2,19 @@
 -- Migratie 054 — klasalbums standaard zonder namen van leerlingen
 --
 -- Iedereen met de link van een klasalbum hoort het werk. Tot nu toe kreeg de
--- browser daar altijd de naam van elke leerling bij. Nieuwe albums geven geen
--- namen meer mee, tenzij de docent dat bij het delen zelf aanzet.
+-- browser daar altijd de naam van elke leerling bij. Vanaf nu geeft geen enkel
+-- album nog namen mee, tenzij de docent dat bij het delen zelf aanzet.
 --
 --   class_assignments.share_show_names   FALSE = geen namen (standaard)
 --
 -- * De naam wordt hier weggelaten, in de database. Verbergen op het scherm
 --   zou niet genoeg zijn. De titel van een soundscape blijft staan.
--- * Albums die op dit moment gedeeld zijn, houden hun namen. Wil je die ook
---   zonder namen, draai dan na deze migratie één keer:
---     UPDATE public.class_assignments SET share_show_names = FALSE WHERE share_show_names;
+-- * Dat geldt ook voor albums die al gedeeld zijn: de link blijft werken, de
+--   namen zijn weg. De docent kan ze per album weer aanzetten.
 -- * Een verlopen album dat opnieuw gedeeld wordt, telt als nieuw.
 -- * De docent zet de keuze om via de bestaande UPDATE-policy (006/036).
--- * Werkt met de vorige versie van de app (nieuwe albums tonen dan geen naam,
---   en er is nog geen knop), en de nieuwe app werkt zonder deze migratie.
+-- * Werkt met de vorige versie van de app (albums tonen dan geen naam, en de
+--   docent heeft nog geen knop om ze aan te zetten), en de nieuwe app werkt zonder deze migratie.
 -- * Heeft 052 nodig. Draai je 052 ooit opnieuw, draai dan daarna ook deze
 --   opnieuw: 052 zet een versie van get_shared_class_album terug mét namen.
 -- * Herhaalbaar. Terugdraaien: supabase/rollbacks/054_album_without_names_rollback.sql
@@ -34,10 +33,6 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM information_schema.columns
                   WHERE table_schema = 'public' AND table_name = 'class_assignments' AND column_name = 'share_show_names') THEN
     ALTER TABLE public.class_assignments ADD COLUMN share_show_names BOOLEAN NOT NULL DEFAULT FALSE;
-    UPDATE public.class_assignments
-       SET share_show_names = TRUE
-     WHERE share_code IS NOT NULL
-       AND (share_expires_at IS NULL OR share_expires_at >= NOW());
   END IF;
 END;
 $setup$;
