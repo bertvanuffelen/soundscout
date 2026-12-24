@@ -110,7 +110,7 @@ BEGIN
   PERFORM check_rate_limit('get_shared_praatplaat', 'pp:' || p_code, 30, 60);
 
   -- Haal praatplaat op
-  SELECT id, name, image_url, theme_id, location_id, share_expires_at
+  SELECT id, name, image_url, theme_id, location_id, share_expires_at, share_show_names
   INTO v_praatplaat
   FROM public.praatplaten
   WHERE share_code = p_code;
@@ -142,7 +142,7 @@ BEGIN
   SELECT COALESCE(jsonb_agg(
     jsonb_build_object(
       'id', s.id,
-      'student_name', s.student_name,
+      'student_name', CASE WHEN v_praatplaat.share_show_names THEN s.student_name ELSE '' END,
       'composition_name', s.composition_name,
       'composition_data', CASE WHEN v_show THEN s.composition_data::jsonb
                                ELSE s.composition_data::jsonb - 'praatplaatPosition' END,
@@ -165,6 +165,7 @@ BEGIN
       'location_id', v_praatplaat.location_id
     ),
     'show_spots', v_show,
+    'show_names', v_praatplaat.share_show_names,
     'submissions', v_submissions
   );
 
@@ -198,6 +199,7 @@ BEGIN
 END;
 $function$;
 
+DROP FUNCTION IF EXISTS public.public_link_id(UUID, TEXT);
 DROP FUNCTION IF EXISTS public.public_composition_data(JSONB);
 
 NOTIFY pgrst, 'reload schema';

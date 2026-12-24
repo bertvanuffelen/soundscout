@@ -1,13 +1,16 @@
 -- ============================================================================
 -- Migratie 055 — gedeelde links sturen alleen mee wat nodig is om te luisteren
 --
--- De openbare links (klasalbum, praatplaat, luisterlink) geven bij een
--- praatplaat geen interne klasgegevens meer mee. Het beeld, de muziek en de
--- titels blijven gelijk.
+-- De openbare links (klasalbum, praatplaat, luisterlink) geven geen interne
+-- klasgegevens en geen interne nummers meer mee. Elke soundscape krijgt een
+-- nummer dat alleen bij die link hoort. Het beeld, de muziek, de titels en de
+-- volgorde blijven gelijk.
 --
 -- * De opgeslagen soundscapes veranderen niet; alleen het antwoord van de drie
 --   openbare functies.
--- * De velden blijven bestaan maar zijn leeg. De app (ook de vorige versie)
+-- * Het nummer is per link vast: opnieuw openen geeft dezelfde nummers.
+--   Bestaande links en sterrenrondes blijven werken.
+-- * De klasvelden blijven bestaan maar zijn leeg. De app (ook de vorige versie)
 --   keurt een soundscape zonder die velden af en zou hem dan weglaten.
 -- * Werkt met elke versie van de app; er hoort geen upload bij.
 -- * Heeft 052 en 054 nodig. Draai je een van die twee ooit opnieuw, draai dan
@@ -42,7 +45,19 @@ AS $$
 $$;
 REVOKE ALL ON FUNCTION public.public_composition_data(JSONB) FROM PUBLIC, anon, authenticated;
 
--- --- De drie openbare functies (bodies = 054, 047 en 036 + de regel hierboven) --
+-- --- Het nummer van een soundscape binnen één link (intern) ---------------------
+
+CREATE OR REPLACE FUNCTION public.public_link_id(p_id UUID, p_code TEXT)
+RETURNS UUID
+LANGUAGE sql
+IMMUTABLE
+SET search_path = public
+AS $$
+  SELECT md5(p_id::text || ':' || p_code)::uuid;
+$$;
+REVOKE ALL ON FUNCTION public.public_link_id(UUID, TEXT) FROM PUBLIC, anon, authenticated;
+
+-- --- De drie openbare functies (bodies = 054, 054 en 036 + de twee regels hierboven)
 
 CREATE OR REPLACE FUNCTION public.get_shared_class_album(p_code character varying)
  RETURNS jsonb
@@ -99,7 +114,7 @@ BEGIN
 
   SELECT COALESCE(jsonb_agg(
     jsonb_build_object(
-      'id', s.id,
+      'id', public_link_id(s.id, p_code),
       -- 054: zonder namen verlaat de naam de database niet. Leeg in plaats van
       -- NULL, zodat ook de vorige versie van de app het album kan tonen.
       'student_name', CASE WHEN v_ca.share_show_names THEN s.student_name ELSE '' END,
@@ -148,7 +163,7 @@ BEGIN
   PERFORM check_rate_limit('get_shared_praatplaat', 'pp:' || p_code, 30, 60);
 
   -- Haal praatplaat op
-  SELECT id, name, image_url, theme_id, location_id, share_expires_at
+  SELECT id, name, image_url, theme_id, location_id, share_expires_at, share_show_names
   INTO v_praatplaat
   FROM public.praatplaten
   WHERE share_code = p_code;
@@ -179,8 +194,8 @@ BEGIN
   -- Haal submissions op (bij "uit": zonder posities)
   SELECT COALESCE(jsonb_agg(
     jsonb_build_object(
-      'id', s.id,
-      'student_name', s.student_name,
+      'id', public_link_id(s.id, p_code),
+      'student_name', CASE WHEN v_praatplaat.share_show_names THEN s.student_name ELSE '' END,
       'composition_name', s.composition_name,
       'composition_data', CASE WHEN v_show THEN public_composition_data(s.composition_data::jsonb)
                                ELSE public_composition_data(s.composition_data::jsonb) - 'praatplaatPosition' END,
@@ -203,6 +218,7 @@ BEGIN
       'location_id', v_praatplaat.location_id
     ),
     'show_spots', v_show,
+    'show_names', v_praatplaat.share_show_names,
     'submissions', v_submissions
   );
 
@@ -229,7 +245,7 @@ BEGIN
 
   RETURN QUERY
   SELECT
-    s.id, s.student_name, s.composition_name,
+    public_link_id(s.id, v_normalized_code), s.student_name, s.composition_name,
     public_composition_data(s.composition_data::jsonb), s.created_at, s.expires_at, s.view_count
   FROM public.submissions s
   WHERE s.share_code = v_normalized_code

@@ -103,6 +103,59 @@ test('L7', 'namen in het album blijven weg (054)', async () => {
   await db.exec(MIG); await db.exec(MIG);
   check(!JSON.stringify(await album(db)).includes('Fien'), 'naam terug');
 });
+// --- Nummers in een link ---
+const WERK = [1, 2, 3].map((n) => `ffffffff-0000-4000-8000-00000000000${n}`);
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+async function numbersDb({ migrate = true } = {}) {
+  const db = await freshDb({ migrate: false });
+  await db.exec(`delete from submissions; update class_assignments set peer_review_enabled=true;`);
+  for (const [i, id] of WERK.entries()) {
+    await db.exec(`insert into submissions(id,class_id,praatplaat_id,assignment_id,assignment_type,student_name,composition_name,composition_data,position_x,position_y,submitted_at,created_at,share_code,expires_at)
+      values ('${id}','${CLASS}','${PP}','${PP}','praatplaat','Leerling ${i}','Regen ${i}','{"tracks":[],"samples":[]}',0.2,0.7,now(),now()+interval '${i} minutes','NUMMER0${i}',now()+interval '1 day')`);
+  }
+  if (migrate) await db.exec(MIG);
+  return db;
+}
+const ids = (v) => v.submissions.map((x) => x.id);
+const realId = (v) => WERK.some((id) => JSON.stringify(v).includes(id));
+
+test('N1', 'album, praatplaat en luisterlink: geen intern nummer, wel een geldig nummer', async () => {
+  const db = await numbersDb();
+  const [a, b, l] = [await album(db), await board(db), await listen(db, 'NUMMER00')];
+  for (const v of [a, b, l]) check(!realId(v), JSON.stringify(v));
+  check([...ids(a), ...ids(b), l.id].every((id) => UUID.test(id)), 'geen uuid');
+});
+test('N2', 'nummers zijn uniek binnen een link, vast per link en anders in een andere link', async () => {
+  const db = await numbersDb();
+  const [a, b] = [ids(await album(db)), ids(await board(db))];
+  check(new Set([...a, ...b, (await listen(db, 'NUMMER00')).id]).size === 7, 'dubbel nummer');
+  check(ids(await album(db)).join() === a.join() && ids(await board(db)).join() === b.join(), 'nummer verandert');
+  check((await listen(db, 'NUMMER00')).id === (await listen(db, ' nummer00 ')).id, 'luisterlink hangt af van hoofdletters');
+});
+test('N3', 'verder is het antwoord gelijk aan dat van 054', async () => {
+  const db = await numbersDb({ migrate: false });
+  const strip = (v) => JSON.stringify(v, (k, x) => (k === 'view_count' ? undefined : x))
+    .replace(/"id":"[0-9a-f-]{36}"/g, '"id":"x"');
+  const read = async () => [strip(await album(db)), strip(await board(db)), strip(await listen(db, 'NUMMER00'))].join('|');
+  check(realId(await album(db)), 'opzet: vóór 055 hoort het interne nummer erin');
+  const before = await read();
+  await db.exec(MIG);
+  check(await read() === before, 'antwoord verschilt');
+});
+test('N4', 'een sterrenronde werkt gewoon door', async () => {
+  const db = await numbersDb();
+  const batch = await anon(db, `select * from get_peer_review_batch('${CODE}','${WERK[0]}',3)`);
+  check(batch.length === 2, `klasgenoten: ${batch.length}`);
+  const target = Object.values(batch[0]).find((v) => WERK.includes(v));
+  await anon(db, `select submit_peer_feedback_v2('${WERK[0]}','${target}','{"k1":3}'::jsonb)`);
+  check((await db.query('select 1 from peer_feedback')).rows.length === 1, 'sterren niet bewaard');
+});
+test('N5', 'een nummer uit een link hoort bij geen enkele inzending', async () => {
+  const db = await numbersDb();
+  const [from, to] = ids(await album(db));
+  check((await db.query(`select 1 from submissions where id in ('${from}','${to}')`)).rows.length === 0, 'nummer bestaat');
+  check(await refused(anon(db, `select public_link_id('${WERK[0]}','ALBSHAR1')`)), 'hulpfunctie is openbaar');
+});
 test('R1', 'zonder 054 weigert 055; terugdraaien kan, in de juiste volgorde', async () => {
   const bare = await buildDb();
   check(await refused(bare.exec(MIG)), '055 draaide zonder 054');
