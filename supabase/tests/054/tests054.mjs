@@ -1,4 +1,4 @@
-// Testsuite migratie 054 (klasalbum standaard zonder namen) — PGlite-replica
+// Testsuite migratie 054 (gedeelde links standaard zonder namen) — PGlite-replica
 // van productie + 036 t/m 052 + 054, daarna de rollback en opnieuw 054.
 // Draaien: npm run test:db. Alle namen zijn verzonnen.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -118,6 +118,55 @@ test('A6', '054 nog eens draaien verandert geen keuze', async () => {
   await setNames(db, 1, true);
   await db.exec(MIG);
   check(hasNames(await album(db, one)) && !hasNames(await album(db, two)), 'keuze teruggezet');
+});
+// --- Luisterpagina van een praatplaat ---
+const PP = 'eeeeeeee-0000-4000-8000-0000000000e5';
+async function boardDb({ migrate = true } = {}) {
+  const db = await freshDb({ migrate: false });
+  await db.exec(`
+    insert into praatplaten(id,class_id,teacher_id,name,theme_id,location_id,image_url) values ('${PP}','${CLASS}','${OWNER}','Fabriek','basis','loc','/x.jpg');
+    insert into submissions(class_id,praatplaat_id,student_name,composition_name,composition_data,position_x,position_y,submitted_at)
+      values ('${CLASS}','${PP}','Fien','Regen','{"tracks":[],"samples":[]}',0.2,0.7,now());`);
+  const code = await shareBoard(db);
+  if (migrate) await db.exec(MIG);
+  return { db, code };
+}
+const shareBoard = async (db, who = OWNER) => (await as(db, who, `select share_praatplaat('${PP}') v`))[0].v;
+const board = async (db, code) => (await as(db, 'anon', `select get_shared_praatplaat('${code}') v`))[0].v;
+const setBoardNames = (db, v, who = OWNER) => as(db, who, `update praatplaten set share_show_names=${v} where id='${PP}' returning share_show_names`);
+
+test('B1', 'al gedeelde praatplaat: link blijft werken, namen weg, titel en plek blijven', async () => {
+  const { db, code } = await boardDb({ migrate: false });
+  check(hasNames(await board(db, code)), 'opzet: vóór 054 horen er namen in te staan');
+  await db.exec(MIG);
+  const b = await board(db, code);
+  check(!hasNames(b) && b.show_names === false, JSON.stringify(b));
+  check(b.submissions.length === 1 && b.submissions[0].student_name === '' && b.submissions[0].composition_name === 'Regen' && b.submissions[0].position_x != null, JSON.stringify(b));
+});
+test('B2', 'docent zet namen per praatplaat aan; verlengen houdt de keuze, een verlopen link begint zonder', async () => {
+  const { db, code } = await boardDb();
+  await setBoardNames(db, true);
+  check(await shareBoard(db) === code && hasNames(await board(db, code)), 'verlengen verandert de keuze');
+  await db.exec(`update praatplaten set share_expires_at = now() - interval '1 hour'`);
+  check(!hasNames(await board(db, await shareBoard(db))), 'verlopen: toch namen');
+});
+test('B3', 'alleen de eigen docent kan de keuze omzetten; het digibord houdt de namen', async () => {
+  const { db, code } = await boardDb();
+  for (const who of [OTHER, 'anon']) {
+    try { check((await setBoardNames(db, true, who)).length === 0, `${who} kon het`); } catch (e) { check(/permission|policy/.test(e.message), e.message); }
+  }
+  check(!hasNames(await board(db, code)), 'keuze veranderd');
+  check(hasNames(await as(db, OWNER, `select student_name from submissions where praatplaat_id='${PP}'`)), 'docent ziet geen namen meer');
+});
+test('B4', 'terugdraaien: link zonder namen stopt, link met namen blijft', async () => {
+  const off = await boardDb();
+  await off.db.exec(ROLLBACK);
+  check(await refused(board(off.db, off.code)), 'link zonder namen werkt nog');
+  check(hasNames(await board(off.db, await shareBoard(off.db))), 'opnieuw delen werkt niet');
+  const on = await boardDb();
+  await setBoardNames(on.db, true);
+  await on.db.exec(ROLLBACK);
+  check(hasNames(await board(on.db, on.code)), 'link met namen kapot');
 });
 test('O1', 'zonder 052 weigert 054, en laat alles staan', async () => {
   const db = await buildDb();

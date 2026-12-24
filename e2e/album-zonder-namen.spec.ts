@@ -1,5 +1,5 @@
 /**
- * Klasalbum zonder namen (migratie 054) — tegen een nep-Supabase.
+ * Klasalbum en luisterpagina zonder namen (migratie 054) — tegen een nep-Supabase.
  *
  * Getest: de keuze bij het delen (nieuw album uit, aanzetten wordt
  * opgeslagen, database zonder de migratie) en hoe het album eruitziet zonder
@@ -43,15 +43,16 @@ async function mockBackend(page: Page, { migrated = true, board = false } = {}):
   const json = (route: Route, body: unknown, status = 200) =>
     route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
   const lesson = {
-    id: 'les-1', class_id: 'k1', teacher_id: 'teacher-a', assignment_type: 'free', template_id: null, praatplaat_id: null,
-    storyboard_ref: null, free_theme_id: 'basis', card_id: null, is_active: false, activated_at: '2026-11-26T08:00:00Z',
-    duration_label: null, templates: null, praatplaten: null,
+    id: 'les-1', class_id: 'k1', teacher_id: 'teacher-a', assignment_type: board ? 'praatplaat' : 'free', template_id: null,
+    praatplaat_id: board ? 'pp1' : null, storyboard_ref: null, free_theme_id: board ? null : 'basis', card_id: null, is_active: false, activated_at: '2026-11-26T08:00:00Z',
+    duration_label: null, templates: null,
+    praatplaten: board ? { id: 'pp1', name: 'Robotfabriek', image_url: '/images/praatplaten/robotfabriek.jpg', theme_id: 'basis', location_id: '' } : null,
   };
   const work = NAMES.map((student, i) => ({
     id: `s${i}`, class_id: 'k1', student_name: student, composition_name: `Regenbui ${i + 1}`,
     composition_data: SOUNDSCAPE,
-    created_at: '2026-11-26T09:00:00Z', submitted_at: '2026-11-26T09:00:00Z', assignment_type: 'free',
-    assignment_id: null, assignment_ref: 'basis', praatplaat_id: null, class_assignment_id: 'les-1',
+    created_at: '2026-11-26T09:00:00Z', submitted_at: '2026-11-26T09:00:00Z', assignment_type: board ? 'praatplaat' : 'free',
+    assignment_id: board ? 'pp1' : null, assignment_ref: board ? null : 'basis', praatplaat_id: board ? 'pp1' : null, class_assignment_id: 'les-1',
     position_x: board ? 0.3 + i * 0.4 : null, position_y: board ? 0.5 : null,
   }));
 
@@ -70,12 +71,19 @@ async function mockBackend(page: Page, { migrated = true, board = false } = {}):
         submissions: work.map((s) => ({ ...s, student_name: migrated ? '' : s.student_name })),
       });
     }
+    if (path === '/rest/v1/rpc/share_praatplaat') return json(route, 'PPSHARE1');
+    if (path === '/rest/v1/rpc/get_shared_praatplaat') {
+      return json(route, {
+        praatplaat: { id: 'pp1', name: 'Robotfabriek', image_url: '/images/praatplaten/robotfabriek.jpg', theme_id: 'basis', location_id: '' },
+        show_spots: true, show_names: false, submissions: work.map((s) => ({ ...s, student_name: '' })),
+      });
+    }
     if (path.startsWith('/rest/v1/rpc/')) return json(route, []);
     if (path === '/rest/v1/teachers') return json(route, { max_classes: 8 });
     if (path === '/rest/v1/classes') {
       return json(route, [{ id: 'k1', name: 'Testgroep', code: '4827', created_at: '2026-11-01T09:00:00Z', is_active: true, teacher_id: 'teacher-a', submissions: [{ count: 2 }] }]);
     }
-    if (path === '/rest/v1/class_assignments') {
+    if (path === '/rest/v1/class_assignments' || (path === '/rest/v1/praatplaten' && url.searchParams.get('select') === 'share_show_names')) {
       if ((url.searchParams.get('select') ?? '') === 'share_show_names') {
         if (!migrated) return json(route, { code: '42703', message: 'column class_assignments.share_show_names does not exist' }, 400);
         if (request.method() === 'PATCH') {
@@ -93,7 +101,7 @@ async function mockBackend(page: Page, { migrated = true, board = false } = {}):
   return updates;
 }
 
-async function openShare(page: Page) {
+async function openShareMenu(page: Page) {
   await page.goto('/docent');
   await page.getByLabel('E-mailadres').fill('docent@example.test');
   await page.getByLabel('Wachtwoord').fill('e2e-wachtwoord');
@@ -102,6 +110,10 @@ async function openShare(page: Page) {
   await page.getByRole('tab', { name: /Terugkijken/ }).or(page.getByRole('button', { name: /Terugkijken/ })).first().click();
   await page.getByRole('button', { name: 'Meer acties' }).first().click();
   await page.getByText('Delen met ouders (link)').click();
+}
+
+async function openShare(page: Page) {
+  await openShareMenu(page);
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText('ABCD2345', { exact: true })).toBeVisible();
   return dialog;
@@ -155,4 +167,32 @@ test('bord zonder namen: een plek heet naar de titel', async ({ page }, info) =>
   await spot.hover();
   await expect(spot.locator('..').getByText('Regenbui 2')).toBeVisible();
   await page.screenshot({ path: info.outputPath('bord.png') });
+});
+
+for (const [label, size] of [['laptop', { width: 1366, height: 768 }], ['telefoon', { width: 390, height: 844 }]] as const) {
+  test(`luisterpagina van een praatplaat delen op ${label}: namen staan uit; aanzetten wordt opgeslagen`, async ({ page }, info) => {
+    await page.setViewportSize(size);
+    await prepare(page);
+    const updates = await mockBackend(page, { board: true });
+    await openShareMenu(page);
+    await page.getByRole('dialog').getByText('Het bord', { exact: true }).click();
+    await page.getByRole('button', { name: 'Maak luisterpagina aan' }).click();
+    const toggle = page.getByRole('switch', { name: 'Namen van leerlingen tonen' });
+    await expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await toggle.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: info.outputPath('delen-praatplaat.png') });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
+    expect(updates).toEqual([{ share_show_names: true }]);
+  });
+}
+
+test('luisterpagina zonder namen: een plek heet naar de titel', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await prepare(page);
+  await mockBackend(page, { board: true });
+  await page.goto('/?pp-share=PPSHARE1');
+  await page.getByRole('button', { name: 'Luister naar de praatplaat' }).click();
+  await expect(page.locator('button[aria-label="Regenbui 2"]')).toBeVisible();
+  for (const name of NAMES) await expect(page.getByText(name)).toHaveCount(0);
 });
