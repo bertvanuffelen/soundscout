@@ -25,6 +25,7 @@ import { logger } from '../utils/logger';
 import { audioDiag } from '../utils/audioDiagnostics';
 import {
   generateClipEvents,
+  playbackEndBeat,
   toEffectsConfig,
   type ClipEvent,
   type ClipEffectsConfig,
@@ -771,7 +772,7 @@ export class AudioService {
 
     // Auto-stop-grens: hoorbaar einde incl. galmstaart (D12 — live laat de
     // reverb nu net als de export uitklinken)
-    this.autoStopBeat = Math.max(generated.lastContentBeat, generated.lastAudibleBeat);
+    this.autoStopBeat = playbackEndBeat(generated);
     this.silentTail = null;
 
     // Create Tone.Part with ON-DEMAND player creation in callback.
