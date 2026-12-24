@@ -27,7 +27,8 @@
 > 60 dagen inactiviteit, en klas-inzendingen (leerlingwerk met schuilnaam) na
 > **1 jaar** — alléén de inzending, de klas/opdracht/code blijven. De
 > opruiming draait dagelijks (pg_cron); de docent krijgt 30 dagen vooraf een
-> waarschuwing in het dashboard. Back-ups van Supabase rouleren daarna vanzelf uit.
+> waarschuwing in het dashboard. In een eigen kopie van
+> de database kan het daarna nog hooguit 30 dagen staan.
 
 ---
 
@@ -125,8 +126,8 @@
 
 "Werkt tot 60 dagen" en "link 30 dagen" gaan eerst over **de code/link die stopt
 met werken**. Sinds migratie 035 wordt het werk daarna ook **echt verwijderd** door
-de nachtelijke opruiming (zie §6 en de nuance bovenaan). Wat overblijft, zijn de
-back-ups van de hostingprovider; die rouleren vanzelf uit. De volledige uitleg
+de nachtelijke opruiming (zie §6 en de nuance bovenaan). Wat overblijft, zijn
+eigen kopieën van de database; die bewaart Bert hooguit 30 dagen. De volledige uitleg
 voor scholen en ouders staat in de privacyverklaring op `soundscout.nl/privacy/`.
 
 ---

@@ -204,9 +204,12 @@ privacy-belofte wordt echt uitgevoerd i.p.v. alleen de toegang te blokkeren.
 Supabase-dashboard (Database → Extensions → pg_cron → Enable) vóór migratie 035
 draait.
 
-Let daarnaast op de **backups** van Supabase: ook een harde delete leeft daarin
-door tot de backup-retentie van je abonnement verlopen is (Database → Backups).
-Voor volledige AVG-wissing rouleren die backups vanzelf uit.
+Let daarnaast op **eigen kopieën van de database** (besluit 24-12-2026: geen
+Pro-plan, Bert maakt zelf kopieën). Gewist werk staat daar nog in. Daarom:
+versleuteld bewaren, buiten clouddiensten en deze repo, en elke kopie na hooguit
+30 dagen verwijderen. Zet je een kopie terug, draai dan meteen
+`cleanup_expired_data()` en verwijder opnieuw wat sinds die kopie op verzoek is
+gewist.
 
 **Vervolgstap (P2, staat in Notion):** de docent-waarschuwing gaat nu via een
 dashboardbanner. Een e-mailwaarschuwing (30 dagen vooraf) vergt een Supabase
