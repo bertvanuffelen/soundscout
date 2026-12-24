@@ -28,6 +28,8 @@ function authValue(userId: string | null): AuthContextType {
     loading: false,
     isTeacher: !!user,
     passwordRecovery: false,
+    emailConfirmation: null,
+    clearEmailConfirmation: () => undefined,
     clearPasswordRecovery: () => {},
   };
 }

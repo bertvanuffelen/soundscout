@@ -48,6 +48,9 @@ export const ERR_AUTH_EMAIL_NOT_CONFIRMED = 'Email not confirmed';
 /** Auth rate limit (lowercase variant) */
 export const ERR_AUTH_RATE_LIMIT = 'rate limit';
 
+/** Te snel na de vorige mail ("For security purposes, you can only request this after 42 seconds.") */
+export const ERR_AUTH_TOO_SOON = 'For security purposes';
+
 // --- Helper ---
 
 /** Check if an error message matches a known pattern */

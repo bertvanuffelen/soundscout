@@ -742,7 +742,8 @@
       "sendFailed": "Failed to send. Please try again later.",
       "networkError": "No internet connection",
       "notConfigured": "Feedback system is not configured"
-    }
+    },
+    "preferEmail": "Prefer email?"
   },
   "share": {
     "shareLink": "Share link",
@@ -1306,7 +1307,9 @@
     "rateLimited": "Too many requests. Please try again later.",
     "resetEmailFailed": "Could not send reset email. Please try again.",
     "updatePasswordFailed": "Could not change the password. Please try again.",
-    "resendConfirmationFailed": "Could not send the confirmation email. Please try again."
+    "resendConfirmationFailed": "Could not send the confirmation email. Please try again.",
+    "resendTooSoon": "An email was just sent. Wait a minute and then try again.",
+    "confirmFailed": "Confirming failed. Check your internet connection and try again."
   },
   "peerReview": {
     "title": "Listen to classmates",
@@ -1853,7 +1856,7 @@
       "emailLabel": "Email address",
       "emailPlaceholder": "teacher@school.com",
       "passwordLabel": "Password",
-      "passwordPlaceholder": "At least 6 characters",
+      "passwordPlaceholder": "At least 8 characters, with letters and numbers",
       "confirmPasswordLabel": "Confirm password",
       "confirmPasswordPlaceholder": "Repeat your password",
       "submit": "Create account",
@@ -1865,7 +1868,8 @@
       "successMessage": "We've sent a confirmation email to",
       "successHint": "Also check your spam/junk folder if you don't see the email.",
       "tipLabel": "Tip:",
-      "activationInfo": "Click the link in the email to activate your account."
+      "activationInfo": "The email comes from SoundScout (hello@soundscout.nl). Confirm your email address there and you can start right away.",
+      "existingAccountHint": "Already had an account? Then just log in."
     },
     "forgotPassword": {
       "title": "Forgot password?",
@@ -1949,7 +1953,8 @@
           "description": "Follow submissions in the classroom, present on the whiteboard and give feedback."
         }
       },
-      "adminLink": "Admin"
+      "adminLink": "Admin",
+      "help": "Help"
     },
     "classCodeMeaning": "Students type this code to join.",
     "classDetail": {
@@ -2461,8 +2466,8 @@
       "newClass": "New class",
       "classesUsed": "{{used}} of {{max}} classes used",
       "maxReachedText": "Delete an old class (in the class under More options) or email us for more room.",
-      "welcomeTitle": "Welcome to SoundScout!",
-      "welcomeText": "Create a class. You get a 4-digit code that your students type in. Then you choose an assignment step by step.",
+      "welcomeTitle": "Welcome, {{name}}!",
+      "welcomeText": "Great to have you here. Create a class, choose a lesson and put the code on the board. Questions? Click Help or email hello@soundscout.nl.",
       "createFirst": "Create your first class",
       "lessonsHint": "Rather look around first?",
       "lessonsLink": "Browse the lesson ideas",
@@ -2472,7 +2477,18 @@
       "how2Title": "Choose an assignment",
       "how2Desc": "Build it yourself or use a ready-made lesson; you see right away what the student sees.",
       "how3Title": "Put the code on the board",
-      "how3Desc": "Students type the code and you see their compositions come in."
+      "how3Desc": "Students type the code and you see their compositions come in.",
+      "viewLessons": "View the lessons"
+    },
+    "confirm": {
+      "title": "Welcome to SoundScout!",
+      "message": "One more click: confirm your email address. Then you can start right away.",
+      "submit": "Confirm and continue",
+      "submitLoading": "Confirming...",
+      "expiredTitle": "Link expired",
+      "expiredMessage": "This link has expired or was already used. Already confirmed your address? Then you can just log in.",
+      "newMailLabel": "Not confirmed yet? Request a new email.",
+      "resendWait": "You can resend in {{seconds}} s"
     }
   },
   "praatplaatImages": {

@@ -53,11 +53,11 @@ export const appSearchSchema = z.looseObject({
   'pp-share': text,
   /** Deelcode van een klas-album (8 tekens) */
   album: text,
-  /** Brug vanaf de losse pagina's: teacher | teacher-guide | reset-password */
+  /** Brug vanaf de losse pagina's: teacher | teacher-guide | reset-password | confirm-email */
   screen: text,
-  /** Bij screen=teacher: ingebouwde leskaart om te openen */
+  /** Bij screen=teacher (of confirm-email): ingebouwde leskaart om te openen */
   lesson: text,
-  /** Bij screen=teacher: dashboard-tab om te openen */
+  /** Bij screen=teacher (of confirm-email): dashboard-tab om te openen */
   tab: text,
   /** Bij screen=teacher-guide: sectie van de handleiding */
   section: text,

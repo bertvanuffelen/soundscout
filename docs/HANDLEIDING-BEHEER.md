@@ -128,7 +128,8 @@ afzender `hello@soundscout.nl`, naam `SoundScout` · host `smtp.strato.de`, poor
 
 **Authentication → Emails → Templates:** *Confirm signup* en *Reset Password* in
 het Nederlands, met `{{ .ConfirmationURL }}` en `{{ .Data.display_name }}`. De
-andere templates gebruikt de app niet.
+andere templates gebruikt de app niet. Nieuwe teksten in twee talen, met de
+volgorde (eerst de app uploaden): [DOCENT-WELKOM.md](DOCENT-WELKOM.md).
 
 **DNS (Strato):** de mails worden met DKIM ondertekend (selectors
 `strato-dkim-0002`/`-0003`); DMARC staat op `p=reject` en slaagt via DKIM.

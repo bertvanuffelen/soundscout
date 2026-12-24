@@ -38,7 +38,10 @@ Search values are always text. TanStack's default parser reads values as JSON, w
 | 12 | `/?screen=teacher&lesson=<key>` (+`&tab=<tab>`) | "Open voor je klas" on /teacher; CTA on every static `/les/<key>/` page | As 11, and the lesson card / tab opens after login (`pendingLessonCardKey`, `pendingTeacherTab`) | same | E U |
 | 13 | `/?screen=teacher-guide` (+`&section=<id>`) | "?" links on /teacher | Teacher guide, opened on that section; parameters removed | same; address becomes `/handleiding` | E U |
 | 14 | `/?screen=reset-password#<supabase token>` | `src/lib/auth.ts` → Supabase reset mail | Teacher screen with the new-password form; `screen` removed, **hash kept** (the token is read later by the lazy Supabase client) | same; address becomes `/docent#<token>` | E U |
-| 15 | `/#…type=recovery…` or `/#…error_code=otp_expired…` | Supabase (mail link without our parameter, expired link) | Teacher screen (reset form / "Link verlopen") | same | E U |
+| 15 | `/#…type=recovery…` | Supabase (mail link without our parameter) | Teacher screen (reset form) | same | E U |
+| 15a | `/?screen=confirm-email#token_hash=…&type=email` (+`&lesson=`, `&tab=`), or `/#token_hash=…` | Confirmation mail, new template (`docs/DOCENT-WELKOM.md`) | — (new, Dec 2026) | "Bevestig en ga verder"; only that button uses the token; then the portal, with the lesson | E U |
+| 15b | `/#access_token=…&type=signup` (with or without `?screen=confirm-email`) | Confirmation mail, old template (already sent) | Signed in, but on the pupils' start screen | Signed in on `/docent` | E U |
+| 15c | `/#…error_code=otp_expired…` without `screen=reset-password` | Expired or used confirmation link | "Link verlopen" of the password reset | "Link verlopen" of the confirmation: log in or request a new mail | E U |
 | 16 | `/#code=<6>` | `buildSaveCodeLink`: "mee naar huis" link, mail, QR (`SaveCodeTakeHome`), printed music card QR (`MusicCardModal`) | Start screen, code window opens and looks the code up; hash removed from the address bar at once (privacy) | same | E U |
 | 17 | `/teacher`, `/teacher.html` | sitemap, search engines, start screen "Ben je docent?", /over | Public teacher page (own HTML, own SEO meta) | same | E |
 | 18 | `/over`, `/over.html` | sitemap, footer links | About page (own HTML, own SEO meta) | same | E |

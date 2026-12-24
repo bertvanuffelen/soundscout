@@ -8,6 +8,8 @@
 
 import { createContext, useEffect, useState, useRef, useCallback } from 'react';
 import { getEntryLocation } from '../router/entryLocation';
+import { readEmailConfirmation, type EmailConfirmation } from '../router/emailConfirmation';
+import { isPasswordRecovery } from '../router/legacyEntry';
 import type { ReactNode } from 'react';
 import type { User, Session } from '@supabase/supabase-js';
 import { getSupabase } from '../lib/supabase';
@@ -23,12 +25,15 @@ export interface AuthContextType {
   /** True zolang de docent via een wachtwoord-reset-link binnenkwam en nog geen nieuw wachtwoord instelde */
   passwordRecovery: boolean;
   clearPasswordRecovery: () => void;
+  /** Binnengekomen via de link uit de bevestigingsmail; null als dat niet (meer) speelt */
+  emailConfirmation: EmailConfirmation | null;
+  clearEmailConfirmation: () => void;
 }
 
 /**
  * Detecteer bij eerste render of we via een wachtwoord-reset-link binnenkomen.
- * Drie signalen: onze eigen ?screen=reset-password redirect, het Supabase
- * recovery-token in de hash, of een verlopen-link-fout in de hash. De URL wordt
+ * Twee signalen: onze eigen ?screen=reset-password redirect of het Supabase
+ * recovery-token in de hash. De URL wordt
  * vóór het aanmaken van de Supabase-client gelezen, omdat detectSessionInUrl
  * de hash daarna opschoont.
  */
@@ -36,13 +41,12 @@ function detectPasswordRecoveryFromUrl(): boolean {
   // De router schoont ?screen=reset-password op vóór deze provider rendert;
   // daarom de adresbalk van binnenkomst (zie router/entryLocation.ts).
   const entry = getEntryLocation();
-  const search = new URLSearchParams(entry.search);
-  const hash = entry.hash;
-  return (
-    search.get('screen') === 'reset-password' ||
-    hash.includes('type=recovery') ||
-    hash.includes('error_code=otp_expired')
-  );
+  return isPasswordRecovery(new URLSearchParams(entry.search).get('screen') ?? undefined, entry.hash);
+}
+
+function detectEmailConfirmationFromUrl(): EmailConfirmation | null {
+  const entry = getEntryLocation();
+  return readEmailConfirmation(new URLSearchParams(entry.search).get('screen'), entry.hash);
 }
 
 interface AuthProviderProps {
@@ -62,9 +66,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [passwordRecovery, setPasswordRecovery] = useState<boolean>(detectPasswordRecoveryFromUrl);
+  const [emailConfirmation, setEmailConfirmation] = useState<EmailConfirmation | null>(detectEmailConfirmationFromUrl);
   const cleanupRef = useRef<(() => void) | null>(null);
 
   const clearPasswordRecovery = useCallback(() => setPasswordRecovery(false), []);
+
+  const clearEmailConfirmation = useCallback(() => setEmailConfirmation(null), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -117,6 +124,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
     isTeacher: !!user, // Als er een user is, is het een docent
     passwordRecovery,
     clearPasswordRecovery,
+    emailConfirmation,
+    clearEmailConfirmation,
   };
 
   return (

@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Music, Mail, Lightbulb, ArrowLeft } from 'lucide-react';
 import { signUpTeacher } from '../../lib/auth';
 import { Button } from '../ui/Button';
+import { ResendConfirmation } from './ResendConfirmation';
 import { checkPassword } from '../../utils/password';
 
 interface TeacherRegisterProps {
@@ -86,8 +87,12 @@ export function TeacherRegister({ onSwitchToLogin, onBack }: TeacherRegisterProp
               <span><strong>{t('teacher.register.tipLabel')}</strong> {t('teacher.register.successHint')}</span>
             </p>
           </div>
-          <p className="text-text-muted text-sm mb-6">
+          <p className="text-text-muted text-sm mb-5">
             {t('teacher.register.activationInfo')}
+          </p>
+          <ResendConfirmation email={email} justSent />
+          <p className="text-text-muted text-sm mt-6 mb-3">
+            {t('teacher.register.existingAccountHint')}
           </p>
           <Button
             variant="primary"
@@ -95,7 +100,7 @@ export function TeacherRegister({ onSwitchToLogin, onBack }: TeacherRegisterProp
             onClick={onSwitchToLogin}
             className="w-full rounded-full"
           >
-            {t('teacher.register.hasAccount')} {t('teacher.register.loginLink')}
+            {t('teacher.login.submit')}
           </Button>
         </div>
       </div>

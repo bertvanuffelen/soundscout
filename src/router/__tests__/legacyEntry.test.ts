@@ -71,6 +71,29 @@ describe('resolveLegacyEntry', () => {
     expect(resolve('/docent#access_token=abc&type=recovery')).toBeNull();
   });
 
+  it('bevestigingsmail, nieuwe tekst: naar het docentenscherm, token blijft in de hash, gekozen les reist mee', () => {
+    const hash = '#token_hash=abc123&type=email';
+    expect(resolve(`/?screen=confirm-email&lesson=drumbeat&tab=lessons${hash}`)).toEqual({
+      href: `/docent${hash}`,
+      effects: [
+        { type: 'pendingLessonCard', key: 'drumbeat' },
+        { type: 'pendingTeacherTab', tab: 'lessons' },
+      ],
+    });
+    // Zonder onze redirect valt Supabase terug op de Site URL, met of zonder schuine streep
+    expect(resolve(`/${hash}`)).toEqual({ href: `/docent${hash}`, effects: [] });
+    expect(resolve(`/docent${hash}`)).toBeNull();
+  });
+
+  it('bevestigingsmail, oude tekst: al verstuurde links loggen in op het docentenscherm', () => {
+    const hash = '#access_token=abc&refresh_token=r&type=signup';
+    expect(resolve(`/${hash}`)).toEqual({ href: `/docent${hash}`, effects: [] });
+    expect(resolve(`/?screen=confirm-email&lesson=drumbeat${hash}`)).toEqual({
+      href: `/docent${hash}`,
+      effects: [{ type: 'pendingLessonCard', key: 'drumbeat' }],
+    });
+  });
+
   it('#code= → startscherm, code onthouden (hoofdletters), hash weg', () => {
     expect(resolve('/#code=abc123')).toEqual({ href: '/', effects: [{ type: 'pendingSaveCode', code: 'ABC123' }] });
   });

@@ -8,11 +8,11 @@
  * - Klas detail
  */
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/useAuth';
 import { useAppStore } from '../stores/appStore';
-import { TeacherLogin, TeacherRegister, TeacherForgotPassword, TeacherResetPassword, TeacherDashboard, ClassDetail } from '../components/teacher';
+import { TeacherLogin, TeacherRegister, TeacherForgotPassword, TeacherResetPassword, TeacherConfirmEmail, TeacherDashboard, ClassDetail } from '../components/teacher';
 import { AssignmentWizard } from '../components/teacher/wizard/AssignmentWizard';
 import { rememberLastClass } from '../hooks/useClassOverview';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
@@ -47,7 +47,7 @@ function withLanguageSwitcher(node: ReactNode): ReactNode {
 
 export function TeacherPage() {
   const { t } = useTranslation();
-  const { user, loading, passwordRecovery, clearPasswordRecovery } = useAuth();
+  const { user, loading, passwordRecovery, clearPasswordRecovery, emailConfirmation, clearEmailConfirmation } = useAuth();
   const goToStart = useAppStore((s) => s.goToStart);
 
   // Bepaal welke view te tonen
@@ -58,6 +58,11 @@ export function TeacherPage() {
   const [classTab, setClassTab] = useState<'klaar' | 'bezig' | 'terug' | null>(null);
   // Vanaf het dashboard "Presenteren": klas openen en meteen de presentatiekeuze tonen
   const [autoPresent, setAutoPresent] = useState(false);
+
+  // Al ingelogd: de melding over de link is klaar en mag na uitloggen niet terugkomen
+  useEffect(() => {
+    if (user && emailConfirmation && emailConfirmation.kind !== 'button') clearEmailConfirmation();
+  }, [user, emailConfirmation, clearEmailConfirmation]);
 
   const openWizard = (classData: TeacherClass, returnTo: WizardState['returnTo'], lessonCardId: string | null = null, autoStart = false) => {
     rememberLastClass(classData.id);
@@ -96,6 +101,24 @@ export function TeacherPage() {
         onRequestNew={() => {
           clearPasswordRecovery();
           setView('forgot-password');
+        }}
+      />
+    );
+  }
+
+  // Binnengekomen via de bevestigingsmail. Een verlopen of dubbel geopende link
+  // hoeft geen uitleg als de docent op dit apparaat al is ingelogd.
+  if (emailConfirmation && (emailConfirmation.kind === 'button' || (emailConfirmation.kind === 'expired' && !user))) {
+    return withLanguageSwitcher(
+      <TeacherConfirmEmail
+        confirmation={emailConfirmation}
+        onConfirmed={() => {
+          clearEmailConfirmation();
+          setView('dashboard');
+        }}
+        onLogin={() => {
+          clearEmailConfirmation();
+          setView(user ? 'dashboard' : 'login');
         }}
       />
     );

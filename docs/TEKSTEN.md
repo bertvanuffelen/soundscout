@@ -18,7 +18,7 @@
 - `\|` is een echte pipe in de tekst.
 - Een lege cel betekent: leeg laten in de app (zelden nodig).
 
-_Stand: 2646 teksten in 59 secties._
+_Stand: 2660 teksten in 59 secties._
 
 ## brand
 
@@ -745,6 +745,7 @@ _Stand: 2646 teksten in 59 secties._
 | `feedback.error.sendFailed` | Versturen mislukt. Probeer het later opnieuw. | Failed to send. Please try again later. |
 | `feedback.error.networkError` | Geen internetverbinding | No internet connection |
 | `feedback.error.notConfigured` | Feedback systeem is niet geconfigureerd | Feedback system is not configured |
+| `feedback.preferEmail` | Liever mailen? | Prefer email? |
 
 ## share
 
@@ -1189,6 +1190,8 @@ _Stand: 2646 teksten in 59 secties._
 | `auth.resetEmailFailed` | Kon reset-email niet versturen. Probeer het opnieuw. | Could not send reset email. Please try again. |
 | `auth.updatePasswordFailed` | Kon het wachtwoord niet wijzigen. Probeer het opnieuw. | Could not change the password. Please try again. |
 | `auth.resendConfirmationFailed` | Kon de bevestigingsmail niet versturen. Probeer het opnieuw. | Could not send the confirmation email. Please try again. |
+| `auth.resendTooSoon` | Er is net al een mail verstuurd. Wacht een minuut en probeer het dan opnieuw. | An email was just sent. Wait a minute and then try again. |
+| `auth.confirmFailed` | Bevestigen lukte niet. Controleer je internet en probeer het opnieuw. | Confirming failed. Check your internet connection and try again. |
 
 ## peerReview
 
@@ -1557,7 +1560,7 @@ _Stand: 2646 teksten in 59 secties._
 | `teacher.register.emailLabel` | E-mailadres | Email address |
 | `teacher.register.emailPlaceholder` | docent@school.nl | teacher@school.com |
 | `teacher.register.passwordLabel` | Wachtwoord | Password |
-| `teacher.register.passwordPlaceholder` | Minimaal 6 tekens | At least 6 characters |
+| `teacher.register.passwordPlaceholder` | Minimaal 8 tekens, met letters en cijfers | At least 8 characters, with letters and numbers |
 | `teacher.register.confirmPasswordLabel` | Bevestig wachtwoord | Confirm password |
 | `teacher.register.confirmPasswordPlaceholder` | Herhaal je wachtwoord | Repeat your password |
 | `teacher.register.submit` | Account aanmaken | Create account |
@@ -1569,7 +1572,8 @@ _Stand: 2646 teksten in 59 secties._
 | `teacher.register.successMessage` | We hebben een bevestigingsmail gestuurd naar | We've sent a confirmation email to |
 | `teacher.register.successHint` | Controleer ook je spam/ongewenste mail folder als je de mail niet ziet. | Also check your spam/junk folder if you don't see the email. |
 | `teacher.register.tipLabel` | Tip: | Tip: |
-| `teacher.register.activationInfo` | Klik op de link in de mail om je account te activeren. | Click the link in the email to activate your account. |
+| `teacher.register.activationInfo` | De mail komt van SoundScout (hello@soundscout.nl). Bevestig daarin je e-mailadres, dan kun je meteen beginnen. | The email comes from SoundScout (hello@soundscout.nl). Confirm your email address there and you can start right away. |
+| `teacher.register.existingAccountHint` | Had je al een account? Log dan gewoon in. | Already had an account? Then just log in. |
 | `teacher.forgotPassword.title` | Wachtwoord vergeten? | Forgot password? |
 | `teacher.forgotPassword.subtitle` | Geen probleem! We sturen je een reset-link. | No problem! We'll send you a reset link. |
 | `teacher.forgotPassword.emailLabel` | E-mailadres | Email address |
@@ -1626,6 +1630,7 @@ _Stand: 2646 teksten in 59 secties._
 | `teacher.dashboard.setupLessons.step3.title` | Presenteer en geef feedback | Present and give feedback |
 | `teacher.dashboard.setupLessons.step3.description` | Volg de inzendingen in de klas, presenteer op het digibord en geef feedback. | Follow submissions in the classroom, present on the whiteboard and give feedback. |
 | `teacher.dashboard.adminLink` | Beheer | Admin |
+| `teacher.dashboard.help` | Hulp | Help |
 | `teacher.classCodeMeaning` | Leerlingen typen deze code in om mee te doen. | Students type this code to join. |
 | `teacher.classDetail.back` | Terug naar overzicht | Back to overview |
 | `teacher.classDetail.dashboardCrumb` | Dashboard | Dashboard |
@@ -2049,8 +2054,8 @@ _Stand: 2646 teksten in 59 secties._
 | `teacher.today.newClass` | Nieuwe klas | New class |
 | `teacher.today.classesUsed` | {{used}} van {{max}} klassen gebruikt | {{used}} of {{max}} classes used |
 | `teacher.today.maxReachedText` | Verwijder een oude klas (in de klas onder Meer opties) of mail ons voor meer ruimte. | Delete an old class (in the class under More options) or email us for more room. |
-| `teacher.today.welcomeTitle` | Welkom bij SoundScout! | Welcome to SoundScout! |
-| `teacher.today.welcomeText` | Maak een klas. Je krijgt een code van 4 cijfers die je leerlingen intypen. Daarna kies je stap voor stap een opdracht. | Create a class. You get a 4-digit code that your students type in. Then you choose an assignment step by step. |
+| `teacher.today.welcomeTitle` | Welkom, {{name}}! | Welcome, {{name}}! |
+| `teacher.today.welcomeText` | Fijn dat je er bent. Maak een klas, kies een les en zet de code op het bord. Vragen? Klik op Hulp of mail hello@soundscout.nl. | Great to have you here. Create a class, choose a lesson and put the code on the board. Questions? Click Help or email hello@soundscout.nl. |
 | `teacher.today.createFirst` | Maak je eerste klas | Create your first class |
 | `teacher.today.lessonsHint` | Liever eerst rondkijken? | Rather look around first? |
 | `teacher.today.lessonsLink` | Bekijk de lesideeën | Browse the lesson ideas |
@@ -2061,6 +2066,15 @@ _Stand: 2646 teksten in 59 secties._
 | `teacher.today.how2Desc` | Zelf samenstellen of een kant-en-klare les; je ziet meteen wat de leerling ziet. | Build it yourself or use a ready-made lesson; you see right away what the student sees. |
 | `teacher.today.how3Title` | Zet de code op het bord | Put the code on the board |
 | `teacher.today.how3Desc` | Leerlingen typen de code in en je ziet hun composities binnenkomen. | Students type the code and you see their compositions come in. |
+| `teacher.today.viewLessons` | Bekijk de lessen | View the lessons |
+| `teacher.confirm.title` | Welkom bij SoundScout! | Welcome to SoundScout! |
+| `teacher.confirm.message` | Nog één klik: bevestig je e-mailadres. Daarna kun je meteen beginnen. | One more click: confirm your email address. Then you can start right away. |
+| `teacher.confirm.submit` | Bevestig en ga verder | Confirm and continue |
+| `teacher.confirm.submitLoading` | Bevestigen... | Confirming... |
+| `teacher.confirm.expiredTitle` | Link verlopen | Link expired |
+| `teacher.confirm.expiredMessage` | Deze link is verlopen of al gebruikt. Heb je je adres al bevestigd? Dan kun je gewoon inloggen. | This link has expired or was already used. Already confirmed your address? Then you can just log in. |
+| `teacher.confirm.newMailLabel` | Nog niet bevestigd? Vraag een nieuwe mail aan. | Not confirmed yet? Request a new email. |
+| `teacher.confirm.resendWait` | Opnieuw sturen kan over {{seconds}} s | You can resend in {{seconds}} s |
 
 ## praatplaatImages
 
