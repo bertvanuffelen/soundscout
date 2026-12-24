@@ -13,6 +13,7 @@ import type { ThemeConfig, MapConfig } from './types';
 import type { Storyboard } from '../../types';
 import { praatplaatImages, isAvailableForStudent } from '../praatplaatImages';
 import { storyboards as allStoryboards, getStoryboardsForTheme } from '../storyboards';
+import { findOpdrachtStoryboard, textKey } from '../../opdrachten';
 import {
   getLoadedTheme,
   getThemeSummaries,
@@ -274,7 +275,8 @@ export function getAllMultiImageStoryboards(): StoryboardWithTheme[] {
 
 /**
  * Find a storyboard by ID across all themes.
- * Also supports virtual location storyboards (id format: "location-{locationId}").
+ * Also supports virtual location storyboards (id format: "location-{locationId}")
+ * and compositieopdrachten uit Lesideeën ("opdracht-{id}-{themeId}", src/opdrachten).
  * Used when loading a composition/template that references a storyboardId.
  */
 export function findStoryboardById(storyboardId: string): { themeId: string; storyboard: Storyboard } | undefined {
@@ -282,6 +284,21 @@ export function findStoryboardById(storyboardId: string): { themeId: string; sto
   const sb = allStoryboards.find((s) => s.id === storyboardId);
   if (sb && getThemeSummary(sb.themeId)) {
     return { themeId: sb.themeId, storyboard: sb };
+  }
+
+  // Compositieopdracht: eigen beelden, of anders het beeld van de locatie
+  const own = findOpdrachtStoryboard(storyboardId);
+  if (own) {
+    const { theme, nameKey } = own;
+    const location = getThemeSummary(theme.themeId)?.locations.find((loc) => loc.id === theme.locationId);
+    const images = theme.images
+      ? theme.images.map((image) => ({ id: image.id, url: image.url, label: `${textKey(own.opdracht.id, theme.themeId)}.images.${image.id}` }))
+      : location ? [{ id: location.id, url: location.backgroundImage, label: location.name }] : [];
+    if (images.length === 0) return undefined;
+    return {
+      themeId: theme.themeId,
+      storyboard: { id: storyboardId, themeId: theme.themeId, name: nameKey, description: '', coverImage: images[0].url, images },
+    };
   }
 
   // Check universele praatplaat-afbeeldingen (id prefix "pp-") — deze hebben

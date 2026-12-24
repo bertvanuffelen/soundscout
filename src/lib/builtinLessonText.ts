@@ -10,6 +10,9 @@
  * werken ook lessen die al klaarstonden, zonder migratie. Elke andere tekst is
  * van een docent en blijft precies zoals hij is.
  *
+ * Hetzelfde geldt voor de compositieopdrachten (src/opdrachten): hun kaart wordt
+ * opgeslagen in de taal van de docent die hem klaarzet.
+ *
  * SEED_BULLETS is een kopie van wat er in de database staat en hoort dus NIET
  * mee te veranderen met nieuwe teksten: pas daarvoor de i18n-bestanden aan.
  * Verandert een nieuwe migratie de seed, voeg die versie dan TOE; al
@@ -19,6 +22,8 @@
 
 import type { TFunction } from 'i18next';
 import type { OpdrachtkaartContent } from '../types';
+import i18n from '../i18n';
+import { localizeOpdrachtCard, localizeOpdrachtDuration, localizeOpdrachtTitle } from '../opdrachten';
 
 /** Titel die alle ingebouwde lessen in de database hebben. */
 export const SEED_CARD_TITLE = 'Zo werkt deze opdracht';
@@ -101,7 +106,7 @@ function sameBullets(a: readonly string[], b: readonly string[]): boolean {
 
 /** Opdrachtkaart in de taal van wie kijkt; een eigen kaart van een docent blijft ongewijzigd. */
 export function localizeCard(t: TFunction, card: OpdrachtkaartContent): OpdrachtkaartContent {
-  if (card.title.trim() !== SEED_CARD_TITLE) return card;
+  if (card.title.trim() !== SEED_CARD_TITLE) return localizeOpdrachtCard(card, i18n.language) ?? card;
   const match = SEED_BULLETS.find((seed) => sameBullets(card.bullets, seed.bullets));
   if (!match) return card;
   const base = `lessonCards.builtin.${match.key}.card`;
@@ -115,10 +120,14 @@ export function localizeCard(t: TFunction, card: OpdrachtkaartContent): Opdracht
 /** Naam van een praatplaat; alleen de titel van een ingebouwde les wordt vertaald. */
 export function localizePraatplaatName(t: TFunction, name: string): string {
   const key = Object.hasOwn(SEED_PRAATPLAAT_NAMES, name) ? SEED_PRAATPLAAT_NAMES[name] : null;
-  return key ? t(`lessonCards.builtin.${key}.title`, { defaultValue: name }) : name;
+  return key
+    ? t(`lessonCards.builtin.${key}.title`, { defaultValue: name })
+    : localizeOpdrachtTitle(name, i18n.language) ?? name;
 }
 
 /** Tijdsduur; alleen "1 les" (van de ingebouwde lessen) wordt vertaald. */
 export function localizeDuration(t: TFunction, label: string): string {
-  return ONE_LESSON.includes(label.trim()) ? t('lessonCards.oneLesson') : label;
+  return ONE_LESSON.includes(label.trim())
+    ? t('lessonCards.oneLesson')
+    : localizeOpdrachtDuration(label, i18n.language) ?? label;
 }

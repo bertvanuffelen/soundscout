@@ -25,16 +25,20 @@ import { useAssignmentCards } from '../../../hooks/useAssignmentCards';
 import { useLessonCards } from '../../../hooks/useLessonCards';
 import {
   activateAssignment, fetchClassAssignment, updateAssignmentCard, updateAssignmentDuration,
-  fetchShowSpots, updateShowSpots, fetchPreviousLesson,
+  fetchShowSpots, updateShowSpots, fetchPreviousLesson, fetchPreviousLessonByKey,
   type AssignmentType, type ClassAssignmentRow, type PreviousLesson,
 } from '../../../lib/assignments';
 import { activatePraatplaatFromCatalog, updatePraatplaatTheme } from '../../../lib/praatplaat';
 import { activateLessonCard, localizeLessonCard, getLessonCardThemeId, formatLevel, type LessonCard } from '../../../lib/lessonCards';
 import { localizeCard, localizeDuration } from '../../../lib/builtinLessonText';
+import { ensureDerivedCard } from '../../../lib/assignmentCards';
+import { findSystemTemplate } from '../../../lib/templates';
+import { getOpdracht, getOpdrachtTheme, opdrachtCard, opdrachtLessonKey, opdrachtStoryboardRef, opdrachtTitle, pickLang } from '../../../opdrachten';
+import type { WizardLesson } from '../lessons/lessonsState';
 import { setAssignmentPeerReview } from '../../../lib/peerFeedback';
 import { activateFromWizard, choiceSource, choiceType, type WizardChoice, type WizardSettings } from '../../../lib/wizardActivation';
 import {
-  getTeacherThemes, getThemeSeasonInfo, DEFAULT_THEME_ID,
+  findStoryboardById, getTeacherThemes, getThemeSeasonInfo, getThemeSummary, DEFAULT_THEME_ID,
 } from '../../../data/themes';
 import { getPraatplaatCatalog } from '../../../data/praatplaatCatalog';
 import { TYPE_META, TYPE_ORDER } from '../assignmentTypeMeta';
@@ -58,8 +62,8 @@ type Tab = 'own' | 'lesson';
 
 interface AssignmentWizardProps {
   classData: TeacherClass;
-  /** Openen met een kant-en-klare les al gekozen (vanuit Lesideeën) → start op stap 2 */
-  initialLessonCardId?: string | null;
+  /** Openen met een les al gekozen (vanuit Lesideeën) → start op stap 2 */
+  initialLesson?: WizardLesson | null;
   /**
    * Snelle weg (mockup C1): zet de meegegeven les meteen klaar met de
    * standaardinstellingen en ga door naar de code op het bord. Alleen als
@@ -74,8 +78,11 @@ interface AssignmentWizardProps {
 
 const EMPTY_SETTINGS: WizardSettings = { cardId: null, cardTouched: false, durationLabel: '', peerEnabled: false, praatplaatThemeId: null, showSpots: null };
 
-export function AssignmentWizard({ classData, initialLessonCardId = null, autoStart = false, onCancel, onToClass }: AssignmentWizardProps) {
-  const { t } = useTranslation();
+export function AssignmentWizard({ classData, initialLesson = null, autoStart = false, onCancel, onToClass }: AssignmentWizardProps) {
+  const { t, i18n } = useTranslation();
+  const initialLessonCardId = initialLesson?.kind === 'card' ? initialLesson.id : null;
+  // Compositieopdracht: thema en werkwijze zijn al gekozen op de opdrachtpagina
+  const opdracht = initialLesson?.kind === 'opdracht' ? initialLesson.choice : null;
   const queryClient = useQueryClient();
   const teacherId = useTeacherId();
   const { templates } = useTemplates();
@@ -83,12 +90,15 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
   const { cards: ownCards } = useAssignmentCards();
   const { cards: lessons, loading: lessonsLoading } = useLessonCards();
 
-  const [step, setStep] = useState<Step>(initialLessonCardId ? 2 : 1);
+  const [step, setStep] = useState<Step>(initialLesson ? 2 : 1);
   const [tab, setTab] = useState<Tab>(initialLessonCardId ? 'lesson' : 'own');
   const [ownType, setOwnType] = useState<AssignmentType | null>(null);
   const [sourceId, setSourceId] = useState<string | null>(null);
   const [lessonId, setLessonId] = useState<string | null>(initialLessonCardId);
-  const [settings, setSettings] = useState<WizardSettings>(EMPTY_SETTINGS);
+  const [settings, setSettings] = useState<WizardSettings>(() => {
+    const def = opdracht && getOpdracht(opdracht.opdrachtId);
+    return def ? { ...EMPTY_SETTINGS, durationLabel: pickLang(def.duration, i18n.language), showSpots: def.ways[opdracht.way]?.showSpots ?? null } : EMPTY_SETTINGS;
+  });
   const [current, setCurrent] = useState<ClassAssignmentRow | null>(null);
   const [currentLoaded, setCurrentLoaded] = useState(false);
   const [currentFailed, setCurrentFailed] = useState(false);
@@ -118,6 +128,28 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
 
   // --- De keuze (of null) ---
   const choice: WizardChoice | null = useMemo(() => {
+    if (opdracht) {
+      const def = getOpdracht(opdracht.opdrachtId);
+      const theme = def && getOpdrachtTheme(def, opdracht.themeId);
+      if (!def || !theme) return null;
+      const { themeId, locationId } = theme;
+      return {
+        kind: 'opdracht',
+        type: opdracht.way,
+        lessonKey: opdrachtLessonKey(opdracht),
+        card: opdrachtCard(def, theme, opdracht.way, i18n.language),
+        storyboardRef: opdrachtStoryboardRef(def.id, themeId),
+        themeId,
+        entry: {
+          name: opdrachtTitle(def, theme, opdracht.way, i18n.language),
+          themeId,
+          locationId,
+          imageUrl: getThemeSummary(themeId)?.locations.find((l) => l.id === locationId)?.backgroundImage ?? '',
+        },
+        templateKey: theme.templateKey ?? null,
+        showSpots: def.ways[opdracht.way]?.showSpots ?? true,
+      };
+    }
     if (tab === 'lesson') {
       return selectedLesson ? { kind: 'lesson', lessonCardId: selectedLesson.id, type: selectedLesson.assignmentType } : null;
     }
@@ -131,13 +163,16 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
       case 'template': return { kind: 'template', templateId: sourceId };
       case 'free': return { kind: 'free', themeId: sourceId };
     }
-  }, [tab, selectedLesson, ownType, sourceId, t]);
+  }, [opdracht, i18n.language, tab, selectedLesson, ownType, sourceId, t]);
 
   const type = choice ? choiceType(choice) : null;
 
   // --- Weergavegegevens van de keuze (titel, beeld, thema) ---
   const display = useMemo(() => {
     if (!choice) return null;
+    if (choice.kind === 'opdracht') {
+      return { name: choice.entry.name, imageUrl: findStoryboardById(choice.storyboardRef)?.storyboard.coverImage ?? null, themeId: choice.themeId };
+    }
     if (choice.kind === 'lesson' && selectedLesson) {
       const loc = localizeLessonCard(t, selectedLesson);
       return { name: loc.title, imageUrl: selectedLesson.coverImage ?? selectedLesson.ppImageUrl, themeId: getLessonCardThemeId(selectedLesson) };
@@ -154,6 +189,7 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
     if (!type) return { title: t('assignmentCards.defaults.praatplaat.title'), bullets: [] as string[] };
     const own = settings.cardId ? ownCards.find((c) => c.id === settings.cardId) : null;
     if (own) return { title: own.title, bullets: own.bullets };
+    if (choice?.kind === 'opdracht') return choice.card;
     if (choice?.kind === 'lesson' && selectedLesson?.cardInline) {
       return localizeCard(t, selectedLesson.cardInline);
     }
@@ -191,19 +227,21 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
     }));
   };
 
-  // Les meegegeven vanuit Lesideeën: thema van die les voorinvullen
+  // Leskaart meegegeven vanuit Lesideeën: thema en duur van die les één keer voorinvullen
+  const prefilled = useRef(false);
   useEffect(() => {
-    if (!initialLessonCardId || !selectedLesson || settings.praatplaatThemeId) return;
-    if (selectedLesson.assignmentType !== 'praatplaat') return;
+    if (!initialLessonCardId || !selectedLesson || prefilled.current) return;
     const timer = setTimeout(() => {
+      prefilled.current = true;
       setSettings((s) => ({
         ...s,
-        praatplaatThemeId: selectedLesson.ppThemeId ?? DEFAULT_THEME_ID,
+        praatplaatThemeId: s.praatplaatThemeId
+          ?? (selectedLesson.assignmentType === 'praatplaat' ? selectedLesson.ppThemeId ?? DEFAULT_THEME_ID : null),
         durationLabel: s.durationLabel || localizeDuration(t, selectedLesson.durationLabel ?? ''),
       }));
     }, 0);
     return () => clearTimeout(timer);
-  }, [initialLessonCardId, selectedLesson, settings.praatplaatThemeId, t]);
+  }, [initialLessonCardId, selectedLesson, t]);
 
   const handleActivate = async (newLesson?: boolean) => {
     if (!choice) return;
@@ -212,7 +250,9 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
     setPrevious(null);
     try {
       if (newLesson === undefined) {
-        const earlier = await fetchPreviousLesson(classData.id, choiceSource(choice));
+        const earlier = choice.kind === 'opdracht'
+          ? await fetchPreviousLessonByKey(classData.id, choice.lessonKey)
+          : await fetchPreviousLesson(classData.id, choiceSource(choice));
         if (earlier) {
           setPrevious(earlier);
           setPreviousAsked(true);
@@ -223,6 +263,8 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
         activateAssignment,
         activatePraatplaatFromCatalog,
         activateLessonCard,
+        ensureDerivedCard,
+        findSystemTemplate,
         fetchClassAssignment,
         updateAssignmentDuration,
         updateAssignmentCard,
@@ -337,6 +379,9 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
     />
   );
 
+  // Terug uit stap 2: een compositieopdracht pas je aan op zijn eigen pagina
+  const goBack = () => (opdracht ? onCancel() : setStep(1));
+
   // Knoppen: op laptop onder het voorbeeld (schuift mee), op telefoon een vaste balk onderaan
   const primary = step === 1 ? (
     <button
@@ -363,7 +408,7 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
       {t('common.cancel')}
     </button>
   ) : (
-    <button type="button" onClick={() => setStep(1)} disabled={saving} className="inline-flex items-center justify-center gap-1.5 rounded-full text-text-muted hover:text-text-main font-bold min-h-[44px] px-4 w-full">
+    <button type="button" onClick={goBack} disabled={saving} className="inline-flex items-center justify-center gap-1.5 rounded-full text-text-muted hover:text-text-main font-bold min-h-[44px] px-4 w-full">
       <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {t('teacher.wizard.back')}
     </button>
   );
@@ -413,8 +458,9 @@ export function AssignmentWizard({ classData, initialLessonCardId = null, autoSt
                 settings={settings}
                 onSettings={setSettings}
                 ownCards={ownCards}
-                fromLesson={choice?.kind === 'lesson'}
-                onChange={() => setStep(1)}
+                fromLesson={choice?.kind === 'lesson' || choice?.kind === 'opdracht'}
+                fixedTheme={choice?.kind === 'opdracht'}
+                onChange={goBack}
               />
             )}
 
@@ -616,11 +662,13 @@ interface StepCheckProps {
   onSettings: (s: WizardSettings) => void;
   ownCards: import('../../../types').Opdrachtkaart[];
   fromLesson: boolean;
+  /** Thema hoort bij de titel en de uitleg: hier niet te wijzigen */
+  fixedTheme: boolean;
   lessonShowSpots: boolean | null;
   onChange: () => void;
 }
 
-function StepCheck({ className, display, type, outOfSeason, settings, onSettings, ownCards, fromLesson, lessonShowSpots, onChange }: StepCheckProps) {
+function StepCheck({ className, display, type, outOfSeason, settings, onSettings, ownCards, fromLesson, fixedTheme, lessonShowSpots, onChange }: StepCheckProps) {
   const { t } = useTranslation();
   if (!display || !type) {
     return <div className="py-10 text-center"><Loader2 className="w-6 h-6 text-accent-500 animate-spin mx-auto" aria-hidden="true" /></div>;
@@ -663,6 +711,7 @@ function StepCheck({ className, display, type, outOfSeason, settings, onSettings
           ownCards={ownCards}
           themes={assignableThemes}
           fromLesson={fromLesson}
+          fixedTheme={fixedTheme}
           lessonShowSpots={lessonShowSpots}
         />
       </div>

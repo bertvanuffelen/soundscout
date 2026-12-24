@@ -29,6 +29,10 @@ import { TemplateCard } from './TemplateCard';
 import { AssignmentCardEditorModal } from './AssignmentCardEditorModal';
 import { LessonCardEditorModal } from './LessonCardEditorModal';
 import { LessonCardsTab } from './LessonCardsTab';
+import { LessonCardPage } from './lessons/LessonCardPage';
+import { OpdrachtPage } from './lessons/OpdrachtPage';
+import type { LessonsState, WizardLesson } from './lessons/lessonsState';
+import { getOpdracht } from '../../opdrachten';
 import { createLessonCard, type LessonCardInput } from '../../lib/lessonCards';
 import { useIsAdmin } from '../../hooks/useIsAdmin';
 import { UsageStatsPanel } from './UsageStatsPanel';
@@ -39,12 +43,17 @@ interface TeacherDashboardProps {
   /** Klas openen, optioneel op een tabblad en/of meteen presenteren */
   onSelectClass: (classData: TeacherClass, tab?: 'klaar' | 'bezig' | 'terug', opts?: { present?: boolean }) => void;
   /** Opdracht-wizard openen voor een klas (optioneel met een les al gekozen) */
-  onOpenWizard: (classData: TeacherClass, lessonCardId?: string | null, fast?: boolean) => void;
+  onOpenWizard: (classData: TeacherClass, lesson?: WizardLesson, fast?: boolean) => void;
+  /** Lesideeën: open les en filters (blijft staan als de docent uit de wizard terugkomt) */
+  lessons: LessonsState;
+  onLessons: (next: LessonsState) => void;
+  /** Openen op het tabblad Lesideeën */
+  startOnLessons?: boolean;
   onLogout: () => void;
   onBack?: () => void;
 }
 
-export function TeacherDashboard({ onSelectClass, onOpenWizard, onLogout, onBack }: TeacherDashboardProps) {
+export function TeacherDashboard({ onSelectClass, onOpenWizard, lessons, onLessons, startOnLessons = false, onLogout, onBack }: TeacherDashboardProps) {
   const { t } = useTranslation();
   const { user } = useAuth();
   // Beheerder? Database (admins, migratie 043), terugval VITE_ADMIN_EMAILS — alleen voor de knoppen
@@ -72,18 +81,23 @@ export function TeacherDashboard({ onSelectClass, onOpenWizard, onLogout, onBack
   // "Bewaar als leskaart" (M4): leskaart-editor voorgevuld met een template
   const [lessonFromTemplate, setLessonFromTemplate] = useState<TeacherTemplate | null>(null);
   // Deeplinks vanaf de landingspagina (na de login-hop): ?lesson=<builtin_key>
-  // opent de Leskaarten-tab op die kaart; ?tab=lessons opent alleen de tab.
+  // opent de pagina van die leskaart; ?tab=lessons opent alleen de tab.
   // Eenmalig lezen bij mount, daarna wissen.
   const [initialLessonKey] = useState<string | null>(() => useAppStore.getState().pendingLessonCardKey);
   const [initialTeacherTab] = useState<string | null>(() => useAppStore.getState().pendingTeacherTab);
   useEffect(() => {
-    if (initialLessonKey) useAppStore.getState().setPendingLessonCardKey(null);
+    if (initialLessonKey) {
+      useAppStore.getState().setPendingLessonCardKey(null);
+      onLessons({ ...lessons, open: { kind: 'builtin', builtinKey: initialLessonKey } });
+    }
     if (initialTeacherTab) useAppStore.getState().setPendingTeacherTab(null);
+    // Eenmalig bij binnenkomst
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialLessonKey, initialTeacherTab]);
 
   // Tabs: Mijn klassen / Leskaarten / Mijn materiaal. Deeplink → leskaarten.
   const [activeTab, setActiveTab] = useState<'classes' | 'assignments' | 'lessons'>(
-    initialLessonKey || initialTeacherTab === 'lessons' ? 'lessons' : 'classes',
+    startOnLessons || initialLessonKey || initialTeacherTab === 'lessons' ? 'lessons' : 'classes',
   );
 
   // Haal display name op uit user metadata
@@ -146,6 +160,37 @@ export function TeacherDashboard({ onSelectClass, onOpenWizard, onLogout, onBack
     }
     setDeleteCardId(null);
   };
+
+  // Een les uit Lesideeën heeft een eigen pagina
+  const openLesson = activeTab === 'lessons' ? lessons.open : null;
+  const closeLesson = () => onLessons({ ...lessons, open: null });
+  if (openLesson?.kind === 'opdracht') {
+    const { choice } = openLesson;
+    const opdracht = getOpdracht(choice.opdrachtId);
+    if (opdracht) {
+      return (
+        <OpdrachtPage
+          opdracht={opdracht}
+          choice={choice}
+          onChoice={(next) => onLessons({ ...lessons, open: { kind: 'opdracht', choice: next } })}
+          classes={classes}
+          onCreateClass={createClass}
+          onBack={closeLesson}
+          onContinue={(cls, fast) => onOpenWizard(cls, { kind: 'opdracht', choice }, fast)}
+        />
+      );
+    }
+  } else if (openLesson) {
+    return (
+      <LessonCardPage
+        lesson={openLesson}
+        classes={classes}
+        onCreateClass={createClass}
+        onBack={closeLesson}
+        onContinue={(cls, id, fast) => onOpenWizard(cls, { kind: 'card', id }, fast)}
+      />
+    );
+  }
 
   return (
     <div className="min-h-dvh bg-bg-app">
@@ -428,10 +473,9 @@ export function TeacherDashboard({ onSelectClass, onOpenWizard, onLogout, onBack
         {/* ===== Tab: Leskaarten ===== */}
         {activeTab === 'lessons' && (
           <LessonCardsTab
-            classes={classes}
-            onCreateClass={createClass}
-            initialSelectKey={initialLessonKey}
-            onContinueToWizard={(cls, lessonCardId, fast) => onOpenWizard(cls, lessonCardId, fast)}
+            filters={lessons.filters}
+            onFilters={(filters) => onLessons({ ...lessons, filters })}
+            onOpen={(open) => onLessons({ ...lessons, open })}
           />
         )}
       </main>

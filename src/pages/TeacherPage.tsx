@@ -14,6 +14,7 @@ import { useAuth } from '../contexts/useAuth';
 import { useAppStore } from '../stores/appStore';
 import { TeacherLogin, TeacherRegister, TeacherForgotPassword, TeacherResetPassword, TeacherDashboard, ClassDetail } from '../components/teacher';
 import { AssignmentWizard } from '../components/teacher/wizard/AssignmentWizard';
+import { EMPTY_LESSONS, type LessonsState, type WizardLesson } from '../components/teacher/lessons/lessonsState';
 import { rememberLastClass } from '../hooks/useClassOverview';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import type { TeacherClass } from '../hooks/useClasses';
@@ -23,7 +24,8 @@ type TeacherView = 'login' | 'register' | 'forgot-password' | 'dashboard' | 'cla
 /** Waar de opdracht-wizard vandaan kwam (Annuleren gaat daarheen terug) */
 interface WizardState {
   returnTo: 'dashboard' | 'class-detail';
-  lessonCardId: string | null;
+  /** De les die in Lesideeën gekozen is; null = nog kiezen */
+  lesson: WizardLesson | null;
   /** Snelle weg (mockup C1): meteen klaarzetten en de code tonen */
   autoStart: boolean;
 }
@@ -59,10 +61,14 @@ export function TeacherPage() {
   // Vanaf het dashboard "Presenteren": klas openen en meteen de presentatiekeuze tonen
   const [autoPresent, setAutoPresent] = useState(false);
 
-  const openWizard = (classData: TeacherClass, returnTo: WizardState['returnTo'], lessonCardId: string | null = null, autoStart = false) => {
+  // Lesideeën: open les + filters, zodat "Annuleren" in de wizard daar terugkomt
+  const [lessons, setLessons] = useState<LessonsState>(EMPTY_LESSONS);
+  const [startOnLessons, setStartOnLessons] = useState(false);
+
+  const openWizard = (classData: TeacherClass, returnTo: WizardState['returnTo'], lesson: WizardLesson | null = null, autoStart = false) => {
     rememberLastClass(classData.id);
     setSelectedClass(classData);
-    setWizard({ returnTo, lessonCardId, autoStart });
+    setWizard({ returnTo, lesson, autoStart });
     setView('wizard');
   };
 
@@ -137,18 +143,21 @@ export function TeacherPage() {
   if (view === 'wizard' && selectedClass && wizard) {
     return (
       <AssignmentWizard
-        key={`${selectedClass.id}-${wizard.lessonCardId ?? 'eigen'}`}
+        key={selectedClass.id}
         classData={selectedClass}
-        initialLessonCardId={wizard.lessonCardId}
+        initialLesson={wizard.lesson}
         autoStart={wizard.autoStart}
         onCancel={() => {
           const back = wizard.returnTo;
+          setStartOnLessons(back === 'dashboard' && !!wizard.lesson);
           setWizard(null);
           if (back === 'dashboard') setSelectedClass(null);
           setView(back);
         }}
         onToClass={() => {
           setWizard(null);
+          setLessons((s) => ({ ...s, open: null }));
+          setStartOnLessons(false);
           setClassTab('bezig');
           setView('class-detail');
         }}
@@ -183,10 +192,15 @@ export function TeacherPage() {
         setSelectedClass(classData);
         setClassTab(tab ?? null);
         setAutoPresent(!!opts?.present);
+        setStartOnLessons(false);
         setView('class-detail');
       }}
-      onOpenWizard={(classData, lessonCardId, fast) => openWizard(classData, 'dashboard', lessonCardId ?? null, !!fast)}
+      onOpenWizard={(classData, lesson, fast) => openWizard(classData, 'dashboard', lesson ?? null, !!fast)}
+      lessons={lessons}
+      onLessons={setLessons}
+      startOnLessons={startOnLessons}
       onLogout={() => {
+        setLessons(EMPTY_LESSONS);
         setView('login');
       }}
       onBack={goToStart}

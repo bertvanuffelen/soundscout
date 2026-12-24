@@ -20,6 +20,8 @@ interface AssignmentSettingsFieldsProps {
   themes: ThemeSummary[];
   /** true = kant-en-klare les: de les levert zelf de uitleg */
   fromLesson: boolean;
+  /** Thema staat vast (compositieopdracht): geen keuze tonen */
+  fixedTheme?: boolean;
   /** Plekken-stand die de gekozen les meegeeft (047); geldt tot de docent hem omzet */
   lessonShowSpots?: boolean | null;
 }
@@ -27,7 +29,7 @@ interface AssignmentSettingsFieldsProps {
 const fieldRow = 'grid sm:grid-cols-[220px_1fr] gap-2 sm:gap-4 items-center py-3 border-t border-border-subtle';
 const inputCls = 'w-full max-w-sm px-3 py-2 text-sm border-2 border-border-subtle rounded-xl focus:ring-2 focus:ring-accent-400 focus:border-accent-400 outline-none bg-bg-surface text-text-main';
 
-export function AssignmentSettingsFields({ type, values, onChange, ownCards, themes, fromLesson, lessonShowSpots = null }: AssignmentSettingsFieldsProps) {
+export function AssignmentSettingsFields({ type, values, onChange, ownCards, themes, fromLesson, fixedTheme = false, lessonShowSpots = null }: AssignmentSettingsFieldsProps) {
   const { t } = useTranslation();
   const set = (patch: Partial<WizardSettings>) => onChange({ ...values, ...patch });
   const spotsOn = values.showSpots ?? lessonShowSpots ?? true;
@@ -51,7 +53,7 @@ export function AssignmentSettingsFields({ type, values, onChange, ownCards, the
       </div>
 
       {/* Geluiden uit thema — alleen bij een praatplaat */}
-      {type === 'praatplaat' && (
+      {type === 'praatplaat' && !fixedTheme && (
         <div className={fieldRow}>
           <label htmlFor="wz-theme" className="text-sm font-semibold text-text-main">{t('teacher.wizard.settings.theme')}</label>
           <select

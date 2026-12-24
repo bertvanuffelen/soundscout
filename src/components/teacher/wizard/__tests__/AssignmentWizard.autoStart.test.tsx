@@ -16,6 +16,7 @@ const lesson = {
 const fetchClassAssignment = vi.fn();
 const activateFromWizard = vi.fn();
 const fetchPreviousLesson = vi.fn();
+const fetchPreviousLessonByKey = vi.fn();
 
 vi.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({ invalidateQueries: vi.fn() }) }));
 vi.mock('../../../../query/cache', () => ({ useTeacherId: () => 'teacher-1' }));
@@ -23,7 +24,7 @@ vi.mock('../../../../hooks/useTemplates', () => ({ useTemplates: () => ({ templa
 vi.mock('../../../../hooks/useAssignmentCards', () => ({ useAssignmentCards: () => ({ cards: [] }) }));
 vi.mock('../../../../hooks/useLessonCards', () => ({ useLessonCards: () => ({ cards: [lesson], loading: false }) }));
 vi.mock('../useAssignmentSources', () => ({ useAssignmentSources: () => ({ sourcesFor: () => [], templatesLoading: false }) }));
-vi.mock('../../../../lib/assignments', async (orig) => ({ ...(await orig<object>()), fetchClassAssignment: (...a: unknown[]) => fetchClassAssignment(...a), fetchPreviousLesson: (...a: unknown[]) => fetchPreviousLesson(...a) }));
+vi.mock('../../../../lib/assignments', async (orig) => ({ ...(await orig<object>()), fetchClassAssignment: (...a: unknown[]) => fetchClassAssignment(...a), fetchPreviousLesson: (...a: unknown[]) => fetchPreviousLesson(...a), fetchPreviousLessonByKey: (...a: unknown[]) => fetchPreviousLessonByKey(...a) }));
 vi.mock('../../../../lib/wizardActivation', async (orig) => ({ ...(await orig<object>()), activateFromWizard: (...a: unknown[]) => activateFromWizard(...a) }));
 vi.mock('../../ClassCodeBoard', () => ({ ClassCodeBoard: () => <div data-testid="code-board" /> }));
 vi.mock('../StudentPreview', () => ({ StudentPreview: () => null }));
@@ -33,7 +34,7 @@ import { AssignmentWizard } from '../AssignmentWizard';
 
 const klas = { id: 'k1', name: 'Groep 6a', code: '4827' } as unknown as TeacherClass;
 const row = { id: 'a1', assignmentName: 'Oude opdracht' };
-const props = { classData: klas, initialLessonCardId: 'les-1', onCancel: () => {}, onToClass: () => {} };
+const props = { classData: klas, initialLesson: { kind: 'card' as const, id: 'les-1' }, onCancel: () => {}, onToClass: () => {} };
 
 describe('AssignmentWizard — snelle weg', () => {
   beforeEach(async () => {
@@ -41,6 +42,7 @@ describe('AssignmentWizard — snelle weg', () => {
     fetchClassAssignment.mockReset();
     activateFromWizard.mockReset();
     fetchPreviousLesson.mockReset().mockResolvedValue(null);
+    fetchPreviousLessonByKey.mockReset().mockResolvedValue(null);
   });
 
   it('geen lopende opdracht: zet meteen klaar en toont de code op het bord', async () => {
@@ -94,6 +96,30 @@ describe('AssignmentWizard — snelle weg', () => {
     expect(screen.queryByTestId('code-board')).not.toBeInTheDocument();
     await new Promise((r) => setTimeout(r, 30));
     expect(activateFromWizard).toHaveBeenCalledTimes(1);
+  });
+
+  it('compositieopdracht: zoekt een eerdere les op kenmerk en zet hem klaar met kaart en duur', async () => {
+    fetchClassAssignment.mockResolvedValue(null);
+    activateFromWizard.mockResolvedValue({ assignment: row, failedSettings: [] });
+    const choice = { opdrachtId: 'stilte', themeId: 'basis', way: 'storyboard' as const };
+    render(<AssignmentWizard {...props} initialLesson={{ kind: 'opdracht', choice }} autoStart />);
+    expect(await screen.findByTestId('code-board')).toBeInTheDocument();
+    expect(fetchPreviousLessonByKey).toHaveBeenCalledWith('k1', 'op:stilte:basis:storyboard');
+    expect(fetchPreviousLesson).not.toHaveBeenCalled();
+    expect(activateFromWizard.mock.calls[0][1]).toMatchObject({
+      kind: 'opdracht', storyboardRef: 'opdracht-stilte-basis', card: { title: 'De stilte voor de val' },
+    });
+    expect(activateFromWizard.mock.calls[0][2]).toMatchObject({ durationLabel: '1 les' });
+  });
+
+  it('compositieopdracht op stap 2: terug gaat naar de opdrachtpagina, niet naar stap 1', async () => {
+    fetchClassAssignment.mockResolvedValue(null);
+    const onCancel = vi.fn();
+    const choice = { opdrachtId: 'stilte', themeId: 'basis', way: 'free' as const };
+    render(<AssignmentWizard {...props} initialLesson={{ kind: 'opdracht', choice }} onCancel={onCancel} />);
+    expect(screen.getAllByText('De stilte voordat het gebeurt').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getAllByRole('button', { name: /Wijzig/ })[0]);
+    expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
   it('zonder snelle weg gebeurt er niets vanzelf', async () => {

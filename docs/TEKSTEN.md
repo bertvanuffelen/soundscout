@@ -18,7 +18,7 @@
 - `\|` is een echte pipe in de tekst.
 - Een lege cel betekent: leeg laten in de app (zelden nodig).
 
-_Stand: 2646 teksten in 59 secties._
+_Stand: 2705 teksten in 60 secties._
 
 ## brand
 
@@ -1014,14 +1014,13 @@ _Stand: 2646 teksten in 59 secties._
 | `lessonCards.builtin.kerst.card.bullets.1` | Verzamel zes geluiden. | Collect six sounds. |
 | `lessonCards.builtin.kerst.card.bullets.2` | Begin rustig en bouw op. | Start calmly and build up. |
 | `lessonCards.builtin.kerst.card.bullets.3` | Lever in. De klas raadt jouw kamer. | Hand it in. The class guesses your room. |
-| `lessonCards.sectionSubtitle` | Kant-en-klare lessen: kies er een, kies een klas en controleer wat je leerlingen zien. Maak ook je eigen leskaarten. | Ready-made lessons: pick one, choose a class and check what your students will see. Or create your own. |
+| `lessonCards.sectionSubtitle` | Kies een les en een klas. De rest staat klaar. | Choose a lesson and a class. The rest is ready. |
 | `lessonCards.newButton` | Nieuwe leskaart | New lesson card |
 | `lessonCards.builtinBadge` | Ingebouwd | Built-in |
 | `lessonCards.goalLabel` | Lesdoel. | Goal. |
 | `lessonCards.phasesTitle` | Fasen | Phases |
 | `lessonCards.download` | Download pdf | Download pdf |
 | `lessonCards.activate` | Zet klaar voor een klas | Set up for a class |
-| `lessonCards.empty` | Nog geen leskaarten. | No lesson cards yet. |
 | `lessonCards.deleteTitle` | Leskaart verwijderen | Delete lesson card |
 | `lessonCards.deleteConfirm` | Weet je zeker dat je deze leskaart wilt verwijderen?<br>Dit heeft geen invloed op al geactiveerde opdrachten. | Are you sure you want to delete this lesson card?<br>This does not affect assignments that are already active. |
 | `lessonCards.activateModal.title` | Leskaart activeren | Activate lesson card |
@@ -1081,12 +1080,9 @@ _Stand: 2646 teksten in 59 secties._
 | `lessonCards.editor.preview.cardTitle` | Zo staat hij in Lesideeën | How it appears in Lesson ideas |
 | `lessonCards.editor.preview.noTitle` | Nog geen titel | No title yet |
 | `lessonCards.editor.chooseSourceHint` | Je ziet ze allemaal met afbeelding. | You will see them all with a picture. |
-| `lessonCards.filterAll` | Alle | All |
-| `lessonCards.filterGeneral` | Algemeen | General |
-| `lessonCards.filterEmpty` | Geen leskaarten binnen dit filter. | No lesson cards match this filter. |
 | `lessonCards.seasonConfirmTitle` | Thema buiten seizoen | Theme out of season |
-| `lessonCards.seasonConfirmBody` | Het thema van deze leskaart is nu buiten seizoen en staat niet in de leerling-kiezers. Activeren kan gewoon: leerlingen met de klascode kunnen er volledig mee werken. | The theme of this lesson card is currently out of season and hidden from student pickers. You can still activate it: students with the class code can use it fully. |
-| `lessonCards.seasonConfirmButton` | Toch activeren | Activate anyway |
+| `lessonCards.seasonConfirmBody` | Het thema van deze les is nu buiten seizoen en staat niet in de kiezers van leerlingen. Klaarzetten kan gewoon: leerlingen met de klascode kunnen er volledig mee werken. | The theme of this lesson is currently out of season and hidden from student pickers. You can still set it up: students with the class code can use it fully. |
+| `lessonCards.seasonConfirmButton` | Toch klaarzetten | Set up anyway |
 | `lessonCards.pickerTitle` | Kies een leskaart | Choose a lesson card |
 | `lessonCards.pickerActivated` | "{{title}}" staat klaar voor je klas | "{{title}}" is ready for your class |
 | `lessonCards.pickerCodeHint` | Leerlingen starten met deze klascode: | Students start with this class code: |
@@ -1100,6 +1096,70 @@ _Stand: 2646 teksten in 59 secties._
 | `lessonCards.levels.g78` | Groep 7-8 | Ages 10-12 |
 | `lessonCards.levels.range` | Groep {{from}}-{{to}} | Ages {{fromAge}}-{{toAge}} |
 | `lessonCards.oneLesson` | 1 les | 1 lesson |
+
+## lessonIdeas
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `lessonIdeas.searchPlaceholder` | Zoek, bijvoorbeeld: spannend | Search, for example: exciting |
+| `lessonIdeas.search` | Zoek een les | Search for a lesson |
+| `lessonIdeas.filter` | Filter | Filter |
+| `lessonIdeas.filterGroup` | Groep | Age |
+| `lessonIdeas.filterAngle` | Muziek | Music |
+| `lessonIdeas.filterTheme` | Thema | Theme |
+| `lessonIdeas.clearFilters` | Wis filters | Clear filters |
+| `lessonIdeas.groupOpdrachten` | Compositieopdrachten | Composition assignments |
+| `lessonIdeas.nothingFound` | Niets gevonden. Wis een filter of zoek op een ander woord. | Nothing found. Clear a filter or try another word. |
+| `lessonIdeas.notFound` | Deze les bestaat niet meer. | This lesson no longer exists. |
+| `lessonIdeas.loadError` | De les kon niet geladen worden. Controleer je verbinding. | The lesson could not be loaded. Check your connection. |
+| `lessonIdeas.angles.contrast` | Contrast | Contrast |
+| `lessonIdeas.angles.vorm` | Vorm | Form |
+| `lessonIdeas.angles.ritme` | Ritme | Rhythm |
+| `lessonIdeas.angles.lagen` | Lagen | Layers |
+| `lessonIdeas.angles.klankkleur` | Klankkleur | Timbre |
+| `lessonIdeas.angles.sfeer` | Sfeer | Mood |
+| `lessonIdeas.minutes_one` | {{count}} minuut | {{count}} minute |
+| `lessonIdeas.minutes_other` | {{count}} minuten | {{count}} minutes |
+| `lessonIdeas.minutesShort` | {{count}} min | {{count}} min |
+| `lessonIdeas.tabs.about` | Over de les | The lesson |
+| `lessonIdeas.tabs.before` | Vooraf | Before |
+| `lessonIdeas.tabs.make` | Maken | Create |
+| `lessonIdeas.tabs.review` | Nabespreken | Discuss |
+| `lessonIdeas.chooseTheme` | In welk thema? | In which theme? |
+| `lessonIdeas.chooseWay` | Op welke manier? | In which way? |
+| `lessonIdeas.advice` | Ons advies | Our advice |
+| `lessonIdeas.goals` | Dit leren je leerlingen | What your students learn |
+| `lessonIdeas.subject` | Hier gaat het over | What it is about |
+| `lessonIdeas.words` | Woorden voor de klas | Words for the class |
+| `lessonIdeas.story` | Het verhaal | The story |
+| `lessonIdeas.settings` | Instellingen | Settings |
+| `lessonIdeas.automatic` | Dit staat vanzelf goed | Already set for you |
+| `lessonIdeas.auto.way` | Het beeld en de werkwijze | The picture and the way of working |
+| `lessonIdeas.auto.sounds` | De geluiden van {{theme}} | The sounds of {{theme}} |
+| `lessonIdeas.auto.card` | De uitleg voor leerlingen | The instructions for students |
+| `lessonIdeas.auto.duration` | De duur: {{duration}} | The duration: {{duration}} |
+| `lessonIdeas.auto.peer` | Klasgenoten laten luisteren: uit | Let classmates listen: off |
+| `lessonIdeas.youDo` | Dit doe jij | What you do |
+| `lessonIdeas.then` | Daarna | Then |
+| `lessonIdeas.thenCode` | Zet de code op het bord. Dan begint iedereen tegelijk. | Put the code on the board. Then everyone starts at the same time. |
+| `lessonIdeas.lessonPlan` | Zo loopt de les | How the lesson goes |
+| `lessonIdeas.pupils` | Leerlingen | Students |
+| `lessonIdeas.you` | Jij | You |
+| `lessonIdeas.soundsIn` | Geluiden in {{theme}} | Sounds in {{theme}} |
+| `lessonIdeas.example` | Voorbeeld, alleen voor jou | Example, for you only |
+| `lessonIdeas.exampleHint` | Laat dit niet vooraf zien, want dan maken ze het na. Elke kleur is één geluid. | Do not show this beforehand, or they will copy it. Each colour is one sound. |
+| `lessonIdeas.easier` | Makkelijker | Easier |
+| `lessonIdeas.harder` | Moeilijker | Harder |
+| `lessonIdeas.listenTogether` | Samen luisteren | Listening together |
+| `lessonIdeas.rubric` | Kijkwijzer | What to look for |
+| `lessonIdeas.rubricHint` | Dezelfde niveaus als bij je feedback. | The same levels as in your feedback. |
+| `lessonIdeas.background` | Achtergrond: PICRAT, kerndoelen en bron | Background: PICRAT, core objectives and source |
+| `lessonIdeas.picrat.replaces` | Vervangt | Replaces |
+| `lessonIdeas.picrat.amplifies` | Versterkt | Amplifies |
+| `lessonIdeas.picrat.transforms` | Maakt mogelijk | Transforms |
+| `lessonIdeas.picrat.creative` | Creatief | Creative |
+| `lessonIdeas.picrat.interactive` | Interactief | Interactive |
+| `lessonIdeas.picrat.passive` | Passief | Passive |
 
 ## templates
 
@@ -1366,20 +1426,24 @@ _Stand: 2646 teksten in 59 secties._
 | `teacher.guide.sections.assignment-cards.content.5.type` | heading | heading |
 | `teacher.guide.sections.assignment-cards.content.5.text` | Koppelen aan een opdracht | Linking to an assignment |
 | `teacher.guide.sections.assignment-cards.content.6` | In stap 2 van het klaarzetten (Controleer & pas aan) kies je optioneel een opdrachtkaart; rechts zie je meteen hoe de leerling hem ziet. Kies je er geen, dan toont de app een standaard-uitleg die bij het opdracht-type past. Later wijzigen kan via 'Meer opties' in de klas. | In step 2 of setting up (Check & adjust) you optionally choose an assignment card; on the right you immediately see how the student sees it. If you pick none, the app shows a default explanation matching the assignment type. You can change it later under 'More options' in the class. |
-| `teacher.guide.sections.lesson-cards.title` | Leskaarten gebruiken | Using lesson cards |
-| `teacher.guide.sections.lesson-cards.content.0` | Een leskaart is een kant-en-klaar lespakket: een opdracht-type + de gekozen bron (bijvoorbeeld een storyboard of praatplaat) + een opdrachtkaart + presentatie-info (titel, niveau, lesdoel, fasen). Je vindt ze onder het tabblad 'Lesideeën'. | A lesson card is a ready-made lesson package: an assignment type + the chosen resource (for example a storyboard or sound map) + an assignment card + presentation info (title, level, learning goal, phases). You find them under the 'Lesson ideas' tab. |
+| `teacher.guide.sections.lesson-cards.title` | Lesideeën gebruiken | Using lesson ideas |
+| `teacher.guide.sections.lesson-cards.content.0` | Onder het tabblad 'Lesideeën' vind je lessen die al klaar zijn. Er zijn twee soorten: compositieopdrachten en leskaarten. Zoek op een woord of kies een groep, een muzikaal onderwerp of een thema. | Under the 'Lesson ideas' tab you find lessons that are ready to use. There are two kinds: composition assignments and lesson cards. Search for a word, or choose an age group, a musical topic or a theme. |
 | `teacher.guide.sections.lesson-cards.content.1.type` | heading | heading |
-| `teacher.guide.sections.lesson-cards.content.1.text` | Ingebouwde en eigen leskaarten | Built-in and your own lesson cards |
-| `teacher.guide.sections.lesson-cards.content.2` | Er zijn ingebouwde leskaarten (bijvoorbeeld Robotfabriek, Verspringen, Vrij componeren en Drum beat) die voor elke docent klaarstaan. Daarnaast kun je zelf leskaarten samenstellen. | There are built-in lesson cards (for example Robot Factory, Long Jump, Free composition and Drum beat) ready for every teacher. You can also compose your own lesson cards. |
+| `teacher.guide.sections.lesson-cards.content.1.text` | Compositieopdrachten | Composition assignments |
+| `teacher.guide.sections.lesson-cards.content.2` | Een compositieopdracht is een hele les rond één muzikaal idee. Op de pagina staan vier tabs: over de les, wat je vooraf doet, hoe leerlingen het maken en hoe je nabespreekt. Kies zelf het thema en de werkwijze; bij één werkwijze staat ons advies. Titel, beeld, geluiden en uitleg voor leerlingen passen zich aan je keuze aan. | A composition assignment is a complete lesson around one musical idea. The page has four tabs: about the lesson, what you do before, how students create it and how you discuss it. You choose the theme and the way of working; one of them is marked as our advice. The title, picture, sounds and student instructions follow your choice. |
 | `teacher.guide.sections.lesson-cards.content.3.type` | heading | heading |
-| `teacher.guide.sections.lesson-cards.content.3.text` | Activeren | Activating |
-| `teacher.guide.sections.lesson-cards.content.4` | Ga naar het tabblad 'Lesideeën', kies een kaart in de lijst en bekijk rechts de details (lesdoel, fasen, eventueel een PDF). Klik op 'Zet klaar voor een klas' en kies een bestaande klas of maak er direct een aan. Je komt dan in stap 2: controleer wat de leerling ziet, pas eventueel iets aan en zet de opdracht klaar. Daarna verschijnt de klascode groot op het scherm. | Go to the 'Lesson ideas' tab, pick a card from the list and view the details on the right (learning goal, phases, optionally a PDF). Click 'Set up for a class' and choose an existing class or create one on the spot. You then land in step 2: check what the student sees, adjust if needed and set the assignment up. The class code then appears large on screen. |
-| `teacher.guide.sections.lesson-cards.content.5.type` | heading | heading |
-| `teacher.guide.sections.lesson-cards.content.5.text` | Zelf een leskaart maken | Creating your own lesson card |
-| `teacher.guide.sections.lesson-cards.content.6` | Klik op 'Nieuwe leskaart'. Kies het type, de bron uit de catalogus, optioneel een opdrachtkaart, en vul titel, niveau, lesdoel en fasen in. Een cover-afbeelding wordt automatisch afgeleid uit de gekozen bron. Je eigen leskaarten kun je bewerken en verwijderen; de ingebouwde niet. | Click 'New lesson card'. Choose the type, the resource from the catalogue, optionally an assignment card, and fill in title, level, learning goal and phases. A cover image is derived automatically from the chosen resource. You can edit and delete your own lesson cards; built-in ones you cannot. |
-| `teacher.guide.sections.lesson-cards.content.7.type` | heading | heading |
-| `teacher.guide.sections.lesson-cards.content.7.text` | PDF bij de les | PDF with the lesson |
-| `teacher.guide.sections.lesson-cards.content.8` | Hangt er een PDF aan de leskaart, dan open je die vanuit het detailpaneel — handig om te printen of te delen met collega's. | If a PDF is attached to the lesson card, you open it from the detail panel — handy to print or share with colleagues. |
+| `teacher.guide.sections.lesson-cards.content.3.text` | Ingebouwde en eigen leskaarten | Built-in and your own lesson cards |
+| `teacher.guide.sections.lesson-cards.content.4` | Een leskaart is korter: een opdracht met een bron (bijvoorbeeld een storyboard of praatplaat), uitleg voor leerlingen, een lesdoel en fasen. | A lesson card is shorter: an assignment with a source (for example a storyboard or sound map), instructions for students, a learning goal and phases. |
+| `teacher.guide.sections.lesson-cards.content.5` | Er zijn ingebouwde leskaarten (bijvoorbeeld Robotfabriek, Verspringen, Vrij componeren en Drum beat) die voor elke docent klaarstaan. Daarnaast kun je zelf leskaarten samenstellen. | There are built-in lesson cards (for example Robot Factory, Long Jump, Free composition and Drum beat) ready for every teacher. You can also compose your own lesson cards. |
+| `teacher.guide.sections.lesson-cards.content.6.type` | heading | heading |
+| `teacher.guide.sections.lesson-cards.content.6.text` | Klaarzetten | Setting up |
+| `teacher.guide.sections.lesson-cards.content.7` | Open een les en klik op 'Zet klaar voor een klas'. Kies een klas of maak er een. Met 'Zet de code op het bord' staat de les meteen klaar en verschijnt de klascode groot op het scherm. Met 'Eerst aanpassen' controleer je eerst wat leerlingen zien. | Open a lesson and click 'Set up for a class'. Choose a class or create one. 'Put the code on the board' sets the lesson up right away and shows the class code large on screen. 'Adjust first' lets you check what students see. |
+| `teacher.guide.sections.lesson-cards.content.8.type` | heading | heading |
+| `teacher.guide.sections.lesson-cards.content.8.text` | Zelf een leskaart maken | Creating your own lesson card |
+| `teacher.guide.sections.lesson-cards.content.9` | Klik op 'Nieuwe leskaart'. Kies het type, de bron uit de catalogus, optioneel een opdrachtkaart, en vul titel, niveau, lesdoel en fasen in. Een cover-afbeelding wordt automatisch afgeleid uit de gekozen bron. Je eigen leskaarten kun je bewerken en verwijderen; de ingebouwde niet. | Click 'New lesson card'. Choose the type, the resource from the catalogue, optionally an assignment card, and fill in title, level, learning goal and phases. A cover image is derived automatically from the chosen resource. You can edit and delete your own lesson cards; built-in ones you cannot. |
+| `teacher.guide.sections.lesson-cards.content.10.type` | heading | heading |
+| `teacher.guide.sections.lesson-cards.content.10.text` | PDF bij de les | PDF with the lesson |
+| `teacher.guide.sections.lesson-cards.content.11` | Hangt er een pdf aan de leskaart, dan open je die op de pagina van de les. Handig om te printen of te delen met collega's. | If a pdf is attached to the lesson card, you open it on the lesson page. Handy to print or share with colleagues. |
 | `teacher.guide.sections.compose-modes.title` | Compositiemodi | Composition modes |
 | `teacher.guide.sections.compose-modes.content.0` | Wanneer een leerling op 'Nieuwe compositie' klikt, kiest hij of zij eerst een modus. Elke modus past bij een ander leerdoel. | When a student clicks 'New soundscape', they first choose a mode. Each mode suits a different learning objective. |
 | `teacher.guide.sections.compose-modes.content.1.type` | heading | heading |

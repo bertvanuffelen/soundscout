@@ -1131,14 +1131,13 @@
         }
       }
     },
-    "sectionSubtitle": "Ready-made lessons: pick one, choose a class and check what your students will see. Or create your own.",
+    "sectionSubtitle": "Choose a lesson and a class. The rest is ready.",
     "newButton": "New lesson card",
     "builtinBadge": "Built-in",
     "goalLabel": "Goal.",
     "phasesTitle": "Phases",
     "download": "Download pdf",
     "activate": "Set up for a class",
-    "empty": "No lesson cards yet.",
     "deleteTitle": "Delete lesson card",
     "deleteConfirm": "Are you sure you want to delete this lesson card?\nThis does not affect assignments that are already active.",
     "activateModal": {
@@ -1206,12 +1205,9 @@
       },
       "chooseSourceHint": "You will see them all with a picture."
     },
-    "filterAll": "All",
-    "filterGeneral": "General",
-    "filterEmpty": "No lesson cards match this filter.",
     "seasonConfirmTitle": "Theme out of season",
-    "seasonConfirmBody": "The theme of this lesson card is currently out of season and hidden from student pickers. You can still activate it: students with the class code can use it fully.",
-    "seasonConfirmButton": "Activate anyway",
+    "seasonConfirmBody": "The theme of this lesson is currently out of season and hidden from student pickers. You can still set it up: students with the class code can use it fully.",
+    "seasonConfirmButton": "Set up anyway",
     "pickerTitle": "Choose a lesson card",
     "pickerActivated": "\"{{title}}\" is ready for your class",
     "pickerCodeHint": "Students start with this class code:",
@@ -1227,6 +1223,75 @@
       "range": "Ages {{fromAge}}-{{toAge}}"
     },
     "oneLesson": "1 lesson"
+  },
+  "lessonIdeas": {
+    "searchPlaceholder": "Search, for example: exciting",
+    "search": "Search for a lesson",
+    "filter": "Filter",
+    "filterGroup": "Age",
+    "filterAngle": "Music",
+    "filterTheme": "Theme",
+    "clearFilters": "Clear filters",
+    "groupOpdrachten": "Composition assignments",
+    "nothingFound": "Nothing found. Clear a filter or try another word.",
+    "notFound": "This lesson no longer exists.",
+    "loadError": "The lesson could not be loaded. Check your connection.",
+    "angles": {
+      "contrast": "Contrast",
+      "vorm": "Form",
+      "ritme": "Rhythm",
+      "lagen": "Layers",
+      "klankkleur": "Timbre",
+      "sfeer": "Mood"
+    },
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "minutesShort": "{{count}} min",
+    "tabs": {
+      "about": "The lesson",
+      "before": "Before",
+      "make": "Create",
+      "review": "Discuss"
+    },
+    "chooseTheme": "In which theme?",
+    "chooseWay": "In which way?",
+    "advice": "Our advice",
+    "goals": "What your students learn",
+    "subject": "What it is about",
+    "words": "Words for the class",
+    "story": "The story",
+    "settings": "Settings",
+    "automatic": "Already set for you",
+    "auto": {
+      "way": "The picture and the way of working",
+      "sounds": "The sounds of {{theme}}",
+      "card": "The instructions for students",
+      "duration": "The duration: {{duration}}",
+      "peer": "Let classmates listen: off"
+    },
+    "youDo": "What you do",
+    "then": "Then",
+    "thenCode": "Put the code on the board. Then everyone starts at the same time.",
+    "lessonPlan": "How the lesson goes",
+    "pupils": "Students",
+    "you": "You",
+    "soundsIn": "Sounds in {{theme}}",
+    "example": "Example, for you only",
+    "exampleHint": "Do not show this beforehand, or they will copy it. Each colour is one sound.",
+    "easier": "Easier",
+    "harder": "Harder",
+    "listenTogether": "Listening together",
+    "rubric": "What to look for",
+    "rubricHint": "The same levels as in your feedback.",
+    "background": "Background: PICRAT, core objectives and source",
+    "picrat": {
+      "replaces": "Replaces",
+      "amplifies": "Amplifies",
+      "transforms": "Transforms",
+      "creative": "Creative",
+      "interactive": "Interactive",
+      "passive": "Passive"
+    }
   },
   "templates": {
     "activeBanner": "Assignment:",
@@ -1536,19 +1601,25 @@
           ]
         },
         "lesson-cards": {
-          "title": "Using lesson cards",
+          "title": "Using lesson ideas",
           "content": [
-            "A lesson card is a ready-made lesson package: an assignment type + the chosen resource (for example a storyboard or sound map) + an assignment card + presentation info (title, level, learning goal, phases). You find them under the 'Lesson ideas' tab.",
+            "Under the 'Lesson ideas' tab you find lessons that are ready to use. There are two kinds: composition assignments and lesson cards. Search for a word, or choose an age group, a musical topic or a theme.",
+            {
+              "type": "heading",
+              "text": "Composition assignments"
+            },
+            "A composition assignment is a complete lesson around one musical idea. The page has four tabs: about the lesson, what you do before, how students create it and how you discuss it. You choose the theme and the way of working; one of them is marked as our advice. The title, picture, sounds and student instructions follow your choice.",
             {
               "type": "heading",
               "text": "Built-in and your own lesson cards"
             },
+            "A lesson card is shorter: an assignment with a source (for example a storyboard or sound map), instructions for students, a learning goal and phases.",
             "There are built-in lesson cards (for example Robot Factory, Long Jump, Free composition and Drum beat) ready for every teacher. You can also compose your own lesson cards.",
             {
               "type": "heading",
-              "text": "Activating"
+              "text": "Setting up"
             },
-            "Go to the 'Lesson ideas' tab, pick a card from the list and view the details on the right (learning goal, phases, optionally a PDF). Click 'Set up for a class' and choose an existing class or create one on the spot. You then land in step 2: check what the student sees, adjust if needed and set the assignment up. The class code then appears large on screen.",
+            "Open a lesson and click 'Set up for a class'. Choose a class or create one. 'Put the code on the board' sets the lesson up right away and shows the class code large on screen. 'Adjust first' lets you check what students see.",
             {
               "type": "heading",
               "text": "Creating your own lesson card"
@@ -1558,7 +1629,7 @@
               "type": "heading",
               "text": "PDF with the lesson"
             },
-            "If a PDF is attached to the lesson card, you open it from the detail panel — handy to print or share with colleagues."
+            "If a pdf is attached to the lesson card, you open it on the lesson page. Handy to print or share with colleagues."
           ]
         },
         "compose-modes": {

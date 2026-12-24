@@ -1130,14 +1130,13 @@
         }
       }
     },
-    "sectionSubtitle": "Kant-en-klare lessen: kies er een, kies een klas en controleer wat je leerlingen zien. Maak ook je eigen leskaarten.",
+    "sectionSubtitle": "Kies een les en een klas. De rest staat klaar.",
     "newButton": "Nieuwe leskaart",
     "builtinBadge": "Ingebouwd",
     "goalLabel": "Lesdoel.",
     "phasesTitle": "Fasen",
     "download": "Download pdf",
     "activate": "Zet klaar voor een klas",
-    "empty": "Nog geen leskaarten.",
     "deleteTitle": "Leskaart verwijderen",
     "deleteConfirm": "Weet je zeker dat je deze leskaart wilt verwijderen?\nDit heeft geen invloed op al geactiveerde opdrachten.",
     "activateModal": {
@@ -1205,12 +1204,9 @@
       },
       "chooseSourceHint": "Je ziet ze allemaal met afbeelding."
     },
-    "filterAll": "Alle",
-    "filterGeneral": "Algemeen",
-    "filterEmpty": "Geen leskaarten binnen dit filter.",
     "seasonConfirmTitle": "Thema buiten seizoen",
-    "seasonConfirmBody": "Het thema van deze leskaart is nu buiten seizoen en staat niet in de leerling-kiezers. Activeren kan gewoon: leerlingen met de klascode kunnen er volledig mee werken.",
-    "seasonConfirmButton": "Toch activeren",
+    "seasonConfirmBody": "Het thema van deze les is nu buiten seizoen en staat niet in de kiezers van leerlingen. Klaarzetten kan gewoon: leerlingen met de klascode kunnen er volledig mee werken.",
+    "seasonConfirmButton": "Toch klaarzetten",
     "pickerTitle": "Kies een leskaart",
     "pickerActivated": "\"{{title}}\" staat klaar voor je klas",
     "pickerCodeHint": "Leerlingen starten met deze klascode:",
@@ -1226,6 +1222,75 @@
       "range": "Groep {{from}}-{{to}}"
     },
     "oneLesson": "1 les"
+  },
+  "lessonIdeas": {
+    "searchPlaceholder": "Zoek, bijvoorbeeld: spannend",
+    "search": "Zoek een les",
+    "filter": "Filter",
+    "filterGroup": "Groep",
+    "filterAngle": "Muziek",
+    "filterTheme": "Thema",
+    "clearFilters": "Wis filters",
+    "groupOpdrachten": "Compositieopdrachten",
+    "nothingFound": "Niets gevonden. Wis een filter of zoek op een ander woord.",
+    "notFound": "Deze les bestaat niet meer.",
+    "loadError": "De les kon niet geladen worden. Controleer je verbinding.",
+    "angles": {
+      "contrast": "Contrast",
+      "vorm": "Vorm",
+      "ritme": "Ritme",
+      "lagen": "Lagen",
+      "klankkleur": "Klankkleur",
+      "sfeer": "Sfeer"
+    },
+    "minutes_one": "{{count}} minuut",
+    "minutes_other": "{{count}} minuten",
+    "minutesShort": "{{count}} min",
+    "tabs": {
+      "about": "Over de les",
+      "before": "Vooraf",
+      "make": "Maken",
+      "review": "Nabespreken"
+    },
+    "chooseTheme": "In welk thema?",
+    "chooseWay": "Op welke manier?",
+    "advice": "Ons advies",
+    "goals": "Dit leren je leerlingen",
+    "subject": "Hier gaat het over",
+    "words": "Woorden voor de klas",
+    "story": "Het verhaal",
+    "settings": "Instellingen",
+    "automatic": "Dit staat vanzelf goed",
+    "auto": {
+      "way": "Het beeld en de werkwijze",
+      "sounds": "De geluiden van {{theme}}",
+      "card": "De uitleg voor leerlingen",
+      "duration": "De duur: {{duration}}",
+      "peer": "Klasgenoten laten luisteren: uit"
+    },
+    "youDo": "Dit doe jij",
+    "then": "Daarna",
+    "thenCode": "Zet de code op het bord. Dan begint iedereen tegelijk.",
+    "lessonPlan": "Zo loopt de les",
+    "pupils": "Leerlingen",
+    "you": "Jij",
+    "soundsIn": "Geluiden in {{theme}}",
+    "example": "Voorbeeld, alleen voor jou",
+    "exampleHint": "Laat dit niet vooraf zien, want dan maken ze het na. Elke kleur is één geluid.",
+    "easier": "Makkelijker",
+    "harder": "Moeilijker",
+    "listenTogether": "Samen luisteren",
+    "rubric": "Kijkwijzer",
+    "rubricHint": "Dezelfde niveaus als bij je feedback.",
+    "background": "Achtergrond: PICRAT, kerndoelen en bron",
+    "picrat": {
+      "replaces": "Vervangt",
+      "amplifies": "Versterkt",
+      "transforms": "Maakt mogelijk",
+      "creative": "Creatief",
+      "interactive": "Interactief",
+      "passive": "Passief"
+    }
   },
   "templates": {
     "activeBanner": "Opdracht:",
@@ -1535,19 +1600,25 @@
           ]
         },
         "lesson-cards": {
-          "title": "Leskaarten gebruiken",
+          "title": "Lesideeën gebruiken",
           "content": [
-            "Een leskaart is een kant-en-klaar lespakket: een opdracht-type + de gekozen bron (bijvoorbeeld een storyboard of praatplaat) + een opdrachtkaart + presentatie-info (titel, niveau, lesdoel, fasen). Je vindt ze onder het tabblad 'Lesideeën'.",
+            "Onder het tabblad 'Lesideeën' vind je lessen die al klaar zijn. Er zijn twee soorten: compositieopdrachten en leskaarten. Zoek op een woord of kies een groep, een muzikaal onderwerp of een thema.",
+            {
+              "type": "heading",
+              "text": "Compositieopdrachten"
+            },
+            "Een compositieopdracht is een hele les rond één muzikaal idee. Op de pagina staan vier tabs: over de les, wat je vooraf doet, hoe leerlingen het maken en hoe je nabespreekt. Kies zelf het thema en de werkwijze; bij één werkwijze staat ons advies. Titel, beeld, geluiden en uitleg voor leerlingen passen zich aan je keuze aan.",
             {
               "type": "heading",
               "text": "Ingebouwde en eigen leskaarten"
             },
+            "Een leskaart is korter: een opdracht met een bron (bijvoorbeeld een storyboard of praatplaat), uitleg voor leerlingen, een lesdoel en fasen.",
             "Er zijn ingebouwde leskaarten (bijvoorbeeld Robotfabriek, Verspringen, Vrij componeren en Drum beat) die voor elke docent klaarstaan. Daarnaast kun je zelf leskaarten samenstellen.",
             {
               "type": "heading",
-              "text": "Activeren"
+              "text": "Klaarzetten"
             },
-            "Ga naar het tabblad 'Lesideeën', kies een kaart in de lijst en bekijk rechts de details (lesdoel, fasen, eventueel een PDF). Klik op 'Zet klaar voor een klas' en kies een bestaande klas of maak er direct een aan. Je komt dan in stap 2: controleer wat de leerling ziet, pas eventueel iets aan en zet de opdracht klaar. Daarna verschijnt de klascode groot op het scherm.",
+            "Open een les en klik op 'Zet klaar voor een klas'. Kies een klas of maak er een. Met 'Zet de code op het bord' staat de les meteen klaar en verschijnt de klascode groot op het scherm. Met 'Eerst aanpassen' controleer je eerst wat leerlingen zien.",
             {
               "type": "heading",
               "text": "Zelf een leskaart maken"
@@ -1557,7 +1628,7 @@
               "type": "heading",
               "text": "PDF bij de les"
             },
-            "Hangt er een PDF aan de leskaart, dan open je die vanuit het detailpaneel — handig om te printen of te delen met collega's."
+            "Hangt er een pdf aan de leskaart, dan open je die op de pagina van de les. Handig om te printen of te delen met collega's."
           ]
         },
         "compose-modes": {

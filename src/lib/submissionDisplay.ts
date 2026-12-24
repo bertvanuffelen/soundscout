@@ -10,6 +10,7 @@
  */
 
 import type { CompositionData } from '../types';
+import { findOpdrachtStoryboard } from '../opdrachten';
 
 export type SubmissionShape = 'praatplaat' | 'storyboard' | 'image' | 'template' | 'free';
 
@@ -44,6 +45,9 @@ export function getSubmissionShape(s: ShapedSubmission): SubmissionShape {
   if (sbId) {
     // pp-* = losse afbeelding (compose-modus "bij een afbeelding"), location-* = locatieplaat
     if (sbId.startsWith('pp-') || sbId.startsWith('location-')) return 'image';
+    // Compositieopdracht met één beeld: toon het als beeld, niet als reeks
+    const own = findOpdrachtStoryboard(sbId);
+    if (own && (own.theme.images?.length ?? 1) === 1) return 'image';
     return 'storyboard';
   }
   if (s.assignment_type === 'storyboard') return 'storyboard';
