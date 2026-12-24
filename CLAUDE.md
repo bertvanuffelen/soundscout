@@ -297,6 +297,8 @@ A teacher shares all formally submitted compositions of an assignment as one pub
 
 **Names** (migration 054): `class_assignments.share_show_names` (album) and `praatplaten.share_show_names` (the board's public listening page), both default FALSE. Such a link leaves the students' names out in the database (`student_name` is `''`, plus `show_names`), never just on screen; the teacher turns them on per link with `ShareNamesToggle` in `ShareAlbumModal` / `SharePraatplaatModal`. This includes everything that was already shared when 054 ran; re-sharing an expired one resets the choice to off. The app works without 054 and then says that names are always shown. Re-running 052 brings the old function back: run 054 after it. Presenting in class is unchanged. Tests: `supabase/tests/054`.
 
+**Public links carry only what listening needs** (migration 055): `get_shared_class_album`, `get_shared_praatplaat` and `get_shared_composition` pass `composition_data` through `public_composition_data()`. A new public read function must do the same. Emptied fields stay present as `''`: the client schema requires them. Every soundscape in such a link gets its id from `public_link_id(id, code)`: stable and unique per link, never the `submissions.id`. Re-running 052 or 054: run 055 after it. Tests: `supabase/tests/055`.
+
 `submissionMatchesAssignment(submission, assignment)` in `src/lib/assignments.ts` links a submission to an assignment row (template/praatplaat by UUID, storyboard/free by `assignment_ref`). Used by ClassDetail for the per-assignment "Bekijk inzendingen" action on history rows and for the "Actieve opdracht / Alle composities" choice before presenting.
 
 ### Statische leskaart-pagina's (/les/<key>, R4)
