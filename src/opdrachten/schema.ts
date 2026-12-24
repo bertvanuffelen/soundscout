@@ -30,6 +30,19 @@ const way = z.strictObject({
   showSpots: z.boolean().optional(),
 });
 
+/**
+ * Luisterspiegel: de podiumstap waarin leerlingen terugluisteren en één ding
+ * veranderen. Zonder dit veld heeft de opdracht die stap niet.
+ */
+const mirror = z.strictObject({
+  /** Na het luisteren */
+  question: localized,
+  /** Wat je kunt veranderen */
+  choices: z.array(localized).min(2).max(4),
+  /** Na het luisteren naar versie 2 */
+  after: localized,
+});
+
 const theme = z.strictObject({
   themeId: text,
   /** Locatie waarvan het beeld bij de opdracht hoort */
@@ -59,6 +72,7 @@ export const opdrachtSchema = z.strictObject({
   idea: localized,
   themes: z.array(theme).min(1),
   ways: z.partialRecord(z.enum(OPDRACHT_WAYS), way),
+  mirror: mirror.optional(),
   /** Voorbeeldtijdlijn, alleen voor de docent */
   example: z.strictObject({
     bars: z.number().int().positive(),
@@ -107,5 +121,6 @@ export const lesSchema = z.strictObject({
 export type Opdracht = z.infer<typeof opdrachtSchema>;
 export type OpdrachtTheme = Opdracht['themes'][number];
 export type OpdrachtAngle = Opdracht['angle'];
+export type OpdrachtMirror = z.infer<typeof mirror>;
 export type OpdrachtLes = z.infer<typeof lesSchema>;
 export type LocalizedText = z.infer<typeof localized>;

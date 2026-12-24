@@ -597,6 +597,7 @@ export async function startAnotherForCurrentAssignment(): Promise<'ok' | 'error'
       submissionSynced: false,
       currentCompositionId: null,
       compositionTitle: '',
+      mirrorProgress: null,
     });
     useAppStore.getState().goToPraatplaatSelect();
     return 'ok';

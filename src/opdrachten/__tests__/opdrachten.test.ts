@@ -11,7 +11,7 @@ import { localizeCard, localizePraatplaatName } from '../../lib/builtinLessonTex
 import { getSubmissionShape } from '../../lib/submissionDisplay';
 import { lesSchema, opdrachtSchema, type OpdrachtLes } from '../schema';
 import {
-  getOpdracht, loadOpdrachtLes, localizeOpdrachtCard, localizeOpdrachtTitle, opdrachtCard, opdrachten,
+  findOpdrachtForSession, getOpdracht, loadOpdrachtLes, localizeOpdrachtCard, localizeOpdrachtTitle, opdrachtCard, opdrachten,
   opdrachtLessonKey, opdrachtStoryboardRef, opdrachtTitle, opdrachtWays,
 } from '..';
 
@@ -143,6 +143,18 @@ describe('in de rest van de app', () => {
     expect(localizeCard(i18n.t, { ...card, bullets: ['Aangepast door de docent.'] }).bullets).toEqual(['Aangepast door de docent.']);
     expect(localizeCard(i18n.t, card).title).toBe('The silence before the jump');
     expect(localizePraatplaatName(i18n.t, 'Mijn plaat')).toBe('Mijn plaat');
+  });
+
+  it('de opdracht van een leerling: op verwijzing, of op de titel van de kaart', () => {
+    const free = opdrachtCard(stilte, stilte.themes[0], 'free', 'en');
+    expect(findOpdrachtForSession({ assignmentType: 'storyboard', assignmentId: 'opdracht-stilte-kerst' })?.id).toBe('stilte');
+    expect(findOpdrachtForSession({ assignmentType: 'free', assignmentId: 'winterspelen', card: free })?.id).toBe('stilte');
+    expect(findOpdrachtForSession({ assignmentType: 'praatplaat', assignmentId: 'uuid', card: free })?.id).toBe('stilte');
+    // Eigen les van een docent, ook met een beeld of thema dat wij ook gebruiken
+    expect(findOpdrachtForSession({ assignmentType: 'storyboard', assignmentId: 'verspringen', card: free })).toBeNull();
+    expect(findOpdrachtForSession({ assignmentType: 'free', assignmentId: 'winterspelen', card: { title: 'Eigen les', bullets: [] } })).toBeNull();
+    expect(findOpdrachtForSession({ assignmentType: 'free', assignmentId: 'winterspelen', card: null })).toBeNull();
+    expect(findOpdrachtForSession(null)).toBeNull();
   });
 
   it('onbekende verwijzingen en kenmerken', async () => {

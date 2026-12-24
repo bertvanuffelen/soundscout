@@ -64,6 +64,18 @@
       }
     }
   ],
+  "mirror": {
+    "question": {
+      "nl": "Waar houdt de luisteraar de adem in? Wat hoor je vlak daarvoor?",
+      "en": "Where does the listener hold their breath? What do you hear just before that?"
+    },
+    "choices": [
+      { "nl": "Wat je voor de stilte hoort", "en": "What you hear before the silence" },
+      { "nl": "Hoe lang de stilte duurt", "en": "How long the silence lasts" },
+      { "nl": "Wat er na de stilte komt", "en": "What comes after the silence" }
+    ],
+    "after": { "nl": "Is de stilte nu spannender?", "en": "Is the silence more exciting now?" }
+  },
   "ways": {
     "storyboard": {
       "card": {

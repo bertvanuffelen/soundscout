@@ -16,11 +16,11 @@ import {
 import { Button } from '../ui/Button';
 import { FeedbackBanner } from '../common/FeedbackBanner';
 import { OpdrachtCard } from './OpdrachtCard';
-import { LuisterspiegelStep, type MirrorAnswer, type MirrorResult } from './LuisterspiegelStep';
+import { LuisterspiegelStep, type LuisterspiegelStepProps, type MirrorResult } from './LuisterspiegelStep';
 import { allStepsDone, firstOpenStep, PEER_TARGET, type StageStep, type StageStepId } from '../../utils/stageSteps';
 import { titleSuggestions } from '../../utils/randomTitles';
 import { cn } from '../../utils/cn';
-import type { ClassSession, Sample, Track } from '../../types';
+import type { ClassSession } from '../../types';
 import type { VersionInfo } from '../../utils/handInVersions';
 
 type ExportState = 'idle' | 'exporting' | 'success' | 'error' | 'unsupported';
@@ -40,12 +40,8 @@ export interface StageMissionProps {
   onTitleChange: (value: string) => void;
   /** Docent zette "zelf een titel typen" uit (migratie 037) */
   titleLocked: boolean;
-  // Luisterspiegel (alleen als de stap aan staat)
-  mirrorTracks?: Track[];
-  /** Sample-lijst inclusief sequence-samples */
-  mirrorSamples?: Sample[];
-  mirrorResult?: MirrorResult | null;
-  onMirrorDone?: (result: MirrorResult) => void;
+  // Luisterspiegel; null = deze opdracht heeft de stap niet
+  mirror?: Omit<LuisterspiegelStepProps, 'onBackToStudio' | 'disabled'> & { result: MirrorResult | null } | null;
   // Plek
   zoomed: boolean;
   onToggleZoom: () => void;
@@ -98,12 +94,12 @@ export function StageMission(props: StageMissionProps) {
   const { t, i18n } = useTranslation();
   const { steps, session, isPraatplaat } = props;
   // null = automatisch (eerste stap die nog niet klaar is), 'none' = alles dicht
-  const [openChoice, setOpenChoice] = useState<StageStepId | 'none' | null>(null);
+  // Wie met een keuze uit de Luisterspiegel terugkomt van de studio, gaat daar verder
+  const [openChoice, setOpenChoice] = useState<StageStepId | 'none' | null>(
+    () => (props.mirror && props.mirror.choice !== null && !props.mirror.result ? 'mirror' : null),
+  );
   const [suggestions, setSuggestions] = useState(() => titleSuggestions(3, i18n.language));
   const openId = openChoice === 'none' ? null : openChoice ?? firstOpenStep(steps);
-  // Luisterspiegel: alleen op het scherm, nergens bewaard of verstuurd
-  const [mirrorRoll, setMirrorRoll] = useState(0);
-  const [mirrorAnswers, setMirrorAnswers] = useState<Record<string, MirrorAnswer>>({});
 
   const version = props.versionInfo?.version ?? 0;
   const busy = props.exportState === 'exporting' || props.videoExportState === 'exporting';
@@ -131,7 +127,7 @@ export function StageMission(props: StageMissionProps) {
         case 'listen': return t('podium.listen.done');
         case 'title': return props.title;
         case 'spot': return t('podium.spot.done');
-        case 'mirror': return props.mirrorResult === 'skipped' ? t('luisterspiegel.skipped') : t('luisterspiegel.done');
+        case 'mirror': return props.mirror?.result === 'skipped' ? t('luisterspiegel.skipped') : t('luisterspiegel.done');
         case 'hand': return props.versionInfo
           ? t('podium.hand.done', { n: version, time: formatClock(props.versionInfo.at, i18n.language) })
           : t('podium.listen.done');
@@ -239,16 +235,11 @@ export function StageMission(props: StageMissionProps) {
           </>
         );
       case 'mirror':
-        return (
+        return props.mirror && (
           <LuisterspiegelStep
-            tracks={props.mirrorTracks ?? []}
-            samples={props.mirrorSamples ?? []}
-            roll={mirrorRoll}
-            answers={mirrorAnswers}
-            onAnswer={(id, answer) => setMirrorAnswers((prev) => ({ ...prev, [id]: answer }))}
-            onReroll={() => { setMirrorRoll((r) => r + 1); setMirrorAnswers({}); }}
+            {...props.mirror}
+            onContinue={(result) => { props.mirror?.onContinue(result); setOpenChoice(null); }}
             onBackToStudio={props.onBackToStudio}
-            onContinue={(result) => { props.onMirrorDone?.(result); setOpenChoice(null); }}
             disabled={props.isSubmitting}
           />
         );

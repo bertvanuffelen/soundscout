@@ -29,6 +29,16 @@ export interface PendingAssignment {
   member?: (ClassMemberIdentity & { hasWork: boolean }) | null;
 }
 
+/** Hoe ver de leerling is in de Luisterspiegel van zijn opdracht */
+export interface MirrorProgress {
+  opdrachtId: string;
+  /** Wat de leerling gaat veranderen (index in `mirror.choices`) */
+  choice: number | null;
+  /** Vingerafdruk van de muziek op het moment van kiezen */
+  chosenAt: string | null;
+  result: 'done' | 'skipped' | null;
+}
+
 export interface AppStore {
   // Navigation state
   currentScreen: GameScreen;
@@ -116,6 +126,9 @@ export interface AppStore {
   receivedFeedback: ReceivedFeedback | null;
   setReceivedFeedback: (feedback: ReceivedFeedback | null) => void;
 
+  /** Luisterspiegel (podium): alleen in het geheugen, zie useLuisterspiegel */
+  mirrorProgress: MirrorProgress | null;
+
   // Assignment landing (#78) — tussenscherm na klascode-invoer
   pendingAssignment: PendingAssignment | null;
   setPendingAssignment: (pending: PendingAssignment) => void;
@@ -171,6 +184,7 @@ export const useAppStore = create<AppStore>()((set) => ({
   classSession: null,
   submissionId: null,
   receivedFeedback: null,
+  mirrorProgress: null,
   submissionSynced: false,
   isSubmitting: false,
   pendingAssignment: null,
@@ -201,6 +215,7 @@ export const useAppStore = create<AppStore>()((set) => ({
     submissionId: null,
     submissionSynced: false,
     receivedFeedback: null,
+    mirrorProgress: null,
   }),
 
   // Puur navigatie + scherm-transients (testronde 3): de compositie-context

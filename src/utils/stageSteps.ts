@@ -14,9 +14,9 @@ export interface StageStepInput {
   isPraatplaat: boolean;
   listened: boolean;
   hasTitle: boolean;
-  /** Luisterspiegel staat aan (nu een dev-vlag, later per opdracht) */
+  /** De opdracht heeft een Luisterspiegel */
   mirrorEnabled?: boolean;
-  /** Luisterspiegel bekeken of overgeslagen */
+  /** Luisterspiegel gedaan of overgeslagen */
   mirrorDone?: boolean;
   /** Klas: ingeleverd en de laatste versie is bij de docent */
   handedIn: boolean;
