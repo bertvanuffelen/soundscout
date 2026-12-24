@@ -12,6 +12,17 @@
 
 BEGIN;
 
+-- Dit bestand zet een versie van get_shared_class_album terug die altijd namen
+-- meegeeft. Albums die zonder namen gedeeld zijn (054) mogen dat nooit doen.
+DO $guard$
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+              WHERE table_schema = 'public' AND table_name = 'class_assignments' AND column_name = 'share_show_names') THEN
+    RAISE EXCEPTION 'Draai eerst supabase/rollbacks/054_album_without_names_rollback.sql';
+  END IF;
+END;
+$guard$;
+
 DROP TRIGGER IF EXISTS trg_link_submission_to_lesson ON public.submissions;
 DROP FUNCTION IF EXISTS public.link_submission_to_lesson();
 DROP FUNCTION IF EXISTS public.get_previous_lesson(UUID, UUID, UUID, TEXT, TEXT, TEXT);

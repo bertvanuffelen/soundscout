@@ -1641,7 +1641,7 @@
               "type": "heading",
               "text": "Public listening page"
             },
-            "At the bottom of the share dialog you'll find the 'Listening page' option. Click 'Create listening page' to generate a public link. Anyone with this link — including parents, colleagues or guests — can view the sound map and listen to all compositions, without logging in. The link is valid for 30 days and can be extended by clicking the button again. A QR code is also available for printing or sharing."
+            "At the bottom of the share dialog you'll find the 'Listening page' option. Click 'Create listening page' to generate a public link. Anyone with this link — including parents, colleagues or guests — can view the sound map and listen to all compositions, without logging in. Students' names are not shown unless you turn on 'Show students' names'. The link is valid for 30 days and can be extended by clicking the button again. A QR code is also available for printing or sharing."
           ]
         },
         "submissions": {
@@ -1662,7 +1662,12 @@
               "type": "heading",
               "text": "Versions and handing in again"
             },
-            "After feedback a student can keep working and hand in again ('Hand in version 2'). You always see the latest version; the nickname stays the same. A student can also make 'Another one for this assignment': that becomes a separate submission."
+            "After feedback a student can keep working and hand in again ('Hand in version 2'). You always see the latest version; the nickname stays the same. A student can also make 'Another one for this assignment': that becomes a separate submission.",
+            {
+              "type": "heading",
+              "text": "Sharing a class album"
+            },
+            "A class album is one link to all soundscapes handed in for an assignment, for example for parents. In the class, open '3 · Look back' and choose the ⋯ menu next to the assignment → 'Share with parents (link)'. An album shows no students' names, only the titles. If you want the names included, turn on 'Show students' names'. The link works for 30 days."
           ]
         },
         "save-codes": {
@@ -2588,7 +2593,7 @@
     "dataTitle": "How SoundScout handles your data",
     "dataText": "You don't need an account. Your soundscape is stored on your own device (in the browser). If you save it online with a save code, it is stored on our server in the EU, with an automatic nickname. It is deleted automatically 60 days after the last change. Anyone who has your save code or link can open and change your soundscape, so only share it at home.",
     "classCodeTitle": "Class code & teacher",
-    "classCodeText": "With a class code you hand in your soundscape to your teacher. You get a random alias, like 'Singing Seal'. The app does not ask for your name. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is, and you don't see who gave the stars. Your teacher does see that, by alias. Do you have a student code from your teacher? Then you always have the same alias and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes with aliases. Submitted work is deleted automatically one year after the last change. The school is responsible for this data; SoundScout processes it on behalf of the school.",
+    "classCodeText": "With a class code you hand in your soundscape to your teacher. You get a random alias, like 'Singing Seal'. The app does not ask for your name. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is, and you don't see who gave the stars. Your teacher does see that, by alias. Do you have a student code from your teacher? Then you always have the same alias and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes. Your alias is only shown if your teacher turns that on. Submitted work is deleted automatically one year after the last change. The school is responsible for this data; SoundScout processes it on behalf of the school.",
     "cookiesTitle": "Cookies, tracking and other parties",
     "cookiesText": "SoundScout uses no cookies, no tracking and no ads. We only count anonymously how often the app is used (daily totals, without personal data); the 'Do Not Track' setting is respected. On your device we only store your soundscapes, your language choice, your codes, small settings, files of the app itself (so it also works offline) and the work you are doing now (at most 12 hours). On a shared computer, \"I'm done\" removes the soundscape you were working on. Online storage runs on Supabase (servers in Ireland) and the website is hosted by Strato (Germany). On pages with explainer videos, the preview images and the videos come from YouTube. If you send us a message with the form, it goes through EmailJS (servers in the United States).",
     "fullLink": "Read the full privacy statement",
@@ -2891,6 +2896,11 @@
     "shareTitle": "Share class album",
     "shareButton": "Share album",
     "shareDescription": "Share all submitted compositions of \"{{name}}\" with one listening link — for parent evenings, newsletters or the whiteboard.",
+    "namesLabel": "Show students' names",
+    "namesOffHint": "Listeners only see the titles. A title a student chose stays as it is.",
+    "namesOnHint": "Anyone with the link sees the student's name or nickname with each soundscape.",
+    "namesAlwaysOn": "Please note: anyone with the link sees the student's name or nickname with each soundscape. Sharing without names is not possible yet.",
+    "namesError": "Your choice was not saved. Please try again.",
     "copyLink": "Copy link",
     "validity": "Valid for 30 days (sharing again extends it)",
     "showQr": "Show QR code",

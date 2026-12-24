@@ -3,7 +3,7 @@
  *
  * Toont een luidspreker-icoon op x,y-positie.
  * Bij meerdere submissions op dezelfde plek: getal in badge.
- * Hover toont leerlingnaam.
+ * Hover toont leerlingnaam, of de titel als het album zonder namen gedeeld is.
  */
 
 import { useState } from 'react';
@@ -12,9 +12,9 @@ import { useTranslation } from 'react-i18next';
 import type { PraatplaatSubmission } from '../../lib/praatplaat';
 
 interface PraatplaatSpotProps {
-  /** Alleen student_name wordt gebruikt (label + tooltip) — zo kan ook het
+  /** Alleen naam en titel worden gebruikt (label + tooltip) — zo kan ook het
    *  presentatiescherm (M5) met eigen playlist-items spots renderen. */
-  submissions: Array<Pick<PraatplaatSubmission, 'student_name'>>;
+  submissions: Array<Pick<PraatplaatSubmission, 'student_name'> & { composition_name?: string }>;
   x: number; // 0-1 genormaliseerd
   y: number; // 0-1 genormaliseerd
   isPlaying: boolean;
@@ -26,7 +26,8 @@ export function PraatplaatSpot({ submissions, x, y, isPlaying, hasError, onClick
   const { t } = useTranslation();
   const [isHovered, setIsHovered] = useState(false);
   const count = submissions.length;
-  const label = count === 1 ? submissions[0].student_name : `${count}`;
+  const names = submissions.map((s) => s.student_name || s.composition_name || '');
+  const label = count === 1 ? names[0] : `${count}`;
 
   return (
     <div
@@ -39,9 +40,7 @@ export function PraatplaatSpot({ submissions, x, y, isPlaying, hasError, onClick
           <div className="bg-black/80 text-white text-xs rounded-lg px-2.5 py-1.5 whitespace-nowrap shadow-lg">
             {hasError
               ? t('teacher.praatplaat.playbackError')
-              : count === 1
-                ? submissions[0].student_name
-                : submissions.map((s) => s.student_name).join(', ')
+              : names.filter(Boolean).join(', ')
             }
           </div>
         </div>

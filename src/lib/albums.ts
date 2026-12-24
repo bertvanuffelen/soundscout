@@ -28,8 +28,11 @@ export interface SharedAlbumData {
   free_theme_id: string | null;
   /** "Plekken tonen" van de opdracht (migratie 047); ontbreekt op oudere databases = tonen */
   show_spots?: boolean;
+  /** Namen van leerlingen in het album (migratie 054); ontbreekt op oudere databases = tonen */
+  show_names?: boolean;
   submissions: Array<{
     id: string;
+    /** Leeg als het album zonder namen gedeeld is: de database stuurt ze dan niet mee */
     student_name: string;
     composition_name: string;
     composition_data: CompositionData;

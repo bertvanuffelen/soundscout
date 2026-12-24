@@ -3,7 +3,8 @@
  *
  * Genereert (of verlengt) de album-deelcode voor één klas-opdracht en
  * toont de luisterlink + QR. Wie de link opent ziet alle ingeleverde
- * composities van de opdracht in het presentatiescherm.
+ * composities van de opdracht in het presentatiescherm. Zonder namen van
+ * leerlingen, tenzij de docent die hier aanzet (migratie 054).
  */
 
 import { useState, useEffect, useCallback } from 'react';
@@ -11,6 +12,8 @@ import { useTranslation } from 'react-i18next';
 import { Copy, Check, QrCode, Loader2 } from 'lucide-react';
 import QRCode from 'qrcode';
 import { shareClassAlbum } from '../../lib/albums';
+import { fetchShareNames } from '../../lib/shareNames';
+import { ShareNamesToggle } from './ShareNamesToggle';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
 import { PhoneModalOptions } from '../ui/ModalPhone';
@@ -35,6 +38,8 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
   const [shareCode, setShareCode] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Namen in het album: null = de database kent de keuze nog niet (vóór 054) */
+  const [showNames, setShowNames] = useState<boolean | null>(null);
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
@@ -48,6 +53,7 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
       if (!isOpen) {
         setShareCode(null);
         setError(null);
+        setShowNames(null);
         setCopied(false);
         setShowQr(false);
         setQrDataUrl(null);
@@ -57,7 +63,13 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
       if (submittedCount === 0) return;
       setLoading(true);
       shareClassAlbum(assignmentId)
-        .then((code) => { if (!cancelled) setShareCode(code); })
+        .then(async (code) => {
+          // De link pas tonen als vaststaat of er namen bij staan
+          const names = await fetchShareNames('class_assignments', assignmentId);
+          if (cancelled) return;
+          setShowNames(names);
+          setShareCode(code);
+        })
         .catch((err) => {
           logger.error('Album delen mislukt:', err);
           if (!cancelled) setError(err instanceof Error ? err.message : t('album.shareError'));
@@ -122,6 +134,8 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
 
         {shareUrl && shareCode && (
           <>
+            <ShareNamesToggle table="class_assignments" id={assignmentId} value={showNames} onChange={setShowNames} />
+
             {/* Liggende telefoon: code en link links, QR-code rechts (voorstel 11) */}
             <div className="landscape-phone:grid landscape-phone:grid-cols-2 landscape-phone:gap-x-6 landscape-phone:items-start">
             <div>

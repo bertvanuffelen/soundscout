@@ -197,7 +197,7 @@ export function PresentationSurfacePhone({
                 onClick={() => onBoardItem(item)}
                 className="w-full text-left px-4 py-2 text-sm text-text-main hover:bg-accent-50 transition-colors truncate"
               >
-                {item.student_name}
+                {item.student_name || item.composition_name}
               </button>
             ))}
           </div>
@@ -276,7 +276,7 @@ export function PresentationSurfacePhone({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold truncate text-text-main">{s.composition_name}</span>
-                <span className="block text-xs truncate text-text-muted">{s.student_name}</span>
+                {s.student_name && <span className="block text-xs truncate text-text-muted">{s.student_name}</span>}
               </span>
               {stars > 0 && (
                 <span
