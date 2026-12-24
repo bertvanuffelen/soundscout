@@ -106,8 +106,9 @@ python3 scripts/verwerk-geluid.py --in … --out … [--duur-exact 8.0] [--fade 
 ```
 - **Muziekloops: exact 8.0 s** (= 4 maten @ 120 BPM, het vaste app-tempo). Korter materiaal
   wordt gelust, langer wordt getrimd.
-- Micro-fades (5-50 ms) tegen klikken aan begin en eind.
-- Normaliseren zodat samples onderling even hard klinken.
+- Micro-fades tegen klikken: 8-30 ms bij effecten, hoogstens 3-5 ms bij loops.
+- Luidheid: **−16 LUFS, piek hooguit −1,5 dBTP**, als één vaste versterking. Zie
+  [audio-specificaties.md](reference/audio-specificaties.md) § Luidheid en master.
 
 Afsluiten:
 ```bash
@@ -125,6 +126,11 @@ akkoorden. Leg per thema vast: één tempo (120 BPM, 4/4), één toonsoort + akk
 en per locatie één instrument-rol. Details in
 [audio-specificaties.md](reference/audio-specificaties.md).
 
+**Voorkeursroute sinds Sinterklaas: één Suno-nummer, stems eruit.** Bert maakt één nummer
+met alle instrumenten, levert de stems, en jij knipt ze allemaal op hetzelfde punt en rekt
+ze met dezelfde factor naar exact 8,000 s. Dan stapelen ze vanzelf. Vraag bij
+elk nieuw nummer of het Suno-abonnement op dat moment betaald was.
+
 Jouw rol: het contract vastleggen, de Suno-prompts schrijven en het aangeleverde bestand
 verwerken. **Het volledige, thema-onafhankelijke recept staat in
 [reference/muziek-stems.md](reference/muziek-stems.md)** — contract, promptskelet, wat
@@ -134,6 +140,19 @@ tempo-correctie.
 > Higgsfield kán muziek genereren (`sonilo_music`, 0,5 credit per 8s) — bewust niet
 > ingebouwd. Noem het hooguit als Bert er zelf naar vraagt.
 
+## Kiezen bij een heel thema (werkwijze van Kerst)
+
+- **Zoek ruim**: per activiteit op de plaat een paar kandidaten, voor alle locaties in één
+  keer. Bert kiest op de luisterpagina per geluid: **kern**, **extra** of niet. Wat goed is
+  maar niet past, gaat naar `gekozen/reserve/`.
+- **Kijk eerst wat er al is.** Een geluid uit een eerder thema mag opnieuw gebruikt worden
+  (een krakende deur, een ladder). Kopieer het bestand naar het nieuwe thema en neem de
+  bronregel over, met "hergebruik: <oud pad>" in de kolom Bewerking.
+- **Eindstand per locatie: 13-15 geluiden.** Meer hotspots passen niet zonder dat ze elkaar
+  raken op een telefoon.
+- Bewaar kandidaten en keuzes in `.thema-studio/{themeId}/geluiden/` **in de hoofdmap van
+  de repo**. Ze staan niet in git; in een worktree verdwijnen ze met de worktree.
+
 ## Licenties & bronvermelding
 
 - **CC0** — geen verplichting, toch vastleggen.
@@ -141,7 +160,8 @@ tempo-correctie.
 - **NC / ND** — niet gebruiken.
 
 Alles landt in `BRONNEN.md` naast de audio; die reist mee naar
-`src/data/themes/{themeId}/BRONNEN.md` en voedt de colofon-pagina van de app.
+`docs/themes/{themeId}-BRONNEN.md`. Elke CC BY-regel moet ook in `src/data/credits.ts`
+staan: dat bestand voedt de colofon op `/over`.
 
 ## Bekende beperkingen (eerlijk benoemen)
 

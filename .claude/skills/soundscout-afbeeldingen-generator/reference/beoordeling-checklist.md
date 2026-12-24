@@ -23,6 +23,7 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 | A11 | **Geen religieus teken**: geen kruis, kerk of engel. Zoom in op elke hoed, mijter, vlag en staf |
 | A12 | **Kostuums compleet** (als het thema een kostuum heeft): elke robot die het hoort te dragen heeft alle onderdelen, ook op de achtergrond |
 | A13 | **De hoofdpersoon valt op**: niet te veel andere robots in zijn kleur (bij de stoomboot viel de rode Sint te weinig op tussen rode robots) |
+| A14 | **Hoofdfiguur en helpers** (bij een thema met een hoofdfiguur of een traditie): de hoofdfiguur staat er **hoogstens één keer** en zijn herkenningsteken is zichtbaar (antenne, sprietje). En de **uitsnede-test**: elke helper leest op hoofd en schouders als "robot", niet als "geschminkt gezicht in een kostuum" (zie gotchas.md) |
 
 ## Praatplaat (extra)
 
@@ -40,7 +41,7 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 | # | Criterium |
 |---|---|
 | L1 | Volle wemelscène: ~20-30 acties/elementen (net zo druk als een praatplaat) |
-| L2 | 6-8 duidelijk herkenbare sound-sources, opvallend vindbaar tussen de drukte — benoem elk met x/y-schatting in % (→ hotspot-startadvies INTEGRATIE.md) |
+| L2 | Alle geplande sound-sources (13-15 bij een groot thema, minstens 6-8) duidelijk herkenbaar, opvallend vindbaar tussen de drukte — benoem elk met x/y-schatting in % (→ hotspot-startadvies INTEGRATIE.md) |
 | L3 | Sound-sources ruimtelijk gespreid; niet in de onderste ~8% strook (app-UI); achtergrond-gags mogen daar wel |
 | L4 | Elke sound-source matcht 1-op-1 met een sample; extra acties zijn on-theme (hoeven geen eigen sample) |
 

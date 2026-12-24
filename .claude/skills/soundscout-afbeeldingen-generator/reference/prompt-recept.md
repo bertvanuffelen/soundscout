@@ -26,7 +26,7 @@ Na de mini-wizard stel je de **volledige actielijst** op en **toon je 'm aan Ber
 pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 - **Aantal past bij de drukte**: extreem druk = **≥30 acties** · vol = ~25 · medium = ~18.
   Noem het aantal expliciet.
-- Markeer welke acties de **sound-hotspots** zijn (bij locaties 6-8).
+- Markeer welke acties de **sound-hotspots** zijn (bij locaties 13-15 in een groot thema, minstens 6-8).
 - **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd en wereld
   van het thema (piraten = age-of-sail: hout, touw, canvas, katrollen, houten kraan/derrick,
   vaten — **géén moderne stalen machines**). Alleen de robots zelf zijn futuristisch.
@@ -37,6 +37,10 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
   theme."*
 - Bij "extreem druk": zet in de prompt ook expliciet "extremely crowded, packed edge to
   edge, dozens of robots, fill every corner" zodat de generator de dichtheid echt haalt.
+- **Elke activiteit staat met naam in de prompt** (minstens 20-25 per locatie) en maakt een
+  hoorbaar geluid: geen stille grappen. Een aantal alleen haalt de generator niet.
+- **De zes cast-leden staan in elke locatie**, elk in een eigen activiteit (besluit Bert,
+  06-12-2026), met hun portretten als referentie.
 
 ## 2. Vaste prompt-opbouw (gem-skelet, in het Engels naar Higgsfield)
 

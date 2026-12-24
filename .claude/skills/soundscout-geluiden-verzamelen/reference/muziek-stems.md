@@ -79,27 +79,41 @@ Minimale set voor een thema: **fundament** (bas + drums) · **akkoorden** (skank
 **melodie** · **sfeer** (pad/fluit) · **percussie** (toon-neutraal). Daarna per locatie een
 eigen kleur.
 
-## Snelste route: één nummer, losse stems (Sinterklaas)
+## Voorkeursroute: één nummer, losse stems (Sinterklaas)
 
-Maak **één instrumentaal nummer** in Suno en exporteer de stems. Ze delen tempo, toonsoort en
-akkoorden al, dus ze stapelen vanzelf. Zo kwamen zeven loops uit één nummer.
+Bert maakt **één instrumentaal nummer** in Suno en exporteert de stems. Ze delen tempo,
+toonsoort en akkoorden al, dus ze stapelen vanzelf. Zo kwamen zeven loops uit één nummer.
 
-1. Bert levert de stems als wav. Bewaar ze in `.thema-studio/{themeId}/geluiden/`, samen met
+1. Jij schrijft de prompt uit het muziekcontract, met elk instrument in een eigen register
+   (bas laag, koper laag-midden, piano midden, klokkenspel hoog, percussie zonder toonhoogte).
+2. Bert levert de stems als wav. Bewaar ze in `.thema-studio/{themeId}/geluiden/`, samen met
    de originele zip: losse bestanden kunnen later afwijken van de zip.
-2. Kies **één knippunt** voor alle stems (bijvoorbeeld maat 1-4) en meet *T* één keer.
-3. Rek alle stems met **dezelfde factor** *T* / 8. Bij Sinterklaas: 7,806 s (123 BPM), dus
+3. Kies **één knippunt** voor alle stems (bijvoorbeeld maat 1-4), precies op de maatstreep, en
+   meet *T* één keer. Knip geen stilte weg: dat verschuift de tel.
+4. Rek alle stems met **dezelfde factor** *T* / 8. Bij Sinterklaas: 7,806 s (123 BPM), dus
    `atempo` 0,9758. Dat is iets meer dan 2 %; de loops zijn zo live gegaan.
-4. Dwing de lengte af in samples: 8 s × 44.100 = **352.800**. `atempo` is niet op de sample
+5. Dwing de lengte af in samples: 8 s × 44.100 = **352.800**. `atempo` is niet op de sample
    nauwkeurig, dus pad en trim erna:
    ```bash
    ffmpeg -ss <start> -i stem.wav -af \
    "atempo=0.975750,aresample=44100,apad=whole_len=352800,atrim=end_sample=352800" uit.wav
    ```
-5. Vergelijk de stems onderling. "Snare" en "trommel" waren hetzelfde geluid.
-6. Zet drie kopieën achter elkaar en laat Bert de naad beoordelen.
+6. Vergelijk de stems onderling. "Snare" en "trommel" waren hetzelfde geluid; gebruik er één.
+7. Alleen als de naad tikt: een fade van 3-5 ms. Een langere fade geeft elke acht seconden een
+   hoorbaar gat.
+8. **Naadtest op de wav**: zet drie kopieën achter elkaar en laat Bert de naad beoordelen.
+   Aan elkaar geplakte mp3's bewijzen niets, want elke las krijgt opvulling.
+9. Verdeel de stems over de locaties: één of twee per plek. Elke loop hoort bij een
+   **muzikant die op de plaat te zien is** (de robot met de tuba, de piano in de huiskamer).
 
 **Rechten**: noteer bij het maken de datum en het Suno-abonnement in `BRONNEN.md`. Alleen
 nummers die met een betaald plan (Pro of Premier) zijn gemaakt, mag je commercieel gebruiken.
+Voor het Sinterklaas-nummer heeft Bert dat op 22-12-2026 bevestigd. Vraag het bij elk nieuw
+nummer opnieuw; zolang het niet bevestigd is, is het een open punt bij de livegang.
+
+**Plan het op tijd.** Bij Kerst waren de loops niet klaar vóór de livegang. Een thema kan
+zonder loops live. Zeg dat dan hardop en leg de verdeling per locatie vast in het themaplan,
+zodat ze er later zo in kunnen.
 
 ## Losse nummers aanleveren en verwerken
 
@@ -108,7 +122,9 @@ nummers die met een betaald plan (Pro of Premier) zijn gemaakt, mag je commercie
 3. Wijkt Suno af van 120: `verwerk-geluid.py --duur-exact 8.0 --naar-tempo T` rekt met
    behoud van toonhoogte (ffmpeg `atempo`). Kleine correcties (<2%) zijn onhoorbaar; grote
    smeren transiënten uit — dan liever opnieuw genereren.
-4. `--normaliseer --fade 0.02` zodat alle loops even hard klinken en niet klikken.
+4. Zet het volume met één vaste versterking (zie
+   [audio-specificaties.md](audio-specificaties.md) § Luidheid en master) en gebruik hoogstens
+   een fade van 3-5 ms.
 5. `check-audio.py`: mp3, exact 8,0 s, 50-200 KB.
 
 **De echte toets**: twee loops over elkaar in de studio. Klinkt de stapeling strak op de

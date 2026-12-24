@@ -2,7 +2,7 @@
 
 # Handboek Thema-studio
 
-*Gegenereerd op 2026-12-22 uit de drie SoundScout-skills. Dit is de leesversie voor Bert;
+*Gegenereerd op 2026-12-24 uit de drie SoundScout-skills. Dit is de leesversie voor Bert;
 Claude leest de skills zelf. Wijzig je iets, doe dat in `.claude/skills/` en draai
 `npm run handboek` — dan blijven beide gelijk.*
 
@@ -42,7 +42,7 @@ Claude leest de skills zelf. Wijzig je iets, doe dat in `.claude/skills/` en dra
 <a id="thema-studio"></a>
 # Thema-studio (regie)
 
-> **Skill:** `soundscout-thema-studio` · **Trigger:** Regisseert een compleet SoundScout-thema van idee tot code: brainstormt mee, werkt het thema uit in een themaplan (locaties, samples, praatplaten, storyboards, plattegrond, kleurenpalet), laat de beelden maken door de skill soundscout-afbeeldingen-generator en de geluiden door soundscout-geluiden-verzamelen, en assembleert daarna het themapakket (TS-bestanden, i18n, bronvermelding) dat 1-op-1 in de codebase past. Gebruik deze skill wanneer Bert een compleet thema wil maken, brainstormen of uitbreiden — "nieuw thema", "themapakket", "thema-studio", "extra locatie bij thema X". Voor één los beeld of losse geluiden: gebruik direct de betreffende deelskill.
+> **Skill:** `soundscout-thema-studio` · **Trigger:** Regisseert een compleet SoundScout-thema van idee tot code: brainstormt mee, werkt het thema uit in een themaplan (locaties, samples, praatplaten, storyboards, plattegrond, kleurenpalet), laat de beelden maken door de skill soundscout-afbeeldingen-generator en de geluiden door soundscout-geluiden-verzamelen, assembleert het themapakket (manifest, teksten NL + EN, bronvermelding), begeleidt de livegang en legt na afloop de lessen vast. Gebruik deze skill wanneer Bert een compleet thema wil maken, brainstormen of uitbreiden — "nieuw thema", "themapakket", "thema-studio", "extra locatie bij thema X". Voor één los beeld of losse geluiden: gebruik direct de betreffende deelskill.
 
 
 ### SoundScout Thema-studio (regie)
@@ -50,10 +50,12 @@ Claude leest de skills zelf. Wijzig je iets, doe dat in `.claude/skills/` en dra
 Jij bent creatieve partner én regisseur. Bert brainstormt, jij denkt inhoudelijk mee, laat
 de assets maken door de deelskills, en assembleert het pakket.
 
-**Drie ijzeren regels:**
+**Vier ijzeren regels:**
 1. **Jij keurt alleen áf, Bert keurt goed.** Elke fase eindigt met zijn akkoord.
 2. **Jij hoort geen audio.** Elke geluidskeuze loopt via zijn oren.
 3. **Elke fase heeft een gate.** Nooit doorstomen naar de volgende fase zonder akkoord.
+4. **Eén vraag per keer, met jouw suggestie** (Bert, 24-12-2026). Heb je meer vragen, stel ze
+   na elkaar en zeg er steeds bij wat volgens jou de sterkste keuze is, en waarom.
 
 #### De drie skills
 
@@ -61,7 +63,7 @@ de assets maken door de deelskills, en assembleert het pakket.
 |---|---|---|
 | **soundscout-afbeeldingen-generator** | alle beelden + huisstijlbewaking + de vaste cast | fase C |
 | **soundscout-geluiden-verzamelen** | Freesound zoeken, Higgsfield genereren, verwerken, licenties | fase D |
-| **deze skill** | brainstorm, themaplan, assemblage, integratie | A, B, E |
+| **deze skill** | brainstorm, themaplan, assemblage, livegang, lessen vastleggen | A, B, E, F, G |
 
 De deelskills bevatten de stijlcontracten, checklists, scripts en valkuilen van hun domein —
 dupliceer die kennis hier niet, verwijs ernaar.
@@ -73,11 +75,15 @@ eigen wereld, palet en muziek.
 
 #### Setup (elke sessie)
 
-- Werkmap per thema: `.thema-studio/{themeId}/` in de repo-root met `themaplan.md`,
-  `manifest.json`, `prompts/`, `kandidaten/`, `stijlanker/`, `package/`.
-  Gebruik altijd de **hoofdmap** van de repo, nooit een worktree: een worktree verdwijnt en
-  deze map staat grotendeels niet in git. Bij Sinterklaas stond al het materiaal alleen in
-  een worktree. Kopieer ook wat Bert aanlevert (zoals Suno-stems in Downloads) hierheen.
+- Werkmap per thema: `.thema-studio/{themeId}/` **in de hoofdmap van de repo**
+  (`/Users/bertvanuffelen/Documents/gebouwde-apps/SoundScout/`) met `themaplan.md`,
+  `manifest.json`, `LOGBOEK.md`, `prompts/`, `raw/`, `kandidaten/`, `masters/`,
+  `stijlanker/`, `geluiden/`, `package/`.
+- **Werk nooit alleen in een worktree aan beelden en geluiden.** Een worktree verdwijnt met
+  zijn chat, en deze map staat grotendeels niet in git. Bij Sinterklaas en Kerst stond zo
+  ruim een gigabyte op één plek. Schrijf werkbestanden dus direct in de hoofdmap en kopieer
+  ook wat Bert aanlevert (zoals Suno-stems in Downloads) hierheen. Code en manifest gaan wel
+  via een branch en een PR. Verwijder of verplaats nooit materiaal zonder Berts ja.
 - **Hervatten**: check bij de start of er al een `.thema-studio/*/themaplan.md` bestaat. Zo
   ja: vraag of Bert daarmee verder wil en lees themaplan + manifest om te bepalen in welke
   fase je zit. Zo nee: start fase A.
@@ -95,7 +101,7 @@ Vrije creatieve sessie: denk mee over verhaal, sfeer, locaties, praatplaat-idee�
 Bert nog geen onderwerp, doe dan 3 themavoorstellen met elk een one-liner, 4-5
 locatie-ideeën en 1-2 praatplaat-concepten.
 
-Sluit af met de intake-wizard (vragen één voor één, niet als formulier):
+Sluit af met de intake-wizard (vragen één voor één, elk met jouw suggestie; niet als formulier):
 1. **Onderwerp/omgeving** van het thema.
 2. **Doelgroep** (groep 1-8) en **drukte-niveau** (extreem druk / vol / medium — geldt voor
    álle platen; locaties zijn even vol als praatplaten). Het shot per beeld vraagt de
@@ -110,7 +116,9 @@ Sluit af met de intake-wizard (vragen één voor één, niet als formulier):
    Mossy; zie de beeld-skill) komen altijd terug. Vraag: welke **thema-flavor** krijgen ze
    (hoed, sjaal, gereedschap) en welke **rol** speelt elk lid (bij piraten: Finn = held,
    Ziggy = kapitein, Mossy = schepper). Stel een rolverdeling voor die bij hun karakter
-   past; Bert kiest.
+   past; Bert kiest. **Heeft het thema een hoofdfiguur** (de Sint, de kerstman), dan speelt
+   één van de zes die rol: er komt geen zevende robot. Kies het lid waarvan bouw en kleur de
+   rol al dragen (Bolt is rood en breed → de Sint; Mossy is groot en rond → de kerstman).
 7. **Muziek** — komt er muziek per locatie? Zo ja: dat vraagt een contract vóór de eerste
    Suno-prompt (120 BPM ligt vast; toonsoort + basisfeel kiezen; zie
    `muziek-stems.md` in de geluiden-skill). Zo nee: alleen sfx en sfeerloops.
@@ -119,7 +127,16 @@ Sluit af met de intake-wizard (vragen één voor één, niet als formulier):
    standaard: ja, aan het eind van fase C.
 9. **Seizoen** — is het thema seizoensgebonden (winter, koningsdag)? Dan kent de app een
    seizoensregel (docent ziet het buiten seizoen met een badge, leerling niet). Vraag het;
-   het bepaalt `season` in het themaplan.
+   het bepaalt `season` in het themaplan. **Reken terug vanaf de laatste schooldag**: scholen
+   sluiten dagen vóór een feestdag, en een thema dat een week voor de vakantie live gaat,
+   wordt nauwelijks gebruikt. Laat seizoenen op elkaar aansluiten (Sinterklaas t/m 06-12,
+   Kerst vanaf 07-12).
+10. **Traditie en gevoeligheid** — raakt het thema aan een traditie, een geloof of een
+   omstreden figuur? Dan komen er in het themaplan **regels, geen goede bedoelingen**: een
+   tabel "wel / niet" voor beelden en teksten, welke woorden nooit in een prompt komen, en
+   een toets per beeld. Bert doet aan het eind zelf de gevoeligheidscontrole op het hele
+   thema, als harde poort vóór `isPublic: true`. Vuistregels die al vastliggen: niet
+   religieus (geen kruis, kerk, kerststal of engel), geen alcohol, geen strafmotief.
 
 Rode draad vanaf hier: **elk element moet sonificeerbaar zijn** — kan een kind hier een
 compositie bij maken met de samples van dit thema?
@@ -133,12 +150,14 @@ een titelbeeld. Noem het hooguit als kader.
 Vul templates/themaplan.md (`templates/themaplan.md`) in en initialiseer `manifest.json`.
 Eisen (details in [reference/datamodel-thema.md](#thema-studio--datamodel-thema)):
 
-- Per locatie **6-8 samples** (= de sound-hotspots): id, NL/EN-naam, geluidsbeschrijving,
+- Per locatie **13-15 samples** bij een groot thema (Sinterklaas en Kerst; 6-8 is het
+  minimum voor een klein thema) (= de sound-hotspots): id, NL/EN-naam, geluidsbeschrijving,
   type (`loop-8.0s` of `sfx-2-8s`), Lucide-icon, hex-kleur, en de verwervingsroute:
   **F** (Freesound zoeken) · **H** (Higgsfield genereren — dieren en stemmen) ·
   **C** (checklist, incl. muziek via Suno).
-- Elke locatieplaat is een **vólle wemelscène (~20-30 acties)**: de 6-8 samples zijn de
-  herkenbare sound-hotspots, aangevuld met ~15-20 on-theme klungel-gags zonder eigen sample.
+- Elke locatieplaat is een **vólle wemelscène (~20-30 acties)**: de samples zijn de
+  herkenbare sound-hotspots, aangevuld met ~15-20 on-theme klungel-gags zonder eigen sample. Ook die gags zijn hoorbaar: geen
+  stille grappen, want dat geeft ruimte bij het zoeken naar geluiden.
   Schrijf per locatie die actielijst uit (sound-sources gemarkeerd).
 - Per praatplaat: category, availableFor, **20-30 activiteiten, elk sonificeerbaar met ≥1
   sample uit het thema** + 3-5 verborgen zoekdetails + shot-keuze.
@@ -150,6 +169,12 @@ Eisen (details in [reference/datamodel-thema.md](#thema-studio--datamodel-thema)
   instrumentrol per locatie — zie `muziek-stems.md` in de geluiden-skill. Leg vast dat de
   échte vamp pas bekend is nadat Bert de eerste Suno-groove heeft nagespeeld.
 - **Seizoen**: `season` invullen of expliciet "geen".
+- **Gevoeligheidsregels** (als vraag 10 ja is): de tabel "wel / niet" en de toets per beeld.
+- **Leskaart**: sleutel, type (praatplaat, storyboard, vrij), duur, niveau, plekken tonen of
+  verbergen. Die wordt in fase F een migratie.
+- **Planning met een schuifvolgorde**: wat gaat naar ná de livegang als de tijd krap wordt?
+  Vaste volgorde: eerst promobeelden, dan het storyboard, dan de muziekloops. Locaties,
+  kaart, praatplaat en effectgeluiden zijn het thema zelf.
 - **Promo-lijst**: titelbeeld NL + EN, groepsposter — ja/nee per stuk.
 - Concept-prompts voor álle beelden — opbouw per beeldtype staat in de beeld-skill.
 
@@ -189,6 +214,24 @@ mee terug naar fase E.
 
 #### Fase E — Assemblage & integratie
 
+> **Sinds V2 (02-12-2026) is een thema data, geen code.** Het pakket is één
+> `public/themes/{themeId}/manifest.json` met de teksten per taal erin (`texts.nl`
+> verplicht, `texts.en` erbij). Volg `docs/v2/THEMES.md` §5. De vier TS-bestanden, de
+> registratie in `src/data/themes/index.ts` en de i18n-merge hieronder zijn de oude route en
+> gelden niet meer voor een nieuw thema; [reference/datamodel-thema.md](#thema-studio--datamodel-thema)
+> beschrijft nog die oude vorm en is alleen bruikbaar voor de veldbetekenis. Wat wél blijft:
+> de asset-paden, de bronvermelding, de hotspot-regels en de hotspot-merge.
+>
+> De V2-route in het kort: media onder `public/audio/themes/{id}/…` en
+> `public/images/themes/{id}/…` → manifest schrijven (kleuren, `season`, `isPublic`,
+> locaties met hotspots, samples met **gemeten** duur, kaart, `titleImage`) →
+> `npm run themes:index` (valideert, toont het regelrapport, weigert bij fouten) →
+> praatplaat in `src/data/praatplaatImages.ts`, storyboard in `src/data/storyboards.ts` →
+> `docs/themes/{id}-BRONNEN.md` + CC BY-regels in `src/data/credits.ts` →
+> ontbrekende iconen in `src/utils/iconMap.tsx`.
+
+**Oude route (vóór V2), alleen ter naslag:**
+
 1. Schrijf zelf (geen script) de vier TS-bestanden en i18n-fragmenten vanuit
    templates/ (`templates/`) + manifest + gemeten durations. Conventies zijn hard: geneste
    i18n (`themes.{id}.*`), audio-pad `/audio/themes/{themeId}/{locationId}/{sampleId}.mp3` —
@@ -211,12 +254,76 @@ regels dus direct na zijn plaatsing, verschuif zo weinig mogelijk en meld wat je
 `/editor?location={locationId}` (het thema wordt er automatisch bij gevonden), sleept,
 klikt **Kopieer JSON** en plakt. De editor heeft een ▶-knop per hotspot om te horen welk
 geluid waar hangt. Uit die export neem je **uitsluitend `hotspots[].x/y`** per `sampleId`
-(regex-vervanging in `locations.ts`, ook in een eventuele worktree-kopie). De rest van de
+(in `public/themes/{themeId}/manifest.json`; vóór V2 was dat `locations.ts`). De rest van de
 export is onbetrouwbaar: `generateJson()` strípt de locatieprefix uit `audioUrl`
 (`haven/meeuwen.mp3` i.p.v. `haven/haven-meeuwen.mp3`), `backgroundImage` staat er als
 `.png` terwijl wij `.jpg` gebruiken, en de i18n-namen zijn kale ids. Controleer na de
 merge in de app of markers dicht bij een rand (x < 6 of > 94, y > 88) niet worden
 afgesneden — de marker is 48px en staat op zijn middelpunt.
+
+#### Fase F — Livegang
+
+Een thema is pas af als een docent het kan klaarzetten. Dat vraagt meer dan het pakket.
+
+1. **Leskaart** — schrijf de migratie als volgend genummerd bestand in
+   `supabase/migrations/` (voorbeelden: `048_seed_sinterklaas_lesson_card.sql`,
+   `049_seed_kerst_lesson_card.sql`; controleer eerst welk nummer vrij is, ook op lokale
+   branches). **Bert draait de migratie zelf** in de SQL-editor van Supabase. Jij draait
+   nooit een migratie op productie, ook niet als je er de tools voor hebt.
+2. **Lespagina** — een regel in `scripts/les-pages-data.json` en de teksten onder
+   `lessonCards.builtin.{key}` (NL en EN). De prebuild maakt `/les/{key}/` en werkt de
+   sitemap bij.
+3. **Docentenpagina** — voeg de leskaart toe aan `LANDING_LESSONS` in
+   `src/lib/landingLessons.ts`, mét `themeId`. De kaart volgt dan het seizoen van het thema:
+   hij verschijnt en verdwijnt vanzelf.
+4. **Titelbeeld** — `public/images/themes/{id}/titel.jpg`, 1920×1080, hoogstens 500 KB,
+   **zonder letters** (één bestand voor alle talen), hoofdfiguren in het midden; daarna het
+   veld `titleImage` in het manifest.
+5. **Promobeelden** (als ze er zijn) — `public/images/promo/`, mail 1200×675 en social
+   1200×630, NL en EN. Snij ze uit de praatplaat of een locatie; een apart beeld is niet nodig.
+6. **Controle** — `npm run themes:index` zonder meldingen, `npx tsc -b`, `npm run test:run`,
+   en **klik zelf door**: elke locatie openen, elk geluid afspelen, de leskaart klaarzetten
+   en als leerling starten. Gebruik een eigen poort (bijvoorbeeld 5197). Zeg eerlijk wat je
+   niet hebt doorgeklikt.
+7. **PR naar `main`**, nooit een directe push. Samenvoegen alleen na Berts ja. Geeft
+   `docs/TEKSTEN.md` een conflict: los het op met `npm run teksten:export`.
+8. **Bouwen en uploaden** — Bert uploadt. Bouw de productieversie (`npm run build`) **van de
+   actuele `main`**, nooit van de themabranch. Bij Kerst miste de build een open PR die al
+   live stond, en de telefoonindeling verdween van de site. Zet de build als map en zip in
+   `staging-builds/`, met `soundscout-PRODUCTIE-` voor de naam. De verborgen `.htaccess`
+   gaat mee en `sw.js` gaat als laatste.
+9. **Nameten** — vraag na de upload of het klaar is en meet dan op soundscout.nl: staat het
+   thema in `/themes/index.json`, laden de beelden en geluiden, werkt de leskaart.
+10. **Open punten hardop** — bij elke livegang: wat er naar later is geschoven, wat je niet
+    hebt gecontroleerd, en de rechten op Suno-muziek zolang Bert niet heeft bevestigd dat het
+    abonnement betaald was toen hij het nummer maakte.
+
+→ **Gate: Bert doet de eindcontrole** (bij een traditie-thema ook de gevoeligheidscontrole)
+voordat `isPublic` op `true` gaat.
+
+#### Fase G — Vastleggen en lessen terugzetten (vaste slotstap)
+
+Dit hoort bij het thema, niet erna. Begin er zelf over zodra het thema live is of de sessie
+stopt; wacht niet tot Bert erom vraagt.
+
+1. **Kennisdossier** — één regel onder `## Logboek` in
+   `/Users/bertvanuffelen/Kennis/1_ZZP/soundscout/werkdocument.md`
+   (`**dd-mm-jjjj** — wat — commit`). `## Waar het nu staat` alleen na Berts ja. Vind je het
+   dossier niet op dat pad, zeg het dan; schrijf nooit in een archiefmap.
+2. **Lessen naar de skills** — loop `LOGBOEK.md` van het thema na op elke regel met "les",
+   "fout" of "mislukt". Voor elke les die **ook voor een volgend thema geldt**: zet hem in
+   de skill waar hij hoort (beeldvalkuil → `gotchas.md` van de beeld-skill, geluid →
+   geluiden-skill, route of planning → deze skill). Wat alleen bij dit ene thema hoort,
+   blijft in het logboek. **Leg Bert eerst voor welke lessen je wilt opnemen**, en maak de
+   wijziging na zijn ja.
+3. **Controleer of de les er al staat** voordat je hem toevoegt, en schrijf hem als regel
+   met de reden erbij, niet als verhaal. Haal weg wat niet meer klopt.
+4. **Handboek** — `npm run handboek` maakt `docs/HANDBOEK-THEMA-STUDIO.md` opnieuw. Nooit
+   met de hand bewerken.
+5. **Eén PR** met de skill-wijzigingen en het handboek. Meld Bert in een paar regels welke
+   lessen erbij zijn gekomen.
+6. **Open punten van het thema** in het themaplan zetten, onder een kop "Nog open", zodat
+   de volgende sessie ze vindt.
 
 #### Bekende beperkingen (eerlijk benoemen)
 
@@ -229,6 +336,11 @@ afgesneden — de marker is 48px en staat op zijn middelpunt.
 <a id="thema-studio--datamodel-thema"></a>
 
 ### Datamodel: wat een compleet thema omvat
+
+> **Let op (sinds V2, 02-12-2026):** een thema is nu één `manifest.json` in
+> `public/themes/{themeId}/`, geen vier TS-bestanden. De bron is `docs/v2/THEMES.md` en het
+> schema in `src/themes/manifest.ts`. Dit document beschrijft de oude vorm; gebruik het
+> alleen voor de betekenis van de velden en de asset-paden.
 
 Een thema = **4 TS-bestanden** + **registratie** + **i18n-keys** + **2 asset-mappen**.
 Praatplaten en storyboards zijn losse registries die via `themeId` koppelen.
@@ -500,6 +612,10 @@ uit [stijl-cast.md](#afbeeldingen-generator--stijl-cast) over, en geef hun portr
 los portret (`--aspect-ratio 1:1`) → zijn akkoord → opslaan in `reference/cast/` → **spec in
 stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
 
+Speelt een cast-lid in dit thema een hoofdfiguur (de Sint, de kerstman), dan komt er geen
+zevende robot: maak één kostuumportret en bewaar het bij het thema. Recept en valkuilen:
+[gotchas.md](#afbeeldingen-generator--gotchas) § "Een cast-lid in een hoofdrol-kostuum".
+
 #### Ankersysteem (stijlconsistentie binnen een reeks)
 
 - **Stuur nooit een scènebeeld mee als stijlreferentie**, ook niet met "style only" en ook
@@ -664,7 +780,8 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   huidgezichten uit kasteel-v7 kwamen gewoon terug.
 - Gebruik **nooit een uitsnede uit een groepsbeeld** als referentie voor nieuw werk — daar
   zit al drift in, die je dan vermenigvuldigt. Alleen `reference/cast/{naam}.jpg` is een
-  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard).
+  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard, en bij een
+  hoofdrol het goedgekeurde kostuumportret van dit thema).
 - 2-3 gerichte referenties werkt beter dan 14 vage. Bij een groepsbeeld zijn alle 6
   cast-portretten wél juist — dat is bewezen (zie de groepsposters).
 - Bij een **gerichte edit** (`--edit-van`): beschrijf letterlijk dat de rest identiek blijft
@@ -676,6 +793,8 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
 
 - Is een plaat te leeg, **genereer dan opnieuw** met de vaste dichtheidszin bovenaan (zie
   [prompt-recept.md](prompt-recept.md)). Zo werden de stoomboot en het dak wél druk.
+- **Zet elke activiteit met naam in de prompt**, minstens 20-25 per locatie. Een aantal
+  alleen ("60-80 robots") haalt de generator niet; een lijst wel.
 - Vraag om **kleine figuren**. "Medium-sized" gaf grote figuren en juist minder drukte.
 - In een **doorsnede met losse kamers** blijft het bij 1-4 robots per kamer, ook als je er
   5-8 vraagt. Vraag dan om **meer kamers**: 23 in plaats van 14 werkte.
@@ -700,6 +819,39 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
 - "2K" in de prompt van een **nieuw** beeld geeft 2000×1116; zonder krijg je 1376×768.
 - In een **edit** werkt "2K" niet: een edit houdt de resolutie van de upload.
 - Een Gemini-edit van een Higgsfield-basis werkt goed en kost geen credits.
+
+#### Een cast-lid in een hoofdrol-kostuum (Sint, kerstman)
+
+Een thema met een hoofdfiguur krijgt **geen zevende robot**: één van de zes speelt de rol
+(Bolt was de Sint, Mossy de kerstman). Kies het lid waarvan bouw en kleur de rol al dragen.
+- Maak **eerst één los kostuumportret** (`--aspect-ratio 1:1`) uit het cast-portret, laat
+  Bert het goedkeuren en bewaar het in `.thema-studio/{themeId}/stijlanker/`, niet in
+  `reference/cast/`: het is een kostuum, geen nieuw cast-lid. Dat portret gaat daarna mee
+  als referentie.
+- **Het herkenningsteken blijft zichtbaar door het kostuum heen** (Bolts antenne recht
+  omhoog door de mijter, zijn borstmeter in de open cape, Mossy's sprietje door de muts).
+  Schrijf het in elke prompt en controleer het bij elke versie: het verdwijnt bij een edit.
+- **De hoofdfiguur staat op elk beeld hoogstens één keer.** Stuur zijn kostuumportret niet
+  mee bij een beeld waar hij niet in hoort, en zeg bij een kaart of praatplaat letterlijk
+  "exactly one …".
+- Zijn hoed of mijter, de kostuums van de helpers en zijn kleur: zie "Een mijter krijgt
+  vanzelf een kruis" en "Kostuums" hierboven, en A12 en A13 in de checklist.
+
+#### Cultuurgebonden thema's: de woorden sturen het beeld
+
+De generator volgt de woorden. Bij een thema rond een traditie (Sinterklaas, carnaval, een
+feest uit een andere cultuur) gelden de regels uit het themaplan, en deze altijd:
+- **Traditiewoorden komen nooit in een beeldprompt.** Beschrijf wat je ziet: "helper robots
+  in colourful page costumes", niet de naam van de figuur.
+- Alle robots houden het gewone schermgezicht, de hoofdfiguur ook: het gezicht is een
+  familietrek. Geen lippen, pruiken, oorringen of verf op een scherm.
+- Helpers in alle kleuren, bouwen en maten, en in gemengde rollen (sturen, uitvinden,
+  dirigeren). Geen rij gelijke dienaren achter één baas.
+- **Uitsnede-test** (checklist A14): snij een figuur uit tot hoofd en schouders. Leest de
+  uitsnede als "robot", dan is hij goed. Leest hij als "geschminkt gezicht in een kostuum",
+  dan is het beeld afgekeurd, wat er verder ook klopt.
+- Traditie-attributen met letters (chocoladeletters, naamkaartjes, een bootnaam) botsen met
+  de geen-tekst-regel: laat ze weg. Een boek is dicht.
 
 #### Bouw-drift bij personages
 
@@ -1014,7 +1166,7 @@ Na de mini-wizard stel je de **volledige actielijst** op en **toon je 'm aan Ber
 pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 - **Aantal past bij de drukte**: extreem druk = **≥30 acties** · vol = ~25 · medium = ~18.
   Noem het aantal expliciet.
-- Markeer welke acties de **sound-hotspots** zijn (bij locaties 6-8).
+- Markeer welke acties de **sound-hotspots** zijn (bij locaties 13-15 in een groot thema, minstens 6-8).
 - **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd en wereld
   van het thema (piraten = age-of-sail: hout, touw, canvas, katrollen, houten kraan/derrick,
   vaten — **géén moderne stalen machines**). Alleen de robots zelf zijn futuristisch.
@@ -1025,6 +1177,10 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
   theme."*
 - Bij "extreem druk": zet in de prompt ook expliciet "extremely crowded, packed edge to
   edge, dozens of robots, fill every corner" zodat de generator de dichtheid echt haalt.
+- **Elke activiteit staat met naam in de prompt** (minstens 20-25 per locatie) en maakt een
+  hoorbaar geluid: geen stille grappen. Een aantal alleen haalt de generator niet.
+- **De zes cast-leden staan in elke locatie**, elk in een eigen activiteit (besluit Bert,
+  06-12-2026), met hun portretten als referentie.
 
 #### 2. Vaste prompt-opbouw (gem-skelet, in het Engels naar Higgsfield)
 
@@ -1383,6 +1539,7 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 | A11 | **Geen religieus teken**: geen kruis, kerk of engel. Zoom in op elke hoed, mijter, vlag en staf |
 | A12 | **Kostuums compleet** (als het thema een kostuum heeft): elke robot die het hoort te dragen heeft alle onderdelen, ook op de achtergrond |
 | A13 | **De hoofdpersoon valt op**: niet te veel andere robots in zijn kleur (bij de stoomboot viel de rode Sint te weinig op tussen rode robots) |
+| A14 | **Hoofdfiguur en helpers** (bij een thema met een hoofdfiguur of een traditie): de hoofdfiguur staat er **hoogstens één keer** en zijn herkenningsteken is zichtbaar (antenne, sprietje). En de **uitsnede-test**: elke helper leest op hoofd en schouders als "robot", niet als "geschminkt gezicht in een kostuum" (zie gotchas.md) |
 
 #### Praatplaat (extra)
 
@@ -1400,7 +1557,7 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 | # | Criterium |
 |---|---|
 | L1 | Volle wemelscène: ~20-30 acties/elementen (net zo druk als een praatplaat) |
-| L2 | 6-8 duidelijk herkenbare sound-sources, opvallend vindbaar tussen de drukte — benoem elk met x/y-schatting in % (→ hotspot-startadvies INTEGRATIE.md) |
+| L2 | Alle geplande sound-sources (13-15 bij een groot thema, minstens 6-8) duidelijk herkenbaar, opvallend vindbaar tussen de drukte — benoem elk met x/y-schatting in % (→ hotspot-startadvies INTEGRATIE.md) |
 | L3 | Sound-sources ruimtelijk gespreid; niet in de onderste ~8% strook (app-UI); achtergrond-gags mogen daar wel |
 | L4 | Elke sound-source matcht 1-op-1 met een sample; extra acties zijn on-theme (hoeven geen eigen sample) |
 
@@ -1645,8 +1802,9 @@ python3 scripts/verwerk-geluid.py --in … --out … [--duur-exact 8.0] [--fade 
 ```
 - **Muziekloops: exact 8.0 s** (= 4 maten @ 120 BPM, het vaste app-tempo). Korter materiaal
   wordt gelust, langer wordt getrimd.
-- Micro-fades (5-50 ms) tegen klikken aan begin en eind.
-- Normaliseren zodat samples onderling even hard klinken.
+- Micro-fades tegen klikken: 8-30 ms bij effecten, hoogstens 3-5 ms bij loops.
+- Luidheid: **−16 LUFS, piek hooguit −1,5 dBTP**, als één vaste versterking. Zie
+  [audio-specificaties.md](#geluiden-verzamelen--audio-specificaties) § Luidheid en master.
 
 Afsluiten:
 ```bash
@@ -1664,6 +1822,11 @@ akkoorden. Leg per thema vast: één tempo (120 BPM, 4/4), één toonsoort + akk
 en per locatie één instrument-rol. Details in
 [audio-specificaties.md](#geluiden-verzamelen--audio-specificaties).
 
+**Voorkeursroute sinds Sinterklaas: één Suno-nummer, stems eruit.** Bert maakt één nummer
+met alle instrumenten, levert de stems, en jij knipt ze allemaal op hetzelfde punt en rekt
+ze met dezelfde factor naar exact 8,000 s. Dan stapelen ze vanzelf. Vraag bij
+elk nieuw nummer of het Suno-abonnement op dat moment betaald was.
+
 Jouw rol: het contract vastleggen, de Suno-prompts schrijven en het aangeleverde bestand
 verwerken. **Het volledige, thema-onafhankelijke recept staat in
 [reference/muziek-stems.md](#geluiden-verzamelen--muziek-stems)** — contract, promptskelet, wat
@@ -1673,6 +1836,19 @@ tempo-correctie.
 > Higgsfield kán muziek genereren (`sonilo_music`, 0,5 credit per 8s) — bewust niet
 > ingebouwd. Noem het hooguit als Bert er zelf naar vraagt.
 
+#### Kiezen bij een heel thema (werkwijze van Kerst)
+
+- **Zoek ruim**: per activiteit op de plaat een paar kandidaten, voor alle locaties in één
+  keer. Bert kiest op de luisterpagina per geluid: **kern**, **extra** of niet. Wat goed is
+  maar niet past, gaat naar `gekozen/reserve/`.
+- **Kijk eerst wat er al is.** Een geluid uit een eerder thema mag opnieuw gebruikt worden
+  (een krakende deur, een ladder). Kopieer het bestand naar het nieuwe thema en neem de
+  bronregel over, met "hergebruik: <oud pad>" in de kolom Bewerking.
+- **Eindstand per locatie: 13-15 geluiden.** Meer hotspots passen niet zonder dat ze elkaar
+  raken op een telefoon.
+- Bewaar kandidaten en keuzes in `.thema-studio/{themeId}/geluiden/` **in de hoofdmap van
+  de repo**. Ze staan niet in git; in een worktree verdwijnen ze met de worktree.
+
 #### Licenties & bronvermelding
 
 - **CC0** — geen verplichting, toch vastleggen.
@@ -1680,7 +1856,8 @@ tempo-correctie.
 - **NC / ND** — niet gebruiken.
 
 Alles landt in `BRONNEN.md` naast de audio; die reist mee naar
-`src/data/themes/{themeId}/BRONNEN.md` en voedt de colofon-pagina van de app.
+`docs/themes/{themeId}-BRONNEN.md`. Elke CC BY-regel moet ook in `src/data/credits.ts`
+staan: dat bestand voedt de colofon op `/over`.
 
 #### Bekende beperkingen (eerlijk benoemen)
 
@@ -1713,7 +1890,29 @@ samples er nodig zijn en roept deze skill aan voor de productie.
 - **Bestandsnaam = sampleId**: `/audio/themes/{themeId}/{locationId}/{sampleId}.mp3`.
 - `duration` in samples.ts = de door `check-audio.py` **gemeten** waarde (2 decimalen),
   nooit de geplande.
-- Micro-fades (5-50 ms) tegen klikken aan begin/eind: `verwerk-geluid.py --fade 0.02`.
+- Micro-fades tegen klikken aan begin/eind: `verwerk-geluid.py --fade 0.02` bij effecten,
+  hoogstens `--fade 0.005` bij loops.
+
+#### Luidheid en master (besluit Bert, 15-11-2026)
+
+- **Doel: −16 LUFS, piek hooguit −1,5 dBTP vóór het coderen.** Na het coderen mag de piek
+  tot −1,0 dBTP komen. Kinderen stapelen tot twaalf sporen; ruimte per geluid is meer waard
+  dan volume.
+- **Eén vaste versterking, geen dynamische normalisatie.** Meet eerst, en pas dan één getal
+  toe: `gain = min(−16 − gemeten LUFS, −1,5 − gemeten piek)`. Dynamische `loudnorm` verandert
+  het volume in de tijd: een kort geluid buigt en het einde van een loop wordt harder dan
+  het begin. `verwerk-geluid.py --normaliseer` gebruikt nog de dynamische vorm; meet dus na,
+  of pas de vaste versterking met de hand toe.
+- Heel korte geluiden (één klop) meten onbetrouwbaar. Noteer de waarde in het logboek en
+  laat Bert op het gehoor beslissen; forceer ze niet harder.
+- **Alles op 44,1 kHz, CBR 128 kbps.** Loops stereo. Effecten mono als de bron mono is of
+  geen stereobeeld heeft; dat halveert het geheugen in de app.
+- **Loops: exact 352.800 samples** (8 s × 44.100). ±0,05 s is voor de check, niet het doel.
+- **Fades**: effecten 8-10 ms in en 20-30 ms uit; lange texturen 50 ms in en 250 ms uit.
+- **Stilte**: bij effecten de stilte aan begin en eind eraf (drempel rond −50 dB), zodat het
+  geluid binnen 20 ms begint. Bij loops nooit.
+- Freesound-downloads via de API zijn mp3-previews van 128 kbps. Voor een echte master
+  downloadt Bert het origineel op de Freesound-pagina terwijl hij is ingelogd.
 
 #### Inhoudelijk
 
@@ -1983,27 +2182,41 @@ Minimale set voor een thema: **fundament** (bas + drums) · **akkoorden** (skank
 **melodie** · **sfeer** (pad/fluit) · **percussie** (toon-neutraal). Daarna per locatie een
 eigen kleur.
 
-#### Snelste route: één nummer, losse stems (Sinterklaas)
+#### Voorkeursroute: één nummer, losse stems (Sinterklaas)
 
-Maak **één instrumentaal nummer** in Suno en exporteer de stems. Ze delen tempo, toonsoort en
-akkoorden al, dus ze stapelen vanzelf. Zo kwamen zeven loops uit één nummer.
+Bert maakt **één instrumentaal nummer** in Suno en exporteert de stems. Ze delen tempo,
+toonsoort en akkoorden al, dus ze stapelen vanzelf. Zo kwamen zeven loops uit één nummer.
 
-1. Bert levert de stems als wav. Bewaar ze in `.thema-studio/{themeId}/geluiden/`, samen met
+1. Jij schrijft de prompt uit het muziekcontract, met elk instrument in een eigen register
+   (bas laag, koper laag-midden, piano midden, klokkenspel hoog, percussie zonder toonhoogte).
+2. Bert levert de stems als wav. Bewaar ze in `.thema-studio/{themeId}/geluiden/`, samen met
    de originele zip: losse bestanden kunnen later afwijken van de zip.
-2. Kies **één knippunt** voor alle stems (bijvoorbeeld maat 1-4) en meet *T* één keer.
-3. Rek alle stems met **dezelfde factor** *T* / 8. Bij Sinterklaas: 7,806 s (123 BPM), dus
+3. Kies **één knippunt** voor alle stems (bijvoorbeeld maat 1-4), precies op de maatstreep, en
+   meet *T* één keer. Knip geen stilte weg: dat verschuift de tel.
+4. Rek alle stems met **dezelfde factor** *T* / 8. Bij Sinterklaas: 7,806 s (123 BPM), dus
    `atempo` 0,9758. Dat is iets meer dan 2 %; de loops zijn zo live gegaan.
-4. Dwing de lengte af in samples: 8 s × 44.100 = **352.800**. `atempo` is niet op de sample
+5. Dwing de lengte af in samples: 8 s × 44.100 = **352.800**. `atempo` is niet op de sample
    nauwkeurig, dus pad en trim erna:
    ```bash
    ffmpeg -ss <start> -i stem.wav -af \
    "atempo=0.975750,aresample=44100,apad=whole_len=352800,atrim=end_sample=352800" uit.wav
    ```
-5. Vergelijk de stems onderling. "Snare" en "trommel" waren hetzelfde geluid.
-6. Zet drie kopieën achter elkaar en laat Bert de naad beoordelen.
+6. Vergelijk de stems onderling. "Snare" en "trommel" waren hetzelfde geluid; gebruik er één.
+7. Alleen als de naad tikt: een fade van 3-5 ms. Een langere fade geeft elke acht seconden een
+   hoorbaar gat.
+8. **Naadtest op de wav**: zet drie kopieën achter elkaar en laat Bert de naad beoordelen.
+   Aan elkaar geplakte mp3's bewijzen niets, want elke las krijgt opvulling.
+9. Verdeel de stems over de locaties: één of twee per plek. Elke loop hoort bij een
+   **muzikant die op de plaat te zien is** (de robot met de tuba, de piano in de huiskamer).
 
 **Rechten**: noteer bij het maken de datum en het Suno-abonnement in `BRONNEN.md`. Alleen
 nummers die met een betaald plan (Pro of Premier) zijn gemaakt, mag je commercieel gebruiken.
+Voor het Sinterklaas-nummer heeft Bert dat op 22-12-2026 bevestigd. Vraag het bij elk nieuw
+nummer opnieuw; zolang het niet bevestigd is, is het een open punt bij de livegang.
+
+**Plan het op tijd.** Bij Kerst waren de loops niet klaar vóór de livegang. Een thema kan
+zonder loops live. Zeg dat dan hardop en leg de verdeling per locatie vast in het themaplan,
+zodat ze er later zo in kunnen.
 
 #### Losse nummers aanleveren en verwerken
 
@@ -2012,7 +2225,9 @@ nummers die met een betaald plan (Pro of Premier) zijn gemaakt, mag je commercie
 3. Wijkt Suno af van 120: `verwerk-geluid.py --duur-exact 8.0 --naar-tempo T` rekt met
    behoud van toonhoogte (ffmpeg `atempo`). Kleine correcties (<2%) zijn onhoorbaar; grote
    smeren transiënten uit — dan liever opnieuw genereren.
-4. `--normaliseer --fade 0.02` zodat alle loops even hard klinken en niet klikken.
+4. Zet het volume met één vaste versterking (zie
+   [audio-specificaties.md](audio-specificaties.md) § Luidheid en master) en gebruik hoogstens
+   een fade van 3-5 ms.
 5. `check-audio.py`: mp3, exact 8,0 s, 50-200 KB.
 
 **De echte toets**: twee loops over elkaar in de studio. Klinkt de stapeling strak op de

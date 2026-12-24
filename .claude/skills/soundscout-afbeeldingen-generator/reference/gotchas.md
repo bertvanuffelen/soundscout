@@ -91,7 +91,8 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   huidgezichten uit kasteel-v7 kwamen gewoon terug.
 - Gebruik **nooit een uitsnede uit een groepsbeeld** als referentie voor nieuw werk — daar
   zit al drift in, die je dan vermenigvuldigt. Alleen `reference/cast/{naam}.jpg` is een
-  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard).
+  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard, en bij een
+  hoofdrol het goedgekeurde kostuumportret van dit thema).
 - 2-3 gerichte referenties werkt beter dan 14 vage. Bij een groepsbeeld zijn alle 6
   cast-portretten wél juist — dat is bewezen (zie de groepsposters).
 - Bij een **gerichte edit** (`--edit-van`): beschrijf letterlijk dat de rest identiek blijft
@@ -103,6 +104,8 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
 
 - Is een plaat te leeg, **genereer dan opnieuw** met de vaste dichtheidszin bovenaan (zie
   [prompt-recept.md](prompt-recept.md)). Zo werden de stoomboot en het dak wél druk.
+- **Zet elke activiteit met naam in de prompt**, minstens 20-25 per locatie. Een aantal
+  alleen ("60-80 robots") haalt de generator niet; een lijst wel.
 - Vraag om **kleine figuren**. "Medium-sized" gaf grote figuren en juist minder drukte.
 - In een **doorsnede met losse kamers** blijft het bij 1-4 robots per kamer, ook als je er
   5-8 vraagt. Vraag dan om **meer kamers**: 23 in plaats van 14 werkte.
@@ -127,6 +130,39 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
 - "2K" in de prompt van een **nieuw** beeld geeft 2000×1116; zonder krijg je 1376×768.
 - In een **edit** werkt "2K" niet: een edit houdt de resolutie van de upload.
 - Een Gemini-edit van een Higgsfield-basis werkt goed en kost geen credits.
+
+## Een cast-lid in een hoofdrol-kostuum (Sint, kerstman)
+
+Een thema met een hoofdfiguur krijgt **geen zevende robot**: één van de zes speelt de rol
+(Bolt was de Sint, Mossy de kerstman). Kies het lid waarvan bouw en kleur de rol al dragen.
+- Maak **eerst één los kostuumportret** (`--aspect-ratio 1:1`) uit het cast-portret, laat
+  Bert het goedkeuren en bewaar het in `.thema-studio/{themeId}/stijlanker/`, niet in
+  `reference/cast/`: het is een kostuum, geen nieuw cast-lid. Dat portret gaat daarna mee
+  als referentie.
+- **Het herkenningsteken blijft zichtbaar door het kostuum heen** (Bolts antenne recht
+  omhoog door de mijter, zijn borstmeter in de open cape, Mossy's sprietje door de muts).
+  Schrijf het in elke prompt en controleer het bij elke versie: het verdwijnt bij een edit.
+- **De hoofdfiguur staat op elk beeld hoogstens één keer.** Stuur zijn kostuumportret niet
+  mee bij een beeld waar hij niet in hoort, en zeg bij een kaart of praatplaat letterlijk
+  "exactly one …".
+- Zijn hoed of mijter, de kostuums van de helpers en zijn kleur: zie "Een mijter krijgt
+  vanzelf een kruis" en "Kostuums" hierboven, en A12 en A13 in de checklist.
+
+## Cultuurgebonden thema's: de woorden sturen het beeld
+
+De generator volgt de woorden. Bij een thema rond een traditie (Sinterklaas, carnaval, een
+feest uit een andere cultuur) gelden de regels uit het themaplan, en deze altijd:
+- **Traditiewoorden komen nooit in een beeldprompt.** Beschrijf wat je ziet: "helper robots
+  in colourful page costumes", niet de naam van de figuur.
+- Alle robots houden het gewone schermgezicht, de hoofdfiguur ook: het gezicht is een
+  familietrek. Geen lippen, pruiken, oorringen of verf op een scherm.
+- Helpers in alle kleuren, bouwen en maten, en in gemengde rollen (sturen, uitvinden,
+  dirigeren). Geen rij gelijke dienaren achter één baas.
+- **Uitsnede-test** (checklist A14): snij een figuur uit tot hoofd en schouders. Leest de
+  uitsnede als "robot", dan is hij goed. Leest hij als "geschminkt gezicht in een kostuum",
+  dan is het beeld afgekeurd, wat er verder ook klopt.
+- Traditie-attributen met letters (chocoladeletters, naamkaartjes, een bootnaam) botsen met
+  de geen-tekst-regel: laat ze weg. Een boek is dicht.
 
 ## Bouw-drift bij personages
 

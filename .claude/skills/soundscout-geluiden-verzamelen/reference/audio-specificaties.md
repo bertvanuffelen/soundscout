@@ -9,7 +9,29 @@
 - **Bestandsnaam = sampleId**: `/audio/themes/{themeId}/{locationId}/{sampleId}.mp3`.
 - `duration` in samples.ts = de door `check-audio.py` **gemeten** waarde (2 decimalen),
   nooit de geplande.
-- Micro-fades (5-50 ms) tegen klikken aan begin/eind: `verwerk-geluid.py --fade 0.02`.
+- Micro-fades tegen klikken aan begin/eind: `verwerk-geluid.py --fade 0.02` bij effecten,
+  hoogstens `--fade 0.005` bij loops.
+
+## Luidheid en master (besluit Bert, 15-11-2026)
+
+- **Doel: −16 LUFS, piek hooguit −1,5 dBTP vóór het coderen.** Na het coderen mag de piek
+  tot −1,0 dBTP komen. Kinderen stapelen tot twaalf sporen; ruimte per geluid is meer waard
+  dan volume.
+- **Eén vaste versterking, geen dynamische normalisatie.** Meet eerst, en pas dan één getal
+  toe: `gain = min(−16 − gemeten LUFS, −1,5 − gemeten piek)`. Dynamische `loudnorm` verandert
+  het volume in de tijd: een kort geluid buigt en het einde van een loop wordt harder dan
+  het begin. `verwerk-geluid.py --normaliseer` gebruikt nog de dynamische vorm; meet dus na,
+  of pas de vaste versterking met de hand toe.
+- Heel korte geluiden (één klop) meten onbetrouwbaar. Noteer de waarde in het logboek en
+  laat Bert op het gehoor beslissen; forceer ze niet harder.
+- **Alles op 44,1 kHz, CBR 128 kbps.** Loops stereo. Effecten mono als de bron mono is of
+  geen stereobeeld heeft; dat halveert het geheugen in de app.
+- **Loops: exact 352.800 samples** (8 s × 44.100). ±0,05 s is voor de check, niet het doel.
+- **Fades**: effecten 8-10 ms in en 20-30 ms uit; lange texturen 50 ms in en 250 ms uit.
+- **Stilte**: bij effecten de stilte aan begin en eind eraf (drempel rond −50 dB), zodat het
+  geluid binnen 20 ms begint. Bij loops nooit.
+- Freesound-downloads via de API zijn mp3-previews van 128 kbps. Voor een echte master
+  downloadt Bert het origineel op de Freesound-pagina terwijl hij is ingelogd.
 
 ## Inhoudelijk
 
