@@ -12,6 +12,15 @@
 
 BEGIN;
 
+-- Dit bestand zet een oudere versie van get_shared_class_album terug.
+DO $guard$
+BEGIN
+  IF to_regprocedure('public.public_composition_data(jsonb)') IS NOT NULL THEN
+    RAISE EXCEPTION 'Draai eerst supabase/rollbacks/055_shared_links_minimal_data_rollback.sql';
+  END IF;
+END;
+$guard$;
+
 DO $links$
 BEGIN
   IF EXISTS (SELECT 1 FROM information_schema.columns
