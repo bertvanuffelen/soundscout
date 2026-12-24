@@ -26,6 +26,20 @@ Het formaat staat met uitleg in `src/opdrachten/schema.ts`.
 - Werkwijze `template`: zet het beginstuk als systeemtemplate in de database (zoals migratie 022/023)
   en zijn `builtin_key` in `themes[].templateKey`. Zonder sleutel verschijnt de werkwijze niet.
 
+## Luisterspiegel (optioneel)
+
+Met het veld `mirror` krijgen leerlingen op het podium een extra stap bij deze opdracht: eerst
+luisteren, dan één vraag, dan één ding kiezen om te veranderen (`choices`, 2 tot 4). Komen ze met een
+andere versie terug uit de studio, dan luisteren ze opnieuw en krijgen ze de tweede vraag (`after`).
+
+- Zonder `mirror`, en buiten compositieopdrachten, is de stap er niet. Er is geen schakelaar.
+- De vraag gaat over het muzikale idee van de les. De app beoordeelt niets en telt niets na.
+- Overslaan kan altijd. De keuze staat alleen in het geheugen van het tabblad (`appStore.mirrorProgress`):
+  niet bewaard, niet verstuurd, niet zichtbaar voor de docent.
+- De app herkent een storyboard aan zijn verwijzing, en praatplaat en vrij aan de titel van de
+  leerlingkaart. Past een docent die titel aan, dan verschijnt de stap niet.
+- `question`, `choices` en `after` mag je later wel veranderen.
+
 ## Niet meer veranderen als een opdracht live is
 
 - **Id en thema's**: niet hernoemen of verwijderen. `opdracht-<id>-<thema>` staat in klaargezette

@@ -179,6 +179,8 @@ The Stage screen (`StageView.tsx`) is the performance screen where students list
 
 `StageActionsModal` (testronde 3-redesign, approved mockup Bert) is a three-column modal, organised by "voor wie": **Voor jezelf** (save local, save online with bewaarcode — hidden in class-code flow, MP3 export, video export when a storyboard is active), **Voor de klas** ("Presenteren op het digibord" → `PresentationSurface` snapshot, **teacher-only**; "Lever in" when a class session is active — same save/submit path, closes the modal; otherwise submit-to-teacher; plus the class submission status + code), **Delen met anderen** (share link). A teacher-only row at the bottom holds "Opslaan als opdracht" (template). The modal slides up from the bottom on mobile and centers on desktop.
 
+**Luisterspiegel** (podiumstap, per compositieopdracht): one listening question that belongs to the lesson, from the optional `mirror` field in `src/opdrachten/<id>/opdracht.json` (`question`, `choices`, `after`). Listen → question + pick one thing to change → studio → listen to version 2 → second question. `useLuisterspiegel` finds the opdracht via `findOpdrachtForSession`; no `mirror` = no step (no dev flag). Always skippable; progress lives only in `appStore.mirrorProgress` — never add it to `workInProgress`, submissions or storage. UI: `LuisterspiegelStep`; see `docs/OPDRACHTEN.md`.
+
 ### Presentation Surface (universeel presentatiescherm)
 
 **Studio Timeline**: `StudioView` passes `samples={librarySamples}` — Track resolves clips via that array, falling back to the theme only when the prop is absent. Never drop it: a composition opened in a different theme context (bewaarcode on another device) would then render an empty timeline.

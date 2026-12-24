@@ -13,10 +13,10 @@
 
 import i18n from '../i18n';
 import type { AssignmentType } from '../lib/assignments';
-import type { OpdrachtkaartContent } from '../types';
+import type { ClassSession, OpdrachtkaartContent } from '../types';
 import type { LocalizedText, Opdracht, OpdrachtLes, OpdrachtTheme } from './schema';
 
-export type { Opdracht, OpdrachtAngle, OpdrachtLes, OpdrachtTheme } from './schema';
+export type { Opdracht, OpdrachtAngle, OpdrachtLes, OpdrachtMirror, OpdrachtTheme } from './schema';
 export { OPDRACHT_ANGLES } from './schema';
 
 const LANGS = ['nl', 'en'] as const;
@@ -135,6 +135,27 @@ export function findOpdrachtStoryboard(ref: string): { opdracht: Opdracht; theme
   for (const opdracht of opdrachten) {
     const theme = opdracht.themes.find((th) => opdrachtStoryboardRef(opdracht.id, th.themeId) === ref);
     if (theme) return { opdracht, theme, nameKey: `${textKey(opdracht.id, theme.themeId)}.title` };
+  }
+  return null;
+}
+
+/**
+ * De opdracht waar een leerling aan werkt; null = geen compositieopdracht.
+ * Een storyboard is te herkennen aan zijn verwijzing, praatplaat en vrij alleen
+ * aan de titel van de leerlingkaart. Heeft de docent die titel veranderd, dan
+ * vinden we de opdracht dus niet.
+ */
+export function findOpdrachtForSession(
+  session: Pick<ClassSession, 'assignmentType' | 'assignmentId' | 'card'> | null,
+): Opdracht | null {
+  if (!session) return null;
+  if (session.assignmentType === 'storyboard') {
+    return findOpdrachtStoryboard(session.assignmentId ?? '')?.opdracht ?? null;
+  }
+  const title = session.card?.title;
+  if (!title) return null;
+  for (const { opdracht, theme, way, lang } of allCards()) {
+    if (way === session.assignmentType && opdrachtTitle(opdracht, theme, way, lang) === title) return opdracht;
   }
   return null;
 }

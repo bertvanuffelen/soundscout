@@ -40,7 +40,7 @@ Do this on the Chromebook and the iPad (landscape), then a quick look at the dig
 - [ ] Browser **Back** goes studio → location → map → start.
 - [ ] Refresh in the studio: you land on the start screen with "Verder werken", and your work is there.
 - [ ] Shared link: open an old-style link `https://staging.soundscout.nl/?theme=winterspelen` → the winter map opens.
-- [ ] Luisterspiegel (behind a flag in this build): open `/?dev=true`, make a soundscape, go to the podium. Step 3 "Luisterspiegel" shows the form map and two questions; you can skip it and still save.
+- [ ] Luisterspiegel (only in a composition assignment that has one, now "De stilte voor de …"): as a pupil, open the step on the podium, listen, pick one thing, change something in the studio, come back: the second question appears. You can skip it and still hand in. In any other lesson the step is absent.
 
 ## C. Audio and sync — 0:27–0:45
 
@@ -135,7 +135,7 @@ Use the prepared test pack, not a real theme (publishing a real theme here would
 - a hand-in, presentation, share link or password reset failing (F);
 - a non-admin able to reach `/beheer` data, or the test theme failing to publish or play (G).
 
-**Does not block** (note it and fix after release): small layout details, a stretched loop that sounds slightly "processed" at 90, a slow first load, Luisterspiegel details (it is behind a flag anyway).
+**Does not block** (note it and fix after release): small layout details, a stretched loop that sounds slightly "processed" at 90, a slow first load, Luisterspiegel details (it can always be skipped).
 
 See `docs/v2/RELEASE-SAFETY.md` for the mixed-version protection (migration 046), the rollback steps and the release-day list.
 

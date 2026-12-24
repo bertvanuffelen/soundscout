@@ -27,7 +27,7 @@ import { useVideoExport } from '../../hooks/useVideoExport';
 import { useStageSave } from '../../hooks/useStageSave';
 import { useStageModals } from '../../hooks/useStageModals';
 import { useLiveAssignment } from '../../hooks/useLiveAssignment';
-import { useLuisterspiegelEnabled } from '../../hooks/useLuisterspiegelEnabled';
+import { useLuisterspiegel } from '../../hooks/useLuisterspiegel';
 import { Button, Modal } from '../ui';
 import { ShareLinkModal } from '../share';
 import { storageService } from '../../services/StorageService';
@@ -38,7 +38,6 @@ import { deriveStageSteps } from '../../utils/stageSteps';
 import { getPeerDone, setPeerDone } from '../../utils/peerProgress';
 import { randomTitle } from '../../utils/randomTitles';
 import { withSequenceSamples } from '../../utils/sequencer';
-import type { MirrorResult } from './LuisterspiegelStep';
 import { SaveAsTemplateModal } from './SaveAsTemplateModal';
 import { PresentationSurface } from '../presentation/PresentationSurface';
 import { PeerReviewModal } from './PeerReviewModal';
@@ -127,9 +126,8 @@ export function StageView() {
   const [listened, setListened] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const [exported, setExported] = useState(false);
-  // Luisterspiegel: bekeken of overgeslagen (alleen deze podiumsessie)
-  const luisterspiegelEnabled = useLuisterspiegelEnabled();
-  const [mirrorResult, setMirrorResult] = useState<MirrorResult | null>(null);
+  // Luisterspiegel: de versie (vingerafdruk) waar vanuit die stap naar geluisterd is
+  const [mirrorHeard, setMirrorHeard] = useState<string | null>(null);
   const mirrorSamples = useMemo(() => withSequenceSamples(librarySamples, sequences), [librarySamples, sequences]);
   const [showPresentation, setShowPresentation] = useState(false);
   const [showPeerReview, setShowPeerReview] = useState(false);
@@ -200,6 +198,13 @@ export function StageView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [tracks, totalBeats, sections, sequences, praatplaatPosition, compositionName],
   );
+  // Alleen de muziek: een andere titel of plek is geen nieuwe versie voor de Luisterspiegel
+  const musicFingerprint = useMemo(
+    () => compositionFingerprint(buildCompositionData({ includePraatplaat: false }), ''),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [tracks, totalBeats, sections, sequences],
+  );
+  const luisterspiegel = useLuisterspiegel(musicFingerprint);
   const changed = !!versionInfo && versionInfo.fingerprint !== currentFingerprint;
 
   const isPraatplaat = !!activePraatplaat && !!praatplaatPosition;
@@ -209,8 +214,8 @@ export function StageView() {
     isPraatplaat,
     listened,
     hasTitle: compositionName.trim().length > 0,
-    mirrorEnabled: luisterspiegelEnabled,
-    mirrorDone: mirrorResult !== null,
+    mirrorEnabled: luisterspiegel.mirror !== null,
+    mirrorDone: luisterspiegel.result !== null,
     handedIn: submissionSynced,
     changedSinceHandIn: !!classSession && changed,
     saved: !!onlineSaveCode,
@@ -290,7 +295,7 @@ export function StageView() {
     stopTimeline();
     useTimelineStore.getState().resetTimeline();
     // Nieuwe plek = nieuwe inzending; klas en praatplaat blijven
-    useAppStore.setState({ praatplaatPosition: null, submissionId: null, submissionSynced: false, currentCompositionId: null, compositionTitle: '' });
+    useAppStore.setState({ praatplaatPosition: null, submissionId: null, submissionSynced: false, currentCompositionId: null, compositionTitle: '', mirrorProgress: null });
     useLibraryStore.getState().clearLibrary();
     useAppStore.getState().goToPraatplaatSelect();
   }, [stopAll, stopTimeline]);
@@ -421,10 +426,18 @@ export function StageView() {
             title={compositionName}
             onTitleChange={setCompositionName}
             titleLocked={titleLocked}
-            mirrorTracks={tracks}
-            mirrorSamples={mirrorSamples}
-            mirrorResult={mirrorResult}
-            onMirrorDone={setMirrorResult}
+            mirror={luisterspiegel.mirror && {
+              mirror: luisterspiegel.mirror,
+              tracks,
+              samples: mirrorSamples,
+              heard: mirrorHeard === musicFingerprint,
+              choice: luisterspiegel.choice,
+              changed: luisterspiegel.changed,
+              result: luisterspiegel.result,
+              onListen: () => { setMirrorHeard(musicFingerprint); handleListen(); },
+              onChoose: luisterspiegel.choose,
+              onContinue: luisterspiegel.finish,
+            }}
             zoomed={zoomed}
             onToggleZoom={() => setZoomed((v) => !v)}
             onMoveSpot={handleMoveSpot}
