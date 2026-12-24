@@ -10,6 +10,8 @@ import { useTranslation } from 'react-i18next';
 import { Copy, Check, QrCode, Globe, Loader2 } from 'lucide-react';
 import QRCode from 'qrcode';
 import { sharePraatplaat } from '../../lib/praatplaat';
+import { fetchShareNames } from '../../lib/shareNames';
+import { ShareNamesToggle } from './ShareNamesToggle';
 import { Modal } from '../ui/Modal';
 import { PhoneModalOptions } from '../ui/ModalPhone';
 import { Button } from '../ui/Button';
@@ -39,6 +41,8 @@ export function SharePraatplaatModal({
 
   // Luisterpagina (#73)
   const [shareCode, setShareCode] = useState<string | null>(null);
+  /** Namen op de luisterpagina: null = de database kent de keuze nog niet (vóór 054) */
+  const [showNames, setShowNames] = useState<boolean | null>(null);
   const [shareLoading, setShareLoading] = useState(false);
   const [shareError, setShareError] = useState<string | null>(null);
   const [shareCopied, setShareCopied] = useState(false);
@@ -63,6 +67,7 @@ export function SharePraatplaatModal({
       setShowQr(false);
       setQrDataUrl(null);
       setShareCode(null);
+      setShowNames(null);
       setShareLoading(false);
       setShareError(null);
       setShareCopied(false);
@@ -89,6 +94,8 @@ export function SharePraatplaatModal({
     setShareError(null);
     try {
       const code = await sharePraatplaat(praatplaatId);
+      // De link pas tonen als vaststaat of er namen bij staan
+      setShowNames(await fetchShareNames('praatplaten', praatplaatId));
       setShareCode(code);
     } catch (err) {
       logger.error('SharePraatplaatModal share link failed:', err);
@@ -208,6 +215,8 @@ export function SharePraatplaatModal({
             </>
           ) : (
             <>
+              <ShareNamesToggle table="praatplaten" id={praatplaatId} value={showNames} onChange={setShowNames} />
+
               {/* Share URL + kopieer */}
               <div className="flex items-center gap-2">
                 <code className="flex-1 bg-neutral-100 px-3 py-2 rounded-lg text-sm font-mono text-text-main truncate select-all">

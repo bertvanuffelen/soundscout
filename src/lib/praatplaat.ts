@@ -380,8 +380,11 @@ export interface SharedPraatplaatData {
   };
   /** "Plekken tonen" van de opdracht (migratie 047); ontbreekt op oudere databases = tonen */
   show_spots?: boolean;
+  /** Namen van leerlingen op de luisterpagina (migratie 054); ontbreekt op oudere databases = tonen */
+  show_names?: boolean;
   submissions: Array<{
     id: string;
+    /** Leeg als de link geen namen toont: de database stuurt ze dan niet mee */
     student_name: string;
     composition_name: string;
     composition_data: CompositionData;

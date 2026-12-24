@@ -2,11 +2,11 @@
 -- ROLLBACK van 054_album_without_names — zet de functies terug zoals ze na 052 waren.
 -- Alleen gebruiken als 054 problemen geeft. De app hoeft niet mee terug.
 --
--- LET OP: na het terugdraaien geeft elk klasalbum weer namen mee. Een link die
+-- LET OP: na het terugdraaien geeft elke gedeelde link weer namen mee. Een link die
 -- nu geen namen toont, mag dat nooit alsnog doen. Daarom stoppen hier alle
--- albumlinks waarbij de docent de namen niet zelf heeft aangezet, ook links van
--- vóór 054. De docent kan het album opnieuw delen en krijgt dan een nieuwe link.
--- Albums mét namen blijven gewoon werken. Leerlingwerk blijft staan.
+-- links van klasalbums en praatplaten waarbij de docent de namen niet zelf heeft
+-- aangezet, ook links van vóór 054. De docent kan opnieuw delen en krijgt dan een
+-- nieuwe link. Links mét namen blijven gewoon werken. Leerlingwerk blijft staan.
 --
 -- Wil je ook 052 terugdraaien: eerst dit bestand, daarna dat van 052.
 -- =============================================================================
@@ -21,6 +21,13 @@ BEGIN
        SET share_code = NULL, share_expires_at = NULL
      WHERE share_code IS NOT NULL AND NOT share_show_names;
     ALTER TABLE public.class_assignments DROP COLUMN share_show_names;
+  END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+              WHERE table_schema = 'public' AND table_name = 'praatplaten' AND column_name = 'share_show_names') THEN
+    UPDATE public.praatplaten
+       SET share_code = NULL, share_expires_at = NULL
+     WHERE share_code IS NOT NULL AND NOT share_show_names;
+    ALTER TABLE public.praatplaten DROP COLUMN share_show_names;
   END IF;
 END;
 $links$;
@@ -149,6 +156,129 @@ BEGIN
   );
 END;
 $$;
+
+CREATE OR REPLACE FUNCTION public.share_praatplaat(p_praatplaat_id uuid)
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+AS $function$
+DECLARE
+  v_code VARCHAR(8);
+  v_expires TIMESTAMPTZ;
+BEGIN
+  -- Rate limit: 10 per minuut per docent
+  PERFORM check_rate_limit('share_praatplaat', auth.uid()::text, 10, 60);
+
+  -- Valideer: docent is eigenaar
+  SELECT share_code INTO v_code
+  FROM public.praatplaten
+  WHERE id = p_praatplaat_id AND teacher_id = auth.uid();
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Praatplaat niet gevonden of geen toegang';
+  END IF;
+
+  v_expires := NOW() + INTERVAL '30 days';
+
+  IF v_code IS NOT NULL THEN
+    -- Bestaande code: verleng verloopdatum
+    UPDATE public.praatplaten
+    SET share_expires_at = v_expires
+    WHERE id = p_praatplaat_id;
+
+    RETURN v_code;
+  ELSE
+    -- Genereer nieuwe code
+    v_code := generate_praatplaat_share_code();
+
+    UPDATE public.praatplaten
+    SET share_code = v_code,
+        share_expires_at = v_expires,
+        share_view_count = 0
+    WHERE id = p_praatplaat_id;
+
+    RETURN v_code;
+  END IF;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.get_shared_praatplaat(p_code character varying)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_praatplaat RECORD;
+  v_result JSONB;
+  v_submissions JSONB;
+  v_show BOOLEAN;
+BEGIN
+  -- Rate limit: 30 per minuut per code
+  PERFORM check_rate_limit('get_shared_praatplaat', 'pp:' || p_code, 30, 60);
+
+  -- Haal praatplaat op
+  SELECT id, name, image_url, theme_id, location_id, share_expires_at
+  INTO v_praatplaat
+  FROM public.praatplaten
+  WHERE share_code = p_code;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Praatplaat niet gevonden';
+  END IF;
+
+  -- Check verloopdatum
+  IF v_praatplaat.share_expires_at IS NOT NULL AND v_praatplaat.share_expires_at < NOW() THEN
+    RAISE EXCEPTION 'Link is verlopen';
+  END IF;
+
+  -- Verhoog view count
+  UPDATE public.praatplaten
+  SET share_view_count = share_view_count + 1
+  WHERE share_code = p_code;
+
+  -- Plekken tonen? De instelling staat op de opdracht-rij van deze praatplaat
+  -- (één rij per klas + praatplaat). Geen rij (oude praatplaat) = tonen.
+  SELECT ca.show_spots INTO v_show
+  FROM public.class_assignments ca
+  WHERE ca.praatplaat_id = v_praatplaat.id
+  ORDER BY ca.activated_at DESC
+  LIMIT 1;
+  v_show := COALESCE(v_show, TRUE);
+
+  -- Haal submissions op (bij "uit": zonder posities)
+  SELECT COALESCE(jsonb_agg(
+    jsonb_build_object(
+      'id', s.id,
+      'student_name', s.student_name,
+      'composition_name', s.composition_name,
+      'composition_data', CASE WHEN v_show THEN s.composition_data::jsonb
+                               ELSE s.composition_data::jsonb - 'praatplaatPosition' END,
+      'position_x', CASE WHEN v_show THEN s.position_x ELSE NULL END,
+      'position_y', CASE WHEN v_show THEN s.position_y ELSE NULL END,
+      'created_at', s.created_at
+    ) ORDER BY s.created_at DESC
+  ), '[]'::jsonb)
+  INTO v_submissions
+  FROM public.submissions s
+  WHERE s.praatplaat_id = v_praatplaat.id;
+
+  -- Bouw response
+  v_result := jsonb_build_object(
+    'praatplaat', jsonb_build_object(
+      'id', v_praatplaat.id,
+      'name', v_praatplaat.name,
+      'image_url', v_praatplaat.image_url,
+      'theme_id', v_praatplaat.theme_id,
+      'location_id', v_praatplaat.location_id
+    ),
+    'show_spots', v_show,
+    'submissions', v_submissions
+  );
+
+  RETURN v_result;
+END;
+$function$;
 
 NOTIFY pgrst, 'reload schema';
 

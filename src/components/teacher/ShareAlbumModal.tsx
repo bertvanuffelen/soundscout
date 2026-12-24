@@ -11,8 +11,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Copy, Check, QrCode, Loader2 } from 'lucide-react';
 import QRCode from 'qrcode';
-import { fetchAlbumShowNames, shareClassAlbum, updateAlbumShowNames } from '../../lib/albums';
-import { cn } from '../../utils/cn';
+import { shareClassAlbum } from '../../lib/albums';
+import { fetchShareNames } from '../../lib/shareNames';
+import { ShareNamesToggle } from './ShareNamesToggle';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
 import { PhoneModalOptions } from '../ui/ModalPhone';
@@ -39,8 +40,6 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
   const [error, setError] = useState<string | null>(null);
   /** Namen in het album: null = de database kent de keuze nog niet (vóór 054) */
   const [showNames, setShowNames] = useState<boolean | null>(null);
-  const [savingNames, setSavingNames] = useState(false);
-  const [namesError, setNamesError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
@@ -55,7 +54,6 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
         setShareCode(null);
         setError(null);
         setShowNames(null);
-        setNamesError(null);
         setCopied(false);
         setShowQr(false);
         setQrDataUrl(null);
@@ -67,7 +65,7 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
       shareClassAlbum(assignmentId)
         .then(async (code) => {
           // De link pas tonen als vaststaat of er namen bij staan
-          const names = await fetchAlbumShowNames(assignmentId);
+          const names = await fetchShareNames('class_assignments', assignmentId);
           if (cancelled) return;
           setShowNames(names);
           setShareCode(code);
@@ -91,18 +89,6 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
       .then(setQrDataUrl)
       .catch(() => setQrDataUrl(null));
   }, [showQr, shareUrl]);
-
-  const handleToggleNames = async () => {
-    setSavingNames(true);
-    setNamesError(null);
-    try {
-      setShowNames(await updateAlbumShowNames(assignmentId, !showNames));
-    } catch (err) {
-      setNamesError(err instanceof Error ? err.message : t('album.namesError'));
-    } finally {
-      setSavingNames(false);
-    }
-  };
 
   const handleCopy = useCallback(async () => {
     if (!shareUrl) return;
@@ -148,40 +134,7 @@ export function ShareAlbumModal({ isOpen, onClose, assignmentId, assignmentName,
 
         {shareUrl && shareCode && (
           <>
-            {/* Namen van leerlingen (054): standaard uit, de docent kiest */}
-            <div className="border border-border-subtle rounded-xl px-3 py-2 mb-4">
-              {showNames === null ? (
-                <p className="text-text-muted text-sm leading-relaxed">{t('album.namesAlwaysOn')}</p>
-              ) : (
-                <>
-                  <div className="flex items-center justify-between gap-3">
-                    <span id={`album-names-${assignmentId}`} className="text-sm font-semibold text-text-main">
-                      {t('album.namesLabel')}
-                    </span>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={showNames}
-                      aria-labelledby={`album-names-${assignmentId}`}
-                      disabled={savingNames}
-                      onClick={() => void handleToggleNames()}
-                      className="inline-flex items-center min-h-[44px] shrink-0 disabled:opacity-60"
-                    >
-                      <span
-                        className={cn('relative inline-block w-11 h-6 rounded-full transition-colors', showNames ? 'bg-accent-500' : 'bg-neutral-300')}
-                        aria-hidden="true"
-                      >
-                        <span className={cn('absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-all', showNames ? 'left-[22px]' : 'left-0.5')} />
-                      </span>
-                    </button>
-                  </div>
-                  <p className="text-text-muted text-xs leading-relaxed" aria-live="polite">
-                    {showNames ? t('album.namesOnHint') : t('album.namesOffHint')}
-                  </p>
-                </>
-              )}
-              {namesError && <p role="alert" className="text-error-700 text-xs mt-1">{namesError}</p>}
-            </div>
+            <ShareNamesToggle table="class_assignments" id={assignmentId} value={showNames} onChange={setShowNames} />
 
             {/* Liggende telefoon: code en link links, QR-code rechts (voorstel 11) */}
             <div className="landscape-phone:grid landscape-phone:grid-cols-2 landscape-phone:gap-x-6 landscape-phone:items-start">
