@@ -1661,7 +1661,12 @@
               "type": "heading",
               "text": "Versies en opnieuw inleveren"
             },
-            "Een leerling kan na feedback verder werken en opnieuw inleveren ('Lever versie 2 in'). Je ziet altijd de nieuwste versie; de schuilnaam blijft hetzelfde. Een leerling kan ook 'Nog één voor deze opdracht' maken: dat wordt een aparte inzending."
+            "Een leerling kan na feedback verder werken en opnieuw inleveren ('Lever versie 2 in'). Je ziet altijd de nieuwste versie; de schuilnaam blijft hetzelfde. Een leerling kan ook 'Nog één voor deze opdracht' maken: dat wordt een aparte inzending.",
+            {
+              "type": "heading",
+              "text": "Een klasalbum delen"
+            },
+            "Een klasalbum is één link naar alle ingeleverde soundscapes van een opdracht, bijvoorbeeld voor ouders. Kies in de klas '3 · Terugkijken' en dan bij de opdracht het ⋯-menu → 'Delen met ouders (link)'. In een nieuw album staan geen namen van leerlingen, alleen de titels. Wil je de namen erbij, zet dan 'Namen van leerlingen tonen' aan. De link werkt 30 dagen."
           ]
         },
         "save-codes": {
@@ -2587,7 +2592,7 @@
     "dataTitle": "Hoe SoundScout met je gegevens omgaat",
     "dataText": "Je hebt geen account nodig. Je soundscape wordt bewaard op je eigen apparaat (in de browser). Bewaar je hem online met een bewaarcode, dan staat hij op onze server in de EU, met een automatische schuilnaam. 60 dagen na de laatste wijziging wordt hij automatisch verwijderd. Wie je bewaarcode of link heeft, kan je soundscape openen en veranderen: deel hem dus alleen thuis.",
     "classCodeTitle": "Klascode & docent",
-    "classCodeText": "Met een klascode lever je je soundscape in bij je docent. Je krijgt een willekeurige schuilnaam, zoals 'Zingende Zeehond'. De app vraagt niet om je naam. Zet je achternaam niet in de titel. Je docent hoort je soundscape en kan feedback geven. Klasgenoten die sterren geven, zien niet van wie het is, en jij ziet niet wie de sterren gaf. Je docent ziet dat wel, met schuilnaam. Heb je een leerlingcode van je docent? Dan heb je altijd dezelfde schuilnaam en kun je op elk apparaat verder werken. Het kaartje met je code is net zo persoonlijk als een wachtwoord: bewaar het goed en deel je code niet. Deelt je docent een klasalbum, dan kan iedereen met die link de soundscapes met schuilnaam beluisteren. Ingeleverd werk wordt één jaar na de laatste wijziging automatisch verwijderd. De school is verantwoordelijk voor deze gegevens; SoundScout verwerkt ze in opdracht van de school.",
+    "classCodeText": "Met een klascode lever je je soundscape in bij je docent. Je krijgt een willekeurige schuilnaam, zoals 'Zingende Zeehond'. De app vraagt niet om je naam. Zet je achternaam niet in de titel. Je docent hoort je soundscape en kan feedback geven. Klasgenoten die sterren geven, zien niet van wie het is, en jij ziet niet wie de sterren gaf. Je docent ziet dat wel, met schuilnaam. Heb je een leerlingcode van je docent? Dan heb je altijd dezelfde schuilnaam en kun je op elk apparaat verder werken. Het kaartje met je code is net zo persoonlijk als een wachtwoord: bewaar het goed en deel je code niet. Deelt je docent een klasalbum, dan kan iedereen met die link de soundscapes beluisteren. Je schuilnaam staat er alleen bij als je docent dat aanzet. Ingeleverd werk wordt één jaar na de laatste wijziging automatisch verwijderd. De school is verantwoordelijk voor deze gegevens; SoundScout verwerkt ze in opdracht van de school.",
     "cookiesTitle": "Cookies, tracking en andere partijen",
     "cookiesText": "SoundScout gebruikt geen cookies, geen tracking en geen advertenties. We tellen alleen anoniem hoe vaak de app wordt gebruikt (aantallen per dag, zonder persoonsgegevens); de instelling 'Do Not Track' wordt gerespecteerd. Op je apparaat bewaren we alleen je soundscapes, je taalkeuze, je codes, kleine instellingen, bestanden van de app zelf (zodat hij ook zonder internet werkt) en het werk waar je nu aan werkt (maximaal 12 uur). Op een gedeelde computer haalt \"Klaar, ik stop\" de soundscape weg waar je aan werkte. Online opslag loopt via Supabase (servers in Ierland) en de website staat bij Strato (Duitsland). Op pagina's met uitlegvideo's komen de voorbeeldplaatjes en de video's van YouTube. Stuur je ons een bericht met het formulier, dan loopt dat via EmailJS (servers in de Verenigde Staten).",
     "fullLink": "Lees de volledige privacyverklaring",
@@ -2890,6 +2895,11 @@
     "shareTitle": "Klas-album delen",
     "shareButton": "Deel album",
     "shareDescription": "Deel alle ingeleverde composities van \"{{name}}\" met één luisterlink — voor de ouderavond, nieuwsbrief of het digibord.",
+    "namesLabel": "Namen van leerlingen tonen",
+    "namesOffHint": "Luisteraars zien alleen de titels. De titel die een leerling koos, blijft staan.",
+    "namesOnHint": "Iedereen met de link ziet bij elke soundscape de naam of schuilnaam van de leerling.",
+    "namesAlwaysOn": "Let op: iedereen met de link ziet bij elke soundscape de naam of schuilnaam van de leerling. Delen zonder namen kan nu nog niet.",
+    "namesError": "Je keuze is niet opgeslagen. Probeer het opnieuw.",
     "copyLink": "Link kopiëren",
     "validity": "30 dagen geldig (opnieuw delen verlengt)",
     "showQr": "Toon QR-code",

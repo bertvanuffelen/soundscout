@@ -10,7 +10,7 @@
 import { getSupabase } from './supabase';
 import { withTimeout } from '../utils/withTimeout';
 import { parseCompositionData } from '../utils/schemas';
-import { matchesError, ERR_RATE_LIMIT } from './supabaseErrors';
+import { isMissingDatabaseObject, matchesError, ERR_RATE_LIMIT } from './supabaseErrors';
 import { sanitizeError } from '../utils/errorSanitize';
 import { logger } from '../utils/logger';
 import i18n from '../i18n';
@@ -28,8 +28,11 @@ export interface SharedAlbumData {
   free_theme_id: string | null;
   /** "Plekken tonen" van de opdracht (migratie 047); ontbreekt op oudere databases = tonen */
   show_spots?: boolean;
+  /** Namen van leerlingen in het album (migratie 054); ontbreekt op oudere databases = tonen */
+  show_names?: boolean;
   submissions: Array<{
     id: string;
+    /** Leeg als het album zonder namen gedeeld is: de database stuurt ze dan niet mee */
     student_name: string;
     composition_name: string;
     composition_data: CompositionData;
@@ -61,6 +64,45 @@ export async function shareClassAlbum(assignmentId: string): Promise<string> {
   }
 
   return data as string;
+}
+
+/**
+ * Geeft dit album de namen van leerlingen mee? (migratie 054, docent)
+ * null = de kolom bestaat nog niet; dan staan de namen er altijd bij.
+ */
+export async function fetchAlbumShowNames(assignmentId: string): Promise<boolean | null> {
+  const supabase = await getSupabase();
+  const { data, error } = await withTimeout(
+    supabase.from('class_assignments').select('share_show_names').eq('id', assignmentId).single(),
+    15_000,
+    'errors.networkTimeout'
+  );
+  if (error) {
+    if (isMissingDatabaseObject(error)) return null;
+    logger.error('Fout bij ophalen albumkeuze:', sanitizeError(error));
+    throw new Error(i18n.t('album.shareError'));
+  }
+  return (data as { share_show_names: boolean }).share_show_names;
+}
+
+/**
+ * Zet namen in het album aan of uit (migratie 054). Docent-eigendom via de
+ * UPDATE-RLS-policy (006/036). Geeft terug wat de database heeft vastgelegd,
+ * zodat het scherm nooit "zonder namen" belooft terwijl dat niet zo is.
+ */
+export async function updateAlbumShowNames(assignmentId: string, value: boolean): Promise<boolean> {
+  const supabase = await getSupabase();
+  const { data, error } = await withTimeout(
+    supabase.from('class_assignments').update({ share_show_names: value }).eq('id', assignmentId)
+      .select('share_show_names').single(),
+    15_000,
+    'errors.networkTimeout'
+  );
+  if (error) {
+    logger.error('Fout bij opslaan albumkeuze:', sanitizeError(error));
+    throw new Error(i18n.t('album.namesError'));
+  }
+  return (data as { share_show_names: boolean }).share_show_names;
 }
 
 /**

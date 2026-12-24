@@ -125,6 +125,7 @@ interface BoardSpotItem {
   index: number;
   id: string;
   student_name: string;
+  composition_name: string;
   position_x: number;
   position_y: number;
 }
@@ -364,7 +365,7 @@ export function PresentationSurface({
         const pos = s.composition_data?.praatplaatPosition;
         // Verborgen plek = geen spot, dus ook geen tooltip of clusterkeuze
         return pos && spotVisible(s.id)
-          ? { index: i, id: s.id, student_name: s.student_name, position_x: pos.x, position_y: pos.y }
+          ? { index: i, id: s.id, student_name: s.student_name, composition_name: s.composition_name, position_x: pos.x, position_y: pos.y }
           : null;
       })
       .filter((p): p is BoardSpotItem => p !== null);
@@ -652,7 +653,7 @@ export function PresentationSurface({
                                 onClick={() => handleBoardItem(item)}
                                 className="w-full text-left px-4 py-2 text-sm text-text-main hover:bg-accent-50 transition-colors truncate"
                               >
-                                {item.student_name}
+                                {item.student_name || item.composition_name}
                               </button>
                             ))}
                           </div>
@@ -943,7 +944,7 @@ export function PresentationSurface({
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-bold truncate text-text-main">{s.composition_name}</span>
-                        <span className="block text-xs truncate text-text-muted">{s.student_name}</span>
+                        {s.student_name && <span className="block text-xs truncate text-text-muted">{s.student_name}</span>}
                       </span>
                       {stars > 0 && (
                         <span
