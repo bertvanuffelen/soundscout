@@ -258,6 +258,7 @@ opnieuw bouwen en uploaden (of, bij de SQL-regels, een migratie draaien).
 | **Storyboards** | `src/data/storyboards.ts` + `/public/images/storyboards/{id}/` | Registry-entry + i18n-teksten onder `storyboards.{id}.*` |
 | **Standaard-leskaarten (built-ins)** | SQL-seeds, migratie `020` (+ `023` voor de systeem-template) | Nieuwe built-in = nieuwe additieve migratie; nooit een oude aanpassen |
 | **Statistieken-paneel zichtbaar** | `.env.local` → `VITE_ADMIN_EMAILS` | Kommagescheiden e-mails; moet óók bij de productie-build gezet zijn |
+| **Namen in een klasalbum** | De docent kiest het zelf bij "Deel album"; kolom `class_assignments.share_show_names` (migratie 054) | Nieuw album = uit. Alle lopende albums in één keer zonder namen: `UPDATE public.class_assignments SET share_show_names = FALSE WHERE share_show_names;` |
 | **Klassenlimiet per docent** | Supabase, kolom `teachers.max_classes` | Default 8; `NULL` = onbeperkt (zo staat Berts eigen account) |
 | **Hotspots op een locatieplaat** | `/editor` in de browser | Slepen → exporteren als JSON → in `locations.ts` plakken |
 | **Alle teksten (NL + EN)** | `docs/TEKSTEN.md` | Zie `npm run teksten:export` / `teksten:import` — bewerk het document, ik verwerk het terug |

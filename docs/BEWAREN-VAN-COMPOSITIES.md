@@ -90,7 +90,8 @@
   klas) één compositie kan beluisteren. Werkt **30 dagen**.
 - **Album-link:** een **8-tekens code** voor álle ingeleverde composities van één
   opdracht samen. Werkt **30 dagen** (te verlengen). Toont alleen **ingeleverde**
-  composities.
+  composities. Een nieuw album geeft **geen namen** van leerlingen mee, alleen de
+  titels; de docent kan de namen bij het delen aanzetten (migratie 054).
 
 ## 5. Hoe een leerling zijn werk (en feedback) dagen later terugvindt
 
