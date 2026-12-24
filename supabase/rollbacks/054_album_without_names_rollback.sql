@@ -3,8 +3,9 @@
 -- Alleen gebruiken als 054 problemen geeft. De app hoeft niet mee terug.
 --
 -- LET OP: na het terugdraaien geeft elk klasalbum weer namen mee. Een link die
--- zonder namen gedeeld is, mag dat nooit alsnog doen. Daarom stoppen die links
--- hier; de docent kan het album opnieuw delen en krijgt dan een nieuwe link.
+-- nu geen namen toont, mag dat nooit alsnog doen. Daarom stoppen hier alle
+-- albumlinks waarbij de docent de namen niet zelf heeft aangezet, ook links van
+-- vóór 054. De docent kan het album opnieuw delen en krijgt dan een nieuwe link.
 -- Albums mét namen blijven gewoon werken. Leerlingwerk blijft staan.
 --
 -- Wil je ook 052 terugdraaien: eerst dit bestand, daarna dat van 052.
