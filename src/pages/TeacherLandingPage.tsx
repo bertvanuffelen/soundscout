@@ -23,6 +23,7 @@ import { SegmentedTabs } from '../components/teacher/common/SegmentedTabs';
 import { cn } from '../utils/cn';
 import { ComposePreview } from '../components/compose/ComposePreview';
 import { OnboardingAnimation, SoundScoutAnimation } from '../components/common/OnboardingAnimation';
+import { WorkshopsSection } from '../components/teacher-landing/WorkshopsSection';
 import { LandingVideo } from '../components/teacher-landing/LandingVideo';
 import {
   COMPOSE_VARIANTS,
@@ -33,6 +34,7 @@ import type { AssignmentType } from '../lib/assignments';
 import { getLandingLessonKeys } from '../lib/landingLessons';
 import { getPublicThemes } from '../data/themes';
 import { getThemeCoverImage } from '../data/themes';
+import { getWorkshopUrl } from '../data/colofon';
 import { PrivacyModal } from '../components/PrivacyModal';
 import { FeedbackModal } from '../components/feedback/FeedbackModal';
 
@@ -93,7 +95,7 @@ function navigateToTeacherApp(params?: { lesson?: string; tab?: string }) {
 /** Twee tabbladen (testronde 1, wens Bert): "Aan de slag" = praktisch
  *  (werkvormen, video's, thema's, klas opzetten, leskaarten); "Waarom
  *  SoundScout" = overtuigend (usp's, feedback-cirkel, privacy, FAQ,
- *  kerndoelen). Hero, workshops-band en footer zijn gedeeld. */
+ *  kerndoelen). Hero, workshops-blok en footer zijn gedeeld. */
 type LandingTab = 'get-started' | 'why';
 
 export default function TeacherLandingPage() {
@@ -215,12 +217,12 @@ export default function TeacherLandingPage() {
           </>
         )}
       </div>
-      <WorkshopsBand />
+      <WorkshopsSection />
       <LandingFooter onOpenPrivacy={() => setShowPrivacy(true)} onOpenContact={() => setShowContact(true)} />
 
       <PrivacyModal isOpen={showPrivacy} onClose={() => setShowPrivacy(false)} />
       {showContact && (
-        <FeedbackModal isOpen={showContact} onClose={() => setShowContact(false)} mode="feedback" />
+        <FeedbackModal isOpen={showContact} onClose={() => setShowContact(false)} mode="feedback" audience="teacher" />
       )}
     </div>
   );
@@ -228,7 +230,7 @@ export default function TeacherLandingPage() {
 
 // --- Footer: wordmark + links (privacy/handleiding/contact) + attributie ---
 function LandingFooter({ onOpenPrivacy, onOpenContact }: { onOpenPrivacy: () => void; onOpenContact: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <footer className="bg-bg-app py-8 sm:py-10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-3 text-center">
@@ -246,6 +248,14 @@ function LandingFooter({ onOpenPrivacy, onOpenContact }: { onOpenPrivacy: () => 
           <button onClick={() => navigateToTeacherApp()} className="text-text-muted hover:text-text-main underline underline-offset-2 transition-colors">
             {t('teacherLanding.footer.guide')}
           </button>
+          <a
+            href={getWorkshopUrl('overview', i18n.language)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-text-muted hover:text-text-main underline underline-offset-2 transition-colors"
+          >
+            {t('teacherLanding.footer.workshops')}
+          </a>
           <button onClick={onOpenContact} className="text-text-muted hover:text-text-main underline underline-offset-2 transition-colors">
             {t('teacherLanding.footer.contact')}
           </button>
@@ -268,8 +278,11 @@ function HeroSection({ onShowDemo, isLoggedIn }: { onShowDemo: () => void; isLog
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
           {t('teacherLanding.hero.title')}
         </h1>
+        <p className="text-xl sm:text-2xl font-bold leading-snug text-text-main">
+          {t('brand.tagline')}
+        </p>
         <p className="text-base sm:text-lg text-text-muted leading-relaxed">
-          {t('teacherLanding.hero.subtitle')}
+          {t('brand.explainer')} {t('teacherLanding.hero.subtitle')}
         </p>
         {/* CTA-hiërarchie: het doel van de lancering is dat een docent SoundScout
             hóórt werken, niet dat hij een account maakt. Uitgelogd is de demo
@@ -1011,30 +1024,6 @@ function CurriculumSection() {
             {t(`teacherLanding.curriculum.${pill}`)}
           </span>
         ))}
-      </div>
-    </section>
-  );
-}
-
-// --- Sectie 6: Workshops-CTA (footer-band) ---
-function WorkshopsBand() {
-  const { t } = useTranslation();
-  return (
-    <section className="bg-brand-900 text-text-inverse mt-16 sm:mt-24">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col items-center text-center gap-5">
-        <p className="text-lg sm:text-xl font-semibold max-w-2xl leading-relaxed">
-          {t('teacherLanding.workshops.text')}
-        </p>
-        <a
-          href="https://bertvanuffelen.nl"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex"
-        >
-          <Button variant="primary" size="lg" className="rounded-full">
-            {t('teacherLanding.workshops.cta')}
-          </Button>
-        </a>
       </div>
     </section>
   );

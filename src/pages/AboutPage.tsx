@@ -77,7 +77,7 @@ export default function AboutPage() {
 
       <PrivacyModal isOpen={showPrivacy} onClose={() => setShowPrivacy(false)} />
       {showContact && (
-        <FeedbackModal isOpen={showContact} onClose={() => setShowContact(false)} mode="feedback" />
+        <FeedbackModal isOpen={showContact} onClose={() => setShowContact(false)} mode="feedback" audience="teacher" />
       )}
     </div>
   );
@@ -95,8 +95,11 @@ function HeroSection() {
       <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
         {t('about.hero.title')}
       </h1>
+      <p className="text-xl sm:text-2xl font-bold leading-snug text-text-main">
+        {t('brand.tagline')}
+      </p>
       <p className="text-text-muted text-base sm:text-lg leading-relaxed">
-        {t('about.hero.intro')}
+        {t('brand.explainer')} {t('about.hero.intro')}
       </p>
     </section>
   );

@@ -12,7 +12,9 @@ import type { CompositionData } from '../types';
 import { DEFAULT_BPM } from '../constants/config';
 
 const KEY = 'soundscout:versions';
-const MAX_ENTRIES = 30;
+// Ruim boven het maximum van Mijn soundscapes (40): valt een versie weg, dan
+// weet de app niet meer dat dat werk ook online staat (localCompositionLimit)
+const MAX_ENTRIES = 100;
 
 export interface VersionInfo {
   version: number;
@@ -28,7 +30,10 @@ type VersionMap = Record<string, VersionInfo>;
  * patronen, praatplaat-plek en titel. Snelle 32-bit hash (FNV-1a), geen
  * beveiliging: alleen "is dit nog hetzelfde?".
  */
-export function compositionFingerprint(data: CompositionData, title: string): string {
+type FingerprintData = Pick<CompositionData,
+  'tracks' | 'bpm' | 'totalBeats' | 'sections' | 'sequences' | 'effectSounds' | 'praatplaatPosition'>;
+
+export function compositionFingerprint(data: FingerprintData, title: string): string {
   const parts: unknown[] = [
     data.tracks,
     data.totalBeats,
@@ -92,4 +97,16 @@ export function recordVersion(key: string, fingerprint: string): VersionInfo {
   map[key] = info;
   writeAll(map);
   return info;
+}
+
+/**
+ * Vergeet alle versies behalve die van de genoemde inzendingen en bewaarcodes.
+ * De sleutel kan zelf een bewaarcode zijn; die mag na "Klaar, ik stop" niet
+ * leesbaar op een gedeeld apparaat achterblijven.
+ */
+export function keepOnlyVersions(keys: Iterable<string>): void {
+  const keep = new Set(keys);
+  const map = readAll();
+  const kept = Object.entries(map).filter(([key]) => keep.has(key));
+  if (kept.length < Object.keys(map).length) writeAll(Object.fromEntries(kept));
 }

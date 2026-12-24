@@ -25,7 +25,7 @@ import { randomTitle } from '../utils/randomTitles';
 import { generateRandomName } from '../utils/randomNames';
 import { logger } from '../utils/logger';
 import i18n from '../i18n';
-import type { CompositionData } from '../types';
+import type { ClassSession, CompositionData } from '../types';
 import { logUsageEvent } from '../utils/usageStats';
 
 type Feedback = { type: 'success' | 'error'; message: string } | null;
@@ -39,7 +39,13 @@ function proposeSubmissionSecret(clientId: string): string {
   return secret;
 }
 
-export function useStageSave() {
+/** Naam in de melding na inleveren: de klas, of de oude opdracht waar het werk bij blijft */
+function handInTarget(session: ClassSession, assignmentChanged: boolean): string {
+  return (assignmentChanged && session.assignmentName) || session.className;
+}
+
+/** @param assignmentChanged de docent heeft intussen een andere opdracht klaargezet */
+export function useStageSave(assignmentChanged = false) {
   const currentCompositionId = useAppStore((s) => s.currentCompositionId);
   const activeStoryboard = useAppStore((s) => s.activeStoryboard);
   const activePraatplaat = useAppStore((s) => s.activePraatplaat);
@@ -157,6 +163,7 @@ export function useStageSave() {
     const session = useAppStore.getState().classSession;
     if (!session) return;
     const position = useAppStore.getState().praatplaatPosition;
+    const target = handInTarget(session, assignmentChanged);
 
     // Een praatplaat-inzending zonder plek is ongeldig (#72)
     if (session.assignmentType === 'praatplaat' && !position) {
@@ -175,7 +182,8 @@ export function useStageSave() {
       const s = useAppStore.getState();
       return s.currentCompositionId === compositionId
         && s.classSession?.classCode === session.classCode
-        && s.classSession?.assignmentId === session.assignmentId;
+        && s.classSession?.assignmentId === session.assignmentId
+        && (s.classSession?.lessonId ?? null) === (session.lessonId ?? null);
     };
 
     const { submissionId: existingId } = useAppStore.getState();
@@ -195,6 +203,7 @@ export function useStageSave() {
       saveSecret: storageService.getSubmissionSecret(clientId) ?? proposeSubmissionSecret(clientId),
       assignmentId: session.assignmentId,
       assignmentType: session.assignmentType,
+      lessonId: session.lessonId,
       praatplaatPositionX: session.assignmentType === 'praatplaat' ? position?.x : undefined,
       praatplaatPositionY: session.assignmentType === 'praatplaat' ? position?.y : undefined,
     });
@@ -238,8 +247,8 @@ export function useStageSave() {
       flash(setSubmitFeedback, {
         type: 'success',
         message: existingId
-          ? i18n.t('submissions.autoSubmitUpdated', { className: session.className })
-          : i18n.t('submissions.autoSubmitSuccess', { className: session.className }),
+          ? i18n.t('submissions.autoSubmitUpdated', { className: target })
+          : i18n.t('submissions.autoSubmitSuccess', { className: target }),
       }, 3000);
       logger.info('Inleveren geslaagd', { classCode: session.classCode, submissionId: returnedId });
     }).catch((err) => {
@@ -253,7 +262,7 @@ export function useStageSave() {
     }).finally(() => {
       useAppStore.getState().setIsSubmitting(false);
     });
-  }, []);
+  }, [assignmentChanged]);
 
   /** Klas: lokaal opslaan + inleveren (titel automatisch als die ontbreekt) */
   const handIn = useCallback(() => {

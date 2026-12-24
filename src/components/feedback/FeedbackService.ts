@@ -10,6 +10,7 @@
 
 import emailjs from '@emailjs/browser';
 import { logger } from '../../utils/logger';
+import { getScreenName, redactCodes, type FeedbackAudience } from './feedbackPrivacy';
 
 // EmailJS configuration from environment
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
@@ -30,6 +31,8 @@ export interface ErrorData {
 
 export interface FeedbackInput {
   mode: 'error' | 'feedback';
+  /** Leerling: er gaat nooit een e-mailadres mee */
+  audience: FeedbackAudience;
   category?: FeedbackCategory;
   message: string;
   userEmail?: string;
@@ -47,11 +50,12 @@ export interface SendResult {
 }
 
 /**
- * Collects browser and device context
+ * Collects browser and device context.
+ * Bewust geen webadres: daar kan een deelcode in staan.
  */
 function collectContext() {
   return {
-    url: window.location.href,
+    screen: getScreenName(window.location.pathname),
     timestamp: new Date().toISOString(),
     userAgent: navigator.userAgent,
     screenSize: `${window.innerWidth}x${window.innerHeight}`,
@@ -77,7 +81,7 @@ export function validateFeedback(input: FeedbackInput): ValidationResult {
   }
 
   // Email format validation (if provided)
-  if (input.userEmail && input.userEmail.trim().length > 0) {
+  if (input.audience === 'teacher' && input.userEmail && input.userEmail.trim().length > 0) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(input.userEmail)) {
       errors.push('emailInvalid');
@@ -111,11 +115,11 @@ export function checkRateLimit(): number {
 function formatErrorInfo(errorData?: ErrorData): string {
   if (!errorData) return '';
 
-  let info = `ERROR: ${errorData.message}`;
+  let info = `ERROR: ${redactCodes(errorData.message)}`;
 
   if (errorData.stack) {
     // Truncate stack trace to prevent email issues
-    const truncatedStack = errorData.stack.slice(0, 1500);
+    const truncatedStack = redactCodes(errorData.stack).slice(0, 1500);
     info += `\n\nSTACK TRACE:\n${truncatedStack}`;
     if (errorData.stack.length > 1500) {
       info += '\n... (truncated)';
@@ -123,7 +127,7 @@ function formatErrorInfo(errorData?: ErrorData): string {
   }
 
   if (errorData.componentStack) {
-    const truncatedComponentStack = errorData.componentStack.slice(0, 500);
+    const truncatedComponentStack = redactCodes(errorData.componentStack).slice(0, 500);
     info += `\n\nCOMPONENT STACK:\n${truncatedComponentStack}`;
     if (errorData.componentStack.length > 500) {
       info += '\n... (truncated)';
@@ -179,8 +183,9 @@ export async function sendFeedback(input: FeedbackInput): Promise<SendResult> {
     app_name: 'SoundScout',
     category: input.mode === 'error' ? 'Error Report' : (input.category || 'other'),
     message: fullMessage,
-    user_email: input.userEmail || 'Not provided',
-    url: context.url,
+    user_email: (input.audience === 'teacher' && input.userEmail) || 'Not provided',
+    // Het veld heet 'url' in het EmailJS-sjabloon; er gaat alleen een schermnaam in
+    url: `scherm: ${context.screen}`,
     timestamp: context.timestamp,
     userAgent: context.userAgent,
     screenSize: context.screenSize,

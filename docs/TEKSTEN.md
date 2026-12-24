@@ -18,7 +18,14 @@
 - `\|` is een echte pipe in de tekst.
 - Een lege cel betekent: leeg laten in de app (zelden nodig).
 
-_Stand: 2521 teksten in 57 secties._
+_Stand: 2646 teksten in 59 secties._
+
+## brand
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `brand.tagline` | In SoundScout zijn kinderen de componist: zij bepalen hoe een wereld klinkt. | In SoundScout, children are the composers: they decide what a world sounds like. |
+| `brand.explainer` | Kinderen verzamelen geluiden op een getekende kaart, zetten ze op een tijdlijn en laten hun soundscape horen aan de klas. | Children collect sounds on an illustrated map, arrange them on a timeline and play their soundscape to the class. |
 
 ## app
 
@@ -599,6 +606,8 @@ _Stand: 2521 teksten in 57 secties._
 | `podium.join.praatplaat` | Deze klas werkt met een praatplaat. Ga naar het begin, kies 'Ik heb een code' en typ daar de klascode. | This class is working with a sound map. Go back to the start, choose 'I have a code' and type the class code there. |
 | `podium.join.error` | Dat lukte niet. Controleer je internet en probeer het opnieuw. | That didn't work. Check your internet and try again. |
 | `podium.join.button` | Lever in | Hand in |
+| `podium.join.buttonAnyway` | Toch inleveren | Hand in anyway |
+| `podium.join.assignment` | Opdracht: {{name}} | Assignment: {{name}} |
 | `podium.teacher.label` | Docent | Teacher |
 | `podium.teacher.present` | Presenteren op het digibord | Present on the whiteboard |
 | `podium.teacher.template` | Opslaan als opdracht | Save as assignment |
@@ -712,6 +721,8 @@ _Stand: 2521 teksten in 57 secties._
 | `feedback.descriptionLabel` | Beschrijf je probleem | Describe your problem |
 | `feedback.descriptionPlaceholder` | Vertel wat er mis gaat... | Tell us what's going wrong... |
 | `feedback.descriptionHint` | Minimaal 10 karakters | At least 10 characters |
+| `feedback.noNamesStudent` | Schrijf geen namen op. | Do not write any names. |
+| `feedback.noNamesTeacher` | Zet geen namen van leerlingen in je bericht. | Please don't include pupils' names in your message. |
 | `feedback.emailLabel` | Email (optioneel) | Email (optional) |
 | `feedback.emailPlaceholder` | Voor eventuele follow-up vragen | For follow-up questions |
 | `feedback.submitError` | Stuur foutmelding | Report error |
@@ -817,6 +828,13 @@ _Stand: 2521 teksten in 57 secties._
 | `assignments.reactivate` | Activeer | Activate |
 | `assignments.historyView` | Bekijk inzendingen ({{count}}) | View submissions ({{count}}) |
 | `assignments.historyViewEmpty` | Nog geen inzendingen bij deze opdracht | No submissions for this assignment yet |
+| `assignments.previousLesson.title` | Deze les is al eens gedaan | This lesson has been done before |
+| `assignments.previousLesson.body_one` | {{className}} deed deze les op {{date}}. Er is {{count}} soundscape ingeleverd. | {{className}} did this lesson on {{date}}. {{count}} soundscape was handed in. |
+| `assignments.previousLesson.body_other` | {{className}} deed deze les op {{date}}. Er zijn {{count}} soundscapes ingeleverd. | {{className}} did this lesson on {{date}}. {{count}} soundscapes were handed in. |
+| `assignments.previousLesson.new` | Nieuwe les | New lesson |
+| `assignments.previousLesson.newHint` | Begin schoon. Het eerdere werk blijft apart staan onder Terugkijken. | Start fresh. The earlier work stays separate in the class history. |
+| `assignments.previousLesson.resume` | Verder met de vorige | Continue the previous one |
+| `assignments.previousLesson.resumeHint` | Nieuw werk komt bij het eerdere werk te staan. | New work is added to the earlier work. |
 | `assignments.replaceConfirmTitle` | Opdracht vervangen? | Replace assignment? |
 | `assignments.replaceConfirmBody` | De klas werkt nu aan "{{name}}". Als je een nieuwe opdracht kiest, vervang je die — de leerlingen werken daarna aan de nieuwe opdracht. Eerdere inzendingen blijven bewaard. | The class is currently working on "{{name}}". Choosing a new assignment replaces it — students will then work on the new one. Earlier submissions are kept. |
 | `assignments.replaceConfirmButton` | Kies nieuwe opdracht | Choose new assignment |
@@ -911,6 +929,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.robotfabriek.phases.2.text` | inleveren en klassikaal laten klinken. | hand in and play for the class. |
 | `lessonCards.builtin.robotfabriek.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.robotfabriek.phases.3.text` | samen nabespreken. | reflect together. |
+| `lessonCards.builtin.robotfabriek.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.robotfabriek.card.bullets.0` | Je kiest straks een plek op de afbeelding. | You'll pick a spot on the image next. |
+| `lessonCards.builtin.robotfabriek.card.bullets.1` | Verzamel geluiden op de kaart. | Collect sounds on the map. |
+| `lessonCards.builtin.robotfabriek.card.bullets.2` | Maak een soundscape die bij jouw plek past. | Make a soundscape that fits your spot. |
+| `lessonCards.builtin.robotfabriek.card.bullets.3` | Klaar? Lever je soundscape in. | Done? Hand in your soundscape. |
 | `lessonCards.builtin.verspringen.title` | Verspringen | Long jump |
 | `lessonCards.builtin.verspringen.level` | Groep 5–8 | Ages 8–12 |
 | `lessonCards.builtin.verspringen.goal` | Leerlingen maken een soundtrack per scène en ervaren hoe muziek de beelden van een storyboard versterkt. | Students create a soundtrack for each scene and experience how music strengthens the images of a storyboard. |
@@ -922,6 +945,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.verspringen.phases.2.text` | inleveren en het verhaal klassikaal aaneen laten klinken. | submit and play the whole story together in class. |
 | `lessonCards.builtin.verspringen.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.verspringen.phases.3.text` | nabespreken: ondersteunt de muziek elke scène? | discuss: does the music support each scene? |
+| `lessonCards.builtin.verspringen.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.verspringen.card.bullets.0` | Bekijk de scènes van het verhaal. | Look at the scenes of the story. |
+| `lessonCards.builtin.verspringen.card.bullets.1` | Verzamel geluiden op de kaart. | Collect sounds on the map. |
+| `lessonCards.builtin.verspringen.card.bullets.2` | Maak een soundscape die bij elke scène past. | Make a soundscape that fits each scene. |
+| `lessonCards.builtin.verspringen.card.bullets.3` | Klaar? Lever je soundscape in. | Done? Hand in your soundscape. |
 | `lessonCards.builtin.vrij-basis.title` | Vrij componeren | Free composing |
 | `lessonCards.builtin.vrij-basis.level` | Alle groepen | All grades |
 | `lessonCards.builtin.vrij-basis.goal` | Leerlingen verkennen vrij de geluiden van een thema en maken hun eigen compositie — puur gericht op klank. | Students freely explore the sounds of a theme and create their own composition — focused purely on sound. |
@@ -933,6 +961,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.vrij-basis.phases.2.text` | composities inleveren en aan elkaar laten horen. | submit compositions and listen to each other. |
 | `lessonCards.builtin.vrij-basis.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.vrij-basis.phases.3.text` | samen bespreken welke muzikale keuzes je hoort. | discuss the musical choices you hear. |
+| `lessonCards.builtin.vrij-basis.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.vrij-basis.card.bullets.0` | Verzamel geluiden op de kaart. | Collect sounds on the map. |
+| `lessonCards.builtin.vrij-basis.card.bullets.1` | Experimenteer met de klanken. | Experiment with the sounds. |
+| `lessonCards.builtin.vrij-basis.card.bullets.2` | Maak je eigen soundscape. | Make your own soundscape. |
+| `lessonCards.builtin.vrij-basis.card.bullets.3` | Klaar? Lever je soundscape in. | Done? Hand in your soundscape. |
 | `lessonCards.builtin.drumbeat.title` | Drum beat | Drum beat |
 | `lessonCards.builtin.drumbeat.level` | Alle groepen | All grades |
 | `lessonCards.builtin.drumbeat.goal` | Leerlingen bouwen voort op een kant-en-klaar ritme en ontdekken hoe lagen en herhaling samen een beat maken. | Students build on a ready-made rhythm and discover how layers and repetition combine into a beat. |
@@ -944,6 +977,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.drumbeat.phases.2.text` | inleveren en de variaties klassikaal vergelijken. | submit and compare the variations in class. |
 | `lessonCards.builtin.drumbeat.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.drumbeat.phases.3.text` | bespreek hoe elke variatie het ritme verandert. | discuss how each variation changes the rhythm. |
+| `lessonCards.builtin.drumbeat.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.drumbeat.card.bullets.0` | Je docent heeft alvast een ritme klaargezet. | Your teacher has already set up a rhythm for you. |
+| `lessonCards.builtin.drumbeat.card.bullets.1` | Luister goed en bouw erop verder. | Listen carefully and build on it. |
+| `lessonCards.builtin.drumbeat.card.bullets.2` | Sleep geluiden op de tijdlijn. | Drag sounds onto the timeline. |
+| `lessonCards.builtin.drumbeat.card.bullets.3` | Klaar? Lever je soundscape in. | Done? Hand in your soundscape. |
 | `lessonCards.builtin.sinterklaas.title` | Sinterklaas: hoe klinkt pakjesavond? | Sinterklaas: what does present night sound like? |
 | `lessonCards.builtin.sinterklaas.level` | Groep 5–6 | Ages 8–10 |
 | `lessonCards.builtin.sinterklaas.goal` | Leerlingen maken een soundscape van één plek uit het Sinterklaasverhaal en ervaren hoe volgorde en lagen spanning opbouwen. | Pupils make a soundscape of one spot from the Sinterklaas story and discover how order and layers build suspense. |
@@ -955,6 +993,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.sinterklaas.phases.2.text` | Begin zacht, bouw op in lagen en lever in. | Start quietly, build up in layers and hand in. |
 | `lessonCards.builtin.sinterklaas.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.sinterklaas.phases.3.text` | De klas raadt de plek. Waar hoorde je dat aan? | The class guesses the spot. What gave it away? |
+| `lessonCards.builtin.sinterklaas.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.sinterklaas.card.bullets.0` | Kies één plek op de plaat. | Choose one spot in the picture. |
+| `lessonCards.builtin.sinterklaas.card.bullets.1` | Verzamel zes geluiden. | Collect six sounds. |
+| `lessonCards.builtin.sinterklaas.card.bullets.2` | Begin zacht en bouw op. | Start softly and build up. |
+| `lessonCards.builtin.sinterklaas.card.bullets.3` | Lever in. De klas raadt jouw plek. | Hand it in. The class guesses your spot. |
 | `lessonCards.builtin.kerst.title` | Kerst: hoe klinkt het huis van de kerstman? | Christmas: what does Santa's house sound like? |
 | `lessonCards.builtin.kerst.level` | Groep 3–8 | Ages 6–12 |
 | `lessonCards.builtin.kerst.goal` | Leerlingen maken een soundscape van één kamer in het huis van de kerstman en ervaren hoe volgorde en lagen een verhaal vertellen. | Pupils make a soundscape of one room in Santa's house and discover how order and layers tell a story. |
@@ -966,6 +1009,11 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.builtin.kerst.phases.2.text` | Begin rustig, bouw op in lagen en lever in. | Start calmly, build up in layers and hand it in. |
 | `lessonCards.builtin.kerst.phases.3.name` | Evalueren | Evaluate |
 | `lessonCards.builtin.kerst.phases.3.text` | De klas raadt de kamer. Waar hoorde je dat aan? | The class guesses the room. What gave it away? |
+| `lessonCards.builtin.kerst.card.title` | Zo werkt deze opdracht | How this assignment works |
+| `lessonCards.builtin.kerst.card.bullets.0` | Kies één kamer op de plaat. | Choose one room in the picture. |
+| `lessonCards.builtin.kerst.card.bullets.1` | Verzamel zes geluiden. | Collect six sounds. |
+| `lessonCards.builtin.kerst.card.bullets.2` | Begin rustig en bouw op. | Start calmly and build up. |
+| `lessonCards.builtin.kerst.card.bullets.3` | Lever in. De klas raadt jouw kamer. | Hand it in. The class guesses your room. |
 | `lessonCards.sectionSubtitle` | Kant-en-klare lessen: kies er een, kies een klas en controleer wat je leerlingen zien. Maak ook je eigen leskaarten. | Ready-made lessons: pick one, choose a class and check what your students will see. Or create your own. |
 | `lessonCards.newButton` | Nieuwe leskaart | New lesson card |
 | `lessonCards.builtinBadge` | Ingebouwd | Built-in |
@@ -1051,6 +1099,7 @@ _Stand: 2521 teksten in 57 secties._
 | `lessonCards.levels.g56` | Groep 5-6 | Ages 8-10 |
 | `lessonCards.levels.g78` | Groep 7-8 | Ages 10-12 |
 | `lessonCards.levels.range` | Groep {{from}}-{{to}} | Ages {{fromAge}}-{{toAge}} |
+| `lessonCards.oneLesson` | 1 les | 1 lesson |
 
 ## templates
 
@@ -1379,7 +1428,7 @@ _Stand: 2521 teksten in 57 secties._
 | `teacher.guide.sections.praatplaat.content.9.text` | Publieke luisterpagina | Public listening page |
 | `teacher.guide.sections.praatplaat.content.10` | In het deelvenster vind je onderaan de optie 'Luisterpagina'. Klik op 'Maak luisterpagina aan' om een publieke link te genereren. Iedereen met deze link — ook ouders, collega's of gasten — kan de praatplaat bekijken en alle composities beluisteren, zonder login. De link is 30 dagen geldig en kan verlengd worden door opnieuw op de knop te klikken. Er is ook een QR-code beschikbaar om af te drukken of te delen. | At the bottom of the share dialog you'll find the 'Listening page' option. Click 'Create listening page' to generate a public link. Anyone with this link — including parents, colleagues or guests — can view the sound map and listen to all compositions, without logging in. The link is valid for 30 days and can be extended by clicking the button again. A QR code is also available for printing or sharing. |
 | `teacher.guide.sections.submissions.title` | Inzendingen bekijken | Reviewing submissions |
-| `teacher.guide.sections.submissions.content.0` | In de klas zie je onder '2 · Tijdens de les' alle composities die leerlingen bij jouw klas hebben opgeslagen of ingeleverd, de nieuwste bovenaan. Elke tegel toont de naam van de leerling en hoe lang geleden het werk binnenkwam. | In the class, '2 · During the lesson' shows all compositions students have saved or handed in for your class, newest first. Each tile shows the student's name and how long ago the work came in. |
+| `teacher.guide.sections.submissions.content.0` | In de klas zie je onder '2 · Tijdens de les' alle composities die leerlingen bij jouw klas hebben opgeslagen of ingeleverd, de nieuwste bovenaan. Elke tegel toont de schuilnaam van de leerling en hoe lang geleden het werk binnenkwam. | In the class, '2 · During the lesson' shows all compositions students have saved or handed in for your class, newest first. Each tile shows the student's nickname and how long ago the work came in. |
 | `teacher.guide.sections.submissions.content.1.type` | heading | heading |
 | `teacher.guide.sections.submissions.content.1.text` | Tabbladen | Tabs |
 | `teacher.guide.sections.submissions.content.2` | 'Ingeleverd' toont composities die leerlingen formeel hebben ingeleverd. 'Nog bezig' toont composities die ze wel hebben opgeslagen maar nog niet hebben ingeleverd, met de tijd van de laatste keer opslaan. | 'Handed in' shows compositions students have formally handed in. 'Still working' shows compositions they have saved but not handed in yet, with the time they last saved. |
@@ -1399,7 +1448,7 @@ _Stand: 2521 teksten in 57 secties._
 | `teacher.guide.sections.save-codes.content.4` | Een bewaarcode maakt een leerling op het podium in de stap 'Bewaar je soundscape' met de knop 'Bewaar'. Dat gaat zonder naam in te vullen. De app toont een muziekkaart met de 6-tekens code en een QR-code; die schrijft de leerling op of scant hij op het andere apparaat. Op dat andere apparaat voert de leerling de code in op het startscherm om verder te werken. | A student creates a save code on the stage, in the step 'Save your soundscape', with the 'Save' button. No name is needed. The app shows a music card with the 6-character code and a QR code; the student writes it down or scans it on the other device. On that device they enter the code on the start screen to keep working. |
 | `teacher.guide.sections.save-codes.content.5.type` | heading | heading |
 | `teacher.guide.sections.save-codes.content.5.text` | Verlopen | Expiry |
-| `teacher.guide.sections.save-codes.content.6` | Soundscapes met een bewaarcode buiten de klas verlopen automatisch na 60 dagen inactiviteit. Als een leerling tussendoor verder werkt, wordt die teller gereset. Werk dat in de klas is ingeleverd, volgt de bewaartermijn van een schooljaar. | Soundscapes with a save code outside class automatically expire after 60 days of inactivity. If a student continues working, the counter resets. Work handed in in class follows the one-school-year retention. |
+| `teacher.guide.sections.save-codes.content.6` | Soundscapes met een bewaarcode buiten de klas verlopen automatisch na 60 dagen inactiviteit. Als een leerling tussendoor verder werkt, wordt die teller gereset. Werk dat in de klas is ingeleverd, wordt één jaar na de laatste wijziging automatisch verwijderd. | Soundscapes with a save code outside class automatically expire after 60 days of inactivity. If a student continues working, the counter resets. Work handed in in class is deleted automatically one year after the last change. |
 | `teacher.guide.sections.save-codes.content.7.type` | heading | heading |
 | `teacher.guide.sections.save-codes.content.7.text` | Leerlingcodes (optioneel) | Student codes (optional) |
 | `teacher.guide.sections.save-codes.content.8` | Met leerlingcodes krijgt elk kind een eigen code voor dit schooljaar, bijvoorbeeld ABC-1234. Het kind heeft dan altijd dezelfde schuilnaam, hoeft de klascode niet meer in te voeren en kan op elk apparaat verder werken met 'Verder met je laatste soundscape'. De klascode blijft gewoon werken, bijvoorbeeld voor een invaller of een kind zonder kaartje. | With student codes, each child gets their own code for this school year, for example ABC-1234. The child then always has the same nickname, no longer needs the class code and can keep working on any device with 'Continue with your latest soundscape'. The class code keeps working, for example for a substitute or a child without a card. |
@@ -1512,7 +1561,7 @@ _Stand: 2521 teksten in 57 secties._
 | `teacher.register.confirmPasswordLabel` | Bevestig wachtwoord | Confirm password |
 | `teacher.register.confirmPasswordPlaceholder` | Herhaal je wachtwoord | Repeat your password |
 | `teacher.register.submit` | Account aanmaken | Create account |
-| `teacher.register.privacyNote` | We bewaren je e-mailadres en naam alleen voor je account. Verwerkersovereenkomst voor je school? Mail hello@soundscout.nl. | We only keep your email address and name for your account. Need a data processing agreement for your school? Email hello@soundscout.nl. |
+| `teacher.register.privacyNote` | We bewaren je e-mailadres en naam voor je account. Leerlingen zien je naam bij een opdracht die je zelf maakt. Verwerkersovereenkomst voor je school? Mail hello@soundscout.nl. | We keep your email address and name for your account. Students see your name with an assignment you make yourself. Need a data processing agreement for your school? Email hello@soundscout.nl. |
 | `teacher.register.submitLoading` | Account aanmaken... | Creating account... |
 | `teacher.register.hasAccount` | Al een account? | Already have an account? |
 | `teacher.register.loginLink` | Log hier in | Log in here |
@@ -1597,8 +1646,8 @@ _Stand: 2521 teksten in 57 secties._
 | `teacher.classDetail.tabWip` | In bewerking ({{count}}) | In progress ({{count}}) |
 | `teacher.classDetail.wipDescription` | Deze leerlingen zijn bezig met een compositie en hebben jouw klascode ingevuld bij het online bewaren. Ze zijn nog niet officieel ingeleverd. | These students are working on a composition and entered your class code when saving online. They haven't officially submitted yet. |
 | `teacher.classDetail.newCount` | {{count}} nieuw | {{count}} new |
-| `teacher.classDetail.retentionWarning_one` | Let op: {{count}} inzending van deze klas wordt vanaf {{date}} automatisch verwijderd (bewaartermijn: 1 schooljaar na de laatste activiteit). Exporteer of deel het werk dat je wilt bewaren. | Note: {{count}} submission from this class will be deleted automatically from {{date}} (kept for one school year after the last activity). Export or share any work you want to keep. |
-| `teacher.classDetail.retentionWarning_other` | Let op: {{count}} inzendingen van deze klas worden vanaf {{date}} automatisch verwijderd (bewaartermijn: 1 schooljaar na de laatste activiteit). Exporteer of deel het werk dat je wilt bewaren. | Note: {{count}} submissions from this class will be deleted automatically from {{date}} (kept for one school year after the last activity). Export or share any work you want to keep. |
+| `teacher.classDetail.retentionWarning_one` | Let op: {{count}} inzending van deze klas wordt vanaf {{date}} automatisch verwijderd (1 jaar na de laatste wijziging). Exporteer of deel het werk dat je wilt bewaren. | Note: {{count}} submission from this class will be deleted automatically from {{date}} (one year after the last change). Export or share any work you want to keep. |
+| `teacher.classDetail.retentionWarning_other` | Let op: {{count}} inzendingen van deze klas worden vanaf {{date}} automatisch verwijderd (1 jaar na de laatste wijziging). Exporteer of deel het werk dat je wilt bewaren. | Note: {{count}} submissions from this class will be deleted automatically from {{date}} (one year after the last change). Export or share any work you want to keep. |
 | `teacher.presentation.title` | Presentatiemodus | Presentation mode |
 | `teacher.presentation.openButton` | Presenteren | Present |
 | `teacher.presentation.chooseTitle` | Wat wil je presenteren? | What do you want to present? |
@@ -2140,11 +2189,11 @@ _Stand: 2521 teksten in 57 secties._
 | `privacy.title` | Privacy & gegevens | Privacy & data |
 | `privacy.button` | Privacy | Privacy |
 | `privacy.dataTitle` | Hoe SoundScout met je gegevens omgaat | How SoundScout handles your data |
-| `privacy.dataText` | Je hebt geen account nodig. Je soundscape wordt bewaard op je eigen apparaat (in de browser). Bewaar je hem online met een bewaarcode, dan staat hij op onze server in de EU, met een automatische schuilnaam. Na 60 dagen zonder gebruik wordt hij automatisch verwijderd. Wie je bewaarcode of link heeft, kan je soundscape openen en veranderen: deel hem dus alleen thuis. | You don't need an account. Your soundscape is stored on your own device (in the browser). If you save it online with a save code, it is stored on our server in the EU, with an automatic nickname. After 60 days without use it is deleted automatically. Anyone who has your save code or link can open and change your soundscape, so only share it at home. |
+| `privacy.dataText` | Je hebt geen account nodig. Je soundscape wordt bewaard op je eigen apparaat (in de browser). Bewaar je hem online met een bewaarcode, dan staat hij op onze server in de EU, met een automatische schuilnaam. 60 dagen na de laatste wijziging wordt hij automatisch verwijderd. Wie je bewaarcode of link heeft, kan je soundscape openen en veranderen: deel hem dus alleen thuis. | You don't need an account. Your soundscape is stored on your own device (in the browser). If you save it online with a save code, it is stored on our server in the EU, with an automatic nickname. It is deleted automatically 60 days after the last change. Anyone who has your save code or link can open and change your soundscape, so only share it at home. |
 | `privacy.classCodeTitle` | Klascode & docent | Class code & teacher |
-| `privacy.classCodeText` | Met een klascode lever je je soundscape in bij je docent. Je krijgt een willekeurige schuilnaam, zoals 'Zingende Zeehond'. Vul je zelf een naam in, gebruik dan alleen je voornaam. Zet je achternaam niet in de titel. Je docent hoort je soundscape en kan feedback geven. Klasgenoten die sterren geven, zien niet van wie het is. Heb je een leerlingcode van je docent? Dan heb je altijd dezelfde schuilnaam en kun je op elk apparaat verder werken. Het kaartje met je code is net zo persoonlijk als een wachtwoord: bewaar het goed en deel je code niet. Deelt je docent een klasalbum, dan kan iedereen met die link de soundscapes met schuilnaam beluisteren. Ingeleverd werk wordt maximaal één schooljaar bewaard en daarna automatisch verwijderd. De school is verantwoordelijk voor deze gegevens; SoundScout verwerkt ze in opdracht van de school. | With a class code you hand in your soundscape to your teacher. You get a random alias, like 'Singing Seal'. If you type a name yourself, use only your first name. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is. Do you have a student code from your teacher? Then you always have the same alias and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes with aliases. Submitted work is kept for at most one school year and then deleted automatically. The school is responsible for this data; SoundScout processes it on behalf of the school. |
+| `privacy.classCodeText` | Met een klascode lever je je soundscape in bij je docent. Je krijgt een willekeurige schuilnaam, zoals 'Zingende Zeehond'. De app vraagt niet om je naam. Zet je achternaam niet in de titel. Je docent hoort je soundscape en kan feedback geven. Klasgenoten die sterren geven, zien niet van wie het is, en jij ziet niet wie de sterren gaf. Je docent ziet dat wel, met schuilnaam. Heb je een leerlingcode van je docent? Dan heb je altijd dezelfde schuilnaam en kun je op elk apparaat verder werken. Het kaartje met je code is net zo persoonlijk als een wachtwoord: bewaar het goed en deel je code niet. Deelt je docent een klasalbum, dan kan iedereen met die link de soundscapes met schuilnaam beluisteren. Ingeleverd werk wordt één jaar na de laatste wijziging automatisch verwijderd. De school is verantwoordelijk voor deze gegevens; SoundScout verwerkt ze in opdracht van de school. | With a class code you hand in your soundscape to your teacher. You get a random alias, like 'Singing Seal'. The app does not ask for your name. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is, and you don't see who gave the stars. Your teacher does see that, by alias. Do you have a student code from your teacher? Then you always have the same alias and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes with aliases. Submitted work is deleted automatically one year after the last change. The school is responsible for this data; SoundScout processes it on behalf of the school. |
 | `privacy.cookiesTitle` | Cookies, tracking en andere partijen | Cookies, tracking and other parties |
-| `privacy.cookiesText` | SoundScout gebruikt geen cookies, geen tracking en geen advertenties. We tellen alleen anoniem hoe vaak de app wordt gebruikt (aantallen per dag, zonder persoonsgegevens); de instelling 'Do Not Track' wordt gerespecteerd. Op je apparaat bewaren we alleen je soundscapes, je taalkeuze, je bewaarcodes en het werk waar je nu aan werkt (maximaal 12 uur). Op een gedeelde computer haalt "Klaar, ik stop" je werk weg. Online opslag loopt via Supabase (servers in Ierland) en de website staat bij Strato (Duitsland). Open je de uitlegvideo's, dan komen die van YouTube. | SoundScout uses no cookies, no tracking and no ads. We only count anonymously how often the app is used (daily totals, without personal data); the 'Do Not Track' setting is respected. On your device we only store your soundscapes, your language choice, your save codes and the work you are doing now (at most 12 hours). On a shared computer, "I'm done" removes your work. Online storage runs on Supabase (servers in Ireland) and the website is hosted by Strato (Germany). If you open the explainer videos, they come from YouTube. |
+| `privacy.cookiesText` | SoundScout gebruikt geen cookies, geen tracking en geen advertenties. We tellen alleen anoniem hoe vaak de app wordt gebruikt (aantallen per dag, zonder persoonsgegevens); de instelling 'Do Not Track' wordt gerespecteerd. Op je apparaat bewaren we alleen je soundscapes, je taalkeuze, je codes, kleine instellingen, bestanden van de app zelf (zodat hij ook zonder internet werkt) en het werk waar je nu aan werkt (maximaal 12 uur). Op een gedeelde computer haalt "Klaar, ik stop" de soundscape weg waar je aan werkte. Online opslag loopt via Supabase (servers in Ierland) en de website staat bij Strato (Duitsland). Op pagina's met uitlegvideo's komen de voorbeeldplaatjes en de video's van YouTube. Stuur je ons een bericht met het formulier, dan loopt dat via EmailJS (servers in de Verenigde Staten). | SoundScout uses no cookies, no tracking and no ads. We only count anonymously how often the app is used (daily totals, without personal data); the 'Do Not Track' setting is respected. On your device we only store your soundscapes, your language choice, your codes, small settings, files of the app itself (so it also works offline) and the work you are doing now (at most 12 hours). On a shared computer, "I'm done" removes the soundscape you were working on. Online storage runs on Supabase (servers in Ireland) and the website is hosted by Strato (Germany). On pages with explainer videos, the preview images and the videos come from YouTube. If you send us a message with the form, it goes through EmailJS (servers in the United States). |
 | `privacy.fullLink` | Lees de volledige privacyverklaring | Read the full privacy statement |
 | `privacy.contact` | Vragen over privacy? Neem contact op via <mail>hello@soundscout.nl</mail>. | Questions about privacy? Contact us at <mail>hello@soundscout.nl</mail>. |
 
@@ -2213,7 +2262,7 @@ _Stand: 2521 teksten in 57 secties._
 | `teacherLanding.tabs.why` | Waarom SoundScout | Why SoundScout |
 | `teacherLanding.hero.eyebrow` | Compositietool voor het basisonderwijs | A composition tool for primary education |
 | `teacherLanding.hero.title` | SoundScout | SoundScout |
-| `teacherLanding.hero.subtitle` | Een lesomgeving waarin leerlingen samen geluiden verzamelen en componeren. Kies per opdracht de vorm die past: vrij experimenteren, bij een praatplaat, bij een storyboard, of bij een opdracht die je zelf samenstelt. Jij deelt een klascode, zij beginnen meteen. | A classroom environment where pupils collect sounds and compose together. Pick the form that fits each assignment: free experimenting, with a sound map, with a storyboard, or with an assignment you build yourself. You share a class code, they start right away. |
+| `teacherLanding.hero.subtitle` | Jij deelt een klascode, zij beginnen meteen. | You share a class code, they start right away. |
 | `teacherLanding.hero.ctaDashboard` | Ga naar dashboard | Go to dashboard |
 | `teacherLanding.hero.ctaLogin` | Log in of maak een gratis account | Log in or create a free account |
 | `teacherLanding.hero.ctaDemo` | Bekijk de demo | Watch the demo |
@@ -2256,8 +2305,18 @@ _Stand: 2521 teksten in 57 secties._
 | `teacherLanding.curriculum.pill1` | 54 · luisteren | 54 · listening |
 | `teacherLanding.curriculum.pill2` | 55 · spelen en maken | 55 · playing and making |
 | `teacherLanding.curriculum.pill3` | 56 · vastleggen en ontwerpen | 56 · capturing and designing |
-| `teacherLanding.workshops.text` | SoundScout in je team introduceren? Bert verzorgt workshops voor lerarenteams en pabo's. | Want to introduce SoundScout to your team? Bert runs workshops for teaching teams and teacher-training colleges. |
-| `teacherLanding.workshops.cta` | Bekijk de workshops | See the workshops |
+| `teacherLanding.workshops.title` | Liever samen beginnen? | Prefer to start together? |
+| `teacherLanding.workshops.intro` | Je kunt vandaag zelf aan de slag, gratis. Wil je hulp bij de eerste keer? <name>Bert van Uffelen</name>, muziekdocent en maker van SoundScout, komt naar je school. | You can get started today, for free. Would you like help the first time? <name>Bert van Uffelen</name>, music teacher and maker of SoundScout, can come to your school. |
+| `teacherLanding.workshops.class.title` | Voor je klas | For your class |
+| `teacherLanding.workshops.class.meta` | Geluidenjagers · 60 minuten · groep 5 t/m 8 | Soundhunters · 60 minutes · ages 8 to 12 |
+| `teacherLanding.workshops.class.text` | Bert geeft de les, jij kijkt mee. Je leerlingen verzamelen geluiden en maken er een eigen soundscape van. | Bert teaches the lesson while you watch. Your pupils collect sounds and turn them into a soundscape of their own. |
+| `teacherLanding.workshops.class.cta` | Bekijk Geluidenjagers | View Soundhunters |
+| `teacherLanding.workshops.team.title` | Voor je team | For your team |
+| `teacherLanding.workshops.team.meta` | Op maat · bij jullie op school | Custom · at your school |
+| `teacherLanding.workshops.team.text` | Van een korte teamsessie tot een hele studiedag over muziek en technologie. Vertel erbij dat je met SoundScout wilt werken, dan bepalen jullie samen met Bert de invulling. | From a short team session to a full study day on music and technology. Mention that you want to work with SoundScout and you will decide on the content together with Bert. |
+| `teacherLanding.workshops.team.cta` | Bekijk de training op maat | View custom training |
+| `teacherLanding.workshops.site` | De workshops staan op bertvanuffelen.nl. | The workshops are on bertvanuffelen.nl. |
+| `teacherLanding.workshops.newTab` | opent in een nieuw tabblad | opens in a new tab |
 | `teacherLanding.trust.noAccounts` | Geen leerlingaccounts nodig | No student accounts needed |
 | `teacherLanding.trust.byTeacher` | Gemaakt door een muziekdocent | Made by a music teacher |
 | `teacherLanding.trust.curriculum` | Sluit aan bij de kerndoelen | Aligned with the curriculum |
@@ -2288,8 +2347,8 @@ _Stand: 2521 teksten in 57 secties._
 | `teacherLanding.faq.title` | Veelgestelde vragen | Frequently asked questions |
 | `teacherLanding.faq.items.accounts.q` | Moeten leerlingen een account aanmaken? | Do students need to create an account? |
 | `teacherLanding.faq.items.accounts.a` | Nee. Leerlingen werken met de klascode van hun docent en krijgen bij het inleveren automatisch een persoonlijke bewaarcode. Er wordt geen account, e-mailadres of wachtwoord gevraagd. Wil je dat een kind op elk apparaat met dezelfde schuilnaam verder kan, dan zet je optioneel leerlingcodes klaar (bijvoorbeeld ABC-1234); de echte naam schrijf je alleen op het papieren kaartje, nooit in SoundScout. | No. Students use their teacher's class code and automatically receive a personal save code when they submit. No account, email address or password is required. If you want a child to keep working on any device with the same nickname, you can optionally set up student codes (for example ABC-1234); you write the real name on the paper card only, never in SoundScout. |
-| `teacherLanding.faq.items.avg.q` | Is SoundScout AVG-proof? | Is SoundScout GDPR-compliant? |
-| `teacherLanding.faq.items.avg.a` | SoundScout is gebouwd om zo weinig mogelijk te bewaren. Leerlingen hebben geen account, geen e-mailadres en geen wachtwoord. Bij inleveren met een klascode krijgen ze automatisch een schuilnaam. Bij opslaan of delen kan een kind zelf een naam invullen; dat hoeft niet. Wij raden een voornaam of de schuilnaam aan. Geen cookies, geen tracking, geen advertenties. Ingeleverd werk wordt na één schooljaar automatisch verwijderd. De school blijft verantwoordelijk voor de leerlinggegevens en SoundScout is verwerker; een verwerkersovereenkomst krijg je op aanvraag via hello@soundscout.nl. Alles staat in de privacyverklaring op soundscout.nl/privacy. | SoundScout is built to store as little as possible. Children have no account, no e-mail address and no password. When they hand in work with a class code, they get an alias automatically. When saving or sharing, a child can type a name; this is optional. We recommend a first name or the alias. No cookies, no tracking, no ads. Submitted work is deleted automatically after one school year. The school remains responsible for student data and SoundScout is the processor; a data processing agreement is available on request via hello@soundscout.nl. Everything is in the privacy statement at soundscout.nl/privacy. |
+| `teacherLanding.faq.items.avg.q` | Hoe zit het met privacy en de AVG? | What about privacy and the GDPR? |
+| `teacherLanding.faq.items.avg.a` | SoundScout is gebouwd om zo weinig mogelijk te bewaren. Leerlingen hebben geen account, geen e-mailadres en geen wachtwoord. Bij inleveren, bewaren en delen krijgen ze automatisch een schuilnaam; de app vraagt een kind niet om een naam. Geen cookies, geen tracking, geen advertenties. Ingeleverd werk wordt één jaar na de laatste wijziging automatisch verwijderd. De school blijft verantwoordelijk voor de leerlinggegevens en SoundScout is verwerker; een verwerkersovereenkomst krijg je op aanvraag via hello@soundscout.nl. Alles staat in de privacyverklaring op soundscout.nl/privacy. | SoundScout is built to store as little as possible. Children have no account, no e-mail address and no password. When they hand in, save or share work, they get an alias automatically; the app does not ask a child for a name. No cookies, no tracking, no ads. Submitted work is deleted automatically one year after the last change. The school remains responsible for student data and SoundScout is the processor; a data processing agreement is available on request via hello@soundscout.nl. Everything is in the privacy statement at soundscout.nl/privacy. |
 | `teacherLanding.faq.items.devices.q` | Werkt SoundScout op Chromebooks, iPads en het digibord? | Does SoundScout work on Chromebooks, iPads and the whiteboard? |
 | `teacherLanding.faq.items.devices.a` | Ja. SoundScout draait volledig in de browser en is gebouwd voor Chromebooks, iPads, laptops en het digibord. De praatplaat-weergave is speciaal gemaakt voor klassikaal gebruik op het digibord. | Yes. SoundScout runs entirely in the browser and is built for Chromebooks, iPads, laptops and the whiteboard. The sound map view is designed for whole-class use on the whiteboard. |
 | `teacherLanding.faq.items.install.q` | Moet ik iets installeren? | Do I need to install anything? |
@@ -2314,6 +2373,7 @@ _Stand: 2521 teksten in 57 secties._
 | `teacherLanding.privacyBand.point3` | Schuilnaam bij inleveren | Automatic alias when handing in |
 | `teacherLanding.privacyBand.point4` | Verwerkersovereenkomst op aanvraag | Data processing agreement on request |
 | `teacherLanding.privacyBand.link` | Lees hoe we met gegevens omgaan | Read how we handle data |
+| `teacherLanding.footer.workshops` | Workshops | Workshops |
 | `teacherLanding.footer.privacy` | Privacy | Privacy |
 | `teacherLanding.footer.guide` | Voor docenten | For teachers |
 | `teacherLanding.footer.contact` | Contact | Contact |
@@ -2467,7 +2527,7 @@ _Stand: 2521 teksten in 57 secties._
 | Sleutel | NL | EN |
 |---|---|---|
 | `about.hero.title` | Over SoundScout | About SoundScout |
-| `about.hero.intro` | SoundScout is een gratis lesomgeving waarin leerlingen samen geluiden verzamelen en er muziek van maken. Deze pagina vertelt wie het maakt, waarom het bestaat en hoe je iemand bereikt als er iets misgaat. | SoundScout is a free classroom environment where pupils collect sounds together and turn them into music. This page tells you who makes it, why it exists, and how to reach someone when something goes wrong. |
+| `about.hero.intro` | Deze pagina vertelt wie het maakt, waarom het bestaat en hoe je iemand bereikt als er iets misgaat. | This page tells you who makes it, why it exists, and how to reach someone when something goes wrong. |
 | `about.maker.title` | Wie maakt SoundScout | Who makes SoundScout |
 | `about.maker.lead` | Ik train docenten in muziek, technologie en AI, en bouw de tools waarmee ze het in hun eigen klas kunnen doen. SoundScout is daarvan de grootste. | I train teachers in music, technology and AI, and I build the tools that let them do it in their own classroom. SoundScout is the biggest of those. |
 | `about.maker.body` | Ik ben Bert van Uffelen. Ik sta zelf voor de klas, ik leid docenten op, en ik onderzoek wat technologie en AI betekenen voor het muziekonderwijs. SoundScout bouw en onderhoud ik zelf — er zit geen bedrijf, geen redactie en geen investeerder tussen. Dat betekent ook dat je bij problemen bij één iemand terechtkomt, en dat ben ik. | I am Bert van Uffelen. I teach, I train teachers, and I research what technology and AI mean for music education. I build and maintain SoundScout myself — there is no company, no editorial team and no investor in between. It also means that when something breaks, you reach one person, and that person is me. |
@@ -2765,6 +2825,9 @@ _Stand: 2521 teksten in 57 secties._
 | `admin.images.newFile` | Nieuw bestand (nog niet bewaard) | New file (not saved yet) |
 | `admin.images.notImage` | Kies een beeld (jpg, png, webp of avif). | Choose an image (jpg, png, webp or avif). |
 | `admin.images.noReencode` | Het dashboard meldt de maat, het snijdt of comprimeert niets. | The dashboard reports the size; it never crops or compresses. |
+| `admin.images.titleImage` | Titelbeeld (zonder letters) | Title image (no lettering) |
+| `admin.images.noTitleImage` | Nog geen titelbeeld. Bij het kiezen staat de plattegrond. | No title image yet. The map is shown when choosing a theme. |
+| `admin.images.choose` | Beeld kiezen | Choose image |
 | `admin.texts.intro` | Nederlands is verplicht; een ontbrekende vertaling valt terug op het Nederlands. | Dutch is required; a missing translation falls back to Dutch. |
 | `admin.texts.field` | Tekst | Text |
 | `admin.texts.missing` | ontbreekt | missing |
@@ -2825,3 +2888,75 @@ _Stand: 2521 teksten in 57 secties._
 | `admin.rules.credit-attribution` | CC BY vraagt maker en URL | CC BY needs author and URL |
 | `admin.severity.error` | fout | error |
 | `admin.severity.warning` | waarschuwing | warning |
+
+## mobile
+
+| Sleutel | NL | EN |
+|---|---|---|
+| `mobile.scene.wholeImage` | Hele plaat | Whole picture |
+| `mobile.scene.zoomIn` | Groot | Zoom in |
+| `mobile.scene.panHint` | Veeg om rond te kijken | Swipe to look around |
+| `mobile.location.tapHint` | Tik op een cirkel in de plaat om een geluid te vangen. | Tap a circle in the picture to catch a sound. |
+| `mobile.location.slotHint` | Tik op een vakje om te luisteren. | Tap a slot to listen. |
+| `mobile.location.ejectSample` | {{name}} verwijderen | Remove {{name}} |
+| `mobile.location.recorderCount` | Recorder {{count}}/{{total}} | Recorder {{count}}/{{total}} |
+| `mobile.map.pickLocation` | Kies een locatie | Choose a location |
+| `mobile.map.locationsButton` | {{count}} locaties | {{count}} locations |
+| `mobile.map.listTitle` | Locaties | Locations |
+| `mobile.map.close` | Sluiten | Close |
+| `mobile.map.progress` | {{collected}} van {{total}} geluiden | {{collected}} of {{total}} sounds |
+| `mobile.praatplaat.instructionShort` | Tik op jouw plek op de plaat | Tap your spot on the picture |
+| `mobile.praatplaat.chosen` | Je plek is gekozen. Tik ergens anders om te wisselen. | Your spot is chosen. Tap somewhere else to change it. |
+| `mobile.studio.allSounds` | Alle geluiden | All sounds |
+| `mobile.studio.sounds` | Geluiden | Sounds |
+| `mobile.studio.soundsCount` | {{count}} geluiden | {{count}} sounds |
+| `mobile.studio.tapTrackHint` | Tik op een spoor om {{name}} neer te zetten | Tap a track to place {{name}} |
+| `mobile.studio.sheetHint` | Tik op een geluid en daarna op een spoor. Slepen kan ook. | Tap a sound, then tap a track. Dragging works too. |
+| `mobile.studio.emptyHint` | Tik op een geluid en daarna op een spoor | Tap a sound, then tap a track |
+| `mobile.studio.stopPlacing` | Klaar met neerzetten | Done placing |
+| `mobile.studio.more` | Meer | More |
+| `mobile.studio.menuTitle` | Tijdlijn | Timeline |
+| `mobile.studio.longer` | 8 maten erbij | Add 8 bars |
+| `mobile.studio.shorter` | 8 maten eraf | Remove 8 bars |
+| `mobile.studio.measures` | {{maten}} maten | {{maten}} bars |
+| `mobile.studio.collapseSounds` | Geluiden inklappen | Hide sounds |
+| `mobile.studio.expandSounds` | Geluiden uitklappen | Show sounds |
+| `mobile.studio.collapseImage` | Beeld inklappen | Hide picture |
+| `mobile.studio.expandImage` | Beeld uitklappen | Show picture |
+| `mobile.studio.enlargeImage` | Beeld groot | Large picture |
+| `mobile.studio.editSound` | Aanpassen | Edit |
+| `mobile.studio.toStageShort` | Podium | Stage |
+| `mobile.studio.clipBar` | Clip bewerken | Edit clip |
+| `mobile.studio.trim` | Inkorten | Trim |
+| `mobile.studio.effects` | Vervormen | Effects |
+| `mobile.studio.volume` | Volume | Volume |
+| `mobile.studio.copy` | Kopie | Copy |
+| `mobile.studio.copyLong` | Kopie maken | Make a copy |
+| `mobile.studio.delete` | Weg | Remove |
+| `mobile.studio.deleteLong` | Weghalen | Remove |
+| `mobile.studio.label` | Naam geven | Name it |
+| `mobile.studio.pattern` | Patroon bewerken | Edit pattern |
+| `mobile.studio.closeClip` | Clip loslaten | Deselect clip |
+| `mobile.studio.placed` | {{name}} staat op spoor {{track}} | {{name}} is on track {{track}} |
+| `mobile.studio.noRoom` | Daar is geen plek. Tik op een ander stukje. | No room there. Tap another spot. |
+| `mobile.sequencer.rotateTip` | Draai je telefoon: dan zie je het hele ritme. | Turn your phone to see the whole rhythm. |
+| `mobile.sequencer.rotateTipMelody` | Draai je telefoon: dan zie je meer tellen. | Turn your phone to see more beats. |
+| `mobile.sequencer.closeTip` | Tip sluiten | Close tip |
+| `mobile.sequencer.page` | Tel {{from}}–{{to}} | Beats {{from}}–{{to}} |
+| `mobile.sequencer.pages` | Welke tellen zie je | Which beats you see |
+| `mobile.sequencer.more` | Meer | More |
+| `mobile.sequencer.settings` | Instellingen voor {{name}} | Settings for {{name}} |
+| `mobile.sequencer.emptyTrack` | Leeg spoor | Empty track |
+| `mobile.sequencer.tapNameHint` | Tik op de naam van een geluid voor inkorten, volume en uitklinken of afkappen. | Tap the name of a sound to trim it, change the volume or choose ring out or cut off. |
+| `mobile.sequencer.rename` | Naam wijzigen | Rename |
+| `mobile.sequencer.length` | Lengte | Length |
+| `mobile.sequencer.muted` | gedempt | muted |
+| `mobile.fx.fadeHint` | Sleep de randen van de golf voor fade in en fade out. | Drag the edges of the wave for fade in and fade out. |
+| `mobile.presentation.compliment` | Compliment | Compliment |
+| `mobile.presentation.previous` | Vorige soundscape | Previous soundscape |
+| `mobile.presentation.next` | Volgende soundscape | Next soundscape |
+| `mobile.presentation.closePanel` | Paneel sluiten | Close panel |
+| `mobile.presentation.feedbackTitle` | Feedback geven | Give feedback |
+| `mobile.stage.enlarge` | Beeld vergroten | Enlarge image |
+| `mobile.stage.scene` | Scène {{n}} | Scene {{n}} |
+| `mobile.stage.swipeHint` | Veeg over het beeld om naar een andere scène te gaan | Swipe across the image to go to another scene |

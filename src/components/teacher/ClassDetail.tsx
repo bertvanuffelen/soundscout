@@ -18,6 +18,7 @@ import { useClasses, type TeacherClass } from '../../hooks/useClasses';
 import { useSubmissions, getReviewStatus } from '../../hooks/useSubmissions';
 import type { Submission } from '../../hooks/useSubmissions';
 import { useClassAssignment } from '../../hooks/useClassAssignment';
+import { PreviousLessonModal } from './PreviousLessonModal';
 import { submissionMatchesAssignment, fetchSpotSettings } from '../../lib/assignments';
 import type { SpotSetting } from '../../lib/assignments';
 import { hiddenSpotIdsFor, spotsHiddenForPraatplaat } from '../../utils/spotVisibility';
@@ -77,6 +78,7 @@ export function ClassDetail({ classData, onBack, onOpenWizard, initialTab = null
     activatePraatplaat,
     activateStoryboard,
     activateFree,
+    reuse,
     deactivate: deactivateAssignment,
     removeFromHistory,
     refetch: refetchAssignment,
@@ -118,6 +120,7 @@ export function ClassDetail({ classData, onBack, onOpenWizard, initialTab = null
   const [deletingClass, setDeletingClass] = useState(false);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [reuseRow, setReuseRow] = useState<ClassAssignmentRow | null>(null);
+  const [reuseChoice, setReuseChoice] = useState<{ row: ClassAssignmentRow; count: number } | null>(null);
   const [removeRow, setRemoveRow] = useState<ClassAssignmentRow | null>(null);
   const [removing, setRemoving] = useState(false);
   const [viewingPraatplaat, setViewingPraatplaat] = useState<PraatplaatRow | null>(null);
@@ -260,9 +263,11 @@ export function ClassDetail({ classData, onBack, onOpenWizard, initialTab = null
     }
   }, [submitted]);
 
-  const runReuse = useCallback(async (row: ClassAssignmentRow) => {
+  const runReuse = useCallback(async (row: ClassAssignmentRow, newLesson = false) => {
     try {
-      if (row.type === 'template' && row.templateId) await activateTemplate(row.templateId);
+      // Vóór migratie 052 bestaat dit niet: dan activeren op bron, zoals altijd
+      if (await reuse(row.id, newLesson)) { /* klaar */ }
+      else if (row.type === 'template' && row.templateId) await activateTemplate(row.templateId);
       else if (row.type === 'praatplaat' && row.praatplaatId) await activatePraatplaat(row.praatplaatId);
       else if (row.type === 'storyboard' && row.storyboardRef) await activateStoryboard(row.storyboardRef);
       else if (row.type === 'free' && row.freeThemeId) await activateFree(row.freeThemeId);
@@ -271,12 +276,16 @@ export function ClassDetail({ classData, onBack, onOpenWizard, initialTab = null
     } catch (err) {
       logger.error('Opnieuw gebruiken mislukt:', err);
     }
-  }, [activateTemplate, activatePraatplaat, activateStoryboard, activateFree]);
+  }, [reuse, activateTemplate, activatePraatplaat, activateStoryboard, activateFree]);
 
   const handleReuse = useCallback((row: ClassAssignmentRow) => {
-    if (activeAssignment) setReuseRow(row);
+    // Er is al werk bij deze les: verder gaan of opnieuw beginnen? Alleen als de
+    // database lessen uit elkaar houdt (migratie 052).
+    const work = submitted.filter((s) => submissionMatchesAssignment(s, row));
+    if (work.some((s) => s.class_assignment_id !== undefined)) setReuseChoice({ row, count: work.length });
+    else if (activeAssignment) setReuseRow(row);
     else void runReuse(row);
-  }, [activeAssignment, runReuse]);
+  }, [activeAssignment, runReuse, submitted]);
 
   // --- Klas verwijderen ---
   const handleDeleteClass = async () => {
@@ -691,6 +700,15 @@ export function ClassDetail({ classData, onBack, onOpenWizard, initialTab = null
           </Button>
         </div>
       </Modal>
+
+      {/* Opnieuw gebruiken terwijl er al werk bij die les staat */}
+      <PreviousLessonModal
+        previous={reuseChoice && { activatedAt: reuseChoice.row.activatedAt, submissionCount: reuseChoice.count }}
+        className={classData.name}
+        replaces={activeAssignment?.assignmentName}
+        onChoose={(newLesson) => { const row = reuseChoice?.row; setReuseChoice(null); if (row) void runReuse(row, newLesson); }}
+        onClose={() => setReuseChoice(null)}
+      />
 
       {/* Uit de lijst halen — leerlingwerk blijft bewaard */}
       <Modal isOpen={!!removeRow} onClose={() => setRemoveRow(null)} title={t('assignments.historyDeleteTitle')} size="sm">

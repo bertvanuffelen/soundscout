@@ -10,7 +10,7 @@
  * Beleid (24-7, besluit Bert):
  * - Online bewaarcode (leerling, geen klas): 60 dagen inactiviteit.
  * - Deellinks & klasalbums: 30 dagen.
- * - Docent-inzendingen (leerlingwerk mét voornaam): 1 schooljaar (365 dagen)
+ * - Docent-inzendingen (leerlingwerk met schuilnaam): 1 jaar (365 dagen)
  *   na laatste activiteit. Alleen de inzending wordt verwijderd — de klas,
  *   opdracht en code blijven bestaan.
  */

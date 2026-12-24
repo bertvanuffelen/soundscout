@@ -63,6 +63,9 @@ test('Hoe werkt het? opent de uitleg', async ({ page }) => {
 test('hulp of bug melden opent het feedbackvenster', async ({ page }) => {
   await page.getByRole('button', { name: 'Hulp nodig of bug melden?' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  // Leerlingversie: geen mailveld, wel de regel over namen
+  await expect(page.getByText('Schrijf geen namen op.')).toBeVisible();
+  await expect(page.locator('input[type="email"]')).toHaveCount(0);
 });
 
 test('Privacy opent het privacyvenster', async ({ page }) => {

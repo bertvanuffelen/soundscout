@@ -33,6 +33,8 @@ export interface Submission {
   assignment_ref?: string | null;
   /** Legacy praatplaat-koppeling (migratie 005); nieuwe flow zet assignment_id */
   praatplaat_id?: string | null;
+  /** De les waar dit werk bij hoort (migratie 052); ontbreekt op oudere databases */
+  class_assignment_id?: string | null;
   assignment_type?: 'template' | 'praatplaat' | 'storyboard' | 'free' | null;
   /** Formeel ingeleverd-stempel (migratie 026). Sinds v2 heeft élke
    *  klas-inzending een save_code, dus dít onderscheidt ingeleverd van WIP. */

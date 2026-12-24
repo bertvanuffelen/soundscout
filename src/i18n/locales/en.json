@@ -1,4 +1,8 @@
 {
+  "brand": {
+    "tagline": "In SoundScout, children are the composers: they decide what a world sounds like.",
+    "explainer": "Children collect sounds on an illustrated map, arrange them on a timeline and play their soundscape to the class."
+  },
   "app": {
     "title": "SoundScout"
   },
@@ -583,7 +587,9 @@
       "notFound": "This class code doesn't exist, or the class has no assignment right now. Check the digits or ask your teacher.",
       "praatplaat": "This class is working with a sound map. Go back to the start, choose 'I have a code' and type the class code there.",
       "error": "That didn't work. Check your internet and try again.",
-      "button": "Hand in"
+      "button": "Hand in",
+      "buttonAnyway": "Hand in anyway",
+      "assignment": "Assignment: {{name}}"
     },
     "teacher": {
       "label": "Teacher",
@@ -701,6 +707,8 @@
     "descriptionLabel": "Describe your problem",
     "descriptionPlaceholder": "Tell us what's going wrong...",
     "descriptionHint": "At least 10 characters",
+    "noNamesStudent": "Do not write any names.",
+    "noNamesTeacher": "Please don't include pupils' names in your message.",
     "emailLabel": "Email (optional)",
     "emailPlaceholder": "For follow-up questions",
     "submitError": "Report error",
@@ -815,6 +823,15 @@
     "reactivate": "Activate",
     "historyView": "View submissions ({{count}})",
     "historyViewEmpty": "No submissions for this assignment yet",
+    "previousLesson": {
+      "title": "This lesson has been done before",
+      "body_one": "{{className}} did this lesson on {{date}}. {{count}} soundscape was handed in.",
+      "body_other": "{{className}} did this lesson on {{date}}. {{count}} soundscapes were handed in.",
+      "new": "New lesson",
+      "newHint": "Start fresh. The earlier work stays separate in the class history.",
+      "resume": "Continue the previous one",
+      "resumeHint": "New work is added to the earlier work."
+    },
     "replaceConfirmTitle": "Replace assignment?",
     "replaceConfirmBody": "The class is currently working on \"{{name}}\". Choosing a new assignment replaces it — students will then work on the new one. Earlier submissions are kept.",
     "replaceConfirmButton": "Choose new assignment",
@@ -1630,7 +1647,7 @@
         "submissions": {
           "title": "Reviewing submissions",
           "content": [
-            "In the class, '2 · During the lesson' shows all compositions students have saved or handed in for your class, newest first. Each tile shows the student's name and how long ago the work came in.",
+            "In the class, '2 · During the lesson' shows all compositions students have saved or handed in for your class, newest first. Each tile shows the student's nickname and how long ago the work came in.",
             {
               "type": "heading",
               "text": "Tabs"
@@ -1666,7 +1683,7 @@
               "type": "heading",
               "text": "Expiry"
             },
-            "Soundscapes with a save code outside class automatically expire after 60 days of inactivity. If a student continues working, the counter resets. Work handed in in class follows the one-school-year retention.",
+            "Soundscapes with a save code outside class automatically expire after 60 days of inactivity. If a student continues working, the counter resets. Work handed in in class is deleted automatically one year after the last change.",
             {
               "type": "heading",
               "text": "Student codes (optional)"
@@ -1840,7 +1857,7 @@
       "confirmPasswordLabel": "Confirm password",
       "confirmPasswordPlaceholder": "Repeat your password",
       "submit": "Create account",
-      "privacyNote": "We only keep your email address and name for your account. Need a data processing agreement for your school? Email hello@soundscout.nl.",
+      "privacyNote": "We keep your email address and name for your account. Students see your name with an assignment you make yourself. Need a data processing agreement for your school? Email hello@soundscout.nl.",
       "submitLoading": "Creating account...",
       "hasAccount": "Already have an account?",
       "loginLink": "Log in here",
@@ -1955,8 +1972,8 @@
       "tabWip": "In progress ({{count}})",
       "wipDescription": "These students are working on a composition and entered your class code when saving online. They haven't officially submitted yet.",
       "newCount": "{{count}} new",
-      "retentionWarning_one": "Note: {{count}} submission from this class will be deleted automatically from {{date}} (kept for one school year after the last activity). Export or share any work you want to keep.",
-      "retentionWarning_other": "Note: {{count}} submissions from this class will be deleted automatically from {{date}} (kept for one school year after the last activity). Export or share any work you want to keep."
+      "retentionWarning_one": "Note: {{count}} submission from this class will be deleted automatically from {{date}} (one year after the last change). Export or share any work you want to keep.",
+      "retentionWarning_other": "Note: {{count}} submissions from this class will be deleted automatically from {{date}} (one year after the last change). Export or share any work you want to keep."
     },
     "presentation": {
       "title": "Presentation mode",
@@ -2569,11 +2586,11 @@
     "title": "Privacy & data",
     "button": "Privacy",
     "dataTitle": "How SoundScout handles your data",
-    "dataText": "You don't need an account. Your soundscape is stored on your own device (in the browser). If you save it online with a save code, it is stored on our server in the EU, with an automatic nickname. After 60 days without use it is deleted automatically. Anyone who has your save code or link can open and change your soundscape, so only share it at home.",
+    "dataText": "You don't need an account. Your soundscape is stored on your own device (in the browser). If you save it online with a save code, it is stored on our server in the EU, with an automatic nickname. It is deleted automatically 60 days after the last change. Anyone who has your save code or link can open and change your soundscape, so only share it at home.",
     "classCodeTitle": "Class code & teacher",
-    "classCodeText": "With a class code you hand in your soundscape to your teacher. You get a random alias, like 'Singing Seal'. If you type a name yourself, use only your first name. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is. Do you have a student code from your teacher? Then you always have the same alias and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes with aliases. Submitted work is kept for at most one school year and then deleted automatically. The school is responsible for this data; SoundScout processes it on behalf of the school.",
+    "classCodeText": "With a class code you hand in your soundscape to your teacher. You get a random alias, like 'Singing Seal'. The app does not ask for your name. Don't put your last name in the title. Your teacher listens to your soundscape and can give feedback. Classmates who give stars don't see whose it is, and you don't see who gave the stars. Your teacher does see that, by alias. Do you have a student code from your teacher? Then you always have the same alias and can keep working on any device. The card with your code is as personal as a password: keep it safe and don't share your code. If your teacher shares a class album, anyone with that link can listen to the soundscapes with aliases. Submitted work is deleted automatically one year after the last change. The school is responsible for this data; SoundScout processes it on behalf of the school.",
     "cookiesTitle": "Cookies, tracking and other parties",
-    "cookiesText": "SoundScout uses no cookies, no tracking and no ads. We only count anonymously how often the app is used (daily totals, without personal data); the 'Do Not Track' setting is respected. On your device we only store your soundscapes, your language choice, your save codes and the work you are doing now (at most 12 hours). On a shared computer, \"I'm done\" removes your work. Online storage runs on Supabase (servers in Ireland) and the website is hosted by Strato (Germany). If you open the explainer videos, they come from YouTube.",
+    "cookiesText": "SoundScout uses no cookies, no tracking and no ads. We only count anonymously how often the app is used (daily totals, without personal data); the 'Do Not Track' setting is respected. On your device we only store your soundscapes, your language choice, your codes, small settings, files of the app itself (so it also works offline) and the work you are doing now (at most 12 hours). On a shared computer, \"I'm done\" removes the soundscape you were working on. Online storage runs on Supabase (servers in Ireland) and the website is hosted by Strato (Germany). On pages with explainer videos, the preview images and the videos come from YouTube. If you send us a message with the form, it goes through EmailJS (servers in the United States).",
     "fullLink": "Read the full privacy statement",
     "contact": "Questions about privacy? Contact us at <mail>hello@soundscout.nl</mail>."
   },
@@ -2645,7 +2662,7 @@
     "hero": {
       "eyebrow": "A composition tool for primary education",
       "title": "SoundScout",
-      "subtitle": "A classroom environment where pupils collect sounds and compose together. Pick the form that fits each assignment: free experimenting, with a sound map, with a storyboard, or with an assignment you build yourself. You share a class code, they start right away.",
+      "subtitle": "You share a class code, they start right away.",
       "ctaDashboard": "Go to dashboard",
       "ctaLogin": "Log in or create a free account",
       "ctaDemo": "Watch the demo",
@@ -2714,8 +2731,22 @@
       "pill3": "56 · capturing and designing"
     },
     "workshops": {
-      "text": "Want to introduce SoundScout to your team? Bert runs workshops for teaching teams and teacher-training colleges.",
-      "cta": "See the workshops"
+      "title": "Prefer to start together?",
+      "intro": "You can get started today, for free. Would you like help the first time? <name>Bert van Uffelen</name>, music teacher and maker of SoundScout, can come to your school.",
+      "class": {
+        "title": "For your class",
+        "meta": "Soundhunters · 60 minutes · ages 8 to 12",
+        "text": "Bert teaches the lesson while you watch. Your pupils collect sounds and turn them into a soundscape of their own.",
+        "cta": "View Soundhunters"
+      },
+      "team": {
+        "title": "For your team",
+        "meta": "Custom · at your school",
+        "text": "From a short team session to a full study day on music and technology. Mention that you want to work with SoundScout and you will decide on the content together with Bert.",
+        "cta": "View custom training"
+      },
+      "site": "The workshops are on bertvanuffelen.nl.",
+      "newTab": "opens in a new tab"
     },
     "trust": {
       "noAccounts": "No student accounts needed",
@@ -2770,8 +2801,8 @@
           "a": "No. Students use their teacher's class code and automatically receive a personal save code when they submit. No account, email address or password is required. If you want a child to keep working on any device with the same nickname, you can optionally set up student codes (for example ABC-1234); you write the real name on the paper card only, never in SoundScout."
         },
         "avg": {
-          "q": "Is SoundScout GDPR-compliant?",
-          "a": "SoundScout is built to store as little as possible. Children have no account, no e-mail address and no password. When they hand in work with a class code, they get an alias automatically. When saving or sharing, a child can type a name; this is optional. We recommend a first name or the alias. No cookies, no tracking, no ads. Submitted work is deleted automatically after one school year. The school remains responsible for student data and SoundScout is the processor; a data processing agreement is available on request via hello@soundscout.nl. Everything is in the privacy statement at soundscout.nl/privacy."
+          "q": "What about privacy and the GDPR?",
+          "a": "SoundScout is built to store as little as possible. Children have no account, no e-mail address and no password. When they hand in, save or share work, they get an alias automatically; the app does not ask a child for a name. No cookies, no tracking, no ads. Submitted work is deleted automatically one year after the last change. The school remains responsible for student data and SoundScout is the processor; a data processing agreement is available on request via hello@soundscout.nl. Everything is in the privacy statement at soundscout.nl/privacy."
         },
         "devices": {
           "q": "Does SoundScout work on Chromebooks, iPads and the whiteboard?",
@@ -2820,6 +2851,7 @@
       "link": "Read how we handle data"
     },
     "footer": {
+      "workshops": "Workshops",
       "privacy": "Privacy",
       "guide": "For teachers",
       "contact": "Contact",
@@ -3005,7 +3037,7 @@
   "about": {
     "hero": {
       "title": "About SoundScout",
-      "intro": "SoundScout is a free classroom environment where pupils collect sounds together and turn them into music. This page tells you who makes it, why it exists, and how to reach someone when something goes wrong."
+      "intro": "This page tells you who makes it, why it exists, and how to reach someone when something goes wrong."
     },
     "maker": {
       "title": "Who makes SoundScout",

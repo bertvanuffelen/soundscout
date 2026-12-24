@@ -12,10 +12,12 @@ import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Send } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
-import type { ActiveAssignment } from '../../lib/assignments';
+import { activeAssignmentName, type ActiveAssignment } from '../../lib/assignments';
 
 interface JoinClassModalProps {
   isOpen: boolean;
+  /** Verhaal waar deze soundscape bij gemaakt is (null = zonder verhaal) */
+  storyboardId: string | null;
   onClose: () => void;
   /** Klas gevonden en gekozen: zet de sessie en lever in */
   onJoin: (classCode: string, assignment: ActiveAssignment) => void;
@@ -27,7 +29,7 @@ type Lookup =
   | { state: 'found'; assignment: ActiveAssignment }
   | { state: 'error'; message: string };
 
-export function JoinClassModal({ isOpen, onClose, onJoin }: JoinClassModalProps) {
+export function JoinClassModal({ isOpen, storyboardId, onClose, onJoin }: JoinClassModalProps) {
   const { t } = useTranslation();
   const [code, setCode] = useState('');
   const [lookup, setLookup] = useState<Lookup>({ state: 'idle' });
@@ -63,6 +65,10 @@ export function JoinClassModal({ isOpen, onClose, onJoin }: JoinClassModalProps)
     onClose();
   };
 
+  // Werk dat niet bij het verhaal van de klas is gemaakt: mag, maar niet ongemerkt
+  const otherStory = lookup.state === 'found' && lookup.assignment.type === 'storyboard'
+    && lookup.assignment.storyboard?.ref !== storyboardId;
+
   return (
     <Modal isOpen={isOpen} onClose={handleClose} title={t('podium.join.title')} size="sm">
       <div className="flex flex-col gap-3">
@@ -85,6 +91,11 @@ export function JoinClassModal({ isOpen, onClose, onJoin }: JoinClassModalProps)
             {t('podium.join.found', { className: lookup.assignment.className })}
           </p>
         )}
+        {lookup.state === 'found' && (
+          <p className="text-sm font-semibold text-text-main text-center">
+            {t('podium.join.assignment', { name: activeAssignmentName(lookup.assignment) })}
+          </p>
+        )}
         {lookup.state === 'error' && <p role="alert" className="text-sm text-error-600 text-center">{lookup.message}</p>}
         <Button
           variant="primary"
@@ -98,7 +109,7 @@ export function JoinClassModal({ isOpen, onClose, onJoin }: JoinClassModalProps)
           }}
         >
           <Send className="w-5 h-5 mr-2" aria-hidden="true" />
-          {t('podium.join.button')}
+          {t(otherStory ? 'podium.join.buttonAnyway' : 'podium.join.button')}
         </Button>
         <Button variant="ghost" onClick={handleClose} className="w-full md:text-text-main md:hover:bg-neutral-100 text-text-main">
           {t('common.cancel')}

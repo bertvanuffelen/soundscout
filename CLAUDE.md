@@ -80,7 +80,7 @@ Eight independent stores in `src/stores/`:
 | Service | Responsibility |
 |---|---|
 | `AudioService.ts` | Tone.js audio engine — sample loading (parallel with retry), playback scheduling, seek, ambient audio, waveform cache |
-| `StorageService.ts` | Local storage, synchronous API. Compositions (max 10, `MAX_LOCAL_COMPOSITIONS`) live in IndexedDB via `compositionStore.ts` (Dexie; in-memory cache + write-through, localStorage as backup/fallback — see `docs/v2/LOCAL-STORAGE.md`); library, preferences and codes stay in localStorage. Detects `QuotaExceededError` via `isQuotaExceeded()` helper; exposes `lastSaveError` for UI feedback |
+| `StorageService.ts` | Local storage, synchronous API. Compositions (max 40, `MAX_LOCAL_COMPOSITIONS`; above that, copies that are also online go first: `utils/localCompositionLimit.ts`) live in IndexedDB via `compositionStore.ts` (Dexie; in-memory cache + write-through, localStorage as backup/fallback — see `docs/v2/LOCAL-STORAGE.md`); library, preferences and codes stay in localStorage. Detects `QuotaExceededError` via `isQuotaExceeded()` helper; exposes `lastSaveError` for UI feedback |
 
 ### Audio Engine — Key Architecture
 
@@ -103,6 +103,8 @@ AudioService (singleton)
 **On-demand fire-and-forget architecture (PERF-1, 2026-04-22)**: Replaced 170+ permanent `Tone.Player` nodes with on-demand players created per clip event. Root cause of audio dropouts: each Player creates a permanent GainNode; 170+ GainNodes exceeded the 2.9ms render quantum budget (128 samples @ 44.1kHz). Now: `ToneAudioBuffer` stores sample data (zero audio graph footprint), `createOnDemandPlayer()` creates a fresh Player from the buffer at event time, routes through trackBus, and auto-disposes via `onstop` callback. `activeSources` Set tracks all live players. On pause: all activeSources are disposed, Part stays valid. On resume: Part callback + `startActiveClips()` create fresh players. See `docs/audio/archief/PLAN-AUDIO-REFACTOR.md` for full design rationale and implementation log.
 
 **Playback flow**: `scheduleTimeline()` creates a `Tone.Part` with all clip events (each carrying `trackIndex` + `effects` config) → `play(fromBeat)` starts transport. Part callback calls `createOnDemandPlayer()` per event. For seek (fromBeat > 0), a **hybrid approach** is used: clips already active at the seek position are started directly via `startActiveClips()` (which also creates on-demand players), while future clips play via `Tone.Part`.
+
+**Stille staart (muziek korter dan het verhaal)**: na `scheduleTimeline()` geven het podium (`StageVisual`) en `useCompositionPlayback` (optie `storyboardImageCount`; digibord, delen, klasgenoten) de starttellen van de beelden door met `audioService.setStoryboardImages()`. Beelden die pas ná het hoorbare einde komen, blijven elk `SILENT_IMAGE_SECONDS` (3 s) staan; daarna pas auto-stop en `onEnded` (doorspelen). De motor telt door, maar `getAudibleBeat()`/`getCurrentBeat()` geven dan de starttel van het beeld dat je ziet. Pure rekenregels in `src/utils/storytelling.ts`. Niet bij een loop en niet in de studio. De **video-export** gebruikt dezelfde regels (`playbackEndBeat` in `audioEvents.ts`, `buildSilentTail`, `computeImageTimeline(…, tail)`) en duurt dus even lang als het podium.
 
 **Track bus submix**: `Tone.Gain` buses (grow-only, één per track — `ensureTrackBuses(count)` groeit mee met `tracks.length` tot max 12) + 1 `Tone.Volume` master → Destination. Buses handle mute + solo (gain 0 or 1; `setSoloTrack` past gains live toe zonder reschedule). Track + clip volume is baked into per-clip on-demand players. Total permanent nodes: ~9 (vs 170+ before refactor).
 
@@ -131,7 +133,7 @@ AudioService (singleton)
 - **Primary**: WebCodecs + Mediabunny → MP4 (H.264 + AAC). Uses `CanvasSource` + `AudioBufferSource`.
 - **Fallback**: MediaRecorder → WebM (VP8 + Opus). Real-time rendering.
 - Engine detection tries H.264 profiles in order: Main (`avc1.4d0028`) → High (`avc1.640028`) → Baseline (`avc1.42001f`), with hardware-first then software-fallback for each. Not all GPUs support Baseline encoding despite it being the most compatible for playback.
-- Video duration = `Math.max(audioDuration, timelineDuration)` so silent storyboard sections are fully rendered.
+- Video duration = what the stage plays: audible end + 0.5s, or, when images are still to come, audible end + 3s per remaining image (see **Stille staart**). No music at all: the full timeline.
 - `useVideoExport` hook provides React interface (mirrors `useAudioExport` pattern).
 - Settings: 1920×1080, 4 Mbps video, 128 kbps audio, 30 fps, 0.5s crossfade between images.
 
@@ -277,7 +279,9 @@ A teacher activates **one active assignment per class**; students enter the 4-di
 
 **Plekken tonen / raad-de-plek** (migration 047): `class_assignments.show_spots` (default TRUE). Off = the teacher's presentation shows the praatplaat without markers and the soundscapes as a list beside it; the teacher reveals with "Toon plek" (current soundscape) or "Alle plekken" (session state in `PresentationSurface`, prop `hiddenSpotIds`; pure logic in `src/utils/spotVisibility.ts`). Set in wizard step 2 (`WizardSettings.showSpots`, applied after activation in `wizardActivation`) and live in `LiveAssignmentSettings` (`fetchShowSpots`/`updateShowSpots`; hidden when the column is missing). One rule for every screen: when off, the spot shows nowhere until revealed — board, per-item visual, `SubmissionPlayer`, `FeedbackWorklist`, peer review (via `ClassSession.showSpots`, no reveal) and the public board/album (the RPCs then leave the positions out server-side). The pupil's own screens keep their own spot. Lesson cards carry the preset: `lesson_cards.show_spots` + `lesson_cards.duration_label`, applied by `activate_lesson_card`. Built-in `sinterklaas` (migration 048) uses it; its image is the single `v_image` constant in 048 (kept equal to `scripts/les-pages-data.json` by `sinterklaasLessonCard.test.ts`). DB tests: `supabase/tests/047`; browser test: `e2e/raad-de-plek.spec.ts`.
 
-Migrations for this subsystem: `006` class_assignments · `015` storyboard type · `016` opdrachtkaarten · `017` resume-model + praatplaat catalog · `018` `free` type · `019` lesson_cards + `activate_lesson_card` · `020` seed built-ins · `021` public `get_builtin_lesson_cards` · `022` system templates · `023` seed "Drum beat" system template · `024` derived assignment cards · `032` inline-card match on title+bullets (QA-7) · `033` duration_label · `034` praatplaat theme update-on-existing (D2/TR5) · `047` show_spots + lesson-card presets · `048` seed built-in `sinterklaas`.
+**Lessons kept apart** (migration 052): one `class_assignments` row = one lesson. The same source (template/image/storyboard/theme) can have several rows per class; `lesson_key` (`lc:<lesson card id>`, NULL = self-composed or pre-052) keeps lesson cards apart. `submissions.class_assignment_id` says which lesson the work belongs to; a trigger sets it from `composition_data.lessonId` (stripped again), else the active/latest lesson with that source, and never moves existing work. `submissionMatchesAssignment` compares that id and falls back to the source only when the column is absent (database before 052). Students carry `ClassSession.lessonId` (from `payload.lesson_id`). Before activating, the wizard calls `fetchPreviousLesson`; if work was handed in, `PreviousLessonModal` asks *Nieuwe les* / *Verder met de vorige* (also for "Opnieuw gebruiken" via `reuse_assignment`). Send `p_new_lesson` only when true: the app must keep working without 052. Album and peer review show one lesson only. Every activation stamps `activated_at` with `next_lesson_time(class)` (after locking the class row), never `NOW()`: "the latest lesson" must not depend on ties or on waiting for the lock. Work mixed before 052 stays mixed. Rollback: `supabase/rollbacks/052_…`; tests: `supabase/tests/052`, `e2e/separate-lessons.spec.ts`.
+
+Migrations for this subsystem: `006` class_assignments · `015` storyboard type · `016` opdrachtkaarten · `017` resume-model + praatplaat catalog · `018` `free` type · `019` lesson_cards + `activate_lesson_card` · `020` seed built-ins · `021` public `get_builtin_lesson_cards` · `022` system templates · `023` seed "Drum beat" system template · `024` derived assignment cards · `032` inline-card match on title+bullets (QA-7) · `033` duration_label · `034` praatplaat theme update-on-existing (D2/TR5) · `047` show_spots + lesson-card presets · `048` seed built-in `sinterklaas` · `051` `load_saved_composition` also returns the assignment (type/id/ref/name) · `052` lessons kept apart (`lesson_key`, `class_assignment_id`).
 
 ### Feedback (docent + peer)
 
@@ -329,6 +333,8 @@ Students can save compositions online with a 6-character save code. On another d
 **Database**: Reuses `submissions` table with additional columns: `save_code`, `save_secret`, `last_updated_at`, `student_email`. Migration: `supabase/migrations/004_save_codes.sql`.
 
 **RPC functions**: `save_composition_online`, `update_saved_composition`, `load_saved_composition`, `claim_saved_composition`. All rate-limited.
+
+**Work from an earlier assignment**: a submission never moves to another assignment. Reopened work keeps its own assignment (`classSessionForSavedWork`, needs migration 051; without it the current assignment is used), and the podium button and message then name that assignment instead of the class.
 
 **Client flow**: `SaveOnlineModal` (Stage) → `saveCompositionOnline()` → code displayed. `ShareCodeInput` (Start) → 6-char detected → `loadSavedComposition()` → `claimSavedComposition()` → `initializeFromSavedComposition()` → studio.
 
@@ -470,7 +476,7 @@ VITE_EMAILJS_SERVICE_ID=service_xxx    # Feedback system
 VITE_EMAILJS_TEMPLATE_ID=template_xxx
 VITE_EMAILJS_PUBLIC_KEY=xxx
 VITE_SUPABASE_URL=xxx                  # Teacher dashboard
-VITE_SUPABASE_ANON_KEY=xxx
+VITE_SUPABASE_ANON_KEY=xxx             # Publieke sleutel, oud (eyJ) of nieuw (sb_publishable_); headers via src/lib/supabaseKey.ts
 VITE_ADMIN_EMAILS=xxx@example.com      # Comma-separated; these teacher accounts see the "Statistieken" button (UsageStatsPanel on usage_stats, migration 025) in the dashboard header
 ```
 

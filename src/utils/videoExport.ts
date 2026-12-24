@@ -14,7 +14,10 @@
 
 import type { Track, Sample, Section, Storyboard } from '../types';
 import { DEFAULT_BPM } from '../constants/config';
-import { beatsToSeconds } from './audio';
+import { beatsToSeconds, secondsToBeats } from './audio';
+import { buildSilentTail, imageStartBeats, silentTailEnd, SILENT_IMAGE_SECONDS } from './storytelling';
+import { generateClipEvents, playbackEndBeat } from '../services/audioEvents';
+import { isSynthSampleId } from '../services/synthVoice';
 import { preloadBuffers, renderOffline, calculateTimelineDuration, findMissingSampleIds, ensureBakedBuffers, validateOrCapture } from './audioExport';
 import { preloadImages, computeImageTimeline } from './canvasFrameRenderer';
 import { detectBestEngine } from './videoExportEngines';
@@ -110,11 +113,7 @@ export async function exportToVideo(
   onProgress?.(2);
 
   // --- Fase 2: Audio renderen (2–25%) ---
-  // Video-duur = maximum van audio-duur en volledige timeline-duur.
-  // Zo wordt het storyboard volledig getoond, ook als de laatste secties stil zijn.
   const audioDuration = calculateTimelineDuration(tracks, samples, bpm, soloTrackIndex, sequences);
-  const timelineDuration = beatsToSeconds(totalBeats, bpm) + 0.5;
-  const duration = Math.max(audioDuration, timelineDuration);
 
   if (audioDuration <= 0.5 && storyboard.images.length === 0) {
     throw new Error(i18n.t('stage.videoNoContent'));
@@ -126,6 +125,23 @@ export async function exportToVideo(
   });
   // Ontbrekende geluiden zichtbaar maken i.p.v. stil weglaten (exports-audit #1)
   const missingSampleIds = findMissingSampleIds(tracks, bufferMap, sequences);
+  // Video-duur = zo lang als het podium speelt, met dezelfde rekenregels:
+  // tot het hoorbare einde, plus de stille staart als er dan nog beelden komen.
+  // Solo telt hier net als op het podium niet mee. Zonder muziek: hele tijdlijn.
+  const endBeat = playbackEndBeat(generateClipEvents(tracks, samples, {
+    bpm,
+    sequences,
+    hasBuffer: (id) => isSynthSampleId(id) || bufferMap.has(id),
+  }));
+  const tail = buildSilentTail(
+    imageStartBeats(totalBeats, storyboard.images.length, sections),
+    endBeat,
+    secondsToBeats(SILENT_IMAGE_SECONDS, bpm),
+  );
+  const duration = tail
+    ? beatsToSeconds(silentTailEnd(tail), bpm)
+    : beatsToSeconds(endBeat > 0 ? endBeat : totalBeats, bpm) + 0.5;
+
   // Alle bakes vooraf (pitch, speed, reverse, tempo-stretch, melodie) —
   // video gebruikt dezelfde offline render
   await ensureBakedBuffers(tracks, samples, bufferMap, { bpm, sequences });
@@ -172,6 +188,7 @@ export async function exportToVideo(
     totalBeats,
     sections,
     bpm,
+    tail,
   );
 
   logger.info('[videoExport] Image timeline computed', {

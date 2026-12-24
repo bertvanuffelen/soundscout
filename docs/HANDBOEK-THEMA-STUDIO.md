@@ -2,7 +2,7 @@
 
 # Handboek Thema-studio
 
-*Gegenereerd op 2026-12-22 uit de drie SoundScout-skills. Dit is de leesversie voor Bert;
+*Gegenereerd op 2026-12-24 uit de drie SoundScout-skills. Dit is de leesversie voor Bert;
 Claude leest de skills zelf. Wijzig je iets, doe dat in `.claude/skills/` en draai
 `npm run handboek` — dan blijven beide gelijk.*
 
@@ -50,10 +50,12 @@ Claude leest de skills zelf. Wijzig je iets, doe dat in `.claude/skills/` en dra
 Jij bent creatieve partner én regisseur. Bert brainstormt, jij denkt inhoudelijk mee, laat
 de assets maken door de deelskills, en assembleert het pakket.
 
-**Drie ijzeren regels:**
+**Vier ijzeren regels:**
 1. **Jij keurt alleen áf, Bert keurt goed.** Elke fase eindigt met zijn akkoord.
 2. **Jij hoort geen audio.** Elke geluidskeuze loopt via zijn oren.
 3. **Elke fase heeft een gate.** Nooit doorstomen naar de volgende fase zonder akkoord.
+4. **Eén vraag per keer, met jouw suggestie** (Bert, 24-12-2026). Heb je meer vragen, stel ze
+   na elkaar en zeg er steeds bij wat volgens jou de sterkste keuze is, en waarom.
 
 #### De drie skills
 
@@ -77,12 +79,11 @@ eigen wereld, palet en muziek.
   (`/Users/bertvanuffelen/Documents/gebouwde-apps/SoundScout/`) met `themaplan.md`,
   `manifest.json`, `LOGBOEK.md`, `prompts/`, `raw/`, `kandidaten/`, `masters/`,
   `stijlanker/`, `geluiden/`, `package/`.
-- **Werk nooit alleen in een worktree aan beelden en geluiden.** In git staan alleen het
-  themaplan, het logboek, de prompts en de bronvermelding; `raw/`, `masters/` en
-  `geluiden/` niet. Een worktree verdwijnt met zijn chat, en bij Sinterklaas en Kerst stond
-  er zo ruim een gigabyte op één plek. Schrijf werkbestanden dus direct in de hoofdmap. Code
-  en manifest gaan wel via een branch en een PR. Verwijder of verplaats nooit materiaal
-  zonder Berts ja.
+- **Werk nooit alleen in een worktree aan beelden en geluiden.** Een worktree verdwijnt met
+  zijn chat, en deze map staat grotendeels niet in git. Bij Sinterklaas en Kerst stond zo
+  ruim een gigabyte op één plek. Schrijf werkbestanden dus direct in de hoofdmap en kopieer
+  ook wat Bert aanlevert (zoals Suno-stems in Downloads) hierheen. Code en manifest gaan wel
+  via een branch en een PR. Verwijder of verplaats nooit materiaal zonder Berts ja.
 - **Hervatten**: check bij de start of er al een `.thema-studio/*/themaplan.md` bestaat. Zo
   ja: vraag of Bert daarmee verder wil en lees themaplan + manifest om te bepalen in welke
   fase je zit. Zo nee: start fase A.
@@ -100,7 +101,7 @@ Vrije creatieve sessie: denk mee over verhaal, sfeer, locaties, praatplaat-idee�
 Bert nog geen onderwerp, doe dan 3 themavoorstellen met elk een one-liner, 4-5
 locatie-ideeën en 1-2 praatplaat-concepten.
 
-Sluit af met de intake-wizard (vragen één voor één, niet als formulier):
+Sluit af met de intake-wizard (vragen één voor één, elk met jouw suggestie; niet als formulier):
 1. **Onderwerp/omgeving** van het thema.
 2. **Doelgroep** (groep 1-8) en **drukte-niveau** (extreem druk / vol / medium — geldt voor
    álle platen; locaties zijn even vol als praatplaten). Het shot per beeld vraagt de
@@ -155,7 +156,8 @@ Eisen (details in [reference/datamodel-thema.md](#thema-studio--datamodel-thema)
   **F** (Freesound zoeken) · **H** (Higgsfield genereren — dieren en stemmen) ·
   **C** (checklist, incl. muziek via Suno).
 - Elke locatieplaat is een **vólle wemelscène (~20-30 acties)**: de samples zijn de
-  herkenbare sound-hotspots, aangevuld met ~15-20 on-theme klungel-gags zonder eigen sample.
+  herkenbare sound-hotspots, aangevuld met ~15-20 on-theme klungel-gags zonder eigen sample. Ook die gags zijn hoorbaar: geen
+  stille grappen, want dat geeft ruimte bij het zoeken naar geluiden.
   Schrijf per locatie die actielijst uit (sound-sources gemarkeerd).
 - Per praatplaat: category, availableFor, **20-30 activiteiten, elk sonificeerbaar met ≥1
   sample uit het thema** + 3-5 verborgen zoekdetails + shot-keuze.
@@ -228,6 +230,8 @@ mee terug naar fase E.
 > `docs/themes/{id}-BRONNEN.md` + CC BY-regels in `src/data/credits.ts` →
 > ontbrekende iconen in `src/utils/iconMap.tsx`.
 
+**Oude route (vóór V2), alleen ter naslag:**
+
 1. Schrijf zelf (geen script) de vier TS-bestanden en i18n-fragmenten vanuit
    templates/ (`templates/`) + manifest + gemeten durations. Conventies zijn hard: geneste
    i18n (`themes.{id}.*`), audio-pad `/audio/themes/{themeId}/{locationId}/{sampleId}.mp3` —
@@ -250,7 +254,7 @@ regels dus direct na zijn plaatsing, verschuif zo weinig mogelijk en meld wat je
 `/editor?location={locationId}` (het thema wordt er automatisch bij gevonden), sleept,
 klikt **Kopieer JSON** en plakt. De editor heeft een ▶-knop per hotspot om te horen welk
 geluid waar hangt. Uit die export neem je **uitsluitend `hotspots[].x/y`** per `sampleId`
-(regex-vervanging in `locations.ts`, ook in een eventuele worktree-kopie). De rest van de
+(in `public/themes/{themeId}/manifest.json`; vóór V2 was dat `locations.ts`). De rest van de
 export is onbetrouwbaar: `generateJson()` strípt de locatieprefix uit `audioUrl`
 (`haven/meeuwen.mp3` i.p.v. `haven/haven-meeuwen.mp3`), `backgroundImage` staat er als
 `.png` terwijl wij `.jpg` gebruiken, en de i18n-namen zijn kale ids. Controleer na de
@@ -290,16 +294,17 @@ Een thema is pas af als een docent het kan klaarzetten. Dat vraagt meer dan het 
    gaat mee en `sw.js` gaat als laatste.
 9. **Nameten** — vraag na de upload of het klaar is en meet dan op soundscout.nl: staat het
    thema in `/themes/index.json`, laden de beelden en geluiden, werkt de leskaart.
-10. **Open punten hardop** — bij elke livegang: de rechten op Suno-muziek (zolang
-    onbevestigd), wat er naar later is geschoven, en wat je niet hebt gecontroleerd.
+10. **Open punten hardop** — bij elke livegang: wat er naar later is geschoven, wat je niet
+    hebt gecontroleerd, en de rechten op Suno-muziek zolang Bert niet heeft bevestigd dat het
+    abonnement betaald was toen hij het nummer maakte.
 
 → **Gate: Bert doet de eindcontrole** (bij een traditie-thema ook de gevoeligheidscontrole)
 voordat `isPublic` op `true` gaat.
 
 #### Fase G — Vastleggen en lessen terugzetten (vaste slotstap)
 
-Dit hoort bij het thema, niet erna. Doe het zonder dat Bert erom vraagt, zodra het thema
-live is of de sessie stopt.
+Dit hoort bij het thema, niet erna. Begin er zelf over zodra het thema live is of de sessie
+stopt; wacht niet tot Bert erom vraagt.
 
 1. **Kennisdossier** — één regel onder `## Logboek` in
    `/Users/bertvanuffelen/Kennis/1_ZZP/soundscout/werkdocument.md`
@@ -309,7 +314,8 @@ live is of de sessie stopt.
    "fout" of "mislukt". Voor elke les die **ook voor een volgend thema geldt**: zet hem in
    de skill waar hij hoort (beeldvalkuil → `gotchas.md` van de beeld-skill, geluid →
    geluiden-skill, route of planning → deze skill). Wat alleen bij dit ene thema hoort,
-   blijft in het logboek.
+   blijft in het logboek. **Leg Bert eerst voor welke lessen je wilt opnemen**, en maak de
+   wijziging na zijn ja.
 3. **Controleer of de les er al staat** voordat je hem toevoegt, en schrijf hem als regel
    met de reden erbij, niet als verhaal. Haal weg wat niet meer klopt.
 4. **Handboek** — `npm run handboek` maakt `docs/HANDBOEK-THEMA-STUDIO.md` opnieuw. Nooit
@@ -701,7 +707,31 @@ mag — spel 'm dan letterlijk voor en verbied álle andere tekst:
 **Ook deze details krijgen vanzelf letters** (verbied ze met naam): windwijzers en
 kompasrozen (kompasletters), een uil ("HOOT"), een slaper ("ZZZ"), etiketten op flessen en
 zakken, de merknaam op een vleugel. En **gebruik geen (1), (2), (3) in een prompt**: de
-generator tekent de nummers als badges in beeld.
+generator tekent de nummers als badges in beeld. Schrijf "First sound source: …".
+
+**Alleen verbieden is niet genoeg.** Bij Sinterklaas kreeg de windwijzer twee keer
+kompasletters, de tweede keer mét een verbod in het negatief-blok. Beschrijf daarom hoe het
+er wél uitziet:
+- windwijzer: *"plain arrow arms, no compass letters"*
+- klok: *"a blank clock face, no digits"*; kalender en etiket: *"blank"*
+- antenne op een hoed (wordt een "1" of "i"): *"antenna sticking straight up out of the top"*
+
+#### Een mijter krijgt vanzelf een kruis
+
+*"Plain mitre with one gold band"* gaf een gouden kruis of een "1" op de voorkant. Schrijf:
+*"front PLAIN RED, ONE horizontal gold band along the bottom edge, NO vertical stripe, NO
+cross, NO symbol, antenna sticking straight up out of the top"*. Zoom er bij elk beeld op
+in. Dit geldt voor elke hoed of vlag waar een symbool op verwacht wordt.
+
+Een witte **baard** wordt snel een plooikraag. Beschrijf hem als *"a long beard of curled
+white ribbons hanging down under the screen"*.
+
+#### Kostuums: noem elk onderdeel, voor iedereen
+
+"In costume" geeft een deel van de robots alleen een baret, of niets. Noem alle onderdelen
+(baret met veer, kraag, pofpak) en zeg dat **elke** robot ze draagt, ook op de achtergrond.
+Vraag om veel verschillende kostuumkleuren. Groepen zoals een koor krijgen anders gewaden en
+grijze poppengezichten.
 
 #### "Elf" en andere mensachtige woorden geven mensengezichten
 
@@ -741,11 +771,17 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   plein, het plein in de werkplaats. Zonder scènebeeld was de kopie meteen weg.
 - **Voor een plattegrond ook geen locatiebeelden**: een personage dat in elke locatie staat,
   komt dan meerdere keren op de kaart (vijf kerstmannen).
+- **Ook geen vorige versie als referentie als je iets anders wilt.** Bij het
+  Sinterklaaspaleis gaf v4 als referentie bijna een kopie van v4, met dezelfde 14 kamers,
+  terwijl de prompt 23 kamers vroeg. Zonder referentie kwamen de 23 kamers er wel.
+- **Geen referentie met een personage dat niet in de nieuwe scène hoort.** De boot mét Sint
+  als referentie gaf een tweede Sint op de kaart.
 - **Geen referentie met de fout die je kwijt wilt.** De referentie wint van de prompt: de
   huidgezichten uit kasteel-v7 kwamen gewoon terug.
 - Gebruik **nooit een uitsnede uit een groepsbeeld** als referentie voor nieuw werk — daar
   zit al drift in, die je dan vermenigvuldigt. Alleen `reference/cast/{naam}.jpg` is een
-  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard).
+  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard, en bij een
+  hoofdrol het goedgekeurde kostuumportret van dit thema).
 - 2-3 gerichte referenties werkt beter dan 14 vage. Bij een groepsbeeld zijn alle 6
   cast-portretten wél juist — dat is bewezen (zie de groepsposters).
 - Bij een **gerichte edit** (`--edit-van`): beschrijf letterlijk dat de rest identiek blijft
@@ -753,11 +789,25 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   betrouwbaar voor labels en accessoires — zo zijn de Engelse titelvariant en Ziggy's
   hoofddoek gemaakt.
 
+#### Drukte komt uit een nieuw beeld, niet uit een edit
+
+- Is een plaat te leeg, **genereer dan opnieuw** met de vaste dichtheidszin bovenaan (zie
+  [prompt-recept.md](prompt-recept.md)). Zo werden de stoomboot en het dak wél druk.
+- **Zet elke activiteit met naam in de prompt**, minstens 20-25 per locatie. Een aantal
+  alleen ("60-80 robots") haalt de generator niet; een lijst wel.
+- Vraag om **kleine figuren**. "Medium-sized" gaf grote figuren en juist minder drukte.
+- In een **doorsnede met losse kamers** blijft het bij 1-4 robots per kamer, ook als je er
+  5-8 vraagt. Vraag dan om **meer kamers**: 23 in plaats van 14 werkte.
+
 #### Edits: uitsnede → edit → terugplakken
 
 - **Eén figuur toevoegen of herstellen op een drukke plaat**: maak een uitsnede, edit alleen
   die uitsnede en plak hem terug. Een edit van het hele plein zette Mossy erbij, maar liet
   Bolt, Pip, het rendier en de slee verdwijnen. Met een uitsnede blijft de rest bit-identiek.
+- **Bekijk de hele bewerkte uitsnede vóór het terugplakken.** Er kan elders iets bij komen:
+  één edit zette tekst op Pips borst. Plak dan alleen het goede deel terug.
+- **Stapel geen edits van het hele beeld.** Na twee edits op de kaart verschoof de kleur naar
+  paars en verdwenen de mondjes. Begin dan opnieuw.
 - **Een edit kan de kleur van het hele beeld verschuiven** (de Engelse kerstkaart werd rozig).
   Meet een vast vlak vóór en na, en corrigeer met een kanaalmixer (`colorchannelmixer` in
   ffmpeg). Noteer de waarden in het logboek.
@@ -781,32 +831,11 @@ Een thema met een hoofdfiguur krijgt **geen zevende robot**: één van de zes sp
 - **Het herkenningsteken blijft zichtbaar door het kostuum heen** (Bolts antenne recht
   omhoog door de mijter, zijn borstmeter in de open cape, Mossy's sprietje door de muts).
   Schrijf het in elke prompt en controleer het bij elke versie: het verdwijnt bij een edit.
-- **"Plain" is niet genoeg voor een hoofddeksel.** "Plain mitre with one gold band" gaf een
-  kruis of een "1". Schrijf wat erop staat én wat niet: *"front PLAIN RED, ONE horizontal
-  band along the bottom edge, NO vertical stripe, no symbol, antenna sticking straight up
-  out of the top"*.
 - **De hoofdfiguur staat op elk beeld hoogstens één keer.** Stuur zijn kostuumportret niet
   mee bij een beeld waar hij niet in hoort, en zeg bij een kaart of praatplaat letterlijk
   "exactly one …".
-- **Laat de kleur van de hoofdfiguur schaars.** Zijn er veel roestrode robots, dan valt de
-  rode Sint weg. Houd de 20 %-regel (A8) juist voor zíjn kleur streng aan.
-- Dragen de helpers een kostuum, zeg dan per beeld dat **elke** helper het draagt, elk in
-  een andere kleur. Anders draagt de helft niets, of allemaal hetzelfde.
-
-#### Meer drukte komt uit een nieuwe generatie, niet uit een edit
-
-- Vraag je in een edit om "nog drukker", dan wordt het beeld juist leger: grotere figuren,
-  minder per kamer (praatplaat Sinterklaas, v3 en v4). Wil je meer drukte, **genereer
-  opnieuw** met een langere actielijst.
-- **Zet elke activiteit met naam in de prompt**, minstens 20-25 per locatie, en laat elke
-  activiteit een geluid maken (geen stille grappen). Een aantal alleen ("60-80 robots")
-  haalt de generator niet; een lijst wel. Zo ontstaat ook ruimte bij het zoeken naar geluiden.
-- Zet de vaste dichtheidszin **letterlijk bovenaan elke prompt** van een thema:
-  *"Extremely crowded wimmelbild, packed with activity in every corner, zero empty space.
-  Include many funny, clumsy robot mishaps, accidents, and chaotic situations fitting the
-  theme."*
-- Een doorsnede met losse kamers (praatplaat) wordt per kamer niet voller dan ~5-8 figuren.
-  Meer kamers geeft meer drukte dan meer figuren per kamer.
+- Zijn hoed of mijter, de kostuums van de helpers en zijn kleur: zie "Een mijter krijgt
+  vanzelf een kruis" en "Kostuums" hierboven, en A12 en A13 in de checklist.
 
 #### Cultuurgebonden thema's: de woorden sturen het beeld
 
@@ -818,7 +847,7 @@ feest uit een andere cultuur) gelden de regels uit het themaplan, en deze altijd
   familietrek. Geen lippen, pruiken, oorringen of verf op een scherm.
 - Helpers in alle kleuren, bouwen en maten, en in gemengde rollen (sturen, uitvinden,
   dirigeren). Geen rij gelijke dienaren achter één baas.
-- **Uitsnede-test** (checklist A11): snij een figuur uit tot hoofd en schouders. Leest de
+- **Uitsnede-test** (checklist A14): snij een figuur uit tot hoofd en schouders. Leest de
   uitsnede als "robot", dan is hij goed. Leest hij als "geschminkt gezicht in een kostuum",
   dan is het beeld afgekeurd, wat er verder ook klopt.
 - Traditie-attributen met letters (chocoladeletters, naamkaartjes, een bootnaam) botsen met
@@ -1137,15 +1166,19 @@ Na de mini-wizard stel je de **volledige actielijst** op en **toon je 'm aan Ber
 pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 - **Aantal past bij de drukte**: extreem druk = **≥30 acties** · vol = ~25 · medium = ~18.
   Noem het aantal expliciet.
-- Markeer welke acties de **sound-hotspots** zijn (bij locaties 6-8).
+- Markeer welke acties de **sound-hotspots** zijn (bij locaties 13-15 in een groot thema, minstens 6-8).
 - **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd en wereld
   van het thema (piraten = age-of-sail: hout, touw, canvas, katrollen, houten kraan/derrick,
   vaten — **géén moderne stalen machines**). Alleen de robots zelf zijn futuristisch.
+- **Vaste dichtheidszin** (Bert, 16-11-2026): zet deze zin letterlijk bovenaan elke prompt
+  voor een scène (locatie, praatplaat, storyboard-achtergrond, promo):
+  *"Extremely crowded wimmelbild, packed with activity in every corner, zero empty space.
+  Include many funny, clumsy robot mishaps, accidents, and chaotic situations fitting the
+  theme."*
 - Bij "extreem druk": zet in de prompt ook expliciet "extremely crowded, packed edge to
   edge, dozens of robots, fill every corner" zodat de generator de dichtheid echt haalt.
 - **Elke activiteit staat met naam in de prompt** (minstens 20-25 per locatie) en maakt een
-  hoorbaar geluid. Een aantal alleen haalt de generator niet; zie
-  [gotchas.md](gotchas.md) voor de vaste dichtheidszin.
+  hoorbaar geluid: geen stille grappen. Een aantal alleen haalt de generator niet.
 - **De zes cast-leden staan in elke locatie**, elk in een eigen activiteit (besluit Bert,
   06-12-2026), met hun portretten als referentie.
 
@@ -1173,6 +1206,7 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 Negative: no text, letters, numbers, words, speech bubbles, labels or captions on or near
 any element; no onomatopoeia or comic sound-effect words (no BOOM, POW, SPLASH, etc.);
 no logos or watermarks; no realistic humans or real animals — robots only;
+no tin-man faces, no noses, no light metal faces — every face is a dark screen;
 no letterbox, frame or borders; fill the entire 16:9 frame.
 ```
 
@@ -1492,17 +1526,20 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 | # | Criterium |
 |---|---|
 | A1 | Volledig gevuld 16:9-vlak — geen letterbox, randen, kaders |
-| A2 | **Geen tekst**: geen letters, cijfers, tekstballonnen, logo's, watermerken, én **geen geluidswoorden/onomatopee** (BOOM, POW, SPLASH) — die sluipt Nano Banana er graag in bij kanonnen/klappen (uitzondering: de expliciet opgegeven labels op de plattegrond — dan NL-spelling letter voor letter checken) |
+| A2 | **Geen tekst**: geen letters, cijfers, tekstballonnen, logo's, watermerken, én **geen geluidswoorden/onomatopee** (BOOM, POW, SPLASH) — die sluipt Nano Banana er graag in bij kanonnen/klappen (uitzondering: de expliciet opgegeven labels op de plattegrond — dan NL-spelling letter voor letter checken). Kijk apart naar windwijzers, klokken, kalenders, etiketten en borstpanelen |
 | A3 | Stijlmatch met het stijlanker: lijnvoering, detaildichtheid, kleurbehandeling |
 | A4 | Palet conform themaplan (dominante themakleur aanwezig, niet vals) |
 | A5 | **Álles is een robot**: piraten/bewoners/monsters zijn robot-versies; géén mensen. **Gezicht = scherm/visor met gloeiende ogen + simpel mondje; géén menselijke mond/tanden/lippen**. Zoom in op **elk** elfje, elke pop, sneeuwpop en elk portret aan de muur: daar zit de fout meestal |
 | A5b | **Dieren zijn mechanische robot-dieren** (metaal, panelen, gloeiende ogen, zichtbare naden/bouten) — géén echte vacht, veren of huid (let op: meeuwen, apen, krabben komen snel organisch uit de generator) |
 | A6 | Kindvriendelijk (geen enge/gewelddadige elementen) |
-| A7 | Geen AI-artefacten: extra ledematen, half gerenderde objecten, onmogelijke aansluitingen, smeltende vormen |
+| A7 | Geen AI-artefacten: extra ledematen, half gerenderde objecten, onmogelijke aansluitingen, smeltende vormen. **Tel armen en handen** bij de hoofdrolspelers en zoek losse lichaamsdelen (Sint had drie armen; er bleef een losse vuist op een deur achter) |
 | A8 | **Robot-diversiteit** (zie stijl-robots.md): brede kleurmix, geen kleur > ~20%, niet overwegend zilver/grijs; variatie in vorm (blik/android/chibi) en grootte; herkenbare robotfamilie |
 | A9 | **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd/wereld van het thema (piraten = hout/touw/canvas, géén moderne stalen machines); alleen de robots zijn futuristisch |
 | A10 | **Drukte gehaald**: het aantal zichtbare acties matcht de afspraak (extreem druk ≥30 · vol ~25 · medium ~18) |
-| A11 | **Alleen bij een thema met een hoofdfiguur of een traditie**: de hoofdfiguur staat er precies één keer en zijn herkenningsteken is zichtbaar (antenne, sprietje); en de **uitsnede-test**: elke helper leest op hoofd en schouders als "robot", niet als "geschminkt gezicht in een kostuum" (zie gotchas.md) |
+| A11 | **Geen religieus teken**: geen kruis, kerk of engel. Zoom in op elke hoed, mijter, vlag en staf |
+| A12 | **Kostuums compleet** (als het thema een kostuum heeft): elke robot die het hoort te dragen heeft alle onderdelen, ook op de achtergrond |
+| A13 | **De hoofdpersoon valt op**: niet te veel andere robots in zijn kleur (bij de stoomboot viel de rode Sint te weinig op tussen rode robots) |
+| A14 | **Hoofdfiguur en helpers** (bij een thema met een hoofdfiguur of een traditie): de hoofdfiguur staat er **hoogstens één keer** en zijn herkenningsteken is zichtbaar (antenne, sprietje). En de **uitsnede-test**: elke helper leest op hoofd en schouders als "robot", niet als "geschminkt gezicht in een kostuum" (zie gotchas.md) |
 
 #### Praatplaat (extra)
 
@@ -1520,7 +1557,7 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 | # | Criterium |
 |---|---|
 | L1 | Volle wemelscène: ~20-30 acties/elementen (net zo druk als een praatplaat) |
-| L2 | 6-8 duidelijk herkenbare sound-sources, opvallend vindbaar tussen de drukte — benoem elk met x/y-schatting in % (→ hotspot-startadvies INTEGRATIE.md) |
+| L2 | Alle geplande sound-sources (13-15 bij een groot thema, minstens 6-8) duidelijk herkenbaar, opvallend vindbaar tussen de drukte — benoem elk met x/y-schatting in % (→ hotspot-startadvies INTEGRATIE.md) |
 | L3 | Sound-sources ruimtelijk gespreid; niet in de onderste ~8% strook (app-UI); achtergrond-gags mogen daar wel |
 | L4 | Elke sound-source matcht 1-op-1 met een sample; extra acties zijn on-theme (hoeven geen eigen sample) |
 
@@ -1765,7 +1802,7 @@ python3 scripts/verwerk-geluid.py --in … --out … [--duur-exact 8.0] [--fade 
 ```
 - **Muziekloops: exact 8.0 s** (= 4 maten @ 120 BPM, het vaste app-tempo). Korter materiaal
   wordt gelust, langer wordt getrimd.
-- Micro-fades (5-50 ms) tegen klikken aan begin en eind.
+- Micro-fades tegen klikken: 8-30 ms bij effecten, hoogstens 3-5 ms bij loops.
 - Luidheid: **−16 LUFS, piek hooguit −1,5 dBTP**, als één vaste versterking. Zie
   [audio-specificaties.md](#geluiden-verzamelen--audio-specificaties) § Luidheid en master.
 
@@ -1787,8 +1824,8 @@ en per locatie één instrument-rol. Details in
 
 **Voorkeursroute sinds Sinterklaas: één Suno-nummer, stems eruit.** Bert maakt één nummer
 met alle instrumenten, levert de stems, en jij knipt ze allemaal op hetzelfde punt en rekt
-ze met dezelfde factor naar exact 8,000 s. Dan stapelen ze vanzelf. De rechten op
-Suno-muziek zijn een open punt voor Bert bij elke livegang.
+ze met dezelfde factor naar exact 8,000 s. Dan stapelen ze vanzelf. Vraag bij
+elk nieuw nummer of het Suno-abonnement op dat moment betaald was.
 
 Jouw rol: het contract vastleggen, de Suno-prompts schrijven en het aangeleverde bestand
 verwerken. **Het volledige, thema-onafhankelijke recept staat in
@@ -1853,7 +1890,8 @@ samples er nodig zijn en roept deze skill aan voor de productie.
 - **Bestandsnaam = sampleId**: `/audio/themes/{themeId}/{locationId}/{sampleId}.mp3`.
 - `duration` in samples.ts = de door `check-audio.py` **gemeten** waarde (2 decimalen),
   nooit de geplande.
-- Micro-fades (5-50 ms) tegen klikken aan begin/eind: `verwerk-geluid.py --fade 0.02`.
+- Micro-fades tegen klikken aan begin/eind: `verwerk-geluid.py --fade 0.02` bij effecten,
+  hoogstens `--fade 0.005` bij loops.
 
 #### Luidheid en master (besluit Bert, 15-11-2026)
 
@@ -1871,7 +1909,7 @@ samples er nodig zijn en roept deze skill aan voor de productie.
   geen stereobeeld heeft; dat halveert het geheugen in de app.
 - **Loops: exact 352.800 samples** (8 s × 44.100). ±0,05 s is voor de check, niet het doel.
 - **Fades**: effecten 8-10 ms in en 20-30 ms uit; lange texturen 50 ms in en 250 ms uit.
-- **Stilte**: bij effecten de stilte aan begin en eind eraf (drempel rond −45 dB), zodat het
+- **Stilte**: bij effecten de stilte aan begin en eind eraf (drempel rond −50 dB), zodat het
   geluid binnen 20 ms begint. Bij loops nooit.
 - Freesound-downloads via de API zijn mp3-previews van 128 kbps. Voor een echte master
   downloadt Bert het origineel op de Freesound-pagina terwijl hij is ingelogd.
@@ -1901,7 +1939,8 @@ muzikale loops **onderling mixbaar** zijn. Lock daarom voor het hele thema:
 - Zo stapelt elke combinatie naadloos, en een **instrumentale praatplaat-mix** = gewoon
   alle stems samen.
 - **Suno**: zet toonsoort + akkoorden + 120 BPM in elke prompt; Suno gehoorzaamt niet
-  altijd exact en levert geen echte losse stems → hou het sparse, controleer achteraf op
+  altijd exact. Losse nummers per rol botsen snel; stems uit **één** nummer stapelen vanzelf
+  (zie [muziek-stems.md](muziek-stems.md)). Maak je toch losse nummers: hou het sparse, controleer achteraf op
   120 BPM (tempo/pitch corrigeren met ffmpeg indien nodig) en regenereer een botsende stem.
 
 #### Routes
@@ -2143,51 +2182,52 @@ Minimale set voor een thema: **fundament** (bas + drums) · **akkoorden** (skank
 **melodie** · **sfeer** (pad/fluit) · **percussie** (toon-neutraal). Daarna per locatie een
 eigen kleur.
 
-#### Voorkeursroute: één nummer, stems eruit (bewezen bij Sinterklaas)
+#### Voorkeursroute: één nummer, losse stems (Sinterklaas)
 
-Losse loops per locatie maken werkt, maar elke loop moet dan apart in tempo en toonsoort
-passen. Bij Sinterklaas ging het anders, en dat is sindsdien de voorkeur:
+Bert maakt **één instrumentaal nummer** in Suno en exporteert de stems. Ze delen tempo,
+toonsoort en akkoorden al, dus ze stapelen vanzelf. Zo kwamen zeven loops uit één nummer.
 
-1. **Bert maakt één Suno-nummer** met alle instrumenten van het thema erin, elk in een eigen
-   register (bas laag, koper laag-midden, piano midden, klokkenspel hoog, percussie zonder
-   toonhoogte). Jij schrijft de prompt uit het muziekcontract in het themaplan.
-2. **Bert haalt de stems eruit** in Suno en levert ze aan: één bestand per instrument.
-3. **Jij knipt álle stems op hetzelfde punt**: dezelfde 4 maten, hetzelfde begin en einde.
-   Meet het echte tempo op één stem (bij Sinterklaas 123,0 BPM: maat 1-4 = 0-7,806 s).
-4. **Jij rekt álle stems met dezelfde factor** naar exact 8,000 s, met behoud van toonhoogte
-   (`atempo`, bij Sinterklaas 0,9758), en zet de lengte daarna vast op **352.800 samples**
-   (44,1 kHz). `atempo` is niet op de sample nauwkeurig; vul dus aan en knip af.
-5. Verdeel de stems over de locaties: één of twee per plek, en **elke loop hoort bij een
-   muzikant die op de plaat te zien is** (de robot met de tuba, de piano in de huiskamer).
+1. Jij schrijft de prompt uit het muziekcontract, met elk instrument in een eigen register
+   (bas laag, koper laag-midden, piano midden, klokkenspel hoog, percussie zonder toonhoogte).
+2. Bert levert de stems als wav. Bewaar ze in `.thema-studio/{themeId}/geluiden/`, samen met
+   de originele zip: losse bestanden kunnen later afwijken van de zip.
+3. Kies **één knippunt** voor alle stems (bijvoorbeeld maat 1-4), precies op de maatstreep, en
+   meet *T* één keer. Knip geen stilte weg: dat verschuift de tel.
+4. Rek alle stems met **dezelfde factor** *T* / 8. Bij Sinterklaas: 7,806 s (123 BPM), dus
+   `atempo` 0,9758. Dat is iets meer dan 2 %; de loops zijn zo live gegaan.
+5. Dwing de lengte af in samples: 8 s × 44.100 = **352.800**. `atempo` is niet op de sample
+   nauwkeurig, dus pad en trim erna:
+   ```bash
+   ffmpeg -ss <start> -i stem.wav -af \
+   "atempo=0.975750,aresample=44100,apad=whole_len=352800,atrim=end_sample=352800" uit.wav
+   ```
+6. Vergelijk de stems onderling. "Snare" en "trommel" waren hetzelfde geluid; gebruik er één.
+7. Alleen als de naad tikt: een fade van 3-5 ms. Een langere fade geeft elke acht seconden een
+   hoorbaar gat.
+8. **Naadtest op de wav**: zet drie kopieën achter elkaar en laat Bert de naad beoordelen.
+   Aan elkaar geplakte mp3's bewijzen niets, want elke las krijgt opvulling.
+9. Verdeel de stems over de locaties: één of twee per plek. Elke loop hoort bij een
+   **muzikant die op de plaat te zien is** (de robot met de tuba, de piano in de huiskamer).
 
-Omdat alle stems uit hetzelfde nummer komen en gelijk geknipt en gerekt zijn, lopen ze
-onderling precies gelijk en stapelen ze vanzelf. Je hoeft geen harmonie te bewaken.
+**Rechten**: noteer bij het maken de datum en het Suno-abonnement in `BRONNEN.md`. Alleen
+nummers die met een betaald plan (Pro of Premier) zijn gemaakt, mag je commercieel gebruiken.
+Voor het Sinterklaas-nummer heeft Bert dat op 22-12-2026 bevestigd. Vraag het bij elk nieuw
+nummer opnieuw; zolang het niet bevestigd is, is het een open punt bij de livegang.
 
-**Let op**
-- Twee stems kunnen hetzelfde geluid bevatten ("drums (Snare)" en "trommel" verschilden
-  −91 dB). Vergelijk ze en gebruik er één.
-- Knip een loop alleen op de maatstreep. Stilte wegknippen verschuift de tel.
-- Geen lange fades op een loop: 3-5 ms, en alleen als de naad tikt. Een langere fade geeft
-  elke acht seconden een hoorbaar gat.
-- **Naadtest op de WAV**, niet op aan elkaar geplakte mp3's: speel drie kopieën achter
-  elkaar. Mp3's plakken voegt bij elke las opvulling toe en bewijst niets.
-- **Bewijs van de lengte**: decodeer de mp3 en tel de samples; het moeten er 352.800 zijn.
-  In de app decoderen alle loops dan met dezelfde duur.
-- **Rechten**: de muziek valt onder Berts Suno-abonnement. Alleen bij een betaald plan
-  (Pro/Premier) liggen de rechten bij de maker. Zolang dat niet bevestigd is, meld je het
-  bij de livegang als open punt voor Bert, en zet je het in de bronvermelding.
-- **Plan het op tijd.** De loops vragen een nummer van Bert, en dat is bij Kerst niet vóór
-  de livegang gelukt. Een thema kan zonder loops live; zeg dat dan hardop en leg de
-  verdeling per locatie vast in het themaplan, zodat het later zo ingevoegd kan worden.
+**Plan het op tijd.** Bij Kerst waren de loops niet klaar vóór de livegang. Een thema kan
+zonder loops live. Zeg dat dan hardop en leg de verdeling per locatie vast in het themaplan,
+zodat ze er later zo in kunnen.
 
-#### Aanleveren en verwerken
+#### Losse nummers aanleveren en verwerken
 
 1. Bert levert de Suno-downloads (mp3/wav).
 2. Zoek een schone lus van 4 maten. Meet die *T* seconden: werkelijk tempo = `960 / T`.
 3. Wijkt Suno af van 120: `verwerk-geluid.py --duur-exact 8.0 --naar-tempo T` rekt met
    behoud van toonhoogte (ffmpeg `atempo`). Kleine correcties (<2%) zijn onhoorbaar; grote
    smeren transiënten uit — dan liever opnieuw genereren.
-4. `--normaliseer --fade 0.02` zodat alle loops even hard klinken en niet klikken.
+4. Zet het volume met één vaste versterking (zie
+   [audio-specificaties.md](audio-specificaties.md) § Luidheid en master) en gebruik hoogstens
+   een fade van 3-5 ms.
 5. `check-audio.py`: mp3, exact 8,0 s, 50-200 KB.
 
 **De echte toets**: twee loops over elkaar in de studio. Klinkt de stapeling strak op de

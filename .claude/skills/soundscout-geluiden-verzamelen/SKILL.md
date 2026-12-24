@@ -106,7 +106,7 @@ python3 scripts/verwerk-geluid.py --in … --out … [--duur-exact 8.0] [--fade 
 ```
 - **Muziekloops: exact 8.0 s** (= 4 maten @ 120 BPM, het vaste app-tempo). Korter materiaal
   wordt gelust, langer wordt getrimd.
-- Micro-fades (5-50 ms) tegen klikken aan begin en eind.
+- Micro-fades tegen klikken: 8-30 ms bij effecten, hoogstens 3-5 ms bij loops.
 - Luidheid: **−16 LUFS, piek hooguit −1,5 dBTP**, als één vaste versterking. Zie
   [audio-specificaties.md](reference/audio-specificaties.md) § Luidheid en master.
 
@@ -128,8 +128,8 @@ en per locatie één instrument-rol. Details in
 
 **Voorkeursroute sinds Sinterklaas: één Suno-nummer, stems eruit.** Bert maakt één nummer
 met alle instrumenten, levert de stems, en jij knipt ze allemaal op hetzelfde punt en rekt
-ze met dezelfde factor naar exact 8,000 s. Dan stapelen ze vanzelf. De rechten op
-Suno-muziek zijn een open punt voor Bert bij elke livegang.
+ze met dezelfde factor naar exact 8,000 s. Dan stapelen ze vanzelf. Vraag bij
+elk nieuw nummer of het Suno-abonnement op dat moment betaald was.
 
 Jouw rol: het contract vastleggen, de Suno-prompts schrijven en het aangeleverde bestand
 verwerken. **Het volledige, thema-onafhankelijke recept staat in

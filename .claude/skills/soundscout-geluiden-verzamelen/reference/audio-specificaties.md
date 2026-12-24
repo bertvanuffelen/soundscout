@@ -9,7 +9,8 @@
 - **Bestandsnaam = sampleId**: `/audio/themes/{themeId}/{locationId}/{sampleId}.mp3`.
 - `duration` in samples.ts = de door `check-audio.py` **gemeten** waarde (2 decimalen),
   nooit de geplande.
-- Micro-fades (5-50 ms) tegen klikken aan begin/eind: `verwerk-geluid.py --fade 0.02`.
+- Micro-fades tegen klikken aan begin/eind: `verwerk-geluid.py --fade 0.02` bij effecten,
+  hoogstens `--fade 0.005` bij loops.
 
 ## Luidheid en master (besluit Bert, 15-11-2026)
 
@@ -27,7 +28,7 @@
   geen stereobeeld heeft; dat halveert het geheugen in de app.
 - **Loops: exact 352.800 samples** (8 s × 44.100). ±0,05 s is voor de check, niet het doel.
 - **Fades**: effecten 8-10 ms in en 20-30 ms uit; lange texturen 50 ms in en 250 ms uit.
-- **Stilte**: bij effecten de stilte aan begin en eind eraf (drempel rond −45 dB), zodat het
+- **Stilte**: bij effecten de stilte aan begin en eind eraf (drempel rond −50 dB), zodat het
   geluid binnen 20 ms begint. Bij loops nooit.
 - Freesound-downloads via de API zijn mp3-previews van 128 kbps. Voor een echte master
   downloadt Bert het origineel op de Freesound-pagina terwijl hij is ingelogd.
@@ -57,7 +58,8 @@ muzikale loops **onderling mixbaar** zijn. Lock daarom voor het hele thema:
 - Zo stapelt elke combinatie naadloos, en een **instrumentale praatplaat-mix** = gewoon
   alle stems samen.
 - **Suno**: zet toonsoort + akkoorden + 120 BPM in elke prompt; Suno gehoorzaamt niet
-  altijd exact en levert geen echte losse stems → hou het sparse, controleer achteraf op
+  altijd exact. Losse nummers per rol botsen snel; stems uit **één** nummer stapelen vanzelf
+  (zie [muziek-stems.md](muziek-stems.md)). Maak je toch losse nummers: hou het sparse, controleer achteraf op
   120 BPM (tempo/pitch corrigeren met ffmpeg indien nodig) en regenereer een botsende stem.
 
 ## Routes

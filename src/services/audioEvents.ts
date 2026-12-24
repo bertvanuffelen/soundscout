@@ -108,6 +108,14 @@ export interface GeneratedTimeline {
   lastAudibleBeat: number;
 }
 
+/**
+ * Tel waarop afspelen stopt: hoorbaar einde incl. galmstaart. Eén bron voor
+ * de auto-stop van de motor en de lengte van de video-export.
+ */
+export function playbackEndBeat(result: Pick<GeneratedTimeline, 'lastContentBeat' | 'lastAudibleBeat'>): number {
+  return Math.max(result.lastContentBeat, result.lastAudibleBeat);
+}
+
 // --- Effect-constanten (voorheen 4× gedupliceerde magic formula) ---
 
 /** Reverb-decay in seconden voor een reverb-waarde 0..100 */

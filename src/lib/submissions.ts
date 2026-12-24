@@ -16,6 +16,7 @@ import { parseCompositionData, CompositionDataSchema } from '../utils/schemas';
 import { logger } from '../utils/logger';
 import i18n from '../i18n';
 import type { CompositionData } from '../types';
+import type { AssignmentType } from './assignments';
 import { logUsageEvent } from '../utils/usageStats';
 
 interface SubmitCompositionParams {
@@ -125,6 +126,8 @@ interface SubmitOrUpdateParams {
   assignmentId?: string;
   /** Type of assignment */
   assignmentType?: 'template' | 'praatplaat' | 'storyboard' | 'free';
+  /** Nummer van de les (migratie 052) */
+  lessonId?: string | null;
   /** Praatplaat position (only for praatplaat assignments) */
   praatplaatPositionX?: number;
   praatplaatPositionY?: number;
@@ -169,7 +172,7 @@ export async function submitOrUpdateComposition(
 ): Promise<SubmitOrUpdateResult> {
   const {
     classCode, studentName, compositionName, compositionData,
-    clientId, saveSecret, assignmentId, assignmentType,
+    clientId, saveSecret, assignmentId, assignmentType, lessonId,
     praatplaatPositionX, praatplaatPositionY,
   } = params;
 
@@ -180,7 +183,9 @@ export async function submitOrUpdateComposition(
     p_class_code: classCode.trim(),
     p_student_name: finalStudentName,
     p_composition_name: compositionName,
-    p_composition_data: compositionData,
+    // Het lesnummer reist mee in de data: een trigger (052) legt het vast en haalt
+    // het er weer uit. Zo hoeft de RPC niet te veranderen.
+    p_composition_data: lessonId ? { ...compositionData, lessonId } : compositionData,
   };
 
   // Only include optional params when they have a value (avoids PostgREST ambiguity)
@@ -414,6 +419,15 @@ export interface SavedOnlineComposition {
   /** Klascode van de klas waarbij deze inzending hoort (migratie 028) —
    *  hiermee kan de bewaarcode de klas-sessie herstellen */
   class_code?: string | null;
+  /** Opdracht waarbij dit werk is ingeleverd (migratie 051) — undefined zolang
+   *  die migratie niet gedraaid is, null als het werk geen opdracht heeft */
+  assignment_type?: AssignmentType | null;
+  /** template-/praatplaat-id */
+  assignment_id?: string | null;
+  /** storyboard-registry-id of thema-id */
+  assignment_ref?: string | null;
+  /** Naam van de template of praatplaat; null als die is verwijderd */
+  assignment_name?: string | null;
 }
 
 /**

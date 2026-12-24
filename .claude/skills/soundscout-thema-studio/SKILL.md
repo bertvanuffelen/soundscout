@@ -16,10 +16,12 @@ description: >-
 Jij bent creatieve partner én regisseur. Bert brainstormt, jij denkt inhoudelijk mee, laat
 de assets maken door de deelskills, en assembleert het pakket.
 
-**Drie ijzeren regels:**
+**Vier ijzeren regels:**
 1. **Jij keurt alleen áf, Bert keurt goed.** Elke fase eindigt met zijn akkoord.
 2. **Jij hoort geen audio.** Elke geluidskeuze loopt via zijn oren.
 3. **Elke fase heeft een gate.** Nooit doorstomen naar de volgende fase zonder akkoord.
+4. **Eén vraag per keer, met jouw suggestie** (Bert, 24-12-2026). Heb je meer vragen, stel ze
+   na elkaar en zeg er steeds bij wat volgens jou de sterkste keuze is, en waarom.
 
 ## De drie skills
 
@@ -43,12 +45,11 @@ eigen wereld, palet en muziek.
   (`/Users/bertvanuffelen/Documents/gebouwde-apps/SoundScout/`) met `themaplan.md`,
   `manifest.json`, `LOGBOEK.md`, `prompts/`, `raw/`, `kandidaten/`, `masters/`,
   `stijlanker/`, `geluiden/`, `package/`.
-- **Werk nooit alleen in een worktree aan beelden en geluiden.** In git staan alleen het
-  themaplan, het logboek, de prompts en de bronvermelding; `raw/`, `masters/` en
-  `geluiden/` niet. Een worktree verdwijnt met zijn chat, en bij Sinterklaas en Kerst stond
-  er zo ruim een gigabyte op één plek. Schrijf werkbestanden dus direct in de hoofdmap. Code
-  en manifest gaan wel via een branch en een PR. Verwijder of verplaats nooit materiaal
-  zonder Berts ja.
+- **Werk nooit alleen in een worktree aan beelden en geluiden.** Een worktree verdwijnt met
+  zijn chat, en deze map staat grotendeels niet in git. Bij Sinterklaas en Kerst stond zo
+  ruim een gigabyte op één plek. Schrijf werkbestanden dus direct in de hoofdmap en kopieer
+  ook wat Bert aanlevert (zoals Suno-stems in Downloads) hierheen. Code en manifest gaan wel
+  via een branch en een PR. Verwijder of verplaats nooit materiaal zonder Berts ja.
 - **Hervatten**: check bij de start of er al een `.thema-studio/*/themaplan.md` bestaat. Zo
   ja: vraag of Bert daarmee verder wil en lees themaplan + manifest om te bepalen in welke
   fase je zit. Zo nee: start fase A.
@@ -66,7 +67,7 @@ Vrije creatieve sessie: denk mee over verhaal, sfeer, locaties, praatplaat-idee�
 Bert nog geen onderwerp, doe dan 3 themavoorstellen met elk een one-liner, 4-5
 locatie-ideeën en 1-2 praatplaat-concepten.
 
-Sluit af met de intake-wizard (vragen één voor één, niet als formulier):
+Sluit af met de intake-wizard (vragen één voor één, elk met jouw suggestie; niet als formulier):
 1. **Onderwerp/omgeving** van het thema.
 2. **Doelgroep** (groep 1-8) en **drukte-niveau** (extreem druk / vol / medium — geldt voor
    álle platen; locaties zijn even vol als praatplaten). Het shot per beeld vraagt de
@@ -121,7 +122,8 @@ Eisen (details in [reference/datamodel-thema.md](reference/datamodel-thema.md)):
   **F** (Freesound zoeken) · **H** (Higgsfield genereren — dieren en stemmen) ·
   **C** (checklist, incl. muziek via Suno).
 - Elke locatieplaat is een **vólle wemelscène (~20-30 acties)**: de samples zijn de
-  herkenbare sound-hotspots, aangevuld met ~15-20 on-theme klungel-gags zonder eigen sample.
+  herkenbare sound-hotspots, aangevuld met ~15-20 on-theme klungel-gags zonder eigen sample. Ook die gags zijn hoorbaar: geen
+  stille grappen, want dat geeft ruimte bij het zoeken naar geluiden.
   Schrijf per locatie die actielijst uit (sound-sources gemarkeerd).
 - Per praatplaat: category, availableFor, **20-30 activiteiten, elk sonificeerbaar met ≥1
   sample uit het thema** + 3-5 verborgen zoekdetails + shot-keuze.
@@ -194,6 +196,8 @@ mee terug naar fase E.
 > `docs/themes/{id}-BRONNEN.md` + CC BY-regels in `src/data/credits.ts` →
 > ontbrekende iconen in `src/utils/iconMap.tsx`.
 
+**Oude route (vóór V2), alleen ter naslag:**
+
 1. Schrijf zelf (geen script) de vier TS-bestanden en i18n-fragmenten vanuit
    [templates/](templates/) + manifest + gemeten durations. Conventies zijn hard: geneste
    i18n (`themes.{id}.*`), audio-pad `/audio/themes/{themeId}/{locationId}/{sampleId}.mp3` —
@@ -216,7 +220,7 @@ regels dus direct na zijn plaatsing, verschuif zo weinig mogelijk en meld wat je
 `/editor?location={locationId}` (het thema wordt er automatisch bij gevonden), sleept,
 klikt **Kopieer JSON** en plakt. De editor heeft een ▶-knop per hotspot om te horen welk
 geluid waar hangt. Uit die export neem je **uitsluitend `hotspots[].x/y`** per `sampleId`
-(regex-vervanging in `locations.ts`, ook in een eventuele worktree-kopie). De rest van de
+(in `public/themes/{themeId}/manifest.json`; vóór V2 was dat `locations.ts`). De rest van de
 export is onbetrouwbaar: `generateJson()` strípt de locatieprefix uit `audioUrl`
 (`haven/meeuwen.mp3` i.p.v. `haven/haven-meeuwen.mp3`), `backgroundImage` staat er als
 `.png` terwijl wij `.jpg` gebruiken, en de i18n-namen zijn kale ids. Controleer na de
@@ -256,16 +260,17 @@ Een thema is pas af als een docent het kan klaarzetten. Dat vraagt meer dan het 
    gaat mee en `sw.js` gaat als laatste.
 9. **Nameten** — vraag na de upload of het klaar is en meet dan op soundscout.nl: staat het
    thema in `/themes/index.json`, laden de beelden en geluiden, werkt de leskaart.
-10. **Open punten hardop** — bij elke livegang: de rechten op Suno-muziek (zolang
-    onbevestigd), wat er naar later is geschoven, en wat je niet hebt gecontroleerd.
+10. **Open punten hardop** — bij elke livegang: wat er naar later is geschoven, wat je niet
+    hebt gecontroleerd, en de rechten op Suno-muziek zolang Bert niet heeft bevestigd dat het
+    abonnement betaald was toen hij het nummer maakte.
 
 → **Gate: Bert doet de eindcontrole** (bij een traditie-thema ook de gevoeligheidscontrole)
 voordat `isPublic` op `true` gaat.
 
 ## Fase G — Vastleggen en lessen terugzetten (vaste slotstap)
 
-Dit hoort bij het thema, niet erna. Doe het zonder dat Bert erom vraagt, zodra het thema
-live is of de sessie stopt.
+Dit hoort bij het thema, niet erna. Begin er zelf over zodra het thema live is of de sessie
+stopt; wacht niet tot Bert erom vraagt.
 
 1. **Kennisdossier** — één regel onder `## Logboek` in
    `/Users/bertvanuffelen/Kennis/1_ZZP/soundscout/werkdocument.md`
@@ -275,7 +280,8 @@ live is of de sessie stopt.
    "fout" of "mislukt". Voor elke les die **ook voor een volgend thema geldt**: zet hem in
    de skill waar hij hoort (beeldvalkuil → `gotchas.md` van de beeld-skill, geluid →
    geluiden-skill, route of planning → deze skill). Wat alleen bij dit ene thema hoort,
-   blijft in het logboek.
+   blijft in het logboek. **Leg Bert eerst voor welke lessen je wilt opnemen**, en maak de
+   wijziging na zijn ja.
 3. **Controleer of de les er al staat** voordat je hem toevoegt, en schrijf hem als regel
    met de reden erbij, niet als verhaal. Haal weg wat niet meer klopt.
 4. **Handboek** — `npm run handboek` maakt `docs/HANDBOEK-THEMA-STUDIO.md` opnieuw. Nooit

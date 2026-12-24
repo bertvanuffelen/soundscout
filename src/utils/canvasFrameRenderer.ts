@@ -7,7 +7,9 @@
  * Gebruikt door beide video export engines (WebCodecs en MediaRecorder).
  */
 
+import { beatsToSeconds } from './audio';
 import { logger } from './logger';
+import { imageStartBeats, silentTailEnd, type SilentTail } from './storytelling';
 
 // =============================================================================
 // Types
@@ -172,52 +174,27 @@ function drawImageCover(
 
 /**
  * Bereken ImageSegments uit storyboard-afbeeldingen en sections.
- * Hergebruikt dezelfde logica als getActiveImageIndex() uit storytelling.ts.
+ * Zelfde starttellen als het podium (imageStartBeats). Met een stille staart
+ * (muziek korter dan het verhaal) volgen de overige beelden direct na de
+ * muziek, elk even lang als op het podium.
  */
 export function computeImageTimeline(
   imageUrls: string[],
   totalBeats: number,
   sections: { endBeat: number }[],
   bpm: number,
+  tail: SilentTail | null = null,
 ): ImageSegment[] {
-  const imageCount = imageUrls.length;
-  if (imageCount === 0) return [];
+  const count = imageUrls.length;
+  const starts = count === 1 ? [0] : imageStartBeats(totalBeats, count, sections);
+  const played = count - (tail?.starts.length ?? 0);
+  const startOf = (i: number) =>
+    tail && i >= played ? tail.endBeat + (i - played) * tail.beatsPerImage : starts[i];
+  const endBeat = tail ? silentTailEnd(tail) : totalBeats;
 
-  const beatsToSec = (beats: number) => (beats / bpm) * 60;
-  const totalDuration = beatsToSec(totalBeats);
-
-  if (imageCount === 1) {
-    return [{ url: imageUrls[0], startTime: 0, endTime: totalDuration }];
-  }
-
-  const segments: ImageSegment[] = [];
-
-  // Gebruik sections als ze matchen met imageCount (zelfde logica als getActiveImageIndex)
-  if (sections.length === imageCount || sections.length === imageCount - 1) {
-    let prevEndBeat = 0;
-    for (let i = 0; i < imageCount; i++) {
-      const endBeat =
-        i < sections.length ? sections[i].endBeat : totalBeats;
-      segments.push({
-        url: imageUrls[i],
-        startTime: beatsToSec(prevEndBeat),
-        endTime: beatsToSec(endBeat),
-      });
-      prevEndBeat = endBeat;
-    }
-  } else {
-    // Fallback: verdeel beats gelijkmatig
-    const beatsPerImage = totalBeats / imageCount;
-    for (let i = 0; i < imageCount; i++) {
-      const startBeat = i * beatsPerImage;
-      const endBeat = i === imageCount - 1 ? totalBeats : (i + 1) * beatsPerImage;
-      segments.push({
-        url: imageUrls[i],
-        startTime: beatsToSec(startBeat),
-        endTime: beatsToSec(endBeat),
-      });
-    }
-  }
-
-  return segments;
+  return imageUrls.map((url, i) => ({
+    url,
+    startTime: beatsToSeconds(startOf(i), bpm),
+    endTime: beatsToSeconds(i < count - 1 ? startOf(i + 1) : endBeat, bpm),
+  }));
 }

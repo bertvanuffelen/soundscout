@@ -130,6 +130,7 @@ ${phases.map((p) => `          <li><b>${esc(p.name)}</b> — ${esc(p.text)}</li>
         <a class="cta" href="/?screen=teacher&amp;lesson=${entry.key}">Open voor je klas</a>
         <p class="cta-sub">Gratis docentenaccount in één minuut — geen leerlinggegevens nodig.</p>
 ${entry.pdf ? `        <p class="foot"><a href="${esc(entry.pdf)}">Download de leskaart als pdf</a></p>\n` : ''}        <p class="foot"><a href="/teacher">Ontdek alle leskaarten en mogelijkheden →</a></p>
+        <p class="foot">Liever samen beginnen? Bert geeft SoundScout ook als workshop in je klas. <a href="${esc(config.workshopUrl)}" target="_blank" rel="noopener noreferrer">Bekijk Geluidenjagers</a></p>
       </div>
     </main>
     <footer>SoundScout — muziek maken en componeren in de klas · <a href="/teacher" style="color:inherit">soundscout.nl/teacher</a></footer>

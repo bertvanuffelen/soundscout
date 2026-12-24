@@ -18,7 +18,31 @@ mag — spel 'm dan letterlijk voor en verbied álle andere tekst:
 **Ook deze details krijgen vanzelf letters** (verbied ze met naam): windwijzers en
 kompasrozen (kompasletters), een uil ("HOOT"), een slaper ("ZZZ"), etiketten op flessen en
 zakken, de merknaam op een vleugel. En **gebruik geen (1), (2), (3) in een prompt**: de
-generator tekent de nummers als badges in beeld.
+generator tekent de nummers als badges in beeld. Schrijf "First sound source: …".
+
+**Alleen verbieden is niet genoeg.** Bij Sinterklaas kreeg de windwijzer twee keer
+kompasletters, de tweede keer mét een verbod in het negatief-blok. Beschrijf daarom hoe het
+er wél uitziet:
+- windwijzer: *"plain arrow arms, no compass letters"*
+- klok: *"a blank clock face, no digits"*; kalender en etiket: *"blank"*
+- antenne op een hoed (wordt een "1" of "i"): *"antenna sticking straight up out of the top"*
+
+## Een mijter krijgt vanzelf een kruis
+
+*"Plain mitre with one gold band"* gaf een gouden kruis of een "1" op de voorkant. Schrijf:
+*"front PLAIN RED, ONE horizontal gold band along the bottom edge, NO vertical stripe, NO
+cross, NO symbol, antenna sticking straight up out of the top"*. Zoom er bij elk beeld op
+in. Dit geldt voor elke hoed of vlag waar een symbool op verwacht wordt.
+
+Een witte **baard** wordt snel een plooikraag. Beschrijf hem als *"a long beard of curled
+white ribbons hanging down under the screen"*.
+
+## Kostuums: noem elk onderdeel, voor iedereen
+
+"In costume" geeft een deel van de robots alleen een baret, of niets. Noem alle onderdelen
+(baret met veer, kraag, pofpak) en zeg dat **elke** robot ze draagt, ook op de achtergrond.
+Vraag om veel verschillende kostuumkleuren. Groepen zoals een koor krijgen anders gewaden en
+grijze poppengezichten.
 
 ## "Elf" en andere mensachtige woorden geven mensengezichten
 
@@ -58,11 +82,17 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   plein, het plein in de werkplaats. Zonder scènebeeld was de kopie meteen weg.
 - **Voor een plattegrond ook geen locatiebeelden**: een personage dat in elke locatie staat,
   komt dan meerdere keren op de kaart (vijf kerstmannen).
+- **Ook geen vorige versie als referentie als je iets anders wilt.** Bij het
+  Sinterklaaspaleis gaf v4 als referentie bijna een kopie van v4, met dezelfde 14 kamers,
+  terwijl de prompt 23 kamers vroeg. Zonder referentie kwamen de 23 kamers er wel.
+- **Geen referentie met een personage dat niet in de nieuwe scène hoort.** De boot mét Sint
+  als referentie gaf een tweede Sint op de kaart.
 - **Geen referentie met de fout die je kwijt wilt.** De referentie wint van de prompt: de
   huidgezichten uit kasteel-v7 kwamen gewoon terug.
 - Gebruik **nooit een uitsnede uit een groepsbeeld** als referentie voor nieuw werk — daar
   zit al drift in, die je dan vermenigvuldigt. Alleen `reference/cast/{naam}.jpg` is een
-  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard).
+  geldige bron (en bij een storyboard het goedgekeurde frame van datzelfde storyboard, en bij een
+  hoofdrol het goedgekeurde kostuumportret van dit thema).
 - 2-3 gerichte referenties werkt beter dan 14 vage. Bij een groepsbeeld zijn alle 6
   cast-portretten wél juist — dat is bewezen (zie de groepsposters).
 - Bij een **gerichte edit** (`--edit-van`): beschrijf letterlijk dat de rest identiek blijft
@@ -70,11 +100,25 @@ tegelijk, dan weet je niet welke de drift veroorzaakte.
   betrouwbaar voor labels en accessoires — zo zijn de Engelse titelvariant en Ziggy's
   hoofddoek gemaakt.
 
+## Drukte komt uit een nieuw beeld, niet uit een edit
+
+- Is een plaat te leeg, **genereer dan opnieuw** met de vaste dichtheidszin bovenaan (zie
+  [prompt-recept.md](prompt-recept.md)). Zo werden de stoomboot en het dak wél druk.
+- **Zet elke activiteit met naam in de prompt**, minstens 20-25 per locatie. Een aantal
+  alleen ("60-80 robots") haalt de generator niet; een lijst wel.
+- Vraag om **kleine figuren**. "Medium-sized" gaf grote figuren en juist minder drukte.
+- In een **doorsnede met losse kamers** blijft het bij 1-4 robots per kamer, ook als je er
+  5-8 vraagt. Vraag dan om **meer kamers**: 23 in plaats van 14 werkte.
+
 ## Edits: uitsnede → edit → terugplakken
 
 - **Eén figuur toevoegen of herstellen op een drukke plaat**: maak een uitsnede, edit alleen
   die uitsnede en plak hem terug. Een edit van het hele plein zette Mossy erbij, maar liet
   Bolt, Pip, het rendier en de slee verdwijnen. Met een uitsnede blijft de rest bit-identiek.
+- **Bekijk de hele bewerkte uitsnede vóór het terugplakken.** Er kan elders iets bij komen:
+  één edit zette tekst op Pips borst. Plak dan alleen het goede deel terug.
+- **Stapel geen edits van het hele beeld.** Na twee edits op de kaart verschoof de kleur naar
+  paars en verdwenen de mondjes. Begin dan opnieuw.
 - **Een edit kan de kleur van het hele beeld verschuiven** (de Engelse kerstkaart werd rozig).
   Meet een vast vlak vóór en na, en corrigeer met een kanaalmixer (`colorchannelmixer` in
   ffmpeg). Noteer de waarden in het logboek.
@@ -98,32 +142,11 @@ Een thema met een hoofdfiguur krijgt **geen zevende robot**: één van de zes sp
 - **Het herkenningsteken blijft zichtbaar door het kostuum heen** (Bolts antenne recht
   omhoog door de mijter, zijn borstmeter in de open cape, Mossy's sprietje door de muts).
   Schrijf het in elke prompt en controleer het bij elke versie: het verdwijnt bij een edit.
-- **"Plain" is niet genoeg voor een hoofddeksel.** "Plain mitre with one gold band" gaf een
-  kruis of een "1". Schrijf wat erop staat én wat niet: *"front PLAIN RED, ONE horizontal
-  band along the bottom edge, NO vertical stripe, no symbol, antenna sticking straight up
-  out of the top"*.
 - **De hoofdfiguur staat op elk beeld hoogstens één keer.** Stuur zijn kostuumportret niet
   mee bij een beeld waar hij niet in hoort, en zeg bij een kaart of praatplaat letterlijk
   "exactly one …".
-- **Laat de kleur van de hoofdfiguur schaars.** Zijn er veel roestrode robots, dan valt de
-  rode Sint weg. Houd de 20 %-regel (A8) juist voor zíjn kleur streng aan.
-- Dragen de helpers een kostuum, zeg dan per beeld dat **elke** helper het draagt, elk in
-  een andere kleur. Anders draagt de helft niets, of allemaal hetzelfde.
-
-## Meer drukte komt uit een nieuwe generatie, niet uit een edit
-
-- Vraag je in een edit om "nog drukker", dan wordt het beeld juist leger: grotere figuren,
-  minder per kamer (praatplaat Sinterklaas, v3 en v4). Wil je meer drukte, **genereer
-  opnieuw** met een langere actielijst.
-- **Zet elke activiteit met naam in de prompt**, minstens 20-25 per locatie, en laat elke
-  activiteit een geluid maken (geen stille grappen). Een aantal alleen ("60-80 robots")
-  haalt de generator niet; een lijst wel. Zo ontstaat ook ruimte bij het zoeken naar geluiden.
-- Zet de vaste dichtheidszin **letterlijk bovenaan elke prompt** van een thema:
-  *"Extremely crowded wimmelbild, packed with activity in every corner, zero empty space.
-  Include many funny, clumsy robot mishaps, accidents, and chaotic situations fitting the
-  theme."*
-- Een doorsnede met losse kamers (praatplaat) wordt per kamer niet voller dan ~5-8 figuren.
-  Meer kamers geeft meer drukte dan meer figuren per kamer.
+- Zijn hoed of mijter, de kostuums van de helpers en zijn kleur: zie "Een mijter krijgt
+  vanzelf een kruis" en "Kostuums" hierboven, en A12 en A13 in de checklist.
 
 ## Cultuurgebonden thema's: de woorden sturen het beeld
 
@@ -135,7 +158,7 @@ feest uit een andere cultuur) gelden de regels uit het themaplan, en deze altijd
   familietrek. Geen lippen, pruiken, oorringen of verf op een scherm.
 - Helpers in alle kleuren, bouwen en maten, en in gemengde rollen (sturen, uitvinden,
   dirigeren). Geen rij gelijke dienaren achter één baas.
-- **Uitsnede-test** (checklist A11): snij een figuur uit tot hoofd en schouders. Leest de
+- **Uitsnede-test** (checklist A14): snij een figuur uit tot hoofd en schouders. Leest de
   uitsnede als "robot", dan is hij goed. Leest hij als "geschminkt gezicht in een kostuum",
   dan is het beeld afgekeurd, wat er verder ook klopt.
 - Traditie-attributen met letters (chocoladeletters, naamkaartjes, een bootnaam) botsen met
