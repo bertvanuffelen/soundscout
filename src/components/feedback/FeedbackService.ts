@@ -1,5 +1,6 @@
 /**
- * FeedbackService - Handles sending feedback via EmailJS
+ * FeedbackService - Handles sending feedback via our own Edge Function
+ * (supabase/functions/formulier → Strato-postvak; geen dienst buiten de EU)
  *
  * Features:
  * - Collects browser/device context automatically
@@ -8,14 +9,14 @@
  * - Works with both error reports and general feedback
  */
 
-import emailjs from '@emailjs/browser';
 import { logger } from '../../utils/logger';
 import { getScreenName, redactCodes, type FeedbackAudience } from './feedbackPrivacy';
 
-// EmailJS configuration from environment
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '';
+const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL || '';
+
+/** Vaste regio in Frankfurt, anders kiest Supabase de regio het dichtst bij de bezoeker */
+const FUNCTION_PATH = '/functions/v1/formulier?forceFunctionRegion=eu-central-1';
+const TIMEOUT_MS = 30000;
 
 // Rate limiting: 60 seconds between submissions
 const RATE_LIMIT_MS = 60000;
@@ -37,6 +38,8 @@ export interface FeedbackInput {
   message: string;
   userEmail?: string;
   errorData?: ErrorData;
+  /** Onzichtbaar veld: een mens laat het leeg, een robot vult het in */
+  website?: string;
 }
 
 export interface ValidationResult {
@@ -56,7 +59,6 @@ export interface SendResult {
 function collectContext() {
   return {
     screen: getScreenName(window.location.pathname),
-    timestamp: new Date().toISOString(),
     userAgent: navigator.userAgent,
     screenSize: `${window.innerWidth}x${window.innerHeight}`,
   };
@@ -138,7 +140,7 @@ function formatErrorInfo(errorData?: ErrorData): string {
 }
 
 /**
- * Sends feedback via EmailJS
+ * Sends feedback via the Edge Function
  */
 export async function sendFeedback(input: FeedbackInput): Promise<SendResult> {
   // Check rate limit
@@ -159,60 +161,52 @@ export async function sendFeedback(input: FeedbackInput): Promise<SendResult> {
     };
   }
 
-  // Check EmailJS configuration
-  if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-    logger.error('EmailJS not configured', { SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY: PUBLIC_KEY ? '[set]' : '[missing]' });
+  if (!SUPABASE_URL) {
+    logger.error('Feedback: VITE_SUPABASE_URL ontbreekt');
     return {
       success: false,
       error: 'notConfigured',
     };
   }
 
-  // Collect context
   const context = collectContext();
-
-  // Build message with error info if present
-  let fullMessage = input.message;
-  if (input.mode === 'error' && input.errorData) {
-    const errorInfo = formatErrorInfo(input.errorData);
-    fullMessage = `${input.message}\n\n---\n${errorInfo}`;
-  }
-
-  // Prepare email template parameters (matching SoundGrid template)
-  const templateParams = {
-    app_name: 'SoundScout',
-    category: input.mode === 'error' ? 'Error Report' : (input.category || 'other'),
-    message: fullMessage,
-    user_email: (input.audience === 'teacher' && input.userEmail) || 'Not provided',
-    // Het veld heet 'url' in het EmailJS-sjabloon; er gaat alleen een schermnaam in
-    url: `scherm: ${context.screen}`,
-    timestamp: context.timestamp,
-    userAgent: context.userAgent,
-    screenSize: context.screenSize,
-  };
+  const isTeacher = input.audience === 'teacher';
 
   try {
-    await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
+    // Zonder sleutel en zonder Supabase-client: de function is openbaar en
+    // begrenst zelf, en de client is hier te zwaar (ook op het foutscherm).
+    const response = await fetch(`${SUPABASE_URL}${FUNCTION_PATH}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: input.mode,
+        audience: input.audience,
+        category: input.category,
+        message: input.message,
+        userEmail: isTeacher ? input.userEmail : undefined,
+        technical: input.mode === 'error' ? formatErrorInfo(input.errorData) : undefined,
+        website: input.website || undefined,
+        ...context,
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
 
-    // Update rate limit timestamp
+    if (!response.ok) {
+      logger.error('Failed to send feedback', { status: response.status });
+      return {
+        success: false,
+        error: response.status === 429 ? 'busy' : 'sendFailed',
+      };
+    }
+
     lastSubmitTime = Date.now();
-
     logger.info('Feedback sent successfully', { mode: input.mode, category: input.category });
-
     return { success: true };
   } catch (error) {
     logger.error('Failed to send feedback', { error });
-
     return {
       success: false,
-      error: 'sendFailed',
+      error: navigator.onLine ? 'sendFailed' : 'networkError',
     };
   }
-}
-
-/**
- * Checks if EmailJS is configured
- */
-export function isEmailJSConfigured(): boolean {
-  return Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 }

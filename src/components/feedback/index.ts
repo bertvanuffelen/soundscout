@@ -8,7 +8,6 @@ export {
   sendFeedback,
   validateFeedback,
   checkRateLimit,
-  isEmailJSConfigured,
   type FeedbackCategory,
   type ErrorData,
   type FeedbackInput,

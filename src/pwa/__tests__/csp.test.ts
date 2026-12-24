@@ -22,6 +22,10 @@ describe('CSP en Supabase Storage (migratie 043)', () => {
     expect(directive('media-src')).toContain(supabaseHosts[0]);
   });
 
+  it('laat de browser alleen met onszelf en Supabase praten (geen EmailJS)', () => {
+    expect(directive('connect-src')).toEqual(["'self'", 'blob:', ...supabaseHosts]);
+  });
+
   it('laat de rest van de policy ongemoeid', () => {
     expect(directive('script-src')).toEqual(["'self'", 'blob:', "'wasm-unsafe-eval'"]);
     expect(directive('default-src')).toEqual(["'self'"]);

@@ -739,6 +739,7 @@
       "emailInvalid": "Ongeldig email adres"
     },
     "error": {
+      "busy": "Er zijn nu te veel berichten verstuurd. Probeer het later opnieuw.",
       "sendFailed": "Versturen mislukt. Probeer het later opnieuw.",
       "networkError": "Geen internetverbinding",
       "notConfigured": "Feedback systeem is niet geconfigureerd"

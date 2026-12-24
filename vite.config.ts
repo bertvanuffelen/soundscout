@@ -71,7 +71,7 @@ const pwa = VitePWA({
     // --- Runtime: thema-media, pas bewaard als ze gebruikt worden ---
     // Alleen GET. Eigen origin, plus ÉÉN uitzondering: de publieke thema-bucket
     // van Supabase Storage (isThemeBucketMedia). De rest van Supabase (REST,
-    // RPC, Auth, andere buckets), EmailJS en YouTube heeft geen regel en gaat
+    // RPC, Auth, andere buckets), Edge Functions en YouTube heeft geen regel en gaat
     // dus ongemoeid langs de service worker.
     runtimeCaching: [
       {

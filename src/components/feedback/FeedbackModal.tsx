@@ -45,6 +45,7 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData, audience: audi
   const [category, setCategory] = useState<FeedbackCategory | null>(null);
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState(''); // onzichtbaar veld tegen robots
   const [showErrorDetails, setShowErrorDetails] = useState(false);
 
   // UI state
@@ -59,6 +60,7 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData, audience: audi
       setCategory(null);
       setMessage('');
       setEmail('');
+      setWebsite('');
       setShowErrorDetails(false);
       setIsSubmitting(false);
       setSubmitStatus('idle');
@@ -101,6 +103,7 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData, audience: audi
       message: message.trim(),
       userEmail: audience === 'teacher' ? email.trim() || undefined : undefined,
       errorData: mode === 'error' ? errorData : undefined,
+      website,
     };
 
     // Validate
@@ -299,6 +302,18 @@ export function FeedbackModal({ isOpen, onClose, mode, errorData, audience: audi
           />
         </div>
         )}
+
+        {/* Tegen robots: niet te zien, niet voor te lezen en niet met Tab te bereiken */}
+        <div className="hidden" aria-hidden="true">
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </div>
 
         {/* Rate limit message */}
         {rateLimitSeconds > 0 && (

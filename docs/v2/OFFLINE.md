@@ -58,7 +58,7 @@ Not warmed: storyboard and praatplaat images. They are cached once they have bee
 
 ## 3. What is never cached or intercepted
 
-- **Supabase** (REST, RPC, auth, every other storage bucket), **EmailJS** and **YouTube**: other origins, no rule. The service worker does not call `respondWith` for them; the browser handles them as if there were no service worker. The single exception is the public theme bucket above (media only, never `manifest.json`, never REST — the published-themes list is read from REST and therefore not cached by the service worker; the app keeps its own last-seen copy in `localStorage` instead, see `docs/v2/ADMIN-DASHBOARD.md` §4).
+- **Supabase** (REST, RPC, auth, every other storage bucket), Edge Functions and **YouTube**: other origins, no rule. The service worker does not call `respondWith` for them; the browser handles them as if there were no service worker. The single exception is the public theme bucket above (media only, never `manifest.json`, never REST — the published-themes list is read from REST and therefore not cached by the service worker; the app keeps its own last-seen copy in `localStorage` instead, see `docs/v2/ADMIN-DASHBOARD.md` §4).
 - **Anything that is not GET** (every Supabase RPC is a POST).
 - `/teacher`, `/teacher.html`, `/over`, `/over.html`, `/les/**`, `/privacy/**`, `/sitemap.xml`, `/robots.txt`: always from the server.
 

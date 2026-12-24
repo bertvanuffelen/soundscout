@@ -41,7 +41,7 @@ import { StickerIcon } from '../utils/stickerMap';
 import { OnboardingAnimation } from './common/OnboardingAnimation';
 import { hasSeenFirstRun, markFirstRunSeen } from '../utils/firstRun';
 import { getPublicThemes } from '../data/themes';
-// Lazy: FeedbackModal sleept @emailjs/browser mee — pas laden bij openen.
+// Lazy: FeedbackModal pas laden bij openen.
 const FeedbackModal = lazy(() =>
   import('./feedback').then((m) => ({ default: m.FeedbackModal }))
 );

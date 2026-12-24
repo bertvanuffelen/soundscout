@@ -75,7 +75,7 @@ describe('wat de service worker bewaart', () => {
       'https://xpjutrzonnranyqyqfzj.supabase.co/rest/v1/rpc/get_active_assignment',
       'https://xpjutrzonnranyqyqfzj.supabase.co/storage/v1/object/public/audio/koe.mp3',
       'https://xpjutrzonnranyqyqfzj.supabase.co/storage/v1/object/public/images/x.png',
-      'https://api.emailjs.com/api/v1.0/email/send',
+      'https://xpjutrzonnranyqyqfzj.supabase.co/functions/v1/formulier',
       'https://img.youtube.com/vi/abc/hqdefault.jpg',
       'https://www.youtube-nocookie.com/embed/abc',
     ]) {
