@@ -46,17 +46,9 @@ kindergroep:
 
 ## In de prompt (standaardblok, altijd meesturen)
 
-> "All characters and animals are friendly cartoon ROBOTS in one consistent family:
-> bold dark outlines, cel-shaded. Every robot has a dark SCREEN or VISOR face with glowing
-> eyes and a simple drawn mouth (a glowing line or shape) — never a human mouth, teeth or
-> lips. Metallic paneled bodies with visible bolts and seams, jointed limbs.
-> Wide diversity of robot COLORS (silver, orange, red, blue, teal, gold, green, purple,
-> pink, copper) with no single color dominating (max ~20% per color); mix of body SHAPES
-> (boxy retro tin-robots, sleek visor androids, small round chibi bots) and SIZES
-> (large, medium, tiny). EVERY animal is a clearly MECHANICAL robot-animal built from metal
-> panels with glowing eyes and visible joints, seams and bolts — NEVER an organic or real
-> animal, no fur, no feathers, no real skin (e.g. a metal robot seagull with panel wings, a
-> jointed robot monkey, a riveted-metal robot crab)."
+Het blok staat in `docs/themes/LOCATIE-EISEN.md` §4, van "All characters and animals are
+friendly cartoon ROBOTS" tot en met de alinea over robot-dieren. Neem het letterlijk over, bij
+elk beeldtype.
 
 ## Operationeel — koppige dieren (belangrijke beperking)
 

@@ -93,6 +93,13 @@ function refFiles(skillDir, skill) {
 const toc = [];
 const parts = [];
 
+// Eerst de vaste eisen per locatie: de skills verwijzen ernaar.
+toc.push('- [Vaste eisen voor een locatie](#locatie-eisen)');
+parts.push(
+  `<a id="locatie-eisen"></a>\n\n> **Bron:** \`docs/themes/LOCATIE-EISEN.md\` — daar bewerken, niet hier.\n\n` +
+    readFileSync(join(root, 'docs/themes/LOCATIE-EISEN.md'), 'utf8'),
+);
+
 for (const { dir: skill, titel } of SKILLS) {
   const skillDir = join(skillsDir, skill);
   const { body, description } = splitFrontmatter(readFileSync(join(skillDir, 'SKILL.md'), 'utf8'));
@@ -140,7 +147,7 @@ for (const { dir: skill, titel } of SKILLS) {
 }
 
 const stamp = new Date().toISOString().slice(0, 10);
-const header = `<!-- GEGENEREERD — niet met de hand bewerken. Bron: .claude/skills/. Bijwerken: npm run handboek -->
+const header = `<!-- GEGENEREERD — niet met de hand bewerken. Bron: .claude/skills/ en docs/themes/LOCATIE-EISEN.md. Bijwerken: npm run handboek -->
 
 # Handboek Thema-studio
 

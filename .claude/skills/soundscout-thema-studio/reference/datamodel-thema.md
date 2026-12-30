@@ -109,7 +109,7 @@ Beide talen (nl.json én en.json), identieke keysets. Sample-namen kort en kindv
   1920×1072, een historische quirk; object-cover vangt die op — niet opnieuw genereren.)
 - **Audio: mp3**, sfx 2-8 s (~50-200 KB), muziekloops **exact 8.0 s** (= 4 maten @
   120 BPM, het vaste tempo van de app).
-- 6-8 samples per locatie; 4-5 locaties per thema (richtlijn).
+- Aantal samples per locatie: `docs/themes/LOCATIE-EISEN.md`; 4-5 locaties per thema (richtlijn).
 
 ## Registratie-stappen (voor INTEGRATIE.md)
 
