@@ -19,7 +19,8 @@ random familie-robots.
 
 ## De cast — harde specificatie
 
-**Gebruik deze zinnen letterlijk in de prompt** (Engels), naast de `--image-reference`.
+**De letterlijke prompt-zin per lid staat in `docs/themes/LOCATIE-EISEN.md` §4** (Engels).
+Gebruik die bij elk beeldtype, naast de `--image-reference`; wijzigt een lid, pas hem dan daar aan.
 De kolom *Nooit* bevat de drift die we in de praktijk zagen; neem die punten op in het
 negatief-blok zodra een lid in beeld komt.
 
@@ -28,8 +29,6 @@ negatief-blok zodra een lid in beeld komt.
 - **Bouw**: slanke android, normale (mannelijke) proporties, gemiddelde lengte — de langste
   van de "gewone" androids.
 - **Vast**: klein **mechanisch robot-papegaaitje** op zijn schouder (metalen panelen-vleugels).
-- **Prompt-zin**: *"FINN — coppery-ORANGE slim android with a small mechanical robot parrot
-  on his shoulder."*
 - **Nooit**: piratenkleding in het basisontwerp (dat is thema-flavor); geen houten been.
 
 ### 2. Bolt — de sterke, onhandige enthousiasteling
@@ -37,23 +36,18 @@ negatief-blok zodra een lid in beeld komt.
 - **Bouw**: **groot en blokkig** retro-blikrobot; rechthoekig hoofd, rechthoekig lijf,
   duidelijk de logste/breedste van de zes.
 - **Vast**: dunne **antenne** op zijn hoofd + rond **borstmeter-paneel** (analoge wijzer).
-- **Prompt-zin**: *"BOLT — big CHERRY-RED BOXY retro tin-robot with a thin antenna and a
-  round chest gauge."*
 - **Nooit**: slank of android-achtig maken; antenne of meter weglaten.
 
 ### 3. Pip — de nieuwsgierige energiebom
 - **Kleur**: teal.
 - **Bouw**: **heel klein**, rond chibi-botje dat **zweeft** (voetjes los van de grond).
 - **Vast**: **enorme** ronde gloeiende ogen die het hele gezichtsscherm vullen.
-- **Prompt-zin**: *"PIP — tiny TEAL round chibi robot that floats, with huge glowing eyes."*
 - **Nooit**: op mensformaat brengen; gewone kleine ogen geven.
 
 ### 4. Nova — de muzikale dromer
 - **Kleur**: paars.
 - **Bouw**: slanke, gladde, lange android met **vrouwelijke** proporties.
 - **Vast**: grote **koptelefoon-oorschelpen** aan weerszijden van haar hoofd.
-- **Prompt-zin**: *"NOVA — slim PURPLE android with large headphone ear-cups on the sides of
-  her head."*
 - **Nooit**: **muzieknoot-ogen** (uitdrukkelijk verboden — gewone gloeiende ogen); de
   oorschelpen wegmoffelen.
 
@@ -64,9 +58,6 @@ negatief-blok zodra een lid in beeld komt.
 - **Vast**: **stofbril op het voorhoofd** (blauwgetinte glazen, versleten band) + kleine
   **tandwielen en zeskantmoeren** op borst- en schouderplaten + ze **houdt** een moersleutel
   vást (gereedschap in de hand, **niet** vastgelast aan haar arm).
-- **Prompt-zin**: *"ZIGGY — GOLD/BRASS tinkerer android with a SLENDER SLIM FEMININE build
-  (narrow waist, curved hips, long thin limbs — never bulky or boxy), dust goggles pushed up
-  on her forehead, small gears and hex bolts on her chest, holding a wrench."*
 - **Nooit**: mannelijke/blokkige bouw; gele of gouden ogen (**altijd cyaan**); moersleutel
   als arm-aanhangsel.
 
@@ -76,9 +67,6 @@ negatief-blok zodra een lid in beeld komt.
   beentjes**.
 - **Vast**: plukken zacht **mos** op schouders/lijf + een klein **blaadje-sprietje** boven op
   zijn hoofd.
-- **Prompt-zin**: *"MOSSY — a LARGE ROUND CHUNKY GREEN robot with a big rounded barrel-shaped
-  body and short stubby legs, patches of soft moss and rust, and a small leaf sprout on top
-  of his head."*
 - **Nooit**: klein eivormig wezentje maken; hem bedekken met ruige mos-vacht/baard.
 
 ### Geldt voor álle zes
@@ -128,7 +116,7 @@ Elk thema kan een eigen groepsposter krijgen (zoals `groep-piraten.jpg`). Werkwi
 1. **Rolverdeling** — geef elk cast-lid een rol die bij het thema past én bij zijn karakter
    (Nova = muziek, Pip = snelheid/speels, Mossy = natuur/dieren, Bolt = kracht/sport,
    Ziggy = maken/klussen, Finn = avontuur/leiding). Leg de rolverdeling eerst aan Bert voor.
-2. **Prompt** — neem per lid de **letterlijke prompt-zin** uit de spec hierboven over en plak
+2. **Prompt** — neem per lid de **letterlijke prompt-zin** uit `docs/themes/LOCATIE-EISEN.md` §4 over en plak
    de rol eráchter ("… — the FISHERMAN: holding a fishing rod at the canal edge"). Zet erbij:
    *"must match their attached reference portraits EXACTLY in body build, proportions and
    colors; only their role props are added."*
@@ -151,6 +139,7 @@ nog een keer (elke run kadreert anders).
 
 ## Gebruik in de pipeline
 
+- **Locatie**: alle zes, elk in een eigen activiteit (`docs/themes/LOCATIE-EISEN.md`).
 - **Praatplaat / storyboard**: kies 3-6 relevante cast-leden als hoofdrolspelers, geef hun
   `reference/cast/*.jpg` mee als `--image-reference` (zonder scènebeeld of stijlanker, want
   daar worden figuren uit gekopieerd), **benoem ze bij naam + hun kenmerk** in de prompt, en geef ze

@@ -123,7 +123,7 @@ python3 scripts/check-audio.py --map <audio-map>
 **Muziek maakt Bert zelf in Suno**, niet met deze skill. Reden: loops uit verschillende
 locaties moeten onderling mixbaar zijn, en dat vraagt controle over tempo, toonsoort en
 akkoorden. Leg per thema vast: één tempo (120 BPM, 4/4), één toonsoort + akkoordenschema,
-en per locatie één instrument-rol. Details in
+en per locatie twee instrument-rollen (één per loop). Details in
 [audio-specificaties.md](reference/audio-specificaties.md).
 
 **Voorkeursroute sinds Sinterklaas: één Suno-nummer, stems eruit.** Bert maakt één nummer
@@ -148,7 +148,7 @@ tempo-correctie.
 - **Kijk eerst wat er al is.** Een geluid uit een eerder thema mag opnieuw gebruikt worden
   (een krakende deur, een ladder). Kopieer het bestand naar het nieuwe thema en neem de
   bronregel over, met "hergebruik: <oud pad>" in de kolom Bewerking.
-- **Eindstand per locatie: 13-15 geluiden.** Meer hotspots passen niet zonder dat ze elkaar
+- **Eindstand per locatie: 13-15 geluiden, waarvan 2 muziekloops** (`docs/themes/LOCATIE-EISEN.md`). Meer hotspots passen niet zonder dat ze elkaar
   raken op een telefoon.
 - Bewaar kandidaten en keuzes in `.thema-studio/{themeId}/geluiden/` **in de hoofdmap van
   de repo**. Ze staan niet in git; in een worktree verdwijnen ze met de worktree.

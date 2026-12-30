@@ -33,7 +33,7 @@ variëren in shot: straatscène / dwarsdoorsnede / overzicht — kies per plaat 
    opduiken (bij naam + kenmerk + thema-flavor), met hun `reference/cast/*.jpg` als
    `--image-reference` (zonder scènebeeld of stijlanker). Vul de rest aan met random familie-robots.
 6. **Diversiteit**: neem het robot-standaardblok uit
-   [stijl-robots.md](stijl-robots.md) op — brede kleurmix (geen kleur > ~20%), variatie
+   `docs/themes/LOCATIE-EISEN.md` §4 op — brede kleurmix (geen kleur > ~20%), variatie
    in vorm (blik/android/chibi) en grootte.
 7. **Verborgen zoekdetails**: 3-5 kleine elementen om te vinden.
 8. **Stijl & mood**: cartoon line-art, clean bold outlines, heldere licht verweerde
@@ -51,9 +51,9 @@ variëren in shot: straatscène / dwarsdoorsnede / overzicht — kies per plaat 
 
 ## Twee soorten "praatplaten" — belangrijk onderscheid
 
-- **Locatie-achtergrond** (`stijl-locatie.md`): de wemelscène áchter een locatie, met
-  6-8 sound-hotspots (= de samples) + achtergrond-gags. Prima als volle drukke plaat;
-  hoeft géén losse mini-verhaaltjes.
+- **Locatie-achtergrond** (`docs/themes/LOCATIE-EISEN.md`): de wemelscène áchter een locatie,
+  met de sound-hotspots (= de samples). Een volle drukke plaat; hoeft géén losse
+  mini-verhaaltjes.
 - **Hoofd-praatplaat** (dit contract): de **losstaande** praatplaat (bv. een marktplein)
   die een kind kiest en waar het bij componeert. **Hier** geldt de mini-verhaaltjes-eis
   hieronder.

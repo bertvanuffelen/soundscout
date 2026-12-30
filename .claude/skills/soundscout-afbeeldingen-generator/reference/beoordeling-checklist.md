@@ -38,12 +38,8 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 
 ## Locatie-achtergrond (extra)
 
-| # | Criterium |
-|---|---|
-| L1 | Volle wemelscène: ~20-30 acties/elementen (net zo druk als een praatplaat) |
-| L2 | Alle geplande sound-sources (13-15 bij een groot thema, minstens 6-8) duidelijk herkenbaar, opvallend vindbaar tussen de drukte — benoem elk met x/y-schatting in % (→ hotspot-startadvies INTEGRATIE.md) |
-| L3 | Sound-sources ruimtelijk gespreid; niet in de onderste ~8% strook (app-UI); achtergrond-gags mogen daar wel |
-| L4 | Elke sound-source matcht 1-op-1 met een sample; extra acties zijn on-theme (hoeven geen eigen sample) |
+Loop de controlelijst in `docs/themes/LOCATIE-EISEN.md` §7 af, naast de algemene tabel
+hierboven. Minder dan 15 zichtbare acties waar een geluid aan kan = afgekeurd.
 
 ## Storyboard-frame (extra)
 

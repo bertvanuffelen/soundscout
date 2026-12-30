@@ -1,8 +1,8 @@
-<!-- GEGENEREERD — niet met de hand bewerken. Bron: .claude/skills/. Bijwerken: npm run handboek -->
+<!-- GEGENEREERD — niet met de hand bewerken. Bron: .claude/skills/ en docs/themes/LOCATIE-EISEN.md. Bijwerken: npm run handboek -->
 
 # Handboek Thema-studio
 
-*Gegenereerd op 2026-12-24 uit de drie SoundScout-skills. Dit is de leesversie voor Bert;
+*Gegenereerd op 2026-12-30 uit de drie SoundScout-skills. Dit is de leesversie voor Bert;
 Claude leest de skills zelf. Wijzig je iets, doe dat in `.claude/skills/` en draai
 `npm run handboek` — dan blijven beide gelijk.*
 
@@ -18,6 +18,7 @@ Claude leest de skills zelf. Wijzig je iets, doe dat in `.claude/skills/` en dra
 
 ## Inhoud
 
+- [Vaste eisen voor een locatie](#locatie-eisen)
 - [Thema-studio (regie)](#thema-studio)
   - [datamodel-thema](#thema-studio--datamodel-thema)
   - [voorbeeld-piraten](#thema-studio--voorbeeld-piraten)
@@ -39,6 +40,160 @@ Claude leest de skills zelf. Wijzig je iets, doe dat in `.claude/skills/` en dra
   - [api-setup](#geluiden-verzamelen--api-setup)
 
 ---
+<a id="locatie-eisen"></a>
+
+> **Bron:** `docs/themes/LOCATIE-EISEN.md` — daar bewerken, niet hier.
+
+# Vaste eisen voor een locatie
+
+> Goedgekeurd door Bert op 30-12-2026. **Dit is de enige bron** voor de eisen van een locatie, de vaste promptblokken en de controlelijst. De skills verwijzen hierheen. Wijzig een eis alleen hier, na Berts ja, en draai daarna `npm run handboek`.
+> Geef dit bestand mee bij elke nieuwe locatie: eisen, prompt, referenties en controlelijst staan er allemaal in.
+
+Achter elke eis staat waar hij vandaan komt:
+- **[code]**: de app of het dashboard controleert het. Klopt het niet, dan volgt een melding.
+- **[Bert]**: een besluit of vaste regel van Bert. Geen script controleert dit, dus altijd zelf nakijken.
+- **[skill]**: een werkafspraak of les uit de thema-skills.
+
+## 1. De eisen in één tabel
+
+| Onderdeel | Eis | Bron |
+|---|---|---|
+| **Acties in het beeld** | **minstens 15 duidelijk zichtbare acties waar een geluid aan kan.** Geteld in het beeld zelf, niet in de prompt | [Bert] 30-12-2026 |
+| Geluiden per locatie | 13 tot 15, bij elk thema, elk met één hotspot. Later mogen er minder gekoppeld worden | [Bert] 30-12-2026 · [code] waarschuwt bij nul of meer hotspots per geluid |
+| Muziekloops | 2 per locatie. Ze tellen mee in de 13 tot 15, dus daarnaast 11 tot 13 effecten | [Bert] 30-12-2026 |
+| Activiteiten in de prompt | 30, elk met naam. Nooit minder dan 20 tot 25. De generator laat er altijd een paar weg, dus vraag ruim meer dan de 15 die je nodig hebt | [Bert] ondergrens · [skill] 30, zoals bij Kerst |
+| Hoorbaar | elke activiteit maakt een geluid, ook de grappen. Geen stille grappen | [Bert] |
+| Muziek in beeld | minstens twee zichtbare muziekbronnen: één per loop, want elke loop krijgt een hotspot | [Bert] minstens één · twee volgt uit de twee loops |
+| Drukte | 60 tot 80 kleine robots, met klungelige ongelukjes | [Bert] |
+| Hoofdrolspelers | Mossy, Ziggy, Nova, Pip, Finn en Bolt: alle zes, elk in een eigen activiteit | [Bert] |
+| Figuren | alles is een robot met een donker schermgezicht, ook dieren, poppen, sneeuwpoppen en portretten | [Bert] |
+| Kleur van de robots | geen kleur boven ongeveer 20 %. Zilver hoogstens 1 op 5 | [Bert] |
+| Tekst | geen letters, cijfers, logo's of geluidswoorden | [Bert] |
+| Inhoud | niet religieus, geen alcohol, niet eng | [Bert] |
+| Beeldmaat in de app | precies 1920×1080, JPG | [code] maat, bij import in het dashboard · [skill] JPG |
+| Bestandsgrootte beeld | waarschuwing boven 1,5 MB, geweigerd boven 5 MB | [code] dashboard |
+| Bronbeeld | 2K. Nooit kleiner dan 1920×1080 | [Bert] |
+
+**Uitzonderingen zijn van Bert.** Keurt hij een fout bewust goed, zet dan "geaccepteerd door Bert" in LOGBOEK.md en repareer het later niet ongevraagd.
+
+### Hotspots
+- Verticaal tussen 12 % en 88 % van de hoogte. [code]
+- Minstens 44 px uit elkaar op een scène van 373×210 px. Dat is ongeveer 12 % naast elkaar of 21 % boven elkaar. [code]
+- Horizontaal is er geen harde grens. Onder 6 % of boven 94 %: in de app nakijken of de marker niet wordt afgesneden. [skill]
+- Gevolg voor het beeld: spreid de 15 of meer geluidsbronnen over de hele plaat en houd ze uit de bovenste en onderste strook. Grappen mogen daar wel.
+
+### Geluidsbestanden
+- mp3. Effect: 2 tot 8 s. Loop: precies 8,000 s bij 120 BPM (352.800 samples bij 44,1 kHz). [code] duur · [Bert] formaat
+- −16 LUFS, piek hooguit −1,5 dBTP vóór het coderen, als één vaste versterking. [Bert]
+- Alleen licenties die commercieel gebruik toestaan (geen NC, geen ND). Bron, maker en licentie in `docs/themes/<id>-BRONNEN.md`. [Bert]
+- Bert hoort en kiest elk geluid zelf. [Bert]
+
+## 2. Vóór de prompt
+1. Themaplan is goedgekeurd. Er is een lijst van 30 activiteiten, met minstens 15 mogelijke geluidsbronnen gemarkeerd.
+2. Kies met Bert: shot, kleuraccenten, licht en bijzondere wensen.
+3. Bert keurt de activiteitenlijst goed. Pas dan een beeld.
+4. Bij een nieuw thema: eerst één locatie tot die goed is (het stijlanker), dan de rest.
+
+## 3. Referenties
+**Wel meesturen:** de zes cast-portretten, en verder niets:
+`mossy.jpg`, `ziggy.jpg`, `nova.jpg`, `pip.jpg`, `finn.jpg`, `bolt.jpg`
+uit `.claude/skills/soundscout-afbeeldingen-generator/reference/cast/`.
+Speelt een van de zes een hoofdrol in kostuum (Mossy als kerstman), dan mag zijn goedgekeurde kostuumportret mee.
+
+**Nooit meesturen:**
+- een scènebeeld, ook niet met "style only" en ook niet het stijlanker. De generator kopieert er hele groepen uit;
+- een beeld met de fout die je kwijt wilt, of met een figuur die niet in deze scène hoort;
+- een uitsnede uit een groepsposter.
+
+## 4. De vaste prompt
+Kopieer alles. Vul alleen de stukken tussen `<…>` in. De volgorde is die van de Kerst-prompts die goed werkten (`werkplaats-gemini-v2`, `rendierstal-gemini-v1`, `kerstdiner-gemini-v1`).
+
+```
+Create a wide 16:9 landscape image in 2K resolution.
+
+Extremely crowded wimmelbild, packed with activity in every corner, zero empty space. Include many funny, clumsy robot mishaps, accidents, and chaotic situations fitting the theme.
+Draw MANY SMALL figures — around 60 to 80 small robots in total — seen from a distance, so the whole picture is filled edge to edge; no big foreground figures, no empty floor.
+
+REFERENCES: the six attached single-robot portraits are our six main characters; they must look exactly like their portraits, and they also show the drawing style (bold dark outlines, cel-shading, warm colours). There is no scene reference: invent this place and every figure in it fresh.
+
+This is ONLY <deze plek>. NOT in this picture: <herkenbare dingen van de andere locaties>.
+
+Wide horizontal illustration, <shot>: <de plek, met zones, bouwwerken en licht>.
+
+Thirty clearly visible activities, each one making a sound you could hear:
+- <wie> <doet wat> <hoorbaar gevolg>;
+- <30 regels: alle geluidsbronnen, de zes hoofdrolspelers elk in een eigen regel met "(main character)", en twee muziekbronnen, één per loop>
+
+Every figure is complete and stands in front of or behind the furniture — no robot half inside a table, a wall or a machine; no cut-off bodies.
+
+The six main characters (match the attached portraits EXACTLY in body build, proportions, colours and face; only the hats and props named here are added):
+FINN — coppery-ORANGE slim android with a small mechanical robot parrot on his shoulder. <kostuum>
+BOLT — big CHERRY-RED BOXY retro tin-robot with a thin antenna and a round chest gauge. <kostuum>
+PIP — tiny TEAL round chibi robot that floats, with huge glowing eyes. <kostuum>
+NOVA — slim PURPLE android with large headphone ear-cups on the sides of her head. <kostuum>
+ZIGGY — GOLD/BRASS tinkerer android with a SLENDER SLIM FEMININE build (narrow waist, curved hips, long thin limbs — never bulky or boxy), dust goggles pushed up on her forehead, small gears and hex bolts on her chest, holding a wrench. <kostuum>
+MOSSY — a LARGE ROUND CHUNKY GREEN robot with a big rounded barrel-shaped body and short stubby legs, patches of soft moss and rust, and a small leaf sprout on top of his head. <kostuum>
+Every main character has exactly two arms and the dark screen face with glowing cyan eyes.
+
+Add even more busy, clumsy robots wherever there is space. <kostuum van de andere robots, elk onderdeel met naam, elke robot in een andere kleur>
+
+All characters and animals are friendly cartoon ROBOTS in one consistent family: bold dark outlines, cel-shaded. EVERY robot without exception has a dark SCREEN or VISOR face with glowing eyes and a simple drawn mouth (a glowing line or shape) — never a human mouth, teeth or lips, never a nose. Metallic paneled bodies with visible bolts and seams, jointed limbs.
+COLOURFUL robots: most robots are brightly coloured (orange, red, blue, teal, yellow, green, purple, pink, copper), no single colour above about 20%; AT MOST one robot in five is silver or grey; mix of body SHAPES (boxy retro tin-robots, sleek visor androids, small round chibi bots) and SIZES (large, medium, tiny).
+EVERY animal is a clearly MECHANICAL robot-animal built from metal panels with glowing eyes and visible joints, seams and bolts — NEVER an organic or real animal, no fur, no feathers, no real skin.
+
+Style: warm cartoon line-art, clean bold outlines, bright but slightly weathered colours, <kleuraccenten en licht>, child-friendly, very high detail.
+
+Negative: no text, letters, numbers, words, speech bubbles, labels or captions on or near any element; no onomatopoeia or comic sound-effect words (no BOOM, POW, SPLASH, etc.); no logos or watermarks; no realistic humans or real animals — robots only; no tin-man faces, no noses, no light metal faces — every face is a dark screen; no letterbox, frame or borders; fill the entire 16:9 frame.
+No human face anywhere, also not on puppets, carved figures, portraits or snowmen; no signs or writing anywhere; no numbers on clocks; no numbered badges or circles; no religious symbols, no cross, no angel, no church; no alcohol; no empty areas; no third arm, no extra hands, no loose or floating hands or arms.
+```
+
+De dichtheidszin (de twee zinnen vanaf "Extremely crowded wimmelbild") is een besluit van Bert van 16-11-2026. Neem hem **letterlijk** over.
+De eerste alinea onder "Negative" gaat bij **elk** beeldtype mee, ook bij een praatplaat, storyboard of poster. De tweede alinea hoort bij drukke scènes (locatie en praatplaat). De plattegrond heeft een eigen blok, omdat daar labels op staan: zie `prompt-recept.md` in de beeld-skill.
+
+## 5. Regels bij het invullen
+- Een aantal alleen werkt niet: de generator haalt "60 to 80" meestal niet. De lijst met namen geeft de drukte.
+- Geen (1), (2), (3): die nummers komen als badges in beeld. Gebruik streepjes.
+- Geen namen van tafereeltjes in hoofdletters ("THE GROG BAR:"): die worden een bord met tekst.
+- Schrijf bij elk mensachtig figuur "ROBOT with a screen face, no skin": elf, pop, notenkraker, sneeuwpop.
+- Beschrijf hoe een lastig ding er wél uitziet: "a blank clock face, no digits", "plain arrow arms, no compass letters".
+- Voorwerpen passen bij de tijd en wereld van het thema. Alleen de robots zijn futuristisch.
+- Verander per poging één ding. Voeg aan een prompt die werkt geen alinea over kadrering toe.
+
+## 6. Maken en verbeteren
+- **Higgsfield** (`nano_banana_pro`, 16:9, 2k): 2 credits per beeld. Meld kosten en saldo per beeld. Vraag Bert vóór een reeks van meer dan ongeveer 10 credits.
+- **Gemini-app** (Bert, gratis): "2K" in de prompt van een nieuw beeld geeft 2000×1116. Een edit houdt de maat van de upload.
+- Eén fout: uitsnede maken, uitsnede editen, terugplakken. Nooit het hele beeld editen voor één figuur.
+- Te leeg of verkeerde opbouw: opnieuw maken met een scherpere prompt.
+- Hoogstens 3 pogingen. Dan de beste 2 of 3 aan Bert laten zien.
+- Bewaar elke prompt als `.thema-studio/<thema>/prompts/<beeld>-v<n>.txt` en zet elke poging in LOGBOEK.md.
+
+## 7. Controlelijst
+Zoom in. Op ware grootte zie je de meeste fouten niet. Eén kruisje: niet naar Bert, eerst verbeteren. **Claude keurt alleen af, Bert keurt goed.**
+
+**Tellen**
+- [ ] **Minstens 15 acties waar een geluid aan kan, duidelijk te zien.** Schrijf ze op met naam, geluid en x en y in %. Kom je niet aan 15, dan is het beeld afgekeurd.
+- [ ] Genoeg daarvan voor 13 tot 15 hotspots liggen tussen 12 en 88 % hoogte en ver genoeg uit elkaar.
+- [ ] Alle zes hoofdrolspelers, elk één keer, met de juiste bouw en hun kenmerk.
+- [ ] Twee muziekbronnen, één per loop.
+- [ ] Geen lege hoeken of vlakken.
+
+**Inzoomen**
+- [ ] Elk gezicht is een donker scherm: ook elfjes, poppen, sneeuwpoppen en portretten aan de muur.
+- [ ] Alle dieren zijn robots.
+- [ ] Geen tekst: kijk naar klokken, windwijzers, etiketten, flessen, instrumenten, borstpanelen en cadeaus.
+- [ ] Twee armen per robot, geen losse handen, geen halve figuren in meubels.
+- [ ] Geen kruis, kerk of engel. Geen wijn, bier of champagne.
+
+**Geheel**
+- [ ] Geen kleur boven ongeveer 20 %, niet vooral zilver.
+- [ ] Kostuums compleet, ook op de achtergrond.
+- [ ] Zelfde stijl als het stijlanker (ernaast leggen, niet meesturen).
+- [ ] Niets gekopieerd uit een andere locatie.
+- [ ] 1920×1080 JPG, gevuld tot de rand.
+
+
+---
+
 <a id="thema-studio"></a>
 # Thema-studio (regie)
 
@@ -150,23 +305,21 @@ een titelbeeld. Noem het hooguit als kader.
 Vul templates/themaplan.md (`templates/themaplan.md`) in en initialiseer `manifest.json`.
 Eisen (details in [reference/datamodel-thema.md](#thema-studio--datamodel-thema)):
 
-- Per locatie **13-15 samples** bij een groot thema (Sinterklaas en Kerst; 6-8 is het
-  minimum voor een klein thema) (= de sound-hotspots): id, NL/EN-naam, geluidsbeschrijving,
+- **Per locatie gelden de eisen uit `docs/themes/LOCATIE-EISEN.md`** (13-15 samples waarvan 2
+  muziekloops, minstens 15 zichtbare acties waar een geluid aan kan). Per sample (= sound-hotspot): id, NL/EN-naam, geluidsbeschrijving,
   type (`loop-8.0s` of `sfx-2-8s`), Lucide-icon, hex-kleur, en de verwervingsroute:
   **F** (Freesound zoeken) · **H** (Higgsfield genereren — dieren en stemmen) ·
   **C** (checklist, incl. muziek via Suno).
-- Elke locatieplaat is een **vólle wemelscène (~20-30 acties)**: de samples zijn de
-  herkenbare sound-hotspots, aangevuld met ~15-20 on-theme klungel-gags zonder eigen sample. Ook die gags zijn hoorbaar: geen
-  stille grappen, want dat geeft ruimte bij het zoeken naar geluiden.
-  Schrijf per locatie die actielijst uit (sound-sources gemarkeerd).
+- Schrijf per locatie de **lijst van 30 activiteiten** uit, met de geluidsbronnen gemarkeerd.
+  Ook de grappen zonder eigen sample zijn hoorbaar: dat geeft ruimte bij het zoeken naar geluiden.
 - Per praatplaat: category, availableFor, **20-30 activiteiten, elk sonificeerbaar met ≥1
   sample uit het thema** + 3-5 verborgen zoekdetails + shot-keuze.
 - Storyboard: 3-5 frames met per frame de handeling + i18n-labels.
 - Map: lay-outbeschrijving + voorlopige `locationPositions`.
 - **Cast-rolverdeling**: per cast-lid de thema-flavor + rol (uit fase A, vraag 6). Dit
   stuurt de praatplaat-, storyboard- en posterprompts.
-- **Muziekcontract** (als er muziek komt): 120 BPM · toonsoort · basisfeel · één
-  instrumentrol per locatie — zie `muziek-stems.md` in de geluiden-skill. Leg vast dat de
+- **Muziekcontract** (als er muziek komt): 120 BPM · toonsoort · basisfeel · twee
+  instrumentrollen per locatie (één per loop) — zie `muziek-stems.md` in de geluiden-skill. Leg vast dat de
   échte vamp pas bekend is nadat Bert de eerste Suno-groove heeft nagespeeld.
 - **Seizoen**: `season` invullen of expliciet "geen".
 - **Gevoeligheidsregels** (als vraag 10 ja is): de tabel "wel / niet" en de toets per beeld.
@@ -446,7 +599,7 @@ Beide talen (nl.json én en.json), identieke keysets. Sample-namen kort en kindv
   1920×1072, een historische quirk; object-cover vangt die op — niet opnieuw genereren.)
 - **Audio: mp3**, sfx 2-8 s (~50-200 KB), muziekloops **exact 8.0 s** (= 4 maten @
   120 BPM, het vaste tempo van de app).
-- 6-8 samples per locatie; 4-5 locaties per thema (richtlijn).
+- Aantal samples per locatie: `docs/themes/LOCATIE-EISEN.md`; 4-5 locaties per thema (richtlijn).
 
 #### Registratie-stappen (voor INTEGRATIE.md)
 
@@ -579,7 +732,7 @@ streng en levert pas op als het klopt.
    (a) Bert te bevragen (drukte, shot, palet/belichting, bijzonderheden) én (b) de
    **volledige element-/actielijst met hem te delen en te laten goedkeuren**. Zie
    [reference/prompt-recept.md](#afbeeldingen-generator--prompt-recept).
-3. **Altijd het vaste negatief-blok meesturen** (idem prompt-recept).
+3. **Altijd het vaste negatief-blok meesturen** (uit `docs/themes/LOCATIE-EISEN.md` §4).
 
 **Lees vóór je eerste generatie:** [reference/gotchas.md](#afbeeldingen-generator--gotchas) — de
 valkuilen van Nano Banana die ons eerder credits kostten.
@@ -591,7 +744,7 @@ valkuilen van Nano Banana die ons eerder credits kostten.
 | **[stijl-robots.md](#afbeeldingen-generator--stijl-robots)** | de robotfamilie + verplichte kleur/vorm/grootte-diversiteit — **geldt voor álle beelden** |
 | **[stijl-cast.md](#afbeeldingen-generator--stijl-cast)** | de 6 vaste mascotte-robots (Finn, Bolt, Pip, Nova, Ziggy, Mossy) als hoofdrolspelers |
 | [stijl-praatplaat.md](#afbeeldingen-generator--stijl-praatplaat) | drukke wemelplaat, 20-30 sonificeerbare activiteiten |
-| [stijl-locatie.md](#afbeeldingen-generator--stijl-locatie) | locatie-achtergrond met 6-8 vindbare geluidsbronnen |
+| [stijl-locatie.md](#afbeeldingen-generator--stijl-locatie) | locatie-achtergrond — **eisen en prompt: `docs/themes/LOCATIE-EISEN.md`** |
 | [stijl-storyboard.md](#afbeeldingen-generator--stijl-storyboard) | 3-5 cinematische frames, held-consistentie |
 | [stijl-plattegrond.md](#afbeeldingen-generator--stijl-plattegrond) | isometrische kaart mét labels (enige plek waar tekst mag) |
 
@@ -606,8 +759,8 @@ De 6 mascotte-robots zijn gestyled en liggen als **canonieke referenties** in
 in élke praatplaat en elk storyboard, over thema's heen — de thema-flavor (piratenhoed,
 wintermuts) komt er los overheen.
 
-Bij praatplaten/storyboards: kies 3-6 relevante leden, neem hun **letterlijke prompt-zin**
-uit [stijl-cast.md](#afbeeldingen-generator--stijl-cast) over, en geef hun portretten mee als
+Op een locatie staan ze alle zes. Bij praatplaten/storyboards: kies 3-6 relevante leden. Neem
+hun **letterlijke prompt-zin** uit `docs/themes/LOCATIE-EISEN.md` §4 over, en geef hun portretten mee als
 `--image-reference`. Wil Bert een lid toevoegen of wijzigen: stylen als
 los portret (`--aspect-ratio 1:1`) → zijn akkoord → opslaan in `reference/cast/` → **spec in
 stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
@@ -640,8 +793,8 @@ zevende robot: maak één kostuumportret en bewaar het bij het thema. Recept en 
    medium ~18), met de sound-hotspots gemarkeerd, en **toon 'm aan Bert. Genereer pas na
    zijn goedkeuring.** Props/omgeving passen bij wereld en periode; alleen de robots zijn
    futuristisch.
-1. Bouw de prompt via het skelet + vaste negatief-blok uit
-   [prompt-recept.md](#afbeeldingen-generator--prompt-recept); bewaar 'm als `prompts/{beeld-id}-v{n}.txt`
+1. Bouw de prompt: een locatie met de vaste prompt uit `docs/themes/LOCATIE-EISEN.md` §4, een
+   ander beeldtype via het skelet uit [prompt-recept.md](#afbeeldingen-generator--prompt-recept); bewaar 'm als `prompts/{beeld-id}-v{n}.txt`
    (audit trail — je moet later kunnen zien waaróm een beeld werd zoals het werd).
 2. ```bash
    python3 scripts/genereer-afbeelding-higgsfield.py --prompt-file … --out … \
@@ -925,17 +1078,9 @@ kindergroep:
 
 #### In de prompt (standaardblok, altijd meesturen)
 
-> "All characters and animals are friendly cartoon ROBOTS in one consistent family:
-> bold dark outlines, cel-shaded. Every robot has a dark SCREEN or VISOR face with glowing
-> eyes and a simple drawn mouth (a glowing line or shape) — never a human mouth, teeth or
-> lips. Metallic paneled bodies with visible bolts and seams, jointed limbs.
-> Wide diversity of robot COLORS (silver, orange, red, blue, teal, gold, green, purple,
-> pink, copper) with no single color dominating (max ~20% per color); mix of body SHAPES
-> (boxy retro tin-robots, sleek visor androids, small round chibi bots) and SIZES
-> (large, medium, tiny). EVERY animal is a clearly MECHANICAL robot-animal built from metal
-> panels with glowing eyes and visible joints, seams and bolts — NEVER an organic or real
-> animal, no fur, no feathers, no real skin (e.g. a metal robot seagull with panel wings, a
-> jointed robot monkey, a riveted-metal robot crab)."
+Het blok staat in `docs/themes/LOCATIE-EISEN.md` §4, van "All characters and animals are
+friendly cartoon ROBOTS" tot en met de alinea over robot-dieren. Neem het letterlijk over, bij
+elk beeldtype.
 
 #### Operationeel — koppige dieren (belangrijke beperking)
 
@@ -995,7 +1140,8 @@ random familie-robots.
 
 #### De cast — harde specificatie
 
-**Gebruik deze zinnen letterlijk in de prompt** (Engels), naast de `--image-reference`.
+**De letterlijke prompt-zin per lid staat in `docs/themes/LOCATIE-EISEN.md` §4** (Engels).
+Gebruik die bij elk beeldtype, naast de `--image-reference`; wijzigt een lid, pas hem dan daar aan.
 De kolom *Nooit* bevat de drift die we in de praktijk zagen; neem die punten op in het
 negatief-blok zodra een lid in beeld komt.
 
@@ -1004,8 +1150,6 @@ negatief-blok zodra een lid in beeld komt.
 - **Bouw**: slanke android, normale (mannelijke) proporties, gemiddelde lengte — de langste
   van de "gewone" androids.
 - **Vast**: klein **mechanisch robot-papegaaitje** op zijn schouder (metalen panelen-vleugels).
-- **Prompt-zin**: *"FINN — coppery-ORANGE slim android with a small mechanical robot parrot
-  on his shoulder."*
 - **Nooit**: piratenkleding in het basisontwerp (dat is thema-flavor); geen houten been.
 
 ##### 2. Bolt — de sterke, onhandige enthousiasteling
@@ -1013,23 +1157,18 @@ negatief-blok zodra een lid in beeld komt.
 - **Bouw**: **groot en blokkig** retro-blikrobot; rechthoekig hoofd, rechthoekig lijf,
   duidelijk de logste/breedste van de zes.
 - **Vast**: dunne **antenne** op zijn hoofd + rond **borstmeter-paneel** (analoge wijzer).
-- **Prompt-zin**: *"BOLT — big CHERRY-RED BOXY retro tin-robot with a thin antenna and a
-  round chest gauge."*
 - **Nooit**: slank of android-achtig maken; antenne of meter weglaten.
 
 ##### 3. Pip — de nieuwsgierige energiebom
 - **Kleur**: teal.
 - **Bouw**: **heel klein**, rond chibi-botje dat **zweeft** (voetjes los van de grond).
 - **Vast**: **enorme** ronde gloeiende ogen die het hele gezichtsscherm vullen.
-- **Prompt-zin**: *"PIP — tiny TEAL round chibi robot that floats, with huge glowing eyes."*
 - **Nooit**: op mensformaat brengen; gewone kleine ogen geven.
 
 ##### 4. Nova — de muzikale dromer
 - **Kleur**: paars.
 - **Bouw**: slanke, gladde, lange android met **vrouwelijke** proporties.
 - **Vast**: grote **koptelefoon-oorschelpen** aan weerszijden van haar hoofd.
-- **Prompt-zin**: *"NOVA — slim PURPLE android with large headphone ear-cups on the sides of
-  her head."*
 - **Nooit**: **muzieknoot-ogen** (uitdrukkelijk verboden — gewone gloeiende ogen); de
   oorschelpen wegmoffelen.
 
@@ -1040,9 +1179,6 @@ negatief-blok zodra een lid in beeld komt.
 - **Vast**: **stofbril op het voorhoofd** (blauwgetinte glazen, versleten band) + kleine
   **tandwielen en zeskantmoeren** op borst- en schouderplaten + ze **houdt** een moersleutel
   vást (gereedschap in de hand, **niet** vastgelast aan haar arm).
-- **Prompt-zin**: *"ZIGGY — GOLD/BRASS tinkerer android with a SLENDER SLIM FEMININE build
-  (narrow waist, curved hips, long thin limbs — never bulky or boxy), dust goggles pushed up
-  on her forehead, small gears and hex bolts on her chest, holding a wrench."*
 - **Nooit**: mannelijke/blokkige bouw; gele of gouden ogen (**altijd cyaan**); moersleutel
   als arm-aanhangsel.
 
@@ -1052,9 +1188,6 @@ negatief-blok zodra een lid in beeld komt.
   beentjes**.
 - **Vast**: plukken zacht **mos** op schouders/lijf + een klein **blaadje-sprietje** boven op
   zijn hoofd.
-- **Prompt-zin**: *"MOSSY — a LARGE ROUND CHUNKY GREEN robot with a big rounded barrel-shaped
-  body and short stubby legs, patches of soft moss and rust, and a small leaf sprout on top
-  of his head."*
 - **Nooit**: klein eivormig wezentje maken; hem bedekken met ruige mos-vacht/baard.
 
 ##### Geldt voor álle zes
@@ -1104,7 +1237,7 @@ Elk thema kan een eigen groepsposter krijgen (zoals `groep-piraten.jpg`). Werkwi
 1. **Rolverdeling** — geef elk cast-lid een rol die bij het thema past én bij zijn karakter
    (Nova = muziek, Pip = snelheid/speels, Mossy = natuur/dieren, Bolt = kracht/sport,
    Ziggy = maken/klussen, Finn = avontuur/leiding). Leg de rolverdeling eerst aan Bert voor.
-2. **Prompt** — neem per lid de **letterlijke prompt-zin** uit de spec hierboven over en plak
+2. **Prompt** — neem per lid de **letterlijke prompt-zin** uit `docs/themes/LOCATIE-EISEN.md` §4 over en plak
    de rol eráchter ("… — the FISHERMAN: holding a fishing rod at the canal edge"). Zet erbij:
    *"must match their attached reference portraits EXACTLY in body build, proportions and
    colors; only their role props are added."*
@@ -1127,6 +1260,7 @@ nog een keer (elke run kadreert anders).
 
 #### Gebruik in de pipeline
 
+- **Locatie**: alle zes, elk in een eigen activiteit (`docs/themes/LOCATIE-EISEN.md`).
 - **Praatplaat / storyboard**: kies 3-6 relevante cast-leden als hoofdrolspelers, geef hun
   `reference/cast/*.jpg` mee als `--image-reference` (zonder scènebeeld of stijlanker, want
   daar worden figuren uit gekopieerd), **benoem ze bij naam + hun kenmerk** in de prompt, en geef ze
@@ -1142,6 +1276,10 @@ nog een keer (elke run kadreert anders).
 
 Twee vaste onderdelen, geïnspireerd op Berts "Praatplaat generator"-gem:
 **(1) altijd eerst de mini-wizard, (2) altijd het vaste negatief-blok meesturen.**
+
+> **Maak je een locatie?** Gebruik de vaste prompt uit `docs/themes/LOCATIE-EISEN.md` §4. Daar
+> staan ook de vaste blokken die elk ander beeldtype gebruikt: de dichtheidszin, de zes
+> cast-zinnen, het robot-standaardblok en het negatief-blok.
 
 #### 1. Mini-wizard vóór elk beeld (altijd bevragen)
 
@@ -1166,18 +1304,16 @@ Na de mini-wizard stel je de **volledige actielijst** op en **toon je 'm aan Ber
 pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 - **Aantal past bij de drukte**: extreem druk = **≥30 acties** · vol = ~25 · medium = ~18.
   Noem het aantal expliciet.
-- Markeer welke acties de **sound-hotspots** zijn (bij locaties 13-15 in een groot thema, minstens 6-8).
+- Markeer welke acties de **sound-hotspots** zijn (bij een locatie minstens 15).
 - **Periode/wereld-echtheid**: props, bouwwerken en voertuigen passen bij de tijd en wereld
   van het thema (piraten = age-of-sail: hout, touw, canvas, katrollen, houten kraan/derrick,
   vaten — **géén moderne stalen machines**). Alleen de robots zelf zijn futuristisch.
-- **Vaste dichtheidszin** (Bert, 16-11-2026): zet deze zin letterlijk bovenaan elke prompt
-  voor een scène (locatie, praatplaat, storyboard-achtergrond, promo):
-  *"Extremely crowded wimmelbild, packed with activity in every corner, zero empty space.
-  Include many funny, clumsy robot mishaps, accidents, and chaotic situations fitting the
-  theme."*
+- **Vaste dichtheidszin** (Bert, 16-11-2026): zet de twee zinnen vanaf "Extremely crowded
+  wimmelbild" uit `docs/themes/LOCATIE-EISEN.md` §4 letterlijk bovenaan elke prompt voor een
+  scène (locatie, praatplaat, storyboard-achtergrond, promo).
 - Bij "extreem druk": zet in de prompt ook expliciet "extremely crowded, packed edge to
   edge, dozens of robots, fill every corner" zodat de generator de dichtheid echt haalt.
-- **Elke activiteit staat met naam in de prompt** (minstens 20-25 per locatie) en maakt een
+- **Elke activiteit staat met naam in de prompt** (aantallen: `docs/themes/LOCATIE-EISEN.md` §1) en maakt een
   hoorbaar geluid: geen stille grappen. Een aantal alleen haalt de generator niet.
 - **De zes cast-leden staan in elke locatie**, elk in een eigen activiteit (besluit Bert,
   06-12-2026), met hun portretten als referentie.
@@ -1193,7 +1329,7 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
    [stijl-cast.md](stijl-cast.md): kies 3-6 relevante cast-leden, **benoem ze bij naam +
    kenmerk** in de prompt, geef ze de thema-flavor, en stuur hun `reference/cast/*.jpg` mee
    als `--image-reference` (geen scènebeeld en geen stijlanker erbij; zie gotchas.md). Rest = random familie-robots.
-6. **Robot-standaardblok** uit [stijl-robots.md](stijl-robots.md): kleur/vorm/grootte-
+6. **Robot-standaardblok** uit `docs/themes/LOCATIE-EISEN.md` §4: kleur/vorm/grootte-
    diversiteit, geen kleur > ~20%.
 7. **Verborgen zoekdetails**: 3-5 kleine zoekelementen.
 8. **Stijl & mood**: cartoon line-art, duidelijke omtrekken, **heldere maar licht versleten
@@ -1202,13 +1338,9 @@ pas na zijn akkoord.** Zo ziet hij vooraf of het genoeg/klopt.
 
 #### 3. Vast negatief-blok (ALTIJD meesturen)
 
-```
-Negative: no text, letters, numbers, words, speech bubbles, labels or captions on or near
-any element; no onomatopoeia or comic sound-effect words (no BOOM, POW, SPLASH, etc.);
-no logos or watermarks; no realistic humans or real animals — robots only;
-no tin-man faces, no noses, no light metal faces — every face is a dark screen;
-no letterbox, frame or borders; fill the entire 16:9 frame.
-```
+Het blok staat in `docs/themes/LOCATIE-EISEN.md` §4, onder "Negative". De eerste alinea gaat
+**altijd** mee, letterlijk. De tweede alinea alleen bij drukke scènes (locatie en praatplaat);
+bij een poster met een rustige achtergrond laat je hem weg.
 
 **Let op — scène-namen worden anders tekstbordjes**: schrijf mini-tafereel-namen in de
 prompt NIET in hoofdletters of als label ("THE GROG BAR:") — Nano Banana rendert die dan
@@ -1261,7 +1393,7 @@ variëren in shot: straatscène / dwarsdoorsnede / overzicht — kies per plaat 
    opduiken (bij naam + kenmerk + thema-flavor), met hun `reference/cast/*.jpg` als
    `--image-reference` (zonder scènebeeld of stijlanker). Vul de rest aan met random familie-robots.
 6. **Diversiteit**: neem het robot-standaardblok uit
-   [stijl-robots.md](stijl-robots.md) op — brede kleurmix (geen kleur > ~20%), variatie
+   `docs/themes/LOCATIE-EISEN.md` §4 op — brede kleurmix (geen kleur > ~20%), variatie
    in vorm (blik/android/chibi) en grootte.
 7. **Verborgen zoekdetails**: 3-5 kleine elementen om te vinden.
 8. **Stijl & mood**: cartoon line-art, clean bold outlines, heldere licht verweerde
@@ -1279,9 +1411,9 @@ variëren in shot: straatscène / dwarsdoorsnede / overzicht — kies per plaat 
 
 #### Twee soorten "praatplaten" — belangrijk onderscheid
 
-- **Locatie-achtergrond** (`stijl-locatie.md`): de wemelscène áchter een locatie, met
-  6-8 sound-hotspots (= de samples) + achtergrond-gags. Prima als volle drukke plaat;
-  hoeft géén losse mini-verhaaltjes.
+- **Locatie-achtergrond** (`docs/themes/LOCATIE-EISEN.md`): de wemelscène áchter een locatie,
+  met de sound-hotspots (= de samples). Een volle drukke plaat; hoeft géén losse
+  mini-verhaaltjes.
 - **Hoofd-praatplaat** (dit contract): de **losstaande** praatplaat (bv. een marktplein)
   die een kind kiest en waar het bij componeert. **Hier** geldt de mini-verhaaltjes-eis
   hieronder.
@@ -1313,51 +1445,28 @@ pan omstoot + mopperende kok).
 
 ### Stijlcontract: locatie-achtergrond
 
-Referentiebeelden (allemaal **locatie**platen — bekijk er minstens twee met Read):
-`public/images/themes/basis/boerderij.jpg`, `.../klaslokaal.jpg`,
-`public/images/praatplaten/sportveld.jpg` (sportveld = locatie-stijl).
+**De eisen, de vaste prompt, de referenties en de controlelijst staan in
+`docs/themes/LOCATIE-EISEN.md`.** Lees dat bestand vóór elke locatie en neem hier niets uit
+over: het is de enige bron. Kern: minstens 15 zichtbare acties waar een geluid aan kan,
+13-15 geluiden waarvan 2 muziekloops, en alle zes cast-leden.
+
+Dit bestand beschrijft alleen het beeld dat we zoeken.
+
+#### Referentiebeelden
+
+Bekijk er minstens twee met Read, maar stuur ze **nooit** mee als referentie:
+`public/images/themes/kerst/werkplaats.jpg`, `public/images/themes/kerst/rendierstal.jpg`,
+`public/images/themes/sinterklaas/pakjeskamer.jpg`.
 
 #### Waargenomen huisstijl
 
-**Volle wemelscène** — net zo druk als een praatplaat. Tientallen robots die van alles
+**Volle wemelscène**, net zo druk als een praatplaat: tientallen robots die van alles
 uitspoken, humoristische chaos, veel te ontdekken. Cartoon line-art, bold outlines,
-cel-shaded, warme kleuren, gloeiende accenten. Géén rustig scherm: het is een
-zoek-en-geniet-plaat. (Mijn eerdere "locaties rustiger" was fout — locaties en
-praatplaten zijn even vol.)
+cel-shaded, warme kleuren, gloeiende accenten. Géén rustig scherm.
 
-#### Functionele eisen (hard)
-
-- **~20-30 acties/elementen** in beeld (zelfde dichtheid als een praatplaat).
-- Daarvan zijn **6-8 duidelijk herkenbare "sound-sources"** = de samples/hotspots. Die
-  moeten opvallend en eenduidig vindbaar zijn tussen de drukte (ze krijgen in de app een
-  pulserende marker), 1-op-1 gekoppeld aan een sample uit het themaplan, en visueel
-  "klinken" (een blaffende robothond, een sissende koffiemachine).
-- De overige acties zijn **on-theme achtergrond-gags** (klungelige robot-lol) — die
-  hoeven géén eigen sample; ze maken de plaat rijk en grappig.
-- **Sound-sources niet in de onderste ~8% strook** (app-UI overlapt daar met de
-  hotspot-markers); achtergrond-gags mogen daar wél.
-- Sound-sources ruimtelijk gespreid over het vlak (niet clusteren).
-
-#### Promptstructuur
-
-1. "Wide horizontal illustration" + beschrijving van de locatie en sfeer + "busy,
-   detailed wimmelbild packed with activity".
-2. **De 6-8 sound-sources expliciet** opsommen (personage/object + hoorbare actie).
-3. **~15-20 extra klungelige on-theme gags** opsommen (of enkele noemen + "and many more
-   clumsy mishaps in the same spirit").
-4. Robot-standaardblok uit [stijl-robots.md](stijl-robots.md) (kleur/vorm/grootte-diversiteit).
-5. Stijl: warme cartoonstijl, bold outlines, themakleur-accenten, kindvriendelijk, 4k.
-
-#### Negatieve prompt (altijd)
-
-Alle figuren/dieren zijn robot-versies (huisstijl — nooit mensen/echte dieren); geen
-tekst/letters/cijfers/labels/logo's/watermerk; geen letterbox of kaders.
-
-#### Beoordelings-extra
-
-Benoem bij de checklist per sound-source een **x/y-schatting in %** — dat wordt het
-hotspot-startadvies in INTEGRATIE.md. (Alleen voor de 6-8 sound-sources, niet voor de
-achtergrond-gags.)
+De geluidsbronnen zijn opvallend en eenduidig vindbaar tussen de drukte (ze krijgen in de app
+een pulserende marker) en "klinken" ook voor het oog: een blaffende robothond, een sissende
+koffiemachine.
 
 
 <a id="afbeeldingen-generator--stijl-storyboard"></a>
@@ -1554,12 +1663,8 @@ met één regel toelichting; log in `manifest.json`. Eén ✗ = beeld gaat niet 
 
 #### Locatie-achtergrond (extra)
 
-| # | Criterium |
-|---|---|
-| L1 | Volle wemelscène: ~20-30 acties/elementen (net zo druk als een praatplaat) |
-| L2 | Alle geplande sound-sources (13-15 bij een groot thema, minstens 6-8) duidelijk herkenbaar, opvallend vindbaar tussen de drukte — benoem elk met x/y-schatting in % (→ hotspot-startadvies INTEGRATIE.md) |
-| L3 | Sound-sources ruimtelijk gespreid; niet in de onderste ~8% strook (app-UI); achtergrond-gags mogen daar wel |
-| L4 | Elke sound-source matcht 1-op-1 met een sample; extra acties zijn on-theme (hoeven geen eigen sample) |
+Loop de controlelijst in `docs/themes/LOCATIE-EISEN.md` §7 af, naast de algemene tabel
+hierboven. Minder dan 15 zichtbare acties waar een geluid aan kan = afgekeurd.
 
 #### Storyboard-frame (extra)
 
@@ -1819,7 +1924,7 @@ python3 scripts/check-audio.py --map <audio-map>
 **Muziek maakt Bert zelf in Suno**, niet met deze skill. Reden: loops uit verschillende
 locaties moeten onderling mixbaar zijn, en dat vraagt controle over tempo, toonsoort en
 akkoorden. Leg per thema vast: één tempo (120 BPM, 4/4), één toonsoort + akkoordenschema,
-en per locatie één instrument-rol. Details in
+en per locatie twee instrument-rollen (één per loop). Details in
 [audio-specificaties.md](#geluiden-verzamelen--audio-specificaties).
 
 **Voorkeursroute sinds Sinterklaas: één Suno-nummer, stems eruit.** Bert maakt één nummer
@@ -1844,7 +1949,7 @@ tempo-correctie.
 - **Kijk eerst wat er al is.** Een geluid uit een eerder thema mag opnieuw gebruikt worden
   (een krakende deur, een ladder). Kopieer het bestand naar het nieuwe thema en neem de
   bronregel over, met "hergebruik: <oud pad>" in de kolom Bewerking.
-- **Eindstand per locatie: 13-15 geluiden.** Meer hotspots passen niet zonder dat ze elkaar
+- **Eindstand per locatie: 13-15 geluiden, waarvan 2 muziekloops** (`docs/themes/LOCATIE-EISEN.md`). Meer hotspots passen niet zonder dat ze elkaar
   raken op een telefoon.
 - Bewaar kandidaten en keuzes in `.thema-studio/{themeId}/geluiden/` **in de hoofdmap van
   de repo**. Ze staan niet in git; in een worktree verdwijnen ze met de worktree.
@@ -1884,7 +1989,7 @@ samples er nodig zijn en roept deze skill aan voor de productie.
 #### Technisch (afgedwongen door check-audio.py)
 
 - **Formaat**: mp3, 128 kbps (mono of stereo), ~50-200 KB per bestand.
-- **SFX**: 2-8 seconden. Korter dan 1s of langer dan 10s = afkeuren.
+- **SFX**: 2-8 seconden. Daarbuiten geeft `checkManifest` een fout.
 - **Muziekloops**: **exact 8.0 s** (tolerantie ±0.05s) = 4 maten @ 120 BPM, het vaste
   tempo van de app. Gebruik `verwerk-geluid.py --duur-exact 8.0`.
 - **Bestandsnaam = sampleId**: `/audio/themes/{themeId}/{locationId}/{sampleId}.mp3`.
@@ -1919,8 +2024,8 @@ samples er nodig zijn en roept deze skill aan voor de productie.
 - Kindvriendelijk en duidelijk herkenbaar: het geluid moet in ~1 seconde "gelezen"
   kunnen worden door een kind (een hond is een hond).
 - Mix per locatie: streef naar variatie — ritmisch / melodisch / sfeer / stem-achtig —
-  zodat er echt mee te componeren valt. Minimaal 1-2 loops per thema
-  (muziekwinkel-patroon) is goud waard voor composities.
+  zodat er echt mee te componeren valt. Elke locatie krijgt 2
+  muziekloops (`docs/themes/LOCATIE-EISEN.md`).
 - Sample-namen kort en concreet (i18n): "Touwtje springen", "Stoeltjeslift".
 
 #### Mixbare muziek-stems (één "band" per thema)
@@ -1933,7 +2038,7 @@ muzikale loops **onderling mixbaar** zijn. Lock daarom voor het hele thema:
   4 maten = 8,0 s = één loop.
   > Let op: `Dm–C–Bb–**A**` (i–♭VII–♭VI–**V**) is de Andalusische cadens en klinkt
   > **Spaans/flamenco**, niet Caribisch. Eén akkoord verschil, maar het bepaalt de sfeer.
-- **Elke locatie = één instrument-rol (stem)**: bv. accordeon (melodie) · viool/whistle
+- **Elke locatie = twee instrument-rollen (stems), één per loop**: bv. accordeon (melodie) · viool/whistle
   (lead) · bas+mandoline (fundament) · handtrommels (ritme, toon-neutraal) · marimba
   (sfeer). Sparse/solo prompts mixen veel beter dan volle arrangementen.
 - Zo stapelt elke combinatie naadloos, en een **instrumentale praatplaat-mix** = gewoon

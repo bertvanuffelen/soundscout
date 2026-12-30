@@ -116,23 +116,21 @@ een titelbeeld. Noem het hooguit als kader.
 Vul [templates/themaplan.md](templates/themaplan.md) in en initialiseer `manifest.json`.
 Eisen (details in [reference/datamodel-thema.md](reference/datamodel-thema.md)):
 
-- Per locatie **13-15 samples** bij een groot thema (Sinterklaas en Kerst; 6-8 is het
-  minimum voor een klein thema) (= de sound-hotspots): id, NL/EN-naam, geluidsbeschrijving,
+- **Per locatie gelden de eisen uit `docs/themes/LOCATIE-EISEN.md`** (13-15 samples waarvan 2
+  muziekloops, minstens 15 zichtbare acties waar een geluid aan kan). Per sample (= sound-hotspot): id, NL/EN-naam, geluidsbeschrijving,
   type (`loop-8.0s` of `sfx-2-8s`), Lucide-icon, hex-kleur, en de verwervingsroute:
   **F** (Freesound zoeken) · **H** (Higgsfield genereren — dieren en stemmen) ·
   **C** (checklist, incl. muziek via Suno).
-- Elke locatieplaat is een **vólle wemelscène (~20-30 acties)**: de samples zijn de
-  herkenbare sound-hotspots, aangevuld met ~15-20 on-theme klungel-gags zonder eigen sample. Ook die gags zijn hoorbaar: geen
-  stille grappen, want dat geeft ruimte bij het zoeken naar geluiden.
-  Schrijf per locatie die actielijst uit (sound-sources gemarkeerd).
+- Schrijf per locatie de **lijst van 30 activiteiten** uit, met de geluidsbronnen gemarkeerd.
+  Ook de grappen zonder eigen sample zijn hoorbaar: dat geeft ruimte bij het zoeken naar geluiden.
 - Per praatplaat: category, availableFor, **20-30 activiteiten, elk sonificeerbaar met ≥1
   sample uit het thema** + 3-5 verborgen zoekdetails + shot-keuze.
 - Storyboard: 3-5 frames met per frame de handeling + i18n-labels.
 - Map: lay-outbeschrijving + voorlopige `locationPositions`.
 - **Cast-rolverdeling**: per cast-lid de thema-flavor + rol (uit fase A, vraag 6). Dit
   stuurt de praatplaat-, storyboard- en posterprompts.
-- **Muziekcontract** (als er muziek komt): 120 BPM · toonsoort · basisfeel · één
-  instrumentrol per locatie — zie `muziek-stems.md` in de geluiden-skill. Leg vast dat de
+- **Muziekcontract** (als er muziek komt): 120 BPM · toonsoort · basisfeel · twee
+  instrumentrollen per locatie (één per loop) — zie `muziek-stems.md` in de geluiden-skill. Leg vast dat de
   échte vamp pas bekend is nadat Bert de eerste Suno-groove heeft nagespeeld.
 - **Seizoen**: `season` invullen of expliciet "geen".
 - **Gevoeligheidsregels** (als vraag 10 ja is): de tabel "wel / niet" en de toets per beeld.

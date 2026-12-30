@@ -3,7 +3,7 @@
 ## Technisch (afgedwongen door check-audio.py)
 
 - **Formaat**: mp3, 128 kbps (mono of stereo), ~50-200 KB per bestand.
-- **SFX**: 2-8 seconden. Korter dan 1s of langer dan 10s = afkeuren.
+- **SFX**: 2-8 seconden. Daarbuiten geeft `checkManifest` een fout.
 - **Muziekloops**: **exact 8.0 s** (tolerantie ±0.05s) = 4 maten @ 120 BPM, het vaste
   tempo van de app. Gebruik `verwerk-geluid.py --duur-exact 8.0`.
 - **Bestandsnaam = sampleId**: `/audio/themes/{themeId}/{locationId}/{sampleId}.mp3`.
@@ -38,8 +38,8 @@
 - Kindvriendelijk en duidelijk herkenbaar: het geluid moet in ~1 seconde "gelezen"
   kunnen worden door een kind (een hond is een hond).
 - Mix per locatie: streef naar variatie — ritmisch / melodisch / sfeer / stem-achtig —
-  zodat er echt mee te componeren valt. Minimaal 1-2 loops per thema
-  (muziekwinkel-patroon) is goud waard voor composities.
+  zodat er echt mee te componeren valt. Elke locatie krijgt 2
+  muziekloops (`docs/themes/LOCATIE-EISEN.md`).
 - Sample-namen kort en concreet (i18n): "Touwtje springen", "Stoeltjeslift".
 
 ## Mixbare muziek-stems (één "band" per thema)
@@ -52,7 +52,7 @@ muzikale loops **onderling mixbaar** zijn. Lock daarom voor het hele thema:
   4 maten = 8,0 s = één loop.
   > Let op: `Dm–C–Bb–**A**` (i–♭VII–♭VI–**V**) is de Andalusische cadens en klinkt
   > **Spaans/flamenco**, niet Caribisch. Eén akkoord verschil, maar het bepaalt de sfeer.
-- **Elke locatie = één instrument-rol (stem)**: bv. accordeon (melodie) · viool/whistle
+- **Elke locatie = twee instrument-rollen (stems), één per loop**: bv. accordeon (melodie) · viool/whistle
   (lead) · bas+mandoline (fundament) · handtrommels (ritme, toon-neutraal) · marimba
   (sfeer). Sparse/solo prompts mixen veel beter dan volle arrangementen.
 - Zo stapelt elke combinatie naadloos, en een **instrumentale praatplaat-mix** = gewoon

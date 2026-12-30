@@ -23,7 +23,7 @@ streng en levert pas op als het klopt.
    (a) Bert te bevragen (drukte, shot, palet/belichting, bijzonderheden) én (b) de
    **volledige element-/actielijst met hem te delen en te laten goedkeuren**. Zie
    [reference/prompt-recept.md](reference/prompt-recept.md).
-3. **Altijd het vaste negatief-blok meesturen** (idem prompt-recept).
+3. **Altijd het vaste negatief-blok meesturen** (uit `docs/themes/LOCATIE-EISEN.md` §4).
 
 **Lees vóór je eerste generatie:** [reference/gotchas.md](reference/gotchas.md) — de
 valkuilen van Nano Banana die ons eerder credits kostten.
@@ -35,7 +35,7 @@ valkuilen van Nano Banana die ons eerder credits kostten.
 | **[stijl-robots.md](reference/stijl-robots.md)** | de robotfamilie + verplichte kleur/vorm/grootte-diversiteit — **geldt voor álle beelden** |
 | **[stijl-cast.md](reference/stijl-cast.md)** | de 6 vaste mascotte-robots (Finn, Bolt, Pip, Nova, Ziggy, Mossy) als hoofdrolspelers |
 | [stijl-praatplaat.md](reference/stijl-praatplaat.md) | drukke wemelplaat, 20-30 sonificeerbare activiteiten |
-| [stijl-locatie.md](reference/stijl-locatie.md) | locatie-achtergrond met 6-8 vindbare geluidsbronnen |
+| [stijl-locatie.md](reference/stijl-locatie.md) | locatie-achtergrond — **eisen en prompt: `docs/themes/LOCATIE-EISEN.md`** |
 | [stijl-storyboard.md](reference/stijl-storyboard.md) | 3-5 cinematische frames, held-consistentie |
 | [stijl-plattegrond.md](reference/stijl-plattegrond.md) | isometrische kaart mét labels (enige plek waar tekst mag) |
 
@@ -50,8 +50,8 @@ De 6 mascotte-robots zijn gestyled en liggen als **canonieke referenties** in
 in élke praatplaat en elk storyboard, over thema's heen — de thema-flavor (piratenhoed,
 wintermuts) komt er los overheen.
 
-Bij praatplaten/storyboards: kies 3-6 relevante leden, neem hun **letterlijke prompt-zin**
-uit [stijl-cast.md](reference/stijl-cast.md) over, en geef hun portretten mee als
+Op een locatie staan ze alle zes. Bij praatplaten/storyboards: kies 3-6 relevante leden. Neem
+hun **letterlijke prompt-zin** uit `docs/themes/LOCATIE-EISEN.md` §4 over, en geef hun portretten mee als
 `--image-reference`. Wil Bert een lid toevoegen of wijzigen: stylen als
 los portret (`--aspect-ratio 1:1`) → zijn akkoord → opslaan in `reference/cast/` → **spec in
 stijl-cast.md bijwerken én elke groepsposter met dat lid regenereren.**
@@ -84,8 +84,8 @@ zevende robot: maak één kostuumportret en bewaar het bij het thema. Recept en 
    medium ~18), met de sound-hotspots gemarkeerd, en **toon 'm aan Bert. Genereer pas na
    zijn goedkeuring.** Props/omgeving passen bij wereld en periode; alleen de robots zijn
    futuristisch.
-1. Bouw de prompt via het skelet + vaste negatief-blok uit
-   [prompt-recept.md](reference/prompt-recept.md); bewaar 'm als `prompts/{beeld-id}-v{n}.txt`
+1. Bouw de prompt: een locatie met de vaste prompt uit `docs/themes/LOCATIE-EISEN.md` §4, een
+   ander beeldtype via het skelet uit [prompt-recept.md](reference/prompt-recept.md); bewaar 'm als `prompts/{beeld-id}-v{n}.txt`
    (audit trail — je moet later kunnen zien waaróm een beeld werd zoals het werd).
 2. ```bash
    python3 scripts/genereer-afbeelding-higgsfield.py --prompt-file … --out … \
