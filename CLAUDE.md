@@ -131,7 +131,7 @@ AudioService (singleton)
 
 **Video export**: `src/utils/videoExport.ts` orchestrates storyboard → video. Dual-engine architecture in `videoExportEngines.ts`:
 - **Primary**: WebCodecs + Mediabunny → MP4 (H.264 + AAC). Uses `CanvasSource` + `AudioBufferSource`.
-- **Fallback**: MediaRecorder → WebM (VP8 + Opus). Real-time rendering.
+- **Fallback**: MediaRecorder → WebM (VP8 + Opus), or MP4 where the browser cannot record WebM (older Safari). Real-time rendering. Also used when the browser has H.264 but no AAC encoder (`checkAacSupport`): without that check the MP4 route only fails while rendering.
 - Engine detection tries H.264 profiles in order: Main (`avc1.4d0028`) → High (`avc1.640028`) → Baseline (`avc1.42001f`), with hardware-first then software-fallback for each. Not all GPUs support Baseline encoding despite it being the most compatible for playback.
 - Video duration = what the stage plays: audible end + 0.5s, or, when images are still to come, audible end + 3s per remaining image (see **Stille staart**). No music at all: the full timeline.
 - `useVideoExport` hook provides React interface (mirrors `useAudioExport` pattern).

@@ -66,6 +66,12 @@ async function exportVideo(page: Page, times: number[], startBeats: number[]) {
     video.muted = true;
     video.src = URL.createObjectURL(result.blob);
     await new Promise((ok, no) => { video.onloadeddata = ok; video.onerror = no; });
+    // Een opgenomen webm kent zijn duur pas na een sprong naar het einde
+    if (video.duration === Infinity) {
+      await new Promise((ok) => { video.ondurationchange = ok; video.currentTime = 1e9; });
+    }
+    const sound = await new AudioContext().decodeAudioData(await result.blob.arrayBuffer());
+    const loudest = sound.getChannelData(0).reduce((max: number, v: number) => Math.max(max, Math.abs(v)), 0);
     const g = Object.assign(document.createElement('canvas'), { width: 32, height: 18 }).getContext('2d', { willReadFrequently: true })!;
     const pixels = (source: CanvasImageSource) => { g.drawImage(source, 0, 0, 32, 18); return g.getImageData(0, 0, 32, 18).data; };
     const refs: Uint8ClampedArray[] = [];
@@ -83,7 +89,7 @@ async function exportVideo(page: Page, times: number[], startBeats: number[]) {
       const diffs = refs.map((ref) => ref.reduce((sum, value, i) => sum + Math.abs(value - frame[i]), 0));
       images.push(diffs.indexOf(Math.min(...diffs)) + 1);
     }
-    return { duration: video.duration, musicEnd, storyEnd: (totalBeats / bpm) * 60, images };
+    return { extension: result.extension, type: result.blob.type, loudest, duration: video.duration, musicEnd, storyEnd: (totalBeats / bpm) * 60, images };
   }, { times, startBeats });
 }
 
@@ -102,4 +108,19 @@ test('video: muziek tot het eind houdt elk beeld zijn volle tijd', async ({ page
   expect(video.images).toEqual([1, 2, 3, 4]);
   expect(video.musicEnd).toBeGreaterThanOrEqual(video.storyEnd);
   expect(Math.abs(video.duration - (video.musicEnd + 0.5))).toBeLessThan(0.3);
+});
+
+test('video: zonder AAC-encoder komt er een webm met beeld en geluid', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = AudioEncoder.isConfigSupported.bind(AudioEncoder);
+    AudioEncoder.isConfigSupported = async (config) =>
+      config.codec.startsWith('mp4a') ? { supported: false, config } : original(config);
+  });
+  await shortMusicOnStage(page);
+  const video = await exportVideo(page, [0.5, -1.5, -4.5, -7.5], []);
+  expect(video.extension).toBe('webm');
+  expect(video.type).toContain('video/webm');
+  expect(video.loudest).toBeGreaterThan(0.05);
+  expect(video.images).toEqual([1, 2, 3, 4]);
+  expect(Math.abs(video.duration - (video.musicEnd + 9))).toBeLessThan(0.7);
 });
